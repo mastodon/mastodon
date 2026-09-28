@@ -21,7 +21,6 @@
   postUpdateOptions: ['yarnDedupeHighest'],
   // The types are now included in recent versions,we ignore them here until we upgrade and remove the dependency
   ignoreDeps: ['@types/emoji-mart'],
-  ignorePresets: ['group:eslintMonorepo'],
   packageRules: [
     {
       // Disable lock file maintenance for bundler for now, as we do not yet pin gems to their exact versions
@@ -73,17 +72,17 @@
       dependencyDashboardApproval: true,
     },
     {
-      // Group all eslint-related packages with `eslint` in the same PR
+      // Group all oxlint-related packages with `oxlint` in the same PR
       matchManagers: ['npm'],
       matchPackageNames: [
-        'eslint',
-        'eslint-*',
-        'typescript-eslint',
         '@eslint/*',
-        'globals',
+        '@oxlint/*',
+        'eslint-*',
+        'oxlint-*',
+        'oxlint',
       ],
       matchUpdateTypes: ['patch', 'minor'],
-      groupName: 'eslint (non-major)',
+      groupName: 'oxlint (non-major)',
     },
     {
       // Group all vitest-related packages with `vitest` in the same PR
@@ -169,21 +168,23 @@
       // Keep these exclusions synchronized with the dedicated groups above
       matchPackageNames: [
         '!@eslint/*',
-        '!@vitest/*',
+        '!@oxlint/*',
         '!@storybook/*',
         '!@types/*',
         '!@typescript/typescript6',
+        '!@vitest/*',
         '!chromatic',
         '!eslint-*',
-        '!eslint',
-        '!vitest',
         '!globals',
         '!msw-storybook-addon',
         '!msw',
+        '!oxlint-*',
+        '!oxlint',
         '!playwright',
         '!storybook',
         '!typescript-eslint',
         '!typescript',
+        '!vitest',
       ],
       groupName: 'devDependencies (non-major)',
     },
