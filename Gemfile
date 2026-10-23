@@ -96,7 +96,7 @@ gem 'uts58', '~> 0.2.6'
 gem 'webauthn', '~> 3.0'
 gem 'webpush', github: 'mastodon/webpush', ref: '9810fb5877495d4f999aac3d4e4cb15c14ca9bff'
 
-gem 'json', '< 3'
+gem 'json'
 gem 'json-canonicalization', '~> 1.0'
 gem 'json-ld'
 gem 'json-ld-preloaded', '~> 3.2'
