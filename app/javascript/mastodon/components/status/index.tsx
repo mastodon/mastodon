@@ -20,13 +20,13 @@ import { StatusContent } from './content';
 import { StatusHashtagBar } from './hashtag_bar';
 import { computeHashtagBarForStatus } from './hashtag_utils';
 import { StatusHeader } from './header';
-import type { StatusHandlers } from './hooks';
 import {
   StatusContext,
   useStatusContext,
   useStatusHandlers,
   useTextForScreenReader,
 } from './hooks';
+import type { StatusHandlers } from './hooks';
 import { StatusMeta } from './meta';
 import { StatusPrepend } from './prepend';
 import { StatusQuote } from './quote';
