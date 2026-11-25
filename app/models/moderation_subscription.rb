@@ -39,6 +39,7 @@ class ModerationSubscription < ApplicationRecord
   enum :type, {
     csv_list: 0,
     json: 1,
+    fires: 2,
   }
 
   enum :list_action, {

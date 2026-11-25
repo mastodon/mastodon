@@ -99,10 +99,9 @@ class Admin::ModerationSubscriptionsController < Admin::BaseController
 
           if data.is_a?(Array)
             @moderation_subscription.errors.add(:type, I18n.t('admin.moderation_subscriptions.errors.incompatible_json')) unless data.empty? || data.first['domain'].is_a?(String)
-          # TODO: FIRES
-          # elsif data.is_a?(Hash) && data['@context'].is_a?(Array) && data['@context'].include?('https://fires.fedimod.org/context/fires.jsonld')
-          #   @moderation_subscription.type = 'fires'
-          #   @moderation_subscription.name = data['name']
+          elsif data.is_a?(Hash) && data['@context'].is_a?(Array) && data['@context'].include?('https://fires.fedimod.org/context/fires.jsonld')
+            @moderation_subscription.type = 'fires'
+            @moderation_subscription.name = data['name']
           else
             @moderation_subscription.errors.add(:type, I18n.t('admin.moderation_subscriptions.errors.incompatible_json'))
           end
