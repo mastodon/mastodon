@@ -7,6 +7,8 @@ class ModerationSubscriptionSyncService < BaseService
       synchronize_csv_moderation_subscription!(subscription)
     when 'json'
       synchronize_json_moderation_subscription!(subscription)
+    when 'fires'
+      ModerationSubscriptions::FiresSyncService.new.call(subscription)
     end
   end
 
