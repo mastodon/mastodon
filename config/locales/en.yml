@@ -232,6 +232,7 @@ en:
         create_domain_block: Create Domain Block
         create_email_domain_block: Create Email Domain Block
         create_ip_block: Create IP rule
+        create_moderation_subscription: Create Moderation Subscription
         create_relay: Create Relay
         create_unavailable_domain: Create Unavailable Domain
         create_user_role: Create Role
@@ -247,6 +248,7 @@ en:
         destroy_email_domain_block: Delete Email Domain Block
         destroy_instance: Purge Domain
         destroy_ip_block: Delete IP rule
+        destroy_moderation_subscription: Delete Moderation Subscription
         destroy_relay: Delete Relay
         destroy_status: Delete Post
         destroy_unavailable_domain: Delete Unavailable Domain
@@ -285,6 +287,7 @@ en:
         update_custom_emoji: Update Custom Emoji
         update_domain_block: Update Domain Block
         update_ip_block: Update IP rule
+        update_moderation_subscription: Update Moderation Subscription
         update_report: Update Report
         update_status: Update Post
         update_tag: Update Hashtag
@@ -365,6 +368,7 @@ en:
         update_custom_emoji_html: "%{name} updated emoji %{target}"
         update_domain_block_html: "%{name} updated domain block for %{target}"
         update_ip_block_html: "%{name} changed rule for IP %{target}"
+        update_moderation_subscription_html: "%{name} updated moderation subscription %{target}"
         update_report_html: "%{name} updated report %{target}"
         update_status_html: "%{name} updated post by %{target}"
         update_tag_html: "%{name} changed %{target} settings to: "
@@ -381,6 +385,7 @@ en:
       deleted_suggestion: a deleted moderation subscription
       empty: No logs found.
       filter_by_action: Filter by action
+      filter_by_target_type: Filter by target type
       filter_by_user: Filter by user
       suggested_by_html: Action suggested by %{subscription}
       title: Audit log

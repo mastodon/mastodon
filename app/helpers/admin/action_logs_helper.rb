@@ -83,10 +83,15 @@ module Admin::ActionLogsHelper
     log.public_send(key) ? key : :"not_#{key}"
   end
 
-  def sorted_action_log_types
-    Admin::ActionLogFilter::ACTION_TYPE_MAP
-      .keys
-      .map { |key| [I18n.t("admin.action_logs.action_types.#{key}"), key] }
+  def sorted_action_log_target_types
+    Admin::ActionLogFilter
+      .target_types
+      .sort_by(&:first)
+  end
+
+  def sorted_action_log_types(target_type)
+    Admin::ActionLogFilter
+      .action_types(target_type)
       .sort_by(&:first)
   end
 end
