@@ -41,11 +41,11 @@ class ManifestSerializer < ActiveModel::Serializer
   end
 
   def theme_color
-    '#191b22'
+    Themes::THEME_COLORS[:dark]
   end
 
   def background_color
-    '#191b22'
+    Themes::THEME_COLORS[:dark]
   end
 
   def display

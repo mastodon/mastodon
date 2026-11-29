@@ -16,7 +16,9 @@ RSpec.describe 'Manifest' do
       expect(response.parsed_body)
         .to include(
           id: '/home',
-          name: 'Mastodon'
+          name: 'Mastodon',
+          theme_color: Themes::THEME_COLORS[:dark],
+          background_color: Themes::THEME_COLORS[:dark]
         )
     end
   end
