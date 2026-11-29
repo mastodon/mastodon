@@ -149,6 +149,10 @@ RSpec.configure do |config|
     redis.del(redis.keys)
   end
 
+  config.after(:suite) do
+    FileUtils.rm_rf(Rails.public_path.join('system', 'test', ENV.fetch('TEST_ENV_NUMBER', '0')))
+  end
+
   # Assign types based on dir name for non-inferred types
   config.define_derived_metadata(file_path: %r{/spec/}) do |metadata|
     unless metadata.key?(:type)

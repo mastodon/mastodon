@@ -159,9 +159,12 @@ module Mastodon::CLI
         root_path = Rails.configuration.x.file_storage_root_path.gsub(':rails_root', Rails.root.to_s)
 
         Find.find(File.join(*[root_path, prefix].compact)) do |path|
-          next if File.directory?(path)
+          key = path.delete_prefix("#{root_path}#{File::SEPARATOR}")
 
-          key = path.gsub("#{root_path}#{File::SEPARATOR}", '')
+          # Test workers have separate DB and storage below this dir
+          Find.prune if key == 'test' || key.start_with?("test#{File::SEPARATOR}")
+
+          next if File.directory?(path)
 
           path_segments = key.split(File::SEPARATOR)
 
