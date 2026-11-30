@@ -42,6 +42,14 @@ es:
       notification_title: Notificación a Usuario y Mensaje
       text_box_title: Consecuencias de esta acción
       title: 'Realizar acción de moderación en @%{acct}:'
+      types:
+        delete: Eliminar publicaciones
+        disable: Congelar cuenta
+        mark_as_sensitive: Marcar publicaciones como sensibles
+        none: Enviar una advertencia
+        sensitive: Marcar cuenta como sensible
+        silence: Limitar cuenta
+        suspend: Suspender cuenta
     account_moderation_notes:
       create: Dejar nota
       created_msg: "¡Nota de moderación creada con éxito!"
@@ -459,6 +467,9 @@ es:
       pending_reports_html:
         one: "<strong>%{count}</strong> informe pendiente"
         other: "<strong>%{count}</strong> informes pendientes"
+      pending_server_checks_html:
+        one: Hay <strong>%{count}</strong> cuestión pendiente con el servidor. Accede a <a href="%{url}">la página de Salud del Servidor</a> para ver más detalles.
+        other: Hay <strong>%{count}</strong> cuestiones pendientes con el servidor. Accede a <a href="%{url}">la página de Salud del Servidor</a> para ver más detalles.
       pending_tags_html:
         one: "<strong>%{count}</strong> etiqueta pendiente"
         other: "<strong>%{count}</strong> etiquetas pendientes"
@@ -792,6 +803,7 @@ es:
         '31556952': 1 año
         '86400': 1 día
         '94670856': 3 años
+      format_error: Usa una dirección IP completa o un bloque CIDR.
       new:
         title: Crear nueva regla IP
       no_ip_block_selected: No se han cambiado reglas IP, ya que no se ha seleccionado ninguna
@@ -888,12 +900,16 @@ es:
       title: Relaciones de %{acct}
     relays:
       add_new: Añadir un nuevo relé
+      bidirectional: Bidireccional
+      broadcast: Difusión
       delete: Borrar
       description_html: Un <strong>relé de federación</strong> es un servidor intermedio que intercambia grandes volúmenes de publicaciones públicas entre servidores que se suscriben y publican en él. <strong>Puede ayudar a servidores pequeños y medianos a descubrir contenido del fediverso</strong>, que de otra manera requeriría que los usuarios locales siguiesen manualmente a personas de servidores remotos.
       disable: Deshabilitar
       disabled: Deshabilitado
       enable: Habilitar
       enabled: Habilitado
+      opt_in: Inclusión voluntaria
+      opt_out: Exclusión voluntaria
       pending: Esperando la aprobación del relé
       save_and_enable: Guardar y habilitar
       setup: Preparar una conexión de relés
@@ -919,6 +935,7 @@ es:
         silence_description_html: La cuenta solo será visible para aquellos que ya la sigan o la busquen manualmente, limitando severamente su visibilidad. Esta acción puede ser revertida. Se cerrarán todos los informes contra esta cuenta.
         suspend_description_html: La cuenta y todo su contenido será inaccesible y posteriormente eliminada, y no será posible interactuar con ella. Esta acción puede ser revertida durante los próximos 30 días. Se cerrarán todos los informes contra esta cuenta.
         warn_description_html: Utilízalo para enviar una advertencia al usuario, sin ejecutar ninguna otra acción.
+      actions_description_html: Decide qué acción tomar para resolver esta denuncia. Si tomas una acción punitiva contra la cuenta denunciada, podrás seleccionar qué aparecerá en la notificación que se le enviará por correo electrónico, excepto cuando se seleccione la categoría <strong>Spam</strong>.
       actions_description_remote_html: Decide qué medidas tomar para resolver este informe. Esto solo afectará a la forma en que <strong>tu servidor</strong> se comunica con esta cuenta remota y gestiona su contenido.
       actions_no_posts: Este informe no tiene ningún mensaje asociado para eliminar
       add_to_report: Añadir más al reporte
@@ -971,6 +988,10 @@ es:
       statuses: Publicaciones (%{count})
       statuses_description_html: El contenido ofensivo se citará en la comunicación con la cuenta reportada
       summary:
+        account_action_preamble_html:
+          one: Del informe <a href="%{report_path}">#%{report}</a> con %{count} publicación seleccionada
+          other: Del informe <a href="%{report_path}">#%{report}</a> con %{count} publicaciones seleccionadas
+          zero: Del informe <a href="%{report_path}">#%{report}</a> sin publicaciones seleccionadas
         action_preambles:
           delete_html: 'Estás a punto de <strong>eliminar</strong> algunos de los mensajes de <strong>@%{acct}</strong>. Esto hará:'
           disable_html: 'Estás a punto de <strong>congelar</strong> la cuenta <strong>@%{acct}</strong>. Esta acción:'
@@ -2265,9 +2286,11 @@ es:
     privacy_hint_html: Controla cuánto deseas revelar a los demás. Las personas descubren perfiles y aplicaciones interesantes navegando por los seguidores de otras personas y viendo desde qué aplicaciones publican, pero puede que prefieras mantenerlo oculto.
     reach: Alcance
     reach_hint_html: Controla si quieres ser descubierto y seguido por nuevas personas. ¿Quieres que tus publicaciones aparezcan en la sección de Explorar? ¿Quieres que tu cuenta se recomiende a otras personas? ¿Quieres aceptar automáticamente a todos los nuevos seguidores o tener control sobre cada uno de ellos?
+    relays_hint_html: Además, puedes incluirte en los redistribuidores de contenido preconfigurados que distribuyen tus publicaciones a una audiencia aún más amplia a través del fediverso.
     search: Búsqueda
     search_hint_html: Controla cómo quieres que te encuentren. ¿Quieres que otras personas te encuentren por lo que has publicado públicamente? ¿Quieres que las personas de fuera de Mastodon encuentren tu perfil al buscar en la web? Por favor, ten en cuenta que la exclusión total de todos los motores de búsqueda no puede ser garantizada para información pública.
     title: Privacidad y alcance
+    view_relays: Administra tus redistribuidores de contenido
   privacy_policy:
     title: Política de Privacidad
   reactions:
@@ -2298,6 +2321,11 @@ es:
     remove_selected_followers: Eliminar los seguidores seleccionados
     remove_selected_follows: Dejar de seguir a los usuarios seleccionados
     status: Estado de la cuenta
+  relay_preferences:
+    explanation_html: Estos son redistribuidores de contenido con los que %{domain} puede conectar. <strong>Los redistribuidores de contenido pueden ayudar a que tus publicaciones alcancen una audiencia más amplia.</strong> Si te incluyes en un redistribuidor de contenido, tus mensajes <strong>públicos</strong> se compartirán con el redistribuidor de contenido, que a su vez los compartirá. No se compartirá ningún otro tipo de publicación a los redistribuidores de contenido.
+    opt_in: Inclusión para compartir
+    relay: Redistribuidor de contenido
+    title: Preferencias de redistribuidores de contenido
   remote_follow:
     missing_resource: No se pudo encontrar la URL de redirección requerida para tu cuenta
   reports:
