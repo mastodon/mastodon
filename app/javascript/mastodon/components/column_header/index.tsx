@@ -20,6 +20,7 @@ import { useAppHistory } from '@/mastodon/components/router';
 import { Tooltip } from '@/mastodon/components/tooltip';
 import { getColumnSkipLinkId } from '@/mastodon/features/ui/components/skip_links';
 import { useBreakpoint } from '@/mastodon/features/ui/hooks/useBreakpoint';
+import { useColumnsContext } from '@/mastodon/features/ui/util/columns_context';
 import { useResizeObserver } from '@/mastodon/hooks/useObserver';
 import { openMobileMenu } from '@/mastodon/reducers/slices/navigation';
 import { useAppDispatch } from '@/mastodon/store';
@@ -211,7 +212,9 @@ const MobileMenuButton: React.FC = () => {
 
   const isMobile = useBreakpoint('openable');
 
-  if (!isMobile) {
+  const { multiColumn } = useColumnsContext();
+
+  if (!isMobile || multiColumn) {
     return null;
   }
 
