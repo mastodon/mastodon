@@ -16,10 +16,13 @@ RSpec.describe 'Manifest' do
       expect(response.parsed_body)
         .to include(
           id: '/home',
-          name: 'Mastodon',
-          theme_color: Themes::THEME_COLORS[:dark],
-          background_color: Themes::THEME_COLORS[:dark]
+          name: 'Mastodon'
         )
+    end
+
+    it 'does not specify theme or background colors' do
+      expect(response.parsed_body)
+        .to_not include(:theme_color, :background_color)
     end
   end
 end
