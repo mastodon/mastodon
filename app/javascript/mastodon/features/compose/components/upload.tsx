@@ -190,17 +190,7 @@ export const ComposeAudioUpload: React.FC<{
         onClick={handleAltEdit}
         className={classes.audioAltButton}
       >
-        {attachment.description ? (
-          <FormattedMessage
-            id='account_edit.image_alt_modal.edit_title'
-            defaultMessage='Edit alt text'
-          />
-        ) : (
-          <FormattedMessage
-            id='account_edit.image_alt_modal.add_title'
-            defaultMessage='Add alt text'
-          />
-        )}
+        ALT
       </Button>
 
       <IconButton
