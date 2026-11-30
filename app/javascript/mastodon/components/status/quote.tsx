@@ -231,6 +231,8 @@ const QuotedStatusBody: React.FC<{
     selectPlainAccount(state, status.in_reply_to_account_id),
   );
 
+  const { contextType } = useStatusContext();
+
   if (status.spoilerHtml) {
     return (
       <div className={classes.spoiler}>
@@ -252,14 +254,17 @@ const QuotedStatusBody: React.FC<{
 
   // Show reply or thread text.
   let reply: React.ReactNode = null;
-  if (status.in_reply_to_account_id === status.account.id) {
+  if (
+    status.in_reply_to_account_id === status.account.id &&
+    contextType !== 'notifications'
+  ) {
     reply = (
       <FormattedMessage
         id='status.continued_thread'
         defaultMessage='Continued thread'
       />
     );
-  } else if (inReplyToAccount) {
+  } else if (inReplyToAccount && contextType !== 'notifications') {
     reply = (
       <FormattedMessage
         id='status.replied_to'
