@@ -347,8 +347,12 @@ $button-fallback-breakpoint: $button-breakpoint + 55px;
 }
 
 .fieldOverflowButton {
-  --default-bg-color: var(--color-bg-secondary);
-  --hover-bg-color: var(--color-bg-brand-softest);
+  --default-bg-color: var(--color-bg-highlight-solid);
+  --hover-bg-color: color-mix(
+    in srgb,
+    var(--color-bg-highlight-solid) 90%,
+    var(--color-text-primary)
+  );
 
   position: absolute;
   right: 8px;
