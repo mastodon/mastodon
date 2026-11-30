@@ -76,6 +76,7 @@ class PreviewCard < ApplicationRecord
   remotable_attachment :image, LIMIT
 
   scope :cached, -> { where.not(image_file_name: [nil, '']) }
+  scope :without_pinned_statuses, -> { where.not(id: PreviewCardsStatus.where(status_id: StatusPin.select(:status_id)).select(:preview_card_id)) }
 
   before_save :extract_dimensions, if: :link?
 

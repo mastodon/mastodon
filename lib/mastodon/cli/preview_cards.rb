@@ -28,10 +28,9 @@ module Mastodon::CLI
     def remove
       time_ago = options[:days].days.ago
       link     = options[:link] ? 'link-type ' : ''
-      scope    = PreviewCard.cached
+      scope    = PreviewCard.cached.without_pinned_statuses
       scope    = scope.where(type: :link) if options[:link]
       scope    = scope.where(updated_at: ...time_ago)
-      scope    = scope.where.not(id: pinned_preview_card_ids)
 
       processed, aggregate = parallelize_with_progress(scope) do |preview_card|
         next if preview_card.image.blank?
@@ -47,12 +46,6 @@ module Mastodon::CLI
       end
 
       say("Removed media from #{processed} #{link}preview cards (approx. #{number_to_human_size(aggregate)})#{dry_run_mode_suffix}", :green, true)
-    end
-
-    private
-
-    def pinned_preview_card_ids
-      PreviewCardsStatus.where(status_id: StatusPin.select(:status_id)).select(:preview_card_id)
     end
   end
 end
