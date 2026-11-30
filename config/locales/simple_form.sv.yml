@@ -30,7 +30,7 @@ sv:
           sensitive: Tvinga alla denna användares mediebilagor till att flaggas som känsliga.
           silence: Hindra användaren från att göra offentliga inlägg, dölj hens inlägg och aviseringar för personer som inte följer hen. Stänger alla anmälningar mot detta konto.
           suspend: Förhindrar all interaktion från eller till detta konto och ta bort dess innehåll. Går att ångra inom 30 dagar. Stänger alla anmälningar mot detta konto.
-        warning_preset_html: Valfritt. Du kan <a href="%{path}">hantera dem här</a>
+        warning_preset: Valfri. Du kan lägga till anpassad text i slutet av förinställningen
       announcement:
         all_day: När det är markerat visas endast datum för tidsintervallet
         ends_at: Valfri. Kungörelsen kommer automatiskt avpubliceras vid denna tidpunkt
@@ -62,7 +62,6 @@ sv:
         setting_default_quote_policy_private: Inlägg som endast är för följare och som författats på Mastodon kan inte citeras av andra.
         setting_default_quote_policy_unlisted: När folk citerar dig, kommer deras inlägg också att döljas från trendande tidslinjer.
         setting_default_sensitive: Känslig media döljs som standard och kan visas med ett klick
-        setting_default_spoiler_field: Håller fältet för innehållsvarning öppet i skrivläget. Du kan anpassa texten för varje inlägg.
         setting_display_media_default: Varna innan du visar media markerad som känslig
         setting_display_media_hide_all: Varna innan du visar alla medier
         setting_display_media_show_all: Visa alla medier utan varning, inklusive media markerad som känslig
@@ -93,6 +92,7 @@ sv:
         closed_registrations_message: Visas när nyregistreringar är avstängda
         content_cache_retention_period: Alla inlägg från andra servrar (inklusive boostar och svar) raderas efter det angivna antalet dagar, utan hänsyn till lokal användarinteraktion med dessa inlägg. Det gäller även inlägg som en lokal användare har lagt till som bokmärke eller favorit. Privata omnämnanden mellan användare på olika instanser går också förlorade och kan inte återställas. Den här inställningen är avsedd för specialiserade instanser och bryter mot många användares förväntningar om den används på allmänna instanser.
         custom_css: Du kan använda anpassade stilar på webbversionen av Mastodon.
+        custom_robots_html: <a href="%{path}">Syntax</a>
         email_footer_text: Valfri text som endast visas i sidfoten av e-post om nyhetsbrev.
         favicon: WEBP, PNG, GIF eller JPG. Används på mobila enheter istället för appens egen ikon.
         landing_page: Väljer vilken sida nya besökare ser när de först anländer till din server. Om du väljer "Trender" måste trenderna aktiveras i Upptäckningsinställningarna. Om du väljer "Lokalt flöde" måste "Åtkomst till live-flöden med lokala inlägg" sättas till "Alla" i Upptäckningsinställningarna.
@@ -198,6 +198,8 @@ sv:
         text: Svarstext
         title: Rubrik
       admin_account_action:
+        canned_response_back_link: hantera förformulerade svar
+        include_rule_violatins: Inkludera rapporterade regelöverträdelser
         include_statuses: Inkludera rapporterade inlägg i e-postmeddelandet
         send_email_notification: Avisera användaren via e-post
         text: Anpassat svar
@@ -255,7 +257,6 @@ sv:
         setting_default_privacy: Inläggssynlighet
         setting_default_quote_policy: Vem kan citera
         setting_default_sensitive: Markera alltid media som känsligt
-        setting_default_spoiler_field: Använd innehållsvarningar som standard
         setting_delete_modal: Varna mig innan ett inlägg tas bort
         setting_disable_hover_cards: Inaktivera profilförhandsgranskning vid hovring
         setting_disable_swiping: Inaktivera svepande rörelser
@@ -304,6 +305,7 @@ sv:
         closed_registrations_message: Anpassat meddelande när nyregistreringar inte är tillgängliga
         content_cache_retention_period: Förvaringsperiod för fjärrinnehåll
         custom_css: Anpassad CSS
+        custom_robots: Anpassad robots.txt
         email_footer_text: Ytterligare sidfotstext
         favicon: Favicon
         landing_page: Startsida för nya besökare
@@ -312,6 +314,7 @@ sv:
         mascot: Anpassad maskot (tekniskt arv)
         media_cache_retention_period: Tid för bibehållande av mediecache
         min_age: Åldersgräns
+        override_robots: Åsidosätt standard robots.txt
         peers_api_enabled: Publicera lista över upptäckta servrar i API:et
         postpone_confirmation_emails: Skjut upp bekräftelsemeddelanden efter godkännande
         profile_directory: Aktivera profilkatalog
@@ -373,6 +376,13 @@ sv:
           none: Meddela inte om uppdateringar (rekommenderas inte)
           patch: Meddela vid buggfix-uppdateringar
         trending_tag: En ny trend kräver granskning
+      relay:
+        acct: Hantering av reläet
+        direction: Deltagarnivå
+        directions:
+          bidirectional: Dubbelriktad
+          broadcast: Endast sändning
+        requires_opt_in: Kräv att användaren går med
       rule:
         hint: Ytterligare information
         text: Regel

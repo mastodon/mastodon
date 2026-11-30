@@ -20,6 +20,7 @@ fr:
         text: Vous pouvez utiliser la syntaxe des messages, comme les URL, les hashtags et les mentions
         title: Facultatif. Invisible pour le destinataire
       admin_account_action:
+        include_rule_violations: Le courriel inclura les infractions aux règles qui ont causé l'action de modération
         include_statuses: L’utilisateur·rice verra quels messages sont la source de l’action de modération ou de l’avertissement
         send_email_notification: L’utilisateur⋅rice recevra une explication de ce qu’il s’est passé avec son compte
         text: Facultatif. Vous pouvez utiliser la syntaxe des messages. Il apparaîtra sous la réponse standard
@@ -30,7 +31,8 @@ fr:
           sensitive: Forcer toutes les pièces jointes de cet·te utilisateur·rice à être signalées comme sensibles.
           silence: Empêcher l'utilisateur⋅rice de publier des messages en visibilité publique et cacher tous ses messages et notifications aux comptes non abonnés. Clôture tous les signalements concernant ce compte.
           suspend: Empêcher toute interaction depuis ou vers ce compte et supprimer son contenu. Réversible dans les 30 jours. Clôture tous les signalements concernant ce compte.
-        warning_preset_html: Facultatif. Vous pouvez <a href="%{path}">les gérer ici</a>
+        warning_preset: Facultatif. Vous pouvez toujours ajouter un texte personnalisé à la fin du modèle
+        warning_preset_explanation: Vous n'avez aucune réponse standard pour l'instant. Les réponses standard sont des messages que vous pouvez enregistrer et réutiliser pour les signalements.
       announcement:
         all_day: Lorsque coché, seules les dates de l’intervalle de temps seront affichées
         ends_at: Facultatif. La fin de l'annonce surviendra automatiquement à ce moment
@@ -62,7 +64,6 @@ fr:
         setting_default_quote_policy_private: Les messages limités aux personnes qui vous suivent publiés depuis Mastodon ne peuvent pas être cités.
         setting_default_quote_policy_unlisted: Lorsque des personnes vous citent, leur message sera également masqué des fils des tendances.
         setting_default_sensitive: Les médias sensibles sont cachés par défaut et peuvent être révélés d’un simple clic
-        setting_default_spoiler_field: Garde le champ avertissement au public ouvert dans l'éditeur. Vous pouvez personnaliser le texte pour chaque message.
         setting_display_media_default: Avertir avant d'afficher les médias marqués comme sensibles
         setting_display_media_hide_all: Avertir avant d'afficher tous les médias
         setting_display_media_show_all: Afficher tous les médias sans avertissement, y compris ceux marqués comme sensibles
@@ -93,12 +94,14 @@ fr:
         closed_registrations_message: Affiché lorsque les inscriptions sont fermées
         content_cache_retention_period: Tous les messages provenant d'autres serveurs (y compris les partages et les réponses) seront supprimés passé le nombre de jours spécifié, sans tenir compte des interactions locales avec ces messages. Cela inclut les messages qu'un·e utilisateur·rice aurait marqué comme signets ou favoris. Les mentions privées entre utilisateur·rice·s de différentes instances seront également perdues et impossibles à restaurer. L'utilisation de ce paramètre est destinée à des instances spécifiques et contrevient à de nombreuses attentes des utilisateur·rice·s lorsqu'il est appliquée à une instance généraliste.
         custom_css: Vous pouvez appliquer des styles personnalisés sur la version Web de Mastodon.
+        custom_robots_html: <a href="%{path}">Syntaxe</a>
         email_footer_text: Texte facultatif qui apparaît uniquement dans le pied de page des lettres d'information par courriel.
         favicon: WebP, PNG, GIF ou JPG. Remplace la favicon Mastodon par défaut avec une icône personnalisée.
         landing_page: Sélectionne la page à afficher aux nouveaux visiteur·euse·s quand ils arrivent sur votre serveur. Pour utiliser « Tendances » les tendances doivent être activées dans les paramètres de découverte. Pour utiliser « Fil local » le paramètre « Accès au flux en direct de ce serveur » doit être défini sur « Tout le monde » dans les paramètres de découverte.
         mascot: Remplace l'illustration dans l'interface Web avancée.
         media_cache_retention_period: Les fichiers médias des messages publiés par des utilisateur·rice·s distants sont mis en cache sur votre serveur. Lorsque cette valeur est positive, les médias sont supprimés au terme du nombre de jours spécifié. Si les données des médias sont demandées après leur suppression, elles seront téléchargées à nouveau, dans la mesure où le contenu source est toujours disponible. En raison des restrictions concernant la fréquence à laquelle les cartes de prévisualisation des liens interrogent des sites tiers, il est recommandé de fixer cette valeur à au moins 14 jours, faute de quoi les cartes de prévisualisation des liens ne seront pas mises à jour à la demande avant cette échéance.
         min_age: Les utilisateur·rice·s seront invité·e·s à confirmer leur date de naissance lors de l'inscription
+        override_robots: Permet de personnaliser les règles d'accès pour les robots respectueux
         peers_api_enabled: Une liste de noms de domaine que ce serveur a rencontrés dans le fédiverse. Aucune donnée indiquant si vous vous fédérez ou non avec un serveur particulier n'est incluse ici, seulement l'information que votre serveur connaît un autre serveur. Cette option est utilisée par les services qui collectent des statistiques sur la fédération en général.
         postpone_confirmation_emails: Lorsque ce paramètre est activé, les courriels de confirmation pour les comptes en attente d'approbation ne sont envoyés qu'une fois les inscriptions validées. Cela peut dégrader l'expérience d'inscription car la confirmation de l'adresse courriel est à faire dans un délai limité une fois le courriel reçu, or les utilisateur·rice·s ne maîtrisent plus quand celui-ci est envoyé. De plus cela peut accroître la charge de travail de l'équipe de modération, car Mastodon ne pourra pas filtrer les comptes en attente ayant une adresse courriel invalide avant leur approbation.
         profile_directory: L'annuaire des profils répertorie tous les comptes qui ont permis d'être découverts.
@@ -131,9 +134,16 @@ fr:
           sign_up_block: Les nouvelles inscriptions ne seront pas possibles
           sign_up_requires_approval: Les nouvelles inscriptions nécessiteront votre approbation
         severity: Choisir ce qui se passera avec les requêtes de cette adresse IP
+      relay:
+        acct: Au format compte@domaine.
+        direction: Comment souhaitez-vous participer au relai
+        directions:
+          bidirectional: Diffuser vers le relai et accepter le contenu de ses autres membres
+          broadcast: Diffuser uniquement vers le relai
+        requires_opt_in: Envoyer uniquement le contenu des utilisateur·rice·s ayant explicitement donné·e·s leur accord pour ce relai
       rule:
         hint: Optionnel. Fournissez plus de détails sur la règle
-        text: Décrivez une règle ou une exigence pour les utilisateurs sur ce serveur. Essayez de la garder courte et simple
+        text: Décrivez une règle ou une exigence pour les utilisateur·rice·s sur ce serveur. Essayez de la garder courte et simple
       sessions:
         otp: 'Entrez le code d’authentification à deux facteurs généré par l’application de votre téléphone ou utilisez un de vos codes de récupération :'
         webauthn: Si c'est une clé USB, assurez-vous de l'insérer et, si nécessaire, de la tapoter.
@@ -198,6 +208,8 @@ fr:
         text: Texte de la réponse
         title: Titre
       admin_account_action:
+        canned_response_back_link: gérer les réponses standard
+        include_rule_violatins: Inclure les infractions signalées
         include_statuses: Inclure les messages signalés dans le courriel
         send_email_notification: Notifier l’utilisateur par courriel
         text: Réponse personnalisée
@@ -207,7 +219,7 @@ fr:
           disable: Désactiver
           none: Envoyer un avertissement
           sensitive: Sensible
-          silence: Masquer
+          silence: Limiter
           suspend: Suspendre
         warning_preset_id: Réponse standard
       announcement:
@@ -255,7 +267,6 @@ fr:
         setting_default_privacy: Visibilité de la publication
         setting_default_quote_policy: Autoriser les citations pour
         setting_default_sensitive: Toujours marquer les médias comme sensibles
-        setting_default_spoiler_field: Utiliser des avertissements au public par défaut
         setting_delete_modal: M'avertir avant de supprimer un message
         setting_disable_hover_cards: Désactiver l'aperçu du profil au survol
         setting_disable_swiping: Désactiver les actions par glissement
@@ -271,6 +282,7 @@ fr:
         setting_missing_alt_text_modal: M'avertir avant de publier des médias sans texte alternatif
         setting_quick_boosting: Activer le partage rapide
         setting_reduce_motion: Réduire la vitesse des animations
+        setting_show_stats_in_feed: Afficher les statistiques d'interaction dans les flux
         setting_split_default_privacy_discoverable: Rendre mes messages disponibles dans les flux publics et les résultats de recherche
         setting_system_font_ui: Utiliser la police par défaut du système
         setting_system_scrollbars_ui: Utiliser la barre de défilement par défaut du système
@@ -304,6 +316,7 @@ fr:
         closed_registrations_message: Message personnalisé lorsque les inscriptions ne sont pas disponibles
         content_cache_retention_period: Durée de rétention du contenu distant
         custom_css: CSS personnalisé
+        custom_robots: Personnaliser le fichier robots.txt
         email_footer_text: Texte de pied de page supplémentaire
         favicon: Favicon
         landing_page: Page d'accueil pour les nouveaux visiteurs
@@ -312,6 +325,7 @@ fr:
         mascot: Mascotte personnalisée (héritée)
         media_cache_retention_period: Durée de rétention des médias dans le cache
         min_age: Âge minimum requis
+        override_robots: Remplacer le fichier robots.txt par défaut
         peers_api_enabled: Publier la liste des serveurs découverts dans l’API
         postpone_confirmation_emails: Reporter les e-mails de confirmation après approbation
         profile_directory: Activer l’annuaire des profils
@@ -361,8 +375,9 @@ fr:
         follow: Quelqu’un vient de vous suivre
         follow_request: Quelqu’un demande à vous suivre
         mention: Quelqu’un vous a mentionné⋅e
+        moderation_suggestions: Des suggestions de modération automatique sont disponibles
         pending_account: Nouveau compte en attente d’approbation
-        quote: Quelqu'un vous a cité
+        quote: Quelqu'un vous a cité·e
         reblog: Quelqu’un a partagé votre message
         report: Nouveau signalement soumis
         software_updates:
@@ -372,6 +387,13 @@ fr:
           none: Ne jamais notifier des mises à jour (déconseillé)
           patch: Notifier pour des mises à jour de corrections de bug
         trending_tag: Nouvelle tendance nécessitant supervision
+      relay:
+        acct: Identifiant du relai
+        direction: Niveau de participation
+        directions:
+          bidirectional: Bidirectionnel
+          broadcast: Diffusion uniquement
+        requires_opt_in: Exiger l'accord des utilisateur·rice·s
       rule:
         hint: Information supplémentaire
         text: Règle

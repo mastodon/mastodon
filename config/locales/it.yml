@@ -37,10 +37,19 @@ it:
     self_follow_error: Seguire il tuo stesso profilo non è consentito
   admin:
     account_actions:
-      action: Esegui azione
       already_silenced: Questo account è già stato limitato.
       already_suspended: Questo account è già stato sospeso.
-      title: Esegui l'azione di moderazione su %{acct}
+      notification_title: Notifica e messaggio all'utente
+      text_box_title: Conseguenze di questa azione
+      title: 'Esegui l''azione di moderazione su %{acct}:'
+      types:
+        delete: Elimina i post
+        disable: Congela l'account
+        mark_as_sensitive: Contrassegna i post come sensibili
+        none: Invia un avviso
+        sensitive: Contrassegna l'account come sensibile
+        silence: Limita l'account
+        suspend: Sospendi l'account
     account_moderation_notes:
       create: Lascia una nota
       created_msg: Nota di moderazione creata correttamente!
@@ -275,6 +284,7 @@ it:
         update_ip_block: Aggiorna regola IP
         update_report: Aggiorna segnalazione
         update_status: Aggiorna Toot
+        update_tag: Aggiorna l'hashtag
         update_user_role: Aggiorna Ruolo
         update_username_block: Aggiorna regola del nome utente
       actions:
@@ -343,7 +353,7 @@ it:
         trendable_tag_html: può apparire nelle tendenze
         unassigned_report_html: "%{name} ha disassegnato il rapporto %{target}"
         unblock_email_account_html: "%{name} ha sbloccato l'indirizzo email di %{target}"
-        unsensitive_account_html: "%{name} ha annullato il segnare il media di %{target} come sensibile"
+        unsensitive_account_html: "%{name} ha annullato il contrassegno come sensibile il media di %{target}"
         unsilence_account_html: "%{name} ha riattivato l'account di %{target}"
         unsuspend_account_html: "%{name} ha annullato la sospensione dell'account di %{target}"
         update_announcement_html: "%{name} ha aggiornato l'annuncio %{target}"
@@ -457,6 +467,9 @@ it:
       pending_reports_html:
         one: "<strong>%{count}</strong> segnalazione in attesa"
         other: "<strong>%{count}</strong> segnalazioni in attesa"
+      pending_server_checks_html:
+        one: C'è <strong>%{count}</strong> un problema in sospeso col server. Vai alla pagina <a href="%{url}">Salute del server</a> per vedere maggiori dettagli.
+        other: Ci sono <strong>%{count}</strong> problemi in sospeso col server. Vai alla pagina <a href="%{url}">Salute del server</a> per vedere maggiori dettagli.
       pending_tags_html:
         one: "<strong>%{count}</strong> hashtag in attesa"
         other: "<strong>%{count}</strong> hashtag in attesa"
@@ -788,6 +801,7 @@ it:
         '31556952': 1 anno
         '86400': 1 giorno
         '94670856': 3 anni
+      format_error: Usa un indirizzo IP completo o un blocco CIDR.
       new:
         title: Crea una nuova regola IP
       no_ip_block_selected: Nessuna regola IP è stata modificata poiché nessuna è stata selezionata
@@ -869,7 +883,7 @@ it:
       apply_reject: Sospendi
       apply_retract: Revoca
       current_states:
-        accept: attualmente consentito
+        accept: attualmente autorizzato
         limit: attualmente limitato
         reject: attualmente sospeso
       description: Di seguito sono riportati i suggerimenti provenienti dalle tue sottoscrizioni di moderazione, ordinate per priorità.
@@ -884,14 +898,16 @@ it:
       title: Relazioni di %{acct}
     relays:
       add_new: Aggiungi ripetitore
+      bidirectional: Bidirezionale
+      broadcast: Diffusione
       delete: Cancella
       description_html: Un <strong>ripetitore di federazione</strong> è un server che fa da intermediario e scambia grandi quantità di toot pubblici tra server che si collegano e pubblicano su di esso. <strong>Può aiutare server piccoli e medi a ottenere contenuti dal fediverse</strong>, che altrimenti riceverebbero solo se i loro utenti locali seguissero altre persone su server remoti.
       disable: Disabilita
       disabled: Disabilitato
       enable: Abilita
-      enable_hint: Dopo l'attivazione, il vostro server riceverà tutti i toot pubblici da questo ripetitore, e inizierà a inviargli i suoi toot pubblici.
       enabled: Abilitato
-      inbox_url: Url Relay
+      opt_in: Adesione
+      opt_out: Rinuncia
       pending: In attesa dell'approvazione del ripetitore
       save_and_enable: Salva e attiva
       setup: Crea una connessione con un ripetitore
@@ -910,12 +926,14 @@ it:
       action_taken_by: Azione intrapresa da
       actions:
         delete_description_html: I post e/o le collezioni segnalate saranno eliminate e una sanzione verrà registrata per aiutarti a prendere ulteriori provvedimenti sulle future infrazioni da parte dello stesso account.
-        mark_as_sensitive_description_html: I contenuti nei post segnalati saranno segnati come sensibili e verrà registrata una sanzione per aiutarti a prendere ulteriori provvedimenti sulle future infrazioni dello stesso account.
-        other_description_html: Vedi altre opzioni per controllare il comportamento dell'account e personalizzare la comunicazione all'account segnalato.
+        disable_description_html: Impedisci all'utente di utilizzare il proprio account, senza però eliminare o nascondere i suoi contenuti. Questa azione può essere annullata. Ciò comporta la chiusura di tutte le segnalazioni relative a questo account.
+        force_sensitive_descption_html: Forza l'atto di contrassegnare come sensibili tutti gli allegati multimediali di questo utente. Questa operazione può essere annullata. Ciò chiude tutte le segnalazioni relative a questo account.
+        mark_as_sensitive_description_html: I media presenti nei post segnalati verranno contrassegnati come sensibili e verrà registrata una violazione, il che ti consentirà di adottare provvedimenti più severi in caso di ulteriori infrazioni da parte dello stesso account.
         resolve_description_html: Nessuna azione sarà intrapresa contro l'account segnalato, nessuna sanzione registrata, e la segnalazione sarà chiusa.
-        silence_description_html: L'account sarà visibile solo a coloro che già lo seguono o lo cercano manualmente, limitandone fortemente la sua visibilità. Può sempre essere annullato. Chiude tutte le segnalazioni contro questo account.
-        suspend_description_html: L'account e tutti i suoi contenuti saranno inaccessibili ed eventualmente cancellati, e interagire con esso sarà impossibile. Reversibile entro 30 giorni. Chiude tutte le segnalazioni contro questo account.
-      actions_description_html: Decidi quale azione intraprendere per risolvere questa segnalazione. Se intraprendi un'azione punitiva nei confronti dell'account segnalato, gli verrà inviata una notifica via e-mail, tranne quando è selezionata la categoria <strong>Spam</strong>.
+        silence_description_html: L'account sarà visibile solo a coloro che già lo seguono o lo cercano manualmente, limitandone fortemente la sua visibilità. Questa operazione può essere annullata. Ciò chiude tutte le segnalazioni relative a questo account.
+        suspend_description_html: L'account e tutti i suoi contenuti non saranno più accessibili e verranno infine eliminati; non sarà più possibile interagire con esso. Questa operazione è reversibile entro 30 giorni. Ciò chiude tutte le segnalazioni relative a questo account.
+        warn_description_html: Utilizza questa opzione per inviare un avviso all'utente, senza attivare alcuna altra azione.
+      actions_description_html: Decidi quale azione intraprendere per risolvere questa segnalazione. Se intraprendi un'azione punitiva nei confronti dell'account segnalato, potrai scegliere cosa apparirà nella notifica via email che gli verrà inviata, tranne quando la categoria <strong>Spam</strong> è selezionata.
       actions_description_remote_html: Decide quali azioni intraprendere per risolvere la relazione. Questo influenzerà solo come <strong>il tuo</strong> server comunica con questo account remoto e ne gestisce il contenuto.
       actions_no_posts: Questa segnalazione non ha alcun post associato da eliminare
       add_to_report: Aggiungi altro alla segnalazione
@@ -941,7 +959,7 @@ it:
       forwarded_replies_explanation: Questa segnalazione proviene da un utente remoto e tratta di contenuti remoti. È stato inoltrato a voi perché il contenuto riportato è in risposta a uno dei vostri utenti.
       forwarded_to: Inoltrato a %{domain}
       mark_as_resolved: Segna come risolto
-      mark_as_sensitive: Segna come sensibile
+      mark_as_sensitive: Contrassegna come sensibile
       mark_as_unresolved: Segna come non risolto
       no_one_assigned: Nessuno
       notes:
@@ -968,14 +986,24 @@ it:
       statuses: Post (%{count})
       statuses_description_html: Il contenuto offensivo sarà citato nella comunicazione con l'account segnalato
       summary:
+        account_action_preamble_html:
+          one: Dalla segnalazione <a href="%{report_path}">#%{report}</a> con %{count} post selezionato
+          other: Dalla segnalazione <a href="%{report_path}">#%{report}</a> con %{count} post selezionati
+          zero: Dalla segnalazione <a href="%{report_path}">#%{report}</a> senza post selezionati
         action_preambles:
           delete_html: 'Stai per <strong>rimuovere</strong> alcuni post di <strong>@%{acct}</strong>. Questo conseguirà:'
+          disable_html: 'Stai per <strong>congelare</strong> l''account di <strong>@%{acct}</strong>. Questo conseguirà:'
           mark_as_sensitive_html: 'Stai per <strong>contrassegnare</strong> alcuni post di <strong>@%{acct}</strong> come <strong>sensibili</strong>. Questo conseguirà:'
+          none_html: 'Stai per <strong>avvisare</strong> <strong>@%{acct}</strong>. Questo conseguirà:'
+          sensitive_html: 'Stai per <strong>contrassegnare</strong> l''account di <strong>@%{acct}</strong> come <strong>sensibile</strong>. Questo conseguirà:'
           silence_html: 'Stai per <strong>limitare</strong> l''account di <strong>@%{acct}</strong>. Questo conseguirà:'
           suspend_html: 'Stai per <strong>sospendere</strong> l''account di <strong>@%{acct}</strong>. Questo conseguirà:'
         actions:
           delete_html: Rimuovi i post offensivi
+          disable_html: Impedisci all'utente di utilizzare il proprio account, ma ciò non eliminerà né nasconderà i suoi contenuti
           mark_as_sensitive_html: Contrassegna i file multimediali dei post offensivi come sensibili
+          none_html: Invia un avviso all'utente, senza attivare alcuna altra azione
+          sensitive_html: Forza tutti i media di questo utente ad essere contrassegnati come sensibili
           silence_html: Limita fortemente la visibilità di <strong>@%{acct}</strong> rendendo il suo profilo e i suoi contenuti visibili solo alle persone che già lo seguono o che cercano manualmente il suo profilo
           suspend_html: Sospendere <strong>@%{acct}</strong>, rendendo il suo profilo e i suoi contenuti inaccessibili e impossibilitandone l'interazione
         close_report: 'Contrassegna la segnalazione #%{id} come risolta'
@@ -1209,6 +1237,9 @@ it:
         danger_zone: Zona pericolosa
         preamble: Controlla come vengono memorizzati i contenuti generati dall'utente in Mastodon.
         title: Conservazione dei contenuti
+      crawlers:
+        preamble: Controlla come i bot (corretti nel loro funzionamento), come i crawler dei motori di ricerca, possono interagire con il tuo server Mastodon. I bot malevoli possono ignorare queste impostazioni e devono essere bloccati a livello di rete.
+        title: Controlli dei crawler
       default_noindex:
         desc_html: Interessa tutti gli utenti che non hanno modificato personalmente questa impostazione
         title: Esclude gli utenti dall'indicizzazione dei motori di ricerca per impostazione predefinita
@@ -1333,7 +1364,7 @@ it:
       actions:
         delete_statuses: "%{name} ha eliminato i post di %{target}"
         disable: "%{name} ha congelato l'account di %{target}"
-        mark_statuses_as_sensitive: "%{name} ha segnato il media di %{target} come sensibile"
+        mark_statuses_as_sensitive: "%{name} ha contrassegnato il media di %{target} come sensibile"
         none: "%{name} ha inviato un avviso a %{target}"
         sensitive: "%{name} ha contrassegnato l'account di %{target} come sensibile"
         silence: "%{name} ha limitato l'account di %{target}"
@@ -1341,50 +1372,6 @@ it:
       appeal_approved: Sottoposto ad appello
       appeal_pending: Appello in attesa
       appeal_rejected: Appello respinto
-    system_checks:
-      database_schema_check:
-        message_html: Ci sono migrazioni del database in attesa. Sei pregato di eseguirle per assicurarti che l'applicazione si comporti come previsto
-      elasticsearch_analysis_index_mismatch:
-        message_html: Le impostazioni dell'analizzatore di indice Elasticsearch sono obsolete. Si prega di eseguire <code>tootctl search deploy --only-mapping --only=%{value}</code>
-      elasticsearch_health_red:
-        message_html: Il cluster Elasticsearch non è integro (stato rosso), le funzionalità di ricerca non sono disponibili
-      elasticsearch_health_yellow:
-        message_html: Il cluster Elasticsearch non è integro (stato giallo), potresti voler indagare sul motivo
-      elasticsearch_index_mismatch:
-        message_html: Le mappature degli indici Elasticsearch sono obsolete. Si prega di eseguire <code>tootctl search deploy --only=%{value}</code>
-      elasticsearch_preset:
-        action: Vedi la documentazione
-        message_html: Il tuo cluster Elasticsearch ha più di un nodo, ma Mastodon non è configurato per utilizzarli.
-      elasticsearch_preset_single_node:
-        action: Vedi la documentazione
-        message_html: Il tuo cluster Elasticsearch ha un solo nodo, <code>ES_PRESET</code> dovrebbe essere impostato su <code>single_node_cluster</code>.
-      elasticsearch_reset_chewy:
-        message_html: Il tuo sistema di indicizzazione Elasticsearch è obsoleto a causa di una modifica delle impostazioni. Si prega di eseguire <code>tootctl search deploy --reset-chewy</code> per aggiornarlo.
-      elasticsearch_running_check:
-        message_html: Impossibile connettersi a Elasticsearch. Verificare che sia in esecuzione o disabilitare la ricerca full-text
-      elasticsearch_version_check:
-        message_html: 'Versione Elasticsearch incompatibile: %{value}'
-        version_comparison: È in esecuzione la versione %{running_version} di Elasticsearch, ma è richiesta la versione %{required_version}
-      rules_check:
-        action: Gestisci regole del server
-        message_html: Non hai definito alcuna regola del server.
-      sidekiq_process_check:
-        message_html: Nessun processo di Sidekiq in esecuzione per le code di %{value}. Sei pregato di revisionare la tua configurazione di Sidekiq
-      software_version_check:
-        action: Visualizza gli aggiornamenti disponibili
-        message_html: È disponibile un aggiornamento per Mastodon.
-      software_version_critical_check:
-        action: Visualizza gli aggiornamenti disponibili
-        message_html: Un aggiornamento critico di Mastodon è disponibile, ti preghiamo di aggiornare il più rapidamente possibile.
-      software_version_patch_check:
-        action: Visualizza gli aggiornamenti disponibili
-        message_html: È disponibile un aggiornamento di correzione dei bug di Mastodon.
-      upload_check_privacy_error:
-        action: Controlla qui per maggiori informazioni
-        message_html: "<strong>Il tuo server web è mal configurato. La privacy dei tuoi utenti è a rischio.</strong>"
-      upload_check_privacy_error_object_storage:
-        action: Controlla qui per maggiori informazioni
-        message_html: "<strong>La tua archiviazione oggetti è mal configurata. La privacy dei tuoi utenti è a rischio.</strong>"
     tags:
       moderation:
         not_trendable: Non di tendenza
@@ -1478,14 +1465,14 @@ it:
         confirm_allow_account: Sei sicuro di voler consentire gli account selezionati?
         confirm_disallow: Sei sicuro di non voler consentire gli stati selezionati?
         confirm_disallow_account: Sei sicuro di non voler consentire gli account selezionati?
-        description_html: Questi sono post noti al tuo server che sono attualmente molto condivisi e preferiti. Può aiutare i tuoi utenti (nuovi e non) a trovare più persone da seguire. Nessun post viene visualizzato pubblicamente fino a quando si approva l'autore, e l'autore permette che il suo account sia suggerito ad altri. È anche possibile permettere o rifiutare singoli post.
+        description_html: Questi sono post noti al tuo server e che, in questo momento, vengono molto condivisi e aggiunti ai preferiti. Possono aiutare gli utenti nuovi e quelli che ritornano a trovare altre persone da seguire. Nessun post viene mostrato pubblicamente, finché non approvi l'autore e quest'ultimo non autorizza che il proprio account venga suggerito ad altri utenti. Puoi anche approvare o rifiutare singoli post.
         disallow: Non consentire post
         disallow_account: Non consentire autore
         no_status_selected: Nessun post di tendenza è stato modificato in quanto nessuno è stato selezionato
         not_discoverable: L'autore non ha optato di essere scopribile
         shared_by:
-          one: Condiviso o preferito una volta
-          other: Condiviso e preferito %{friendly_count} volte
+          one: Condiviso o aggiunto ai preferiti una volta
+          other: Condiviso e aggiunto ai preferiti %{friendly_count} volte
         title: Post di tendenza
       tags:
         current_score: Punteggio corrente %{score}
@@ -1539,7 +1526,9 @@ it:
       delete: Cancella
       dropdown:
         all_actions: Tutte le azioni
+        delete: Elimina
         disable: Congela
+        mark_as_sensitive: Contrassegna come sensibile
         none: Avviso
         sensitive: Contenuti sensibili
         silence: Limita
@@ -1830,9 +1819,9 @@ it:
       title_actions:
         delete_statuses: Eliminazione del post
         disable: Congelamento dell'account
-        mark_statuses_as_sensitive: Marcatura dei post come sensibili
+        mark_statuses_as_sensitive: Contrassegno dei post come sensibili
         none: Avviso
-        sensitive: Marcatura dell'account come sensibile
+        sensitive: Contrassegno dell'account come sensibile
         silence: Limitazione dell'account
         suspend: Sospensione dell'account
       your_appeal_approved: Il tuo appello è stato approvato
@@ -2200,8 +2189,8 @@ it:
       sign_up:
         subject: "%{name} si è iscritto"
     favourite:
-      body: 'Il tuo status è stato apprezzato da %{name}:'
-      subject: "%{name} ha apprezzato il tuo status"
+      body: 'Il tuo status è stato aggiunto ai preferiti da %{name}:'
+      subject: "%{name} ha aggiunto il tuo post ai preferiti"
       title: Nuovo preferito
     follow:
       body: "%{name} ti sta seguendo!"
@@ -2254,6 +2243,8 @@ it:
           trillion: T
   otp_authentication:
     code_hint: Inserisci il codice generato dall'app di autenticazione per confermare
+    delete: Elimina
+    delete_confirmation: Si è sicuri di voler eliminare la tua app di autenticazione dai tuoi metodi di autenticazione a due fattori?
     description_html: Se abiliti <strong>l'autenticazione a due fattori</strong> utilizzando un'app di autenticazione, per accedere sarà necessario essere in possesso del telefono, che genererà dei codici per l'accesso.
     enable: Abilita
     instructions_html: "<strong>Scansiona questo codice QR in Google Authenticator o in un'applicazione TOTP simile sul tuo telefono</strong>. D'ora in poi, quell'app genererà i codici che dovrai inserire quando accedi."
@@ -2293,9 +2284,11 @@ it:
     privacy_hint_html: Controlla quanto tu voglia mostrare a beneficio degli altri. Le persone scoprono profili interessanti e app fantastiche sfogliando il seguito di altre persone e vedendo da quali app pubblichino, ma potresti preferire tenerlo nascosto.
     reach: Visibilità
     reach_hint_html: Controlla se vuoi essere scoperto e seguito da nuove persone. Vuoi che i tuoi post vengano visualizzati nella schermata Esplora? Vuoi che altre persone ti vedano tra i loro consigli di utenti da seguire? Vuoi accettare automaticamente tutti i nuovi follower o avere un controllo granulare su ciascuno di essi?
+    relays_hint_html: Puoi inoltre aderire ai server di ritrasmissione preconfigurati che diffondono i tuoi post pubblici a un pubblico ancora più ampio attraverso il fediverso.
     search: Cerca
     search_hint_html: Controlla come vuoi essere trovato. Vuoi che le persone ti trovino in base a ciò che hai postato pubblicamente? Vuoi che le persone al di fuori di Mastodon trovino il tuo profilo durante la ricerca sul web? Si prega di notare che l'esclusione totale da tutti i motori di ricerca non può essere garantita per le informazioni pubbliche.
     title: Privacy e visibilità
+    view_relays: Gestisci i tuoi server di ritrasmissione
   privacy_policy:
     title: Informativa sulla privacy
   reactions:
@@ -2326,6 +2319,11 @@ it:
     remove_selected_followers: Rimuovi i follower selezionati
     remove_selected_follows: Smetti di seguire gli utenti selezionati
     status: Stato dell'account
+  relay_preferences:
+    explanation_html: Questi sono i server di ritrasmissione ai quali %{domain} può connettersi. <strong>I server di ritrasmissione del fediverso possono aiutare i tuoi post pubblici a raggiungere un pubblico più ampio.</strong> Se scegli di collegarti a un server di ritrasmissione, i tuoi post <strong>pubblici</strong> saranno condivisi con esso, che potrà distribuirli ulteriormente. Gli altri tipi di post non vengono mai inviati ai server di ritrasmissione.
+    opt_in: Adesione alla condivisione
+    relay: Server di ritrasmissione
+    title: Preferenze per i server di ritrasmissione
   remote_follow:
     missing_resource: Impossibile trovare l'URL di reindirizzamento richiesto per il tuo account
   reports:
@@ -2401,7 +2399,7 @@ it:
     authorized_apps: Applicazioni autorizzate
     back: Torna su Mastodon
     development: Sviluppo
-    edit_profile: Modifica profilo
+    edit_profile: Modifica il profilo
     export: Esporta
     featured_tags: Hashtag in evidenza
     import: Importa
@@ -2481,10 +2479,10 @@ it:
     enabled_hint: Cancella automaticamente i tuoi post una volta raggiunta una soglia di età specificata, a meno che non corrispondano a una delle eccezioni sotto
     exceptions: Eccezioni
     explanation: L'eliminazione automatica viene eseguita con bassa priorità. Potrebbe verificarsi un ritardo tra il raggiungimento della soglia di età e la rimozione.
-    ignore_favs: Ignora preferiti
+    ignore_favs: Ignora i preferiti
     ignore_reblogs: Ignora le condivisioni
     interaction_exceptions: Eccezioni basate sulle interazioni
-    interaction_exceptions_explanation: I post che superano temporaneamente la soglia dei preferiti o delle condivisioni potrebbero essere conservati anche se in seguito vengono diminuiti.
+    interaction_exceptions_explanation: I post che superano temporaneamente la soglia di aggiunte ai preferiti o condivisioni potrebbero essere mantenuti anche se in seguito il loro numero diminuisce.
     keep_direct: Conserva messaggi diretti
     keep_direct_hint: Non cancella nessuno dei tuoi messaggi diretti
     keep_media: Conserva post con media allegati
@@ -2495,8 +2493,8 @@ it:
     keep_polls_hint: Non cancella nessuno dei tuoi sondaggi
     keep_self_bookmark: Conserva post che hai marcato con segnalibro
     keep_self_bookmark_hint: Non cancella i tuoi post se li hai marcati con segnalibro
-    keep_self_fav: Conserva post che hai marcato come apprezzato
-    keep_self_fav_hint: Non cancella i tuoi post se li hai marcati come apprezzati
+    keep_self_fav: Conserva i post che hai aggiunto ai preferiti
+    keep_self_fav_hint: Non cancella i tuoi post se li hai aggiunti ai preferiti
     min_age:
       '1209600': 2 settimane
       '15778476': 6 mesi
@@ -2507,8 +2505,8 @@ it:
       '63113904': 2 anni
       '7889238': 3 mesi
     min_age_label: Soglia di età
-    min_favs: Conserva i post preferiti più di
-    min_favs_hint: Non cancella nessuno dei tuoi post che ha ricevuto almeno questo numero di preferiti. Lascia vuoto per cancellare i post indipendentemente dal loro numero di preferiti
+    min_favs: Conserva i post aggiunti ai preferiti per almeno
+    min_favs_hint: Non cancella nessuno dei tuoi post che sono stati aggiunti ai preferiti almeno il numero di volte indicato. Lascia il campo vuoto per cancellare i post indipendentemente da quante volte sono stati aggiunti ai preferiti
     min_reblogs: Mantieni i post condivisi almeno
     min_reblogs_hint: Non cancella nessuno dei tuoi post che è stato condiviso più di questo numero di volte. Lascia vuoto per cancellare i post indipendentemente dal loro numero di condivisioni
   stream_entries:
@@ -2563,7 +2561,7 @@ it:
       user:
         confirmation_html: Non riceverai più %{type} da Mastodon su %{domain}.
     notification_emails:
-      favourite: email di notifica per i post apprezzati
+      favourite: email di notifica per i post aggiunti ai preferiti
       follow: email di notifica per i nuovi follower
       follow_request: email di notifica per le richieste di seguirti
       mention: email di notifica per le menzioni
@@ -2734,7 +2732,6 @@ it:
     nickname_hint: Inserisci il soprannome della tua nuova chiave di sicurezza
     not_enabled: Non hai ancora abilitato WebAuthn
     not_supported: Questo browser non supporta le chiavi di sicurezza
-    otp_required: Per utilizzare le chiavi di sicurezza, prima abilita l'autenticazione a due fattori.
     registered_on: Registrato il %{date}
   wrapstodon:
     description: Guarda come %{name} ha utilizzato Mastodon quest'anno!

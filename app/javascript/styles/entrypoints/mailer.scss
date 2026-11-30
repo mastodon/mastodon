@@ -845,7 +845,13 @@ table + p {
 
   div + div {
     margin-inline-start: auto;
+    margin-left: auto; // Fallback for email client without logical margin support (gmail, etc)
     margin-bottom: 12px;
+
+    [dir='rtl'] & {
+      margin-left: 0;
+      margin-right: auto;
+    }
   }
 }
 

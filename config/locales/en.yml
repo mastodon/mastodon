@@ -37,10 +37,19 @@ en:
     self_follow_error: Following your own account is not allowed
   admin:
     account_actions:
-      action: Perform action
       already_silenced: This account has already been limited.
       already_suspended: This account has already been suspended.
-      title: Perform moderation action on %{acct}
+      notification_title: User Notification & Message
+      text_box_title: Consequences of this action
+      title: 'Perform moderation action on @%{acct}:'
+      types:
+        delete: Delete posts
+        disable: Freeze account
+        mark_as_sensitive: Mark posts as sensitive
+        none: Send a warning
+        sensitive: Mark account as sensitive
+        silence: Limit account
+        suspend: Suspend account
     account_moderation_notes:
       create: Leave note
       created_msg: Moderation note successfully created!
@@ -231,6 +240,7 @@ en:
         destroy_account: Delete Account Data
         destroy_announcement: Delete Announcement
         destroy_canonical_email_block: Delete Email Block
+        destroy_collection: Delete Collection
         destroy_custom_emoji: Delete Custom Emoji
         destroy_domain_allow: Delete Domain Allow
         destroy_domain_block: Delete Domain Block
@@ -245,11 +255,11 @@ en:
         disable_2fa_user: Disable 2FA
         disable_custom_emoji: Disable Custom Emoji
         disable_relay: Disable Relay
-        disable_sign_in_token_auth_user: Disable Email Token Authentication for User
+        disable_sign_in_token_user: Disable Email Token Auth
         disable_user: Disable User
         enable_custom_emoji: Enable Custom Emoji
         enable_relay: Enable Relay
-        enable_sign_in_token_auth_user: Enable Email Token Authentication for User
+        enable_sign_in_token_user: Enable Email Token Auth
         enable_user: Enable User
         memorialize_account: Memorialize Account
         promote_user: Promote User
@@ -257,6 +267,7 @@ en:
         reject_appeal: Reject Appeal
         reject_user: Reject User
         remove_avatar_user: Remove Avatar
+        remove_header_user: Remove Header
         reopen_report: Reopen Report
         resend_user: Resend Confirmation Mail
         reset_password_user: Reset Password
@@ -270,11 +281,13 @@ en:
         unsilence_account: Undo Limit Account
         unsuspend_account: Unsuspend Account
         update_announcement: Update Announcement
+        update_collection: Update Collection
         update_custom_emoji: Update Custom Emoji
         update_domain_block: Update Domain Block
         update_ip_block: Update IP rule
         update_report: Update Report
         update_status: Update Post
+        update_tag: Update Hashtag
         update_user_role: Update Role
         update_username_block: Update Username Rule
       actions:
@@ -317,11 +330,11 @@ en:
         disable_2fa_user_html: "%{name} disabled two factor requirement for user %{target}"
         disable_custom_emoji_html: "%{name} disabled emoji %{target}"
         disable_relay_html: "%{name} disabled the relay %{target}"
-        disable_sign_in_token_auth_user_html: "%{name} disabled email token authentication for %{target}"
+        disable_sign_in_token_user_html: "%{name} disabled email token authentication for %{target}"
         disable_user_html: "%{name} disabled login for user %{target}"
         enable_custom_emoji_html: "%{name} enabled emoji %{target}"
         enable_relay_html: "%{name} enabled the relay %{target}"
-        enable_sign_in_token_auth_user_html: "%{name} enabled email token authentication for %{target}"
+        enable_sign_in_token_user_html: "%{name} enabled email token authentication for %{target}"
         enable_user_html: "%{name} enabled login for user %{target}"
         listable_tag_html: can be suggested
         memorialize_account_html: "%{name} turned %{target}'s account into a memoriam page"
@@ -333,6 +346,7 @@ en:
         reject_appeal_html: "%{name} rejected moderation decision appeal from %{target}"
         reject_user_html: "%{name} rejected sign-up from %{target}"
         remove_avatar_user_html: "%{name} removed %{target}'s avatar"
+        remove_header_user_html: "%{name} removed %{target}'s header"
         reopen_report_html: "%{name} reopened report %{target}"
         resend_user_html: "%{name} resent confirmation email for %{target}"
         reset_password_user_html: "%{name} reset password of user %{target}"
@@ -457,6 +471,9 @@ en:
       pending_reports_html:
         one: "<strong>%{count}</strong> pending report"
         other: "<strong>%{count}</strong> pending reports"
+      pending_server_checks_html:
+        one: There is <strong>%{count}</strong> pending issue with the server. Go to the <a href="%{url}">Server Health page</a> to see more details.
+        other: There are <strong>%{count}</strong> pending issues with the server. Go to the <a href="%{url}">Server Health page</a> to see more details.
       pending_tags_html:
         one: "<strong>%{count}</strong> pending hashtag"
         other: "<strong>%{count}</strong> pending hashtags"
@@ -788,6 +805,7 @@ en:
         '31556952': 1 year
         '86400': 1 day
         '94670856': 3 years
+      format_error: Use a full IP address or CIDR block.
       new:
         title: Create new IP rule
       no_ip_block_selected: No IP rules were changed as none were selected
@@ -884,14 +902,16 @@ en:
       title: "%{acct}'s relationships"
     relays:
       add_new: Add new relay
+      bidirectional: Bidirectional
+      broadcast: Broadcast
       delete: Delete
       description_html: A <strong>federation relay</strong> is an intermediary server that exchanges large volumes of public posts between servers that subscribe and publish to it. <strong>It can help small and medium servers discover content from the fediverse</strong>, which would otherwise require local users manually following other people on remote servers.
       disable: Disable
       disabled: Disabled
       enable: Enable
-      enable_hint: Once enabled, your server will subscribe to all public posts from this relay, and will begin sending this server's public posts to it.
       enabled: Enabled
-      inbox_url: Relay URL
+      opt_in: Opt-in
+      opt_out: Opt-out
       pending: Waiting for relay's approval
       save_and_enable: Save and enable
       setup: Setup a relay connection
@@ -910,12 +930,14 @@ en:
       action_taken_by: Action taken by
       actions:
         delete_description_html: The reported posts and/or collections will be deleted and a strike will be recorded to help you escalate on future infractions by the same account.
+        disable_description_html: Prevent the user from using their account, but do not delete or hide their contents. This action can be reverted. This closes all reports against this account.
+        force_sensitive_descption_html: Force all this user's media attachments to be flagged as sensitive. This can be reverted. This closes all reports against this account.
         mark_as_sensitive_description_html: The media in the reported posts will be marked as sensitive and a strike will be recorded to help you escalate on future infractions by the same account.
-        other_description_html: See more options for controlling the account's behaviour and customize communication to the reported account.
         resolve_description_html: No action will be taken against the reported account, no strike recorded, and the report will be closed.
-        silence_description_html: The account will be visible only to those who already follow it or manually look it up, severely limiting its reach. Can always be reverted. Closes all reports against this account.
-        suspend_description_html: The account and all its contents will be inaccessible and eventually deleted, and interacting with it will be impossible. Reversible within 30 days. Closes all reports against this account.
-      actions_description_html: Decide which action to take to resolve this report. If you take a punitive action against the reported account, an email notification will be sent to them, except when the <strong>Spam</strong> category is selected.
+        silence_description_html: The account will be visible only to those who already follow it or manually look it up, severely limiting its reach. This can always be reverted. This closes all reports against this account.
+        suspend_description_html: The account and all its contents will be inaccessible and eventually deleted, and interacting with it will be impossible. This is reversible within 30 days. This closes all reports against this account.
+        warn_description_html: Use this to send a warning to the user, without triggering any other action.
+      actions_description_html: Decide which action to take to resolve this report. If you take a punitive action against the reported account, you will be able to select what will appear in the email notification that will be sent to them, except when the <strong>Spam</strong> category is selected.
       actions_description_remote_html: Decide which action to take to resolve this report. This will only affect how <strong>your</strong> server communicates with this remote account and handle its content.
       actions_no_posts: This report doesn't have any associated posts to delete
       add_to_report: Add more to report
@@ -968,14 +990,24 @@ en:
       statuses: Posts (%{count})
       statuses_description_html: Offending content will be cited in communication with the reported account
       summary:
+        account_action_preamble_html:
+          one: From report <a href="%{report_path}">#%{report}</a> with %{count} selected post
+          other: From report <a href="%{report_path}">#%{report}</a> with %{count} selected posts
+          zero: From report <a href="%{report_path}">#%{report}</a> with no selected posts
         action_preambles:
           delete_html: 'You are about to <strong>remove</strong> some of <strong>@%{acct}</strong>''s posts. This will:'
+          disable_html: 'You are about to <strong>freeze</strong> <strong>@%{acct}</strong>''s account. This will:'
           mark_as_sensitive_html: 'You are about to <strong>mark</strong> some of <strong>@%{acct}</strong>''s posts as <strong>sensitive</strong>. This will:'
+          none_html: 'You are about to <strong>warn</strong> <strong>@%{acct}</strong>. This will:'
+          sensitive_html: 'You are about to <strong>mark</strong> <strong>@%{acct}</strong>''s account as <strong>sensitive</strong>. This will:'
           silence_html: 'You are about to <strong>limit</strong> <strong>@%{acct}</strong>''s account. This will:'
           suspend_html: 'You are about to <strong>suspend</strong> <strong>@%{acct}</strong>''s account. This will:'
         actions:
           delete_html: Remove the offending posts
+          disable_html: Prevent the user from using their account, but won't delete or hide their contents
           mark_as_sensitive_html: Mark the offending posts' media as sensitive
+          none_html: Send a warning to the user, without triggering any other action
+          sensitive_html: Force all this user's media attachments to be flagged as sensitive
           silence_html: Severely limit <strong>@%{acct}</strong>'s reach by making their profile and contents only visible to people already following them or manually looking it profile up
           suspend_html: Suspend <strong>@%{acct}</strong>, making their profile and contents inaccessible and impossible to interact with
         close_report: 'Mark report #%{id} as resolved'
@@ -1209,6 +1241,9 @@ en:
         danger_zone: Danger zone
         preamble: Control how user-generated content is stored in Mastodon.
         title: Content retention
+      crawlers:
+        preamble: Control how (well-behaved) bots such as search engine crawlers can interact with your Mastodon server. Malicious bots can ignore these settings and must be blocked at the network level.
+        title: Crawler controls
       default_noindex:
         desc_html: Affects all users who have not changed this setting themselves
         title: Opt users out of search engine indexing by default
@@ -1341,50 +1376,6 @@ en:
       appeal_approved: Appealed
       appeal_pending: Appeal pending
       appeal_rejected: Appeal rejected
-    system_checks:
-      database_schema_check:
-        message_html: There are pending database migrations. Please run them to ensure the application behaves as expected
-      elasticsearch_analysis_index_mismatch:
-        message_html: Elasticsearch index analyzer settings are outdated. Please run <code>tootctl search deploy --only-mapping --only=%{value}</code>
-      elasticsearch_health_red:
-        message_html: Elasticsearch cluster is unhealthy (red status), search features are unavailable
-      elasticsearch_health_yellow:
-        message_html: Elasticsearch cluster is unhealthy (yellow status), you may want to investigate the reason
-      elasticsearch_index_mismatch:
-        message_html: Elasticsearch index mappings are outdated. Please run <code>tootctl search deploy --only=%{value}</code>
-      elasticsearch_preset:
-        action: See documentation
-        message_html: Your Elasticsearch cluster has more than one node, but Mastodon is not configured to use them.
-      elasticsearch_preset_single_node:
-        action: See documentation
-        message_html: Your Elasticsearch cluster has only one node, <code>ES_PRESET</code> should be set to <code>single_node_cluster</code>.
-      elasticsearch_reset_chewy:
-        message_html: Your Elasticsearch system index is outdated due to a setting change. Please run <code>tootctl search deploy --reset-chewy</code> to update it.
-      elasticsearch_running_check:
-        message_html: Could not connect to Elasticsearch. Please check that it is running, or disable full-text search
-      elasticsearch_version_check:
-        message_html: 'Incompatible Elasticsearch version: %{value}'
-        version_comparison: Elasticsearch %{running_version} is running while %{required_version} is required
-      rules_check:
-        action: Manage server rules
-        message_html: You haven't defined any server rules.
-      sidekiq_process_check:
-        message_html: No Sidekiq process running for the %{value} queue(s). Please review your Sidekiq configuration
-      software_version_check:
-        action: See available updates
-        message_html: A Mastodon update is available.
-      software_version_critical_check:
-        action: See available updates
-        message_html: A critical Mastodon update is available, please update as quickly as possible.
-      software_version_patch_check:
-        action: See available updates
-        message_html: A bugfix Mastodon update is available.
-      upload_check_privacy_error:
-        action: Check here for more information
-        message_html: "<strong>Your web server is misconfigured. The privacy of your users is at risk.</strong>"
-      upload_check_privacy_error_object_storage:
-        action: Check here for more information
-        message_html: "<strong>Your object storage is misconfigured. The privacy of your users is at risk.</strong>"
     tags:
       moderation:
         not_trendable: Not trendable
@@ -1539,7 +1530,9 @@ en:
       delete: Delete
       dropdown:
         all_actions: All actions
+        delete: Delete
         disable: Freeze
+        mark_as_sensitive: Mark as sensitive
         none: Warning
         sensitive: Sensitive
         silence: Limit
@@ -2255,6 +2248,8 @@ en:
           unit: ''
   otp_authentication:
     code_hint: Enter the code generated by your authenticator app to confirm
+    delete: Delete
+    delete_confirmation: Are you sure you want to delete your authenticator app from your two-factor authentication methods?
     description_html: If you enable <strong>two-factor authentication</strong> using an authenticator app, logging in will require you to be in possession of your phone, which will generate tokens for you to enter.
     enable: Enable
     instructions_html: "<strong>Scan this QR code into Google Authenticator or a similar TOTP app on your phone</strong>. From now on, that app will generate tokens that you will have to enter when logging in."
@@ -2294,9 +2289,11 @@ en:
     privacy_hint_html: Control how much you want to disclose for the benefit of others. People discover interesting profiles and cool apps by browsing other people's follows and seeing which apps they post from, but you may prefer to keep it hidden.
     reach: Reach
     reach_hint_html: Control whether you want to be discovered and followed by new people. Do you want your posts to appear on the Explore screen? Do you want other people to see you in their follow recommendations? Do you want to accept all new followers automatically, or have granular control over each one?
+    relays_hint_html: You can additionally opt-in to preconfigured relays that distribute your public posts to an even wider audience across the fediverse.
     search: Search
     search_hint_html: Control how you want to be found. Do you want people to find you by what you've publicly posted about? Do you want people outside Mastodon to find your profile when searching the web? Please mind that total exclusion from all search engines cannot be guaranteed for public information.
     title: Privacy and reach
+    view_relays: Manage your relays
   privacy_policy:
     title: Privacy Policy
   reactions:
@@ -2327,6 +2324,11 @@ en:
     remove_selected_followers: Remove selected followers
     remove_selected_follows: Unfollow selected users
     status: Account status
+  relay_preferences:
+    explanation_html: These are relays that %{domain} can connect with. <strong>Fediverse relays can help your public posts reach a wider audience.</strong> If you opt-in to a relay, your <strong>public</strong> posts will be shared with the relay, which can share them further. Other kinds of posts are never sent to relays.
+    opt_in: Opt-in to sharing
+    relay: Relay
+    title: Relay preferences
   remote_follow:
     missing_resource: Could not find the required redirect URL for your account
   reports:
@@ -2735,7 +2737,6 @@ en:
     nickname_hint: Enter the nickname of your new security key
     not_enabled: You haven't enabled WebAuthn yet
     not_supported: This browser doesn't support security keys
-    otp_required: To use security keys please enable two-factor authentication first.
     registered_on: Registered on %{date}
   wrapstodon:
     description: See how %{name} used Mastodon this year!

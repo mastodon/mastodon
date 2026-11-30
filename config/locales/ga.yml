@@ -46,10 +46,19 @@ ga:
     self_follow_error: Ní cheadaítear do chuntas féin a leanúint
   admin:
     account_actions:
-      action: Déan gníomh
       already_silenced: Tá teorainn leis an gcuntas seo cheana féin.
       already_suspended: Tá an cuntas seo curtha ar fionraí cheana féin.
-      title: Dean gníomh modhnóireachta ar %{acct}
+      notification_title: Fógra agus Teachtaireacht don Úsáideoir
+      text_box_title: Iarmhairtí an ghnímh seo
+      title: 'Déan gníomh modhnóireachta ar @%{acct}:'
+      types:
+        delete: Scrios postálacha
+        disable: Reoigh cuntas
+        mark_as_sensitive: Marcáil postálacha mar íogair
+        none: Seol rabhadh
+        sensitive: Marcáil cuntas mar chuntas íogair
+        silence: Cuir teorainn le cuntas
+        suspend: Cuir cuntas ar fionraí
     account_moderation_notes:
       create: Fág nóta
       created_msg: Cruthaíodh nóta modhnóireachta go rathúil!
@@ -287,6 +296,7 @@ ga:
         update_ip_block: Íoslódáil an riail IP
         update_report: Tuairisc Nuashonraithe
         update_status: Nuashonraigh Postáil
+        update_tag: Nuashonraigh an Haischlib
         update_user_role: Nuashonraigh Ról
         update_username_block: Nuashonraigh an Riail Ainm Úsáideora
       actions:
@@ -478,6 +488,12 @@ ga:
         one: "<strong>%{count}</strong> tuairisc ar feitheamh"
         other: "<strong>%{count}</strong> tuairiscí ar feitheamh"
         two: "<strong>%{count}</strong> tuairiscí ar feitheamh"
+      pending_server_checks_html:
+        few: Tá <strong>%{count}</strong> saincheist ar feitheamh leis an bhfreastalaí. Téigh chuig an <a href="%{url}">leathanach sláinte an fhreastalaí</a> chun tuilleadh sonraí a fheiceáil.
+        many: Tá <strong>%{count}</strong> saincheist ar feitheamh leis an bhfreastalaí. Téigh chuig an <a href="%{url}">leathanach sláinte an fhreastalaí</a> chun tuilleadh sonraí a fheiceáil.
+        one: Tá <strong>%{count}</strong> saincheist ar feitheamh leis an bhfreastalaí. Téigh chuig an <a href="%{url}">leathanach sláinte an fhreastalaí</a> chun tuilleadh sonraí a fheiceáil.
+        other: Tá <strong>%{count}</strong> saincheist ar feitheamh leis an bhfreastalaí. Téigh chuig an <a href="%{url}">leathanach sláinte an fhreastalaí</a> chun tuilleadh sonraí a fheiceáil.
+        two: Tá <strong>%{count}</strong> saincheist ar feitheamh leis an bhfreastalaí. Téigh chuig an <a href="%{url}">leathanach sláinte an fhreastalaí</a> chun tuilleadh sonraí a fheiceáil.
       pending_tags_html:
         few: "<strong>%{count}</strong> hashtags ar feitheamh"
         many: "<strong>%{count}</strong> hashtags ar feitheamh"
@@ -827,6 +843,7 @@ ga:
         '31556952': Bliain amháin
         '86400': Lá amháin
         '94670856': 3 bhliain
+      format_error: Úsáid seoladh IP iomlán nó bloc CIDR.
       new:
         title: Cruthaigh riail IP nua
       no_ip_block_selected: Níor athraíodh aon rialacha IP mar níor roghnaíodh ceann ar bith
@@ -923,14 +940,16 @@ ga:
       title: Caidrimh %{acct}
     relays:
       add_new: Cuir sealaíochta nua leis
+      bidirectional: Déthreoch
+      broadcast: Craoladh
       delete: Scrios
       description_html: Is freastalaí idirghabhálaí é <strong>athsheachadán cónaidhme</strong> a mhalartaíonn líon mór postálacha poiblí idir freastalaithe a shíníonn dó agus a fhoilsíonn é. <strong>Is féidir leis cabhrú le freastalaithe beaga agus meánmhéide inneachar a aimsiú ón bhfeideas</strong>, rud a d'éileodh ar úsáideoirí áitiúla daoine eile a leanúint de láimh ar fhreastalaithe cianda.
       disable: Díchumasaigh
       disabled: Díchumasaithe
       enable: Cumasaigh
-      enable_hint: Nuair a bheidh sé cumasaithe, liostóidh do fhreastalaí le gach postáil phoiblí ón athsheoladh seo, agus tosóidh sé ag seoladh postálacha poiblí an fhreastalaí seo chuige.
       enabled: Ar chumas
-      inbox_url: URL Athsheolta
+      opt_in: Roghnú isteach
+      opt_out: Roghnú amach
       pending: Ag fanacht le ceadú sealaíochta
       save_and_enable: Sábháil agus cumasaigh
       setup: Socraigh nasc sealaíochta
@@ -952,12 +971,14 @@ ga:
       action_taken_by: Gníomh arna ghlacadh ag
       actions:
         delete_description_html: Scriosfar na poist agus/nó na bailiúcháin a tuairiscíodh agus taifeadfar stailc chun cabhrú leat sárú dlí amach anseo ag an gcuntas céanna a chur chun cinn.
+        disable_description_html: Cuir cosc ​​ar an úsáideoir a chuntas a úsáid, ach ná scrios ná ná folaigh an t-ábhar atá ann. Is féidir an gníomh seo a chealú. Dúnann sé seo gach tuairisc atá i gcoinne an chuntais seo.
+        force_sensitive_descption_html: Cuir iachall go marcálfar gach ceangaltán meán ón úsáideoir seo mar ábhar íogair. Is féidir an gníomh seo a chealú. Dúnann sé seo gach tuairisc atá déanta i gcoinne an chuntais seo.
         mark_as_sensitive_description_html: Déanfar na meáin sna poist tuairiscithe a mharcáil mar íogair agus déanfar stailc a thaifeadadh chun cabhrú leat sárú a dhéanamh ar sháruithe sa todhchaí tríd an gcuntas céanna.
-        other_description_html: Féach ar a thuilleadh roghanna chun iompar an chuntais a rialú agus cumarsáid a shaincheapadh chuig an gcuntas tuairiscithe.
         resolve_description_html: Ní dhéanfar aon ghníomhaíocht i gcoinne an chuntais thuairiscithe, ní dhéanfar aon stailc a thaifeadadh, agus dúnfar an tuarascáil.
-        silence_description_html: Ní bheidh an cuntas le feiceáil ach amháin dóibh siúd a leanann é cheana féin nó a bhreathnaíonn suas de láimh air, rud a chuirfidh srian mór ar a rochtain. Is féidir é a chur ar ais i gcónaí. Dúnann sé gach tuairisc i gcoinne an chuntais seo.
-        suspend_description_html: Beidh an cuntas agus a bhfuil ann go léir dorochtana agus scriosfar iad ar deireadh, agus beidh sé dodhéanta idirghníomhú leis. Inchúlaithe laistigh de 30 lá. Dúnann sé gach tuairisc i gcoinne an chuntais seo.
-      actions_description_html: Déan cinneadh ar an ngníomh atá le déanamh chun an tuarascáil seo a réiteach. Má dhéanann tú beart pionósach in aghaidh an chuntais tuairiscithe, seolfar fógra ríomhphoist chucu, ach amháin nuair a roghnaítear an chatagóir <strong>Turscar</strong>.
+        silence_description_html: Ní bheidh an cuntas le feiceáil ach ag na daoine a leanann é cheana féin nó a dhéanann cuardach air de láimh; cuireann sé seo srian mór ar a raon teacht. Is féidir an t-athrú seo a chur ar ceal tráth ar bith. Dúnann sé seo gach tuairisc atá déanta i gcoinne an chuntais seo.
+        suspend_description_html: Beidh an cuntas agus a bhfuil ann ar fad do-rochtana, scriosfar é sa deireadh, agus ní bheidh sé indéanta idirghníomhú leis. Is féidir an próiseas seo a chur ar ceal laistigh de 30 lá. Dúnann sé seo gach tuairisc atá déanta i gcoinne an chuntais seo.
+        warn_description_html: Úsáid é seo chun rabhadh a sheoladh chuig an úsáideoir, gan aon ghníomh eile a spreagadh.
+      actions_description_html: Socraigh cén beart atá le déanamh chun an tuairisc seo a réiteach. Má ghlacann tú beart pionósach i gcoinne an chuntais a tuairiscíodh, beidh tú in ann a roghnú cad a bheidh le feiceáil sa bhfógra ríomhphoist a sheolfar chuige, ach amháin nuair a roghnaítear an chatagóir <strong>Spam</strong>.
       actions_description_remote_html: Déan cinneadh ar an ngníomh atá le déanamh chun an tuarascáil seo a réiteach. Ní bheidh tionchar aige seo ach ar an gcaoi a ndéanann <strong>do fhreastalaí</strong> cumarsáid leis an gcianchuntas seo agus a láimhseálann sé a ábhar.
       actions_no_posts: Níl aon phostáil ghaolmhar ag an tuarascáil seo le scriosadh
       add_to_report: Cuir tuilleadh leis an tuairisc
@@ -1010,14 +1031,24 @@ ga:
       statuses: Poist (%{count})
       statuses_description_html: Luafar ábhar ciontach i gcumarsáid leis an gcuntas tuairiscithe
       summary:
+        account_action_preamble_html:
+          one: Ó thuairisc <a href="%{report_path}">#%{report}</a> le %{count} postáil roghnaithe
+          other: Ó thuairisc <a href="%{report_path}">#%{report}</a> le %{count} post roghnaithe
+          zero: Ó thuairisc <a href="%{report_path}">#%{report}</a> gan aon phostáil roghnaithe
         action_preambles:
           delete_html: 'Tá tú ar tí <strong>cuid de phostálacha </strong>@%{acct}<strong> a bhaint</strong>. Déanfaidh sé seo:'
+          disable_html: 'Tá tú ar tí cuntas <strong>@%{acct}</strong> a <strong>reo</strong>. Déanfaidh sé seo an méid seo a leanas:'
           mark_as_sensitive_html: 'Tá tú ar tí <strong>marcáil</strong> ar chuid de phostálacha <strong>@%{acct}</strong> mar <strong>íogair</strong>. Déanfaidh sé seo:'
+          none_html: 'Tá tú ar tí <strong>rabhadh</strong> a thabhairt do <strong>@%{acct}</strong>. Déanfaidh sé seo an méid seo a leanas:'
+          sensitive_html: 'Tá tú ar tí cuntas <strong>@%{acct}</strong> a mharcáil mar chuntas <strong>íogair</strong>. Déanfaidh sé seo an méid seo a leanas:'
           silence_html: 'Tá tú ar tí <strong>teorannú</strong> a dhéanamh ar chuntas <strong>@%{acct}</strong>. Déanfaidh sé seo:'
           suspend_html: 'Tá tú ar tí cuntas <strong>a chur ar fionraí</strong> <strong>@%{acct}</strong>. Déanfaidh sé seo:'
         actions:
           delete_html: Bain na postálacha ciontaithe
+          disable_html: Cuir cosc ​​ar an úsáideoir a chuntas a úsáid, ach ná scrios ná ná folaigh a chuid ábhair
           mark_as_sensitive_html: Marcáil meáin na bpost ciontaithe mar íogair
+          none_html: Seol rabhadh chuig an úsáideoir, gan aon ghníomh eile a spreagadh
+          sensitive_html: Cuir iachall go marcálfar gach ceangaltán meán ón úsáideoir seo mar ábhar íogair
           silence_html: Cuir teorainn mhór le rochtain <strong>@%{acct}</strong> trí a bpróifíl agus a n-inneachar a dhéanamh infheicthe ag daoine atá á leanúint cheana féin nó ag breathnú uirthi de láimh
           suspend_html: Cuir <strong>@%{acct}</strong> ar fionraí, rud a fhágann go bhfuil a bpróifíl agus a bhfuil iontu dorochtana agus dodhéanta idirghníomhú leo
         close_report: 'Marcáil an tuairisc #%{id} mar réitithe'
@@ -1257,6 +1288,9 @@ ga:
         danger_zone: Crios contúirte
         preamble: Rialú conas a stóráiltear ábhar a ghintear ag úsáideoirí i Mastodon.
         title: Coinneáil ábhair
+      crawlers:
+        preamble: Rialaigh an chaoi ar féidir le róbait (atá dea-iompartha) — amhail róbait innill chuardaigh — idirghníomhú le do fhreastalaí Mastodon. Is féidir le róbait mhaitheasacha neamhaird a dhéanamh de na socruithe seo; dá bhrí sin, ní mór iad a bhlocáil ag leibhéal an líonra.
+        title: Rialuithe an fheithcín
       default_noindex:
         desc_html: I bhfeidhm do ghach úsáideoir nár athraigh an socrú seo iad féin
         title: Diúltaigh d'innéacsú inneall cuardaigh mar réamhshocrú d'úsáideoirí
@@ -1389,50 +1423,6 @@ ga:
       appeal_approved: Achomharc
       appeal_pending: Achomharc ar feitheamh
       appeal_rejected: Diúltaíodh don achomharc
-    system_checks:
-      database_schema_check:
-        message_html: Tá aistrithe bunachar sonraí ar feitheamh. Rith iad le do thoil chun a chinntiú go n-iompraíonn an t-iarratas mar a bhíothas ag súil leis
-      elasticsearch_analysis_index_mismatch:
-        message_html: Tá socruithe anailíseora innéacs Elasticsearch as dáta. Rith <code>tootctl search deploy --only-mapping --only=%{value}</code>le do thoil
-      elasticsearch_health_red:
-        message_html: Tá braisle Elasticsearch míshláintiúil (stádas dearg), níl gnéithe cuardaigh ar fáil
-      elasticsearch_health_yellow:
-        message_html: Tá braisle Elasticsearch míshláintiúil (stádas buí), b'fhéidir gur mhaith leat an chúis a fhiosrú
-      elasticsearch_index_mismatch:
-        message_html: Tá mapálacha innéacs Elasticsearch as dáta. Rith <code>tootctl search deploy --only=%{value}</code> le do thoil
-      elasticsearch_preset:
-        action: Féach doiciméadú
-        message_html: Tá níos mó ná nód amháin ag do bhraisle Elasticsearch, ach níl Mastodon cumraithe chun iad a úsáid.
-      elasticsearch_preset_single_node:
-        action: Féach doiciméadú
-        message_html: Níl ach nód amháin ag do bhraisle Elasticsearch, ba cheart <code>ES_PRESET</code> a shocrú go <code>single_node_cluster</code>.
-      elasticsearch_reset_chewy:
-        message_html: Tá d'innéacs córais Elasticsearch as dáta mar gheall ar athrú socruithe. Rith <code>tootctl search deploy --reset-chewy</code> chun é a nuashonrú.
-      elasticsearch_running_check:
-        message_html: Níorbh fhéidir ceangal le Elasticsearch. Cinntigh go bhfuil sé ar siúl, nó díchumasaigh cuardach téacs iomlán
-      elasticsearch_version_check:
-        message_html: 'Leagan neamh-chomhoiriúnach le Elasticsearch: %{value}'
-        version_comparison: Tá Elasticsearch %{running_version} ag rith agus %{required_version} ag teastáil
-      rules_check:
-        action: Bainistigh rialacha freastalaí
-        message_html: Níl aon rialacha freastalaí sainmhínithe agat.
-      sidekiq_process_check:
-        message_html: Níl próiseas Sidekiq ag rith don scuaine/(scuainí) %{value}. Déan athbhreithniú ar do chumraíocht Sidekiq
-      software_version_check:
-        action: Féach nuashonruithe atá ar fáil
-        message_html: Tá nuashonrú Mastodon ar fáil.
-      software_version_critical_check:
-        action: Féach nuashonruithe atá ar fáil
-        message_html: Tá nuashonrú ríthábhachtach Mastodon ar fáil, nuashonraigh chomh tapa agus is féidir le do thoil.
-      software_version_patch_check:
-        action: Féach nuashonruithe atá ar fáil
-        message_html: Tá nuashonrú bugfix Mastodon ar fáil.
-      upload_check_privacy_error:
-        action: Seiceáil anseo le haghaidh tuilleadh eolais
-        message_html: "<strong>Tá do fhreastalaí gréasáin míchumraithe. Tá príobháideacht d'úsáideoirí i mbaol.</strong>"
-      upload_check_privacy_error_object_storage:
-        action: Seiceáil anseo le haghaidh tuilleadh eolais
-        message_html: "<strong>Tá do stór oibiachtaí míchumraithe. Tá príobháideacht d'úsáideoirí i mbaol.</strong>"
     tags:
       moderation:
         not_trendable: Ní trendable
@@ -1605,7 +1595,9 @@ ga:
       delete: Scrios
       dropdown:
         all_actions: Gach gníomh
+        delete: Scrios
         disable: Reo
+        mark_as_sensitive: Marcáil mar íogair
         none: Rabhadh
         sensitive: Íogair
         silence: Teorainn
@@ -2403,6 +2395,8 @@ ga:
           trillion: T
   otp_authentication:
     code_hint: Cuir isteach an cód ginte ag d'aip fíordheimhnitheora le deimhniú
+    delete: Scrios
+    delete_confirmation: An bhfuil tú cinnte gur mian leat d’aip fhíordheimhnithe a scriosadh ó do mhodhanna fíordheimhnithe dhá fhachtóir?
     description_html: Má chumasaíonn tú <strong>fíordheimhniú dhá fhachtóir</strong> ag baint úsáide as aip fíordheimhneora, beidh ort do ghuthán a bheith i seilbh logáil isteach, rud a ghinfidh comharthaí chun tú a chur isteach.
     enable: Cumasaigh
     instructions_html: "<strong>Scan an cód QR seo isteach i Google Authenticator nó aip eile TOTP ar do ghuthán</strong>. As seo amach, ginfidh an aip sin comharthaí a chaithfidh tú a chur isteach agus tú ag logáil isteach."
@@ -2442,9 +2436,11 @@ ga:
     privacy_hint_html: Rialú ar an méid is mian leat a nochtadh ar mhaithe le daoine eile. Aimsíonn daoine próifílí suimiúla agus aipeanna fionnuara trí na haipeanna seo a leanas a bhrabhsáil agus a fheiceáil cé na haipeanna a bpostálann siad, ach b’fhéidir gurbh fhearr leat é a choinneáil faoi cheilt.
     reach: Shroich
     reach_hint_html: Smacht a fháil ar cé acu is mian leat a fháil amach agus daoine nua a leanúint. Ar mhaith leat do phostálacha a thaispeáint ar an scáileán Explore? Ar mhaith leat go bhfeicfeadh daoine eile tú sna moltaí a leanann siad? Ar mhaith leat glacadh le gach leantóir nua go huathoibríoch, nó smacht gráinneach a bheith agat ar gach leantóir?
+    relays_hint_html: Ina theannta sin, is féidir leat roghnú páirt a ghlacadh i sealaí réamhchumraithe a scaipeann do phoist phoiblí chuig lucht féachana atá níos leithne fós ar fud an fhediverse.
     search: Cuardach
     search_hint_html: Rialú conas ba mhaith leat a fháil. Ar mhaith leat go bhfaighidh daoine tú tríd an rud a chuir tú suas go poiblí faoi? Ar mhaith leat go bhfaighidh daoine lasmuigh de Mastodon do phróifíl agus iad ag cuardach an ghréasáin? Tabhair faoi deara le do thoil nach féidir eisiamh iomlán ó gach inneall cuardaigh a chinntiú mar fhaisnéis don phobal.
     title: Príobháideacht agus teacht
+    view_relays: Bainistigh do athsheachadáin
   privacy_policy:
     title: Beartas Príobháideachais
   reactions:
@@ -2475,6 +2471,11 @@ ga:
     remove_selected_followers: Bain leantóirí roghnaithe
     remove_selected_follows: Dí-lean úsáideoirí roghnaithe
     status: Stádas cuntais
+  relay_preferences:
+    explanation_html: Is athsheoltóirí iad seo ar féidir le %{domain} nascadh leo. <strong>Is féidir le hathsheoltóirí Fediverse cabhrú le do phoist phoiblí teacht chuig lucht féachana níos leithne.</strong> Má roghnaíonn tú nascadh le hathsheoltóir, roinnfear do phoist <strong>phoiblí</strong> leis an athsheoltóir sin, ar féidir leis iad a roinnt tuilleadh. Ní sheoltar cineálacha eile post chuig athsheoltóirí riamh.
+    opt_in: Roghnaigh páirt a ghlacadh sa roinnt
+    relay: Athsheachadán
+    title: Sainroghanna athsheachadáin
   remote_follow:
     missing_resource: Níorbh fhéidir an URL atreoraithe riachtanach do do chuntas a aimsiú
   reports:
@@ -2904,7 +2905,6 @@ ga:
     nickname_hint: Cuir isteach leasainm d'eochair shlándála nua
     not_enabled: Níl WebAuthn cumasaithe agat fós
     not_supported: Ní thacaíonn an brabhsálaí seo le heochracha slándála
-    otp_required: Chun eochracha slándála a úsáid cumasaigh fíordheimhniú dhá fhachtóir ar dtús.
     registered_on: Cláraithe ar %{date}
   wrapstodon:
     description: Féach conas a d'úsáid %{name} Mastodon i mbliana!

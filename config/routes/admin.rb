@@ -89,6 +89,7 @@ namespace :admin do
     resource :appearance, only: [:show, :update], controller: 'appearance'
     resource :discovery, only: [:show, :update], controller: 'discovery'
     resource :external, only: [:show, :update], controller: 'external'
+    resource :crawlers, only: [:show, :update], controller: 'crawlers'
   end
 
   resources :site_uploads, only: [:destroy]
@@ -147,6 +148,7 @@ namespace :admin do
   end
 
   resources :reports, only: [:index, :show] do
+    # TODO: can be removed after 5.0.0
     resources :actions, only: [:create], module: :reports do
       collection do
         post :preview
@@ -178,9 +180,16 @@ namespace :admin do
       post :unblock_email
     end
 
+    resource :moderation_action, only: [:new, :create], controller: 'accounts/moderation_actions' do
+      collection do
+        post :preview
+      end
+    end
     resource :change_email, only: [:show, :update]
     resource :reset, only: [:create]
-    resource :action, only: [:new, :create], controller: 'account_actions'
+
+    # TODO: can be removed after 5.0.0
+    resource :action, only: [:new, :create], controller: 'accounts/moderation_actions'
 
     resources :collections, only: [:index, :show], concerns: :batch
     resources :statuses, only: [:index, :show], concerns: :batch

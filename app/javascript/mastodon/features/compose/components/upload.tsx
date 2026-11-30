@@ -1,20 +1,23 @@
-import type React from 'react';
 import { useCallback } from 'react';
 
 import { FormattedMessage } from 'react-intl';
 
-import classNames from 'classnames';
-
 import {
   ArrowsLeftRightIcon,
+  EyeIcon,
+  EyeSlashIcon,
   PencilSimpleIcon,
+  PlusIcon,
   TrashIcon,
 } from '@phosphor-icons/react';
 
-import { undoUploadCompose } from '@/mastodon/actions/compose';
+import {
+  changeComposeSensitivity,
+  undoUploadCompose,
+} from '@/mastodon/actions/compose';
 import { openModal } from '@/mastodon/actions/modal';
 import type { ApiAudioAttachmentJSON } from '@/mastodon/api_types/media_attachments';
-import { Button, IconButton } from '@/mastodon/components/button/redesign';
+import { Button, IconButton } from '@/mastodon/components/button';
 import { StatusImage } from '@/mastodon/components/status/image';
 import { useAppDispatch, useAppSelector } from '@/mastodon/store';
 
@@ -22,15 +25,16 @@ import classes from './attachments.module.scss';
 import type { ComposeAttachment } from './selectors';
 import { selectComposeAttachment, selectComposeSensitive } from './selectors';
 
-export const ComposeUpload: React.FC<{
-  id?: string;
-  className?: string;
-  single?: boolean;
-}> = ({ id, className, single }) => {
+export const ComposeUpload: React.FC<
+  {
+    id?: string;
+    single?: boolean;
+    showMediaControls?: boolean;
+  } & React.ComponentPropsWithRef<'div'>
+> = ({ id, className, single, showMediaControls = single, ...props }) => {
   const attachment = useAppSelector((state) =>
     selectComposeAttachment(state, id),
   );
-  const { mediaSensitive } = useAppSelector(selectComposeSensitive);
 
   const dispatch = useAppDispatch();
 
@@ -48,8 +52,13 @@ export const ComposeUpload: React.FC<{
     dispatch(undoUploadCompose(id));
   }, [dispatch, id]);
 
+  const { sensitive, mediaSensitive } = useAppSelector(selectComposeSensitive);
+  const handleToggleSensitive = useCallback(() => {
+    dispatch(changeComposeSensitivity());
+  }, [dispatch]);
+
   if (!attachment || attachment.type === 'unknown') {
-    return <div className={classNames(classes.mediaUpload, className)} />;
+    return <div className={className} />;
   }
 
   if (attachment.type === 'audio') {
@@ -57,24 +66,26 @@ export const ComposeUpload: React.FC<{
   }
 
   return (
-    <StatusImage
-      attachment={attachment}
-      className={classNames(className, classes.mediaUpload)}
-      sensitive={mediaSensitive}
-    >
+    <StatusImage attachment={attachment} {...props}>
       <Button
-        contrastOnMedia
-        size='sm'
-        variant='solid'
+        size='xs'
+        color='media'
+        expandHitArea={3}
+        variant={attachment.description ? 'tonal' : 'solid'}
         onClick={handleAltEdit}
         className={classes.mediaMenuAltButton}
-        leadingIcon={PencilSimpleIcon}
+        leadingIcon={attachment.description ? PencilSimpleIcon : PlusIcon}
         tooltip={{
           type: 'label',
-          text: (
+          text: attachment.description ? (
             <FormattedMessage
               id='account_edit.image_alt_modal.edit_title'
               defaultMessage='Edit alt text'
+            />
+          ) : (
+            <FormattedMessage
+              id='account_edit.image_alt_modal.add_title'
+              defaultMessage='Add alt text'
             />
           ),
           placement: 'top',
@@ -86,14 +97,36 @@ export const ComposeUpload: React.FC<{
       </Button>
 
       <div className={classes.mediaMenuButtons}>
-        {!single && (
+        {!sensitive && showMediaControls && (
+          <IconButton
+            onClick={handleToggleSensitive}
+            icon={mediaSensitive ? EyeIcon : EyeSlashIcon}
+            size='xs'
+            color='media'
+            tooltipPlacement='top'
+            expandHitArea={{ default: 3, right: 1 }}
+          >
+            {mediaSensitive ? (
+              <FormattedMessage
+                id='compose.sensitive.unblur'
+                defaultMessage='Remove blur'
+              />
+            ) : (
+              <FormattedMessage
+                id='compose.sensitive.blur'
+                defaultMessage='Blur all media'
+              />
+            )}
+          </IconButton>
+        )}
+        {!single && showMediaControls && (
           <IconButton
             onClick={handleRearrange}
             icon={ArrowsLeftRightIcon}
-            contrastOnMedia
-            size='sm'
-            variant='solid'
+            size='xs'
+            color='media'
             tooltipPlacement='top'
+            expandHitArea={{ default: 3, left: 1, right: 1 }}
           >
             <FormattedMessage
               id='compose.upload.rearrange'
@@ -104,10 +137,10 @@ export const ComposeUpload: React.FC<{
         <IconButton
           onClick={handleDelete}
           icon={TrashIcon}
-          contrastOnMedia
-          size='sm'
-          variant='solid'
+          size='xs'
+          color='media'
           tooltipPlacement='top'
+          expandHitArea={{ default: 3, left: 1 }}
         >
           <FormattedMessage
             id='compose.upload.menu.delete'
@@ -126,6 +159,13 @@ const ComposeAudioUpload: React.FC<{
   const sensitive = useAppSelector((state) => !!state.compose.get('spoiler'));
 
   const dispatch = useAppDispatch();
+
+  const handleAltEdit = useCallback(() => {
+    dispatch(
+      openModal({ modalType: 'FOCAL_POINT', modalProps: { mediaId: id } }),
+    );
+  }, [dispatch, id]);
+
   const handleDelete = useCallback(() => {
     dispatch(undoUploadCompose(id));
   }, [dispatch, id]);
@@ -142,6 +182,25 @@ const ComposeAudioUpload: React.FC<{
         className={classes.audioControl}
         controlsList='nodownload noplaybackrate'
       />
+
+      <IconButton
+        size='md'
+        variant={attachment.description ? 'ghost' : 'solid'}
+        icon={attachment.description ? PencilSimpleIcon : PlusIcon}
+        onClick={handleAltEdit}
+      >
+        {attachment.description ? (
+          <FormattedMessage
+            id='account_edit.image_alt_modal.edit_title'
+            defaultMessage='Edit alt text'
+          />
+        ) : (
+          <FormattedMessage
+            id='account_edit.image_alt_modal.add_title'
+            defaultMessage='Add alt text'
+          />
+        )}
+      </IconButton>
 
       <IconButton
         size='md'

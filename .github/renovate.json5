@@ -8,6 +8,7 @@
     ':labels(dependencies)',
     ':prConcurrentLimitNone', // Remove limit for open PRs at any time.
     ':enableVulnerabilityAlertsWithLabel(security)',
+    ':maintainLockFilesWeekly',
   ],
   rebaseWhen: 'conflicted',
   minimumReleaseAge: '3 days', // Wait 3 days after the package has been published before upgrading it
@@ -18,19 +19,8 @@
   // to `null` after any other rule set it to something.
   dependencyDashboardHeader: 'This issue lists Renovate updates and detected dependencies. Read the [Dependency Dashboard](https://docs.renovatebot.com/key-concepts/dashboard/) docs to learn more. Before approving any upgrade: read the description and comments in the [`renovate.json5` file](https://github.com/mastodon/mastodon/blob/main/.github/renovate.json5).',
   postUpdateOptions: ['yarnDedupeHighest'],
-  devcontainer: {
-    managerFilePatterns: [
-      '/^\.devcontainer\/devcontainer\.json$/',
-      '/^\.devcontainer\.json$/',
-      '/^\.devcontainer\/devcontainer-lock\.json$/',
-    ],
-  },
   // The types are now included in recent versions,we ignore them here until we upgrade and remove the dependency
   ignoreDeps: ['@types/emoji-mart'],
-  lockFileMaintenance: {
-    enabled: true,
-    schedule: ['before 8am on monday'],
-  },
   packageRules: [
     {
       // Disable lock file maintenance for bundler for now, as we do not yet pin gems to their exact versions
@@ -68,13 +58,6 @@
       extends: ['schedule:weekly'],
     },
     {
-      // Require Dependency Dashboard Approval for major & minor bumps for the ruby image, this needs to be synced with .ruby-version
-      matchManagers: ['dockerfile'],
-      matchPackageNames: ['moritzheiber/ruby-jemalloc'],
-      matchUpdateTypes: ['minor', 'major'],
-      dependencyDashboardApproval: true,
-    },
-    {
       // Require Dependency Dashboard Approval for major bumps for the node image, this needs to be synced with .nvmrc
       matchManagers: ['dockerfile'],
       matchPackageNames: ['node'],
@@ -102,10 +85,18 @@
       groupName: 'eslint (non-major)',
     },
     {
+      // Group all vitest-related packages with `vitest` in the same PR
+      matchManagers: ['npm'],
+      matchPackageNames: ['vitest', '@vitest/*'],
+      matchUpdateTypes: ['patch', 'minor'],
+      groupName: 'vitest (non-major)',
+    },
+    {
       // Group all Storybook-related packages in the same PR
       matchManagers: ['npm'],
       matchPackageNames: [
         'chromatic',
+        'eslint-plugin-storybook',
         'storybook',
         '@storybook/*',
         'msw',
@@ -127,7 +118,7 @@
     {
       // Update @types/* packages every week, with one grouped PR
       matchManagers: ['npm'],
-      matchPackageNames: '@types/*',
+      matchPackageNames: ['@types/*'],
       matchUpdateTypes: ['patch', 'minor'],
       groupName: 'DefinitelyTyped types (non-major)',
       extends: ['schedule:weekly'],
@@ -170,11 +161,29 @@
       groupName: 'Playwright',
     },
     {
-      // Update devDependencies every week, with one grouped PR
-      // Needs to stay at the bottom of the rule list, before match managers
+      // Update devDependencies with one grouped PR
       matchManagers: ['npm'],
       matchDepTypes: ['devDependencies'],
       matchUpdateTypes: ['patch', 'minor'],
+      // Keep these exclusions synchronized with the dedicated groups above
+      matchPackageNames: [
+        '!@eslint/*',
+        '!@vitest/*',
+        '!@storybook/*',
+        '!@types/*',
+        '!@typescript/typescript6',
+        '!chromatic',
+        '!eslint-*',
+        '!eslint',
+        '!vitest',
+        '!globals',
+        '!msw-storybook-addon',
+        '!msw',
+        '!playwright',
+        '!storybook',
+        '!typescript-eslint',
+        '!typescript',
+      ],
       groupName: 'devDependencies (non-major)',
     },
 

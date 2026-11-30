@@ -8,7 +8,7 @@ import { useSpring, animated, config } from '@react-spring/web';
 import { throttle } from 'lodash';
 
 import type { DeployPictureInPictureCallback } from '@/mastodon/actions/picture_in_picture';
-import { Button } from '@/mastodon/components/button/redesign';
+import { Button } from '@/mastodon/components/button';
 import { useRevealedMedia } from '@/mastodon/hooks/useRevealedMedia';
 import Forward5Icon from '@/material-icons/400-24px/forward_5-fill.svg?react';
 import FullscreenIcon from '@/material-icons/400-24px/fullscreen.svg?react';
@@ -850,6 +850,7 @@ export const Video: React.FC<{
           !editable &&
           !fullscreen &&
           !alwaysVisible &&
+          !onToggleVisibility &&
           revealed && (
             <div
               className={classNames('media-gallery__actions', {
@@ -857,12 +858,12 @@ export const Video: React.FC<{
               })}
             >
               <Button
-                contrastOnMedia
                 size='xs'
-                variant='solid'
+                color='media'
                 className='media-gallery__actions__pill'
                 onClick={toggleReveal}
                 type='button'
+                expandHitArea={3}
               >
                 <FormattedMessage
                   id='media_gallery.hide'

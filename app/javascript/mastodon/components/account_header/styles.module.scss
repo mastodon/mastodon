@@ -171,27 +171,7 @@
   }
 }
 
-.handleCopy {
-  border: 1px solid var(--color-border-primary);
-  border-radius: 8px;
-  box-sizing: border-box;
-  padding: 4px 8px;
-  background-color: var(--color-bg-primary);
-  color: var(--color-text-primary);
-  font-size: 13px;
-  transition:
-    color 0.2s ease-in-out,
-    background-color 0.2s ease-in-out;
-  margin-top: 12px;
-
-  &:active,
-  &:focus,
-  &:hover {
-    background-color: var(--color-bg-brand-softest);
-  }
-}
-
-$button-breakpoint: 420px;
+$button-breakpoint: 540px;
 $button-fallback-breakpoint: $button-breakpoint + 55px;
 
 .buttonsDesktop,
@@ -255,18 +235,6 @@ $button-fallback-breakpoint: $button-breakpoint + 55px;
 .buttonsMobileIsStuck {
   background-color: var(--color-bg-primary);
   border-top: 1px solid var(--color-border-primary);
-}
-
-.buttonMenu {
-  // Override the modal for mobile.
-  &:global(.actions-modal) {
-    max-height: none;
-  }
-
-  li :global(.icon) {
-    width: 20px;
-    height: 20px;
-  }
 }
 
 .numberFields {
@@ -353,10 +321,11 @@ $button-fallback-breakpoint: $button-breakpoint + 55px;
 }
 
 .fieldVerified {
-  background-color: var(--color-bg-success-softest);
+  dd a {
+    color: var(--color-text-brand);
+  }
 
   &.fieldItem {
-    border-color: var(--color-border-success-soft);
     padding-right: 30px; // 8px padding + 16px for the icon + 8px gap - 2px tolerance
   }
 }
@@ -370,14 +339,20 @@ $button-fallback-breakpoint: $button-breakpoint + 55px;
   right: 8px;
 
   > svg {
+    fill: var(--color-bg-brand-base);
+    color: var(--color-text-on-brand-base);
     width: 100%;
     height: 100%;
   }
 }
 
 .fieldOverflowButton {
-  --default-bg-color: var(--color-bg-secondary);
-  --hover-bg-color: var(--color-bg-brand-softest);
+  --default-bg-color: var(--color-bg-highlight-solid);
+  --hover-bg-color: color-mix(
+    in srgb,
+    var(--color-bg-highlight-solid) 90%,
+    var(--color-text-primary)
+  );
 
   position: absolute;
   right: 8px;
@@ -388,49 +363,6 @@ $button-fallback-breakpoint: $button-breakpoint + 55px;
   > svg {
     width: 16px;
     height: 12px;
-  }
-}
-
-.modalCloseButton {
-  padding: 8px;
-  border-radius: 50%;
-  border: 1px solid var(--color-border-primary);
-}
-
-.modalTitle {
-  flex-grow: 1;
-  text-align: center;
-}
-
-.modalFieldsList {
-  padding: 16px;
-}
-
-.modalFieldItem {
-  &:not(:first-child) {
-    padding-top: 12px;
-  }
-
-  &:not(:last-child)::after {
-    content: '';
-    display: block;
-    border-bottom: 1px solid var(--color-border-primary);
-    margin-top: 12px;
-  }
-
-  dt {
-    color: var(--color-text-secondary);
-    font-size: 13px;
-  }
-
-  dd {
-    font-weight: bold;
-    font-size: 15px;
-  }
-
-  .fieldIconVerified {
-    vertical-align: middle;
-    margin-left: 4px;
   }
 }
 
@@ -511,28 +443,30 @@ $button-fallback-breakpoint: $button-breakpoint + 55px;
   }
 }
 
-.bannerInputButton {
+.bannerInputWrapper {
   display: flex;
-  gap: 8px;
+  gap: var(--space-2);
+  flex-wrap: wrap;
   align-self: stretch;
-  align-items: flex-start;
+  align-items: flex-end;
 
+  // Input field wrapper
   & > div {
-    flex-grow: 1;
+    flex: 1 1 0;
+    min-width: 180px; // Wrap button below this width
   }
 
   label {
     font-weight: 400;
   }
 
-  :global(.button) {
-    margin-top: 24px; // To align with input under label
-  }
-
   input[type='email'] {
-    padding: 7px 8px; // To align size with button
     background: var(--color-bg-primary);
   }
+}
+
+.bannerInputButton {
+  margin-bottom: var(--space-half);
 }
 
 .bannerActionsDisplayName {

@@ -37,10 +37,19 @@ es-MX:
     self_follow_error: No se permite seguir tu propia cuenta
   admin:
     account_actions:
-      action: Realizar acción
       already_silenced: Esta cuenta ya ha sido limitada.
       already_suspended: Esta cuenta ya ha sido suspendida.
-      title: Moderar %{acct}
+      notification_title: Notificación a Usuario y Mensaje
+      text_box_title: Consecuencias de esta acción
+      title: 'Realizar acción de moderación en @%{acct}:'
+      types:
+        delete: Eliminar publicaciones
+        disable: Congelar cuenta
+        mark_as_sensitive: Marcar publicaciones como sensibles
+        none: Enviar una advertencia
+        sensitive: Marcar cuenta como sensible
+        silence: Limitar cuenta
+        suspend: Suspender cuenta
     account_moderation_notes:
       create: Crear
       created_msg: "¡Nota de moderación creada con éxito!"
@@ -275,6 +284,7 @@ es-MX:
         update_ip_block: Actualizar regla IP
         update_report: Actualizar informe
         update_status: Actualizar Publicación
+        update_tag: Actualizar Etiqueta
         update_user_role: Actualizar Rol
         update_username_block: Actualizar regla de nombre de usuario
       actions:
@@ -457,6 +467,9 @@ es-MX:
       pending_reports_html:
         one: "<strong>%{count}</strong> informe pendiente"
         other: "<strong>%{count}</strong> informes pendientes"
+      pending_server_checks_html:
+        one: Hay <strong>%{count}</strong> cuestión pendiente con el servidor. Accede a <a href="%{url}">la página de Salud del Servidor</a> para ver más detalles.
+        other: Hay <strong>%{count}</strong> cuestiones pendientes con el servidor. Accede a <a href="%{url}">la página de Salud del Servidor</a> para ver más detalles.
       pending_tags_html:
         one: "<strong>%{count}</strong> etiqueta pendiente"
         other: "<strong>%{count}</strong> etiquetas pendientes"
@@ -788,6 +801,7 @@ es-MX:
         '31556952': 1 año
         '86400': 1 día
         '94670856': 3 años
+      format_error: Usa una dirección IP completa o un bloque CIDR.
       new:
         title: Crear nueva regla IP
       no_ip_block_selected: No se modificó ninguna regla de IP, ya que no se seleccionó ninguna
@@ -884,14 +898,16 @@ es-MX:
       title: Relaciones de %{acct}
     relays:
       add_new: Añadir nuevo relé
+      bidirectional: Bidireccional
+      broadcast: Difusión
       delete: Eliminar
       description_html: Un <strong>relés de federación</strong> es un servidor intermedio que intercambia grandes volúmenes de publicaciones públicas entre servidores que se suscriben y publican en él. <strong>Puede ayudar a servidores pequeños y medianos a descubrir contenido del fediverso</strong>, que de otra manera requeriría que los usuarios locales siguiesen manualmente a personas de servidores remotos.
       disable: Deshabilitar
       disabled: Deshabilitado
       enable: Hablitar
-      enable_hint: Una vez conectado, tu servidor se suscribirá a todas las publicaciones públicas de este relé, y comenzará a enviar las publicaciones públicas de este servidor hacia él.
       enabled: Habilitado
-      inbox_url: URL del relés
+      opt_in: Inclusión voluntaria
+      opt_out: Exclusión voluntaria
       pending: Esperando la aprobación del relés
       save_and_enable: Guardar y conectar
       setup: Preparar una conexión de relés
@@ -910,12 +926,14 @@ es-MX:
       action_taken_by: Acción tomada por
       actions:
         delete_description_html: Las publicaciones y/o colecciones denunciadas serán eliminadas y se registrará una advertencia para ayudarte a tomar medidas más estrictas en caso de futuras infracciones por parte de la misma cuenta.
+        disable_description_html: Prevenir al usuario hacer uso de la cuenta, pero no eliminar ni ocultar sus contenidos. Esta acción puede ser revertida. Se cerrarán todos los informes contra esta cuenta.
+        force_sensitive_descption_html: Forzar que todos los archivos multimedia adjuntos de este usuario sean marcados como sensibles. Esta acción puede ser revertida. Se cerrarán todos los informes contra esta cuenta.
         mark_as_sensitive_description_html: Los archivos multimedia en las publicaciones reportadas se marcarán como sensibles y se aplicará una amonestación para ayudarte a escalar las futuras infracciones de la misma cuenta.
-        other_description_html: Ver más opciones para controlar el comportamiento de la cuenta y personalizar la comunicación de la cuenta reportada.
         resolve_description_html: No se tomarán medidas contra la cuenta denunciada, no se registrará la amonestación, y se cerrará el informe.
-        silence_description_html: La cuenta será visible solo para aquellos que ya la sigan o la busquen manualmente, limitando severamente su visibilidad. Siempre puede ser revertido. Cierra todos los reportes contra esta cuenta.
-        suspend_description_html: La cuenta y todos sus contenidos serán inaccesibles y eventualmente eliminados, e interactuar con ella será imposible. Reversible durante 30 días. Cierra todos los reportes contra esta cuenta.
-      actions_description_html: Decide qué medidas tomar para resolver esta denuncia. Si tomas una acción punitiva contra la cuenta denunciada, se le enviará a dicha cuenta una notificación por correo electrónico, excepto cuando se seleccione la categoría <strong>Spam</strong>.
+        silence_description_html: La cuenta solo será visible para aquellos que ya la sigan o la busquen manualmente, limitando severamente su visibilidad. Esta acción puede ser revertida. Se cerrarán todos los informes contra esta cuenta.
+        suspend_description_html: La cuenta y todo su contenido será inaccesible y posteriormente eliminada, y no será posible interactuar con ella. Esta acción puede ser revertida durante los próximos 30 días. Se cerrarán todos los informes contra esta cuenta.
+        warn_description_html: Utilízalo para enviar una advertencia al usuario, sin ejecutar ninguna otra acción.
+      actions_description_html: Decide qué acción tomar para resolver esta denuncia. Si tomas una acción punitiva contra la cuenta denunciada, podrás seleccionar qué aparecerá en la notificación que se le enviará por correo electrónico, excepto cuando se seleccione la categoría <strong>Spam</strong>.
       actions_description_remote_html: Decide qué medidas tomar para resolver este reporte. Esto solo afectará a la forma en que <strong>tu servidor</strong> se comunica con esta cuenta remota y gestiona su contenido.
       actions_no_posts: Este informe no tiene ninguna publicación asociada para eliminar
       add_to_report: Añadir más al reporte
@@ -968,14 +986,24 @@ es-MX:
       statuses: Publicaciones (%{count})
       statuses_description_html: El contenido ofensivo se citará en comunicación con la cuenta reportada
       summary:
+        account_action_preamble_html:
+          one: Del informe <a href="%{report_path}">#%{report}</a> con %{count} publicación seleccionada
+          other: Del informe <a href="%{report_path}">#%{report}</a> con %{count} publicaciones seleccionadas
+          zero: Del informe <a href="%{report_path}">#%{report}</a> sin publicaciones seleccionadas
         action_preambles:
           delete_html: 'Estás a punto de <strong>eliminar</strong> algunas de la publicaciones de <strong>@%{acct}</strong>. Esto hará:'
+          disable_html: 'Estás a punto de <strong>congelar</strong> la cuenta <strong>@%{acct}</strong>. Esta acción:'
           mark_as_sensitive_html: 'Estás a punto de <strong>marcar</strong> algunas de las publicaciones de <strong>@%{acct}</strong>como <strong>sensibles</strong>. Esto hará:'
+          none_html: 'Estás a punto de <strong>amonestar</strong> la cuenta <strong>@%{acct}</strong>. Esta acción:'
+          sensitive_html: 'Estás a punto de <strong>marcar</strong> la cuenta <strong>@%{acct}</strong> como <strong>sensible</strong>. Esta acción:'
           silence_html: 'Estás a punto de <strong>limitar</strong> la cuenta de <strong>@%{acct}</strong>. Esto hará:'
           suspend_html: 'Estás a punto de <strong>suspender</strong> la cuenta de <strong>@%{acct}</strong>. Esto hará:'
         actions:
           delete_html: Eliminar las publicaciones ofensivas
+          disable_html: Evitará que el usuario utilice su cuenta, pero no eliminará ni ocultará sus contenidos
           mark_as_sensitive_html: Marcar las publicaciones ofensivas como sensibles
+          none_html: Enviará una advertencia al usuario, sin ejecutar ninguna otra acción
+          sensitive_html: Forzará que todos los archivos multimedia de este usuario sean marcados como sensibles
           silence_html: Limitar severamente el alcance de <strong>@%{acct}</strong> haciendo que su perfil y contenido sólo sean visibles para las personas que ya lo siguen o que consulten manualmente su perfil
           suspend_html: Suspender a <strong>@%{acct}</strong>, haciendo su perfil y contenido inaccesibles e imposible la interacción
         close_report: 'Marcar denuncia #%{id} como resuelta'
@@ -1124,8 +1152,69 @@ es-MX:
             title: El servidor está comprobando la configuración de Elasticsearch
           unprocessed:
             title: El servidor aún no ha comprobado la configuración de Elasticsearch
+        media_privacy:
+          error:
+            title: Hubo un error al comprobar la privacidad multimedia de tu servidor
+          ok:
+            title: La privacidad multimedia del servidor es segura
+          pending:
+            lead:
+              upload_check_privacy_error_html: Tu servidor web está mal configurado
+              upload_check_privacy_error_object_storage_html: Tu almacén de objetos está mal configurado
+            title: La privacidad de tus usuarios está en riesgo
+          running:
+            title: El servidor está comprobando el estado de privacidad
+          unprocessed:
+            title: El servidor aún no ha comprobado el estado de privacidad
+        rules:
+          error:
+            title: Hubo un error al comprobar las reglas de tu servidor
+          ok:
+            title: Las reglas de tu servidor están establecidas
+          pending:
+            lead_html: Tu servidor no tiene reglas publicadas. Las reglas claras ayudan a moderar y a establecer expectativas
+            title: Configurar reglas del servidor
+          running:
+            title: El servidor está comprobando tus reglas
+          unprocessed:
+            title: El servidor aún no ha comprobado si hay reglas
+        sidekiq_process:
+          error:
+            title: Hubo un error al comprobar la configuración de Sidekiq
+          ok:
+            title: Sidekiq está configurado sin problemas
+          pending:
+            lead_html: No hay ningún proceso Sidekiq ejecutándose para la(s) cola(s) %{missing_queues_str}
+            title: Por favor, revisa tu configuración de Sidekiq
+          running:
+            title: El servidor está comprobando la configuración de Sidekiq
+          unprocessed:
+            title: El servidor aún no ha comprobado la configuración de Sidekiq
+        software_version:
+          error:
+            title: Hubo un error al comprobar las actualizaciones de software
+          ok:
+            title: Tu instancia de Mastodon está actualizada
+          pending:
+            lead:
+              patch_html: Hay una actualización disponible con corrección de errores de Mastodon
+              regular_html: Hay una nueva versión de Mastodon disponible
+              urgent_html: Hay disponible una actualización crítica de Mastodon, por favor actualiza lo antes posible
+            title: Actualiza tu instancia de Mastodon
+          running:
+            title: El servidor está comprobando si hay alguna actualización de software pendiente
+          unprocessed:
+            title: El servidor aún no ha comprobado las actualizaciones de software
+      ignore:
+        label: Ignorar
+      lead: Recomendaciones para mantener su servidor seguro, acogedor y eficiente.
+      recommendations:
+        title: Recomendaciones
       restore:
         label: Restablecer
+      setup:
+        label: Configurar
+      title: Salud del Servidor
     settings:
       about:
         manage_rules: Administrar reglas del servidor
@@ -1148,6 +1237,9 @@ es-MX:
         danger_zone: Zona de peligro
         preamble: Controlar cómo el contenido generado por el usuario se almacena en Mastodon.
         title: Retención de contenido
+      crawlers:
+        preamble: Controla cómo los bots (bien intencionados) como los rastreadores de motores de búsqueda pueden interactuar con tu servidor de Mastodon. Los bots maliciosos pueden ignorar estos ajustes y deben ser bloqueados a nivel de red.
+        title: Controles para rastreadores
       default_noindex:
         desc_html: Afecta a todos los usuarios que no han cambiado esta configuración por sí mismos
         title: Optar por los usuarios fuera de la indexación en los motores de búsqueda por defecto
@@ -1280,50 +1372,6 @@ es-MX:
       appeal_approved: Apelado
       appeal_pending: Apelación pendiente
       appeal_rejected: Apelación rechazada
-    system_checks:
-      database_schema_check:
-        message_html: Hay migraciones pendientes de la base de datos. Por favor, ejecútalas para asegurarte de que la aplicación funciona como debería
-      elasticsearch_analysis_index_mismatch:
-        message_html: La configuración del analizador de índices de Elasticsearch no está actualizada. Por favor, ejecute <code>tootctl search deploy --only-mapping --only=%{value}</code>
-      elasticsearch_health_red:
-        message_html: Clúster de Elasticsearch no es saludable (estado rojo), las funciones de búsqueda no están disponibles
-      elasticsearch_health_yellow:
-        message_html: Clúster de Elasticsearch es poco saludable (estado amarillo), es posible que quiera investigar la razón
-      elasticsearch_index_mismatch:
-        message_html: Las asignaciones de índices de Elasticsearch están desactualizadas. Por favor, ejecute <code>tootctl search deploy --only=%{value}</code>
-      elasticsearch_preset:
-        action: Ver documentación
-        message_html: Tu clúster de Elasticsearch tiene más de un nodo, pero Mastodon no está configurado para usarlos.
-      elasticsearch_preset_single_node:
-        action: Ver documentación
-        message_html: Tu clúster de Elasticsearch solo tiene un nodo, <code>ES_PRESET</code> debe establecerse a <code>single_node_cluster</code>.
-      elasticsearch_reset_chewy:
-        message_html: Tu sistema de indexado Elasticsearch está desactualizado debido a un cambio de configuración. Ejecute <code>tootctl search deploy --reset-chewy</code> para actualizarlo.
-      elasticsearch_running_check:
-        message_html: No se pudo conectar a Elasticsearch. Por favor, comprueba que está ejecutándose, o desactiva la búsqueda de texto completo
-      elasticsearch_version_check:
-        message_html: 'Versión incompatible de Elasticsearch: %{value}'
-        version_comparison: Elasticsearch %{running_version} se está ejecutando pero se necesita Elasticsearch %{required_version}
-      rules_check:
-        action: Administrar reglas del servidor
-        message_html: No ha definido ninguna regla del servidor.
-      sidekiq_process_check:
-        message_html: No hay ningún proceso Sidekiq en ejecución para la(s) cola(s) %{value}. Por favor, revise su configuración de Sidekiq
-      software_version_check:
-        action: Ver las actualizaciones disponibles
-        message_html: Ya está disponible una actualización de Mastodon.
-      software_version_critical_check:
-        action: Ver actualizaciones disponibles
-        message_html: Una actualización crítica de Mastodon está disponible, por favor actualice lo antes posible.
-      software_version_patch_check:
-        action: Ver actualizaciones disponibles
-        message_html: Hay disponible una corrección de errores en la actualización de Mastodon.
-      upload_check_privacy_error:
-        action: Para más información aquí
-        message_html: "<strong>Su servidor web no está configurado. Está en riesgo la privacidad de sus usuarios.</strong>"
-      upload_check_privacy_error_object_storage:
-        action: Para más información aquí
-        message_html: "<strong>Su almacenamiento no está configurado. Está en riesgo la privacidad de sus usuarios.</strong>"
     tags:
       moderation:
         not_trendable: No puede ser tendencia
@@ -1478,7 +1526,9 @@ es-MX:
       delete: Eliminar
       dropdown:
         all_actions: Todas las acciones
+        delete: Eliminar
         disable: Congelar
+        mark_as_sensitive: Marcar como sensible
         none: Advertencia
         sensitive: Sensible
         silence: Limitar
@@ -2193,6 +2243,8 @@ es-MX:
           trillion: B
   otp_authentication:
     code_hint: Introduce el código generado por tu aplicación de autentificación para confirmar
+    delete: Borrar
+    delete_confirmation: "¿Estás seguro de que quieres borrar tu aplicación de autenticación de los métodos de autenticación en dos pasos?"
     description_html: Si habilitas <strong>autenticación de dos pasos</strong> a través de una aplicación de autenticación, el ingreso requerirá que estés en posesión de tu teléfono, que generará códigos para que ingreses.
     enable: Activar
     instructions_html: "<strong>Escanea este código QR desde Google Authenticator o una aplicación similar en tu teléfono</strong>. A partir de ahora, esta aplicación generará códigos que tendrás que ingresar cuando quieras iniciar sesión."
@@ -2232,9 +2284,11 @@ es-MX:
     privacy_hint_html: Controla cuánto quieres compartir para el beneficio de otros. Las personas descubren perfiles interesantes y aplicaciones geniales al navegar por los seguidores de otras personas y viendo desde cuáles aplicaciones publican, pero también puedes preferir mantenerlo oculto.
     reach: Alcance
     reach_hint_html: Controla si quieres ser descubierto y seguido por nuevas personas. ¿Quieres que tus publicaciones aparezcan en la pantalla de Explorar? ¿Quieres que otras personas te encuentren en sus recomendaciones de cuentas a seguir? ¿Quieres aceptar todos los nuevos seguidores automáticamente o controlar cada uno?
+    relays_hint_html: Además, puedes incluirte en los redistribuidores de contenido preconfigurados que distribuyen tus publicaciones a una audiencia aún más amplia a través del fediverso.
     search: Búsqueda
     search_hint_html: Controla cómo quieres ser encontrado. ¿Quieres que otras personas te encuentren por lo que has compartido públicamente? ¿Quieres que las personas afuera de Mastodon encuentren tu perfil al navegar por Internet? Por favor, toma en cuenta que la exclusión total de todos los motores de búsqueda no se puede garantizar para información pública.
     title: Privacidad y alcance
+    view_relays: Administra tus redistribuidores de contenido
   privacy_policy:
     title: Política de Privacidad
   reactions:
@@ -2265,6 +2319,11 @@ es-MX:
     remove_selected_followers: Eliminar los seguidores seleccionados
     remove_selected_follows: Dejar de seguir a los usuarios seleccionados
     status: Estado de la cuenta
+  relay_preferences:
+    explanation_html: Estos son redistribuidores de contenido con los que %{domain} puede conectar. <strong>Los redistribuidores de contenido pueden ayudar a que tus publicaciones alcancen una audiencia más amplia.</strong> Si te incluyes en un redistribuidor de contenido, tus mensajes <strong>públicos</strong> se compartirán con el redistribuidor de contenido, que a su vez los compartirá. No se compartirá ningún otro tipo de publicación a los redistribuidores de contenido.
+    opt_in: Inclusión para compartir
+    relay: Redistribuidor de contenido
+    title: Preferencias de redistribuidores de contenido
   remote_follow:
     missing_resource: No se pudo encontrar la URL de redirección requerida para tu cuenta
   reports:
@@ -2673,7 +2732,6 @@ es-MX:
     nickname_hint: Introduzca el apodo de su nueva clave de seguridad
     not_enabled: Aún no has activado WebAuthn
     not_supported: Este navegador no soporta claves de seguridad
-    otp_required: Para usar claves de seguridad, por favor habilite primero la autenticación de dos pasos.
     registered_on: Registrado el %{date}
   wrapstodon:
     description: "¡Ve cómo %{name} usó Mastodon este año!"

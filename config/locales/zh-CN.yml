@@ -34,10 +34,19 @@ zh-CN:
     self_follow_error: 不可以关注自己
   admin:
     account_actions:
-      action: 执行操作
       already_silenced: 此账号已受限。
       already_suspended: 此账号已被封禁。
-      title: 对 %{acct} 执行管理操作
+      notification_title: 用户通知及消息
+      text_box_title: 操作结果
+      title: 对 @%{acct} 执行管理操作：
+      types:
+        delete: 删除嘟文
+        disable: 冻结账号
+        mark_as_sensitive: 将嘟文标记为敏感内容
+        none: 发送警告
+        sensitive: 将账号标记为敏感内容
+        silence: 限制账号
+        suspend: 封禁账号
     account_moderation_notes:
       create: 新建记录
       created_msg: 管理记录创建成功！
@@ -271,6 +280,7 @@ zh-CN:
         update_ip_block: 编辑 IP 封禁规则
         update_report: 更新举报
         update_status: 更新嘟文
+        update_tag: 更新话题标签
         update_user_role: 更新角色
         update_username_block: 更新用户名规则
       actions:
@@ -450,6 +460,8 @@ zh-CN:
         other: "<strong>%{count}</strong> 个待处理申诉"
       pending_reports_html:
         other: "<strong>%{count}</strong> 个待处理举报"
+      pending_server_checks_html:
+        other: 服务器有 <strong>%{count}</strong> 条待处理问题。前往<a href="%{url}">服务器健康状态页面</a>查看详情。
       pending_tags_html:
         other: "<strong>%{count}</strong> 个待处理话题"
       pending_users_html:
@@ -775,6 +787,7 @@ zh-CN:
         '31556952': 1年
         '86400': 1天
         '94670856': 3年
+      format_error: 使用完整 IP 地址或 CIDR 块。
       new:
         title: 创建新 IP 规则
       no_ip_block_selected: 未选中任何 IP 规则，所以没有更改
@@ -871,14 +884,16 @@ zh-CN:
       title: "%{acct} 的关系"
     relays:
       add_new: 订阅新的中继站
+      bidirectional: 双向
+      broadcast: 广播
       delete: 删除
       description_html: "<strong>中继服务器</strong>是一个信息统合服务器，各服务器可以通过订阅中继服务器和向中继服务器推送信息来大量交换公开嘟文。<strong>它可以帮助中小型服务器发现联邦宇宙中的其他服务器的内容</strong>，而无需本站用户手动关注其他远程服务器上的用户。"
       disable: 禁用
       disabled: 已禁用
       enable: 启用
-      enable_hint: 启用此功能后，你的实例会订阅此中继站的全部公开嘟文，并同时向其推送本服务器的公开嘟文。
       enabled: 已启用
-      inbox_url: 中继站 URL
+      opt_in: 选择加入
+      opt_out: 选择退出
       pending: 等待中继站的确认
       save_and_enable: 保存并启用
       setup: 设置中继连接
@@ -896,12 +911,14 @@ zh-CN:
       action_taken_by: 操作执行者
       actions:
         delete_description_html: 被举报的嘟文和收藏列表将被删除，同时该账号将被标记一次处罚，以供未来同一账号再次违规时参考。
+        disable_description_html: 禁止用户使用账号，但不会删除或隐藏账号内容。此操作可以撤销。此操作会关闭针对此账号的全部举报。
+        force_sensitive_descption_html: 强制将此用户的全部媒体文件标记为敏感内容。此操作可以撤销。此操作会关闭针对此账号的全部举报。
         mark_as_sensitive_description_html: 被举报的嘟文将被标记为敏感，同时该账号将被标记一次处罚，以供未来同一账号再次违规时参考。
-        other_description_html: 查看更多控制该账号行为的选项，并自定义编写与被举报账号的通信。
         resolve_description_html: 不会对被举报账号采取任何动作，举报将被关闭，也不会留下处罚记录。
-        silence_description_html: 只有关注或手工搜索此账号才能查看其资料，将严重限制其触达范围。可随时撤销。关闭针对此账号的全部举报。
-        suspend_description_html: 该账号及其全部内容将无法访问并最终被删除，且无法与该账号进行互动。 在 30 天内可随时撤销。关闭针对此账号的全部举报。
-      actions_description_html: 决定采取何种措施处理此举报。如果对被举报账号采取惩罚性措施，将向其发送一封电子邮件通知。但若选中<strong>垃圾信息</strong>类别则不会发送通知。
+        silence_description_html: 只有关注或手工搜索此账号才能查看其资料，将严重限制其触达范围。此操作可随时撤销。此操作会关闭针对此账号的全部举报。
+        suspend_description_html: 该账号及其全部内容将无法访问并最终被删除，且无法与该账号进行互动。此操作在 30 天内可随时撤销。此操作会关闭针对此账号的全部举报。
+        warn_description_html: 用它来向用户发送警告，不会触发其他操作。
+      actions_description_html: 决定采取何种措施处理此举报。如果对被举报账号采取惩罚性措施，你将可以选择向其发送的电子邮件通知中出现的内容。但若选中<strong>垃圾信息</strong>类别则不会发送通知。
       actions_description_remote_html: 决定采取何种行动来解决此举报。 这只会影响<strong>你的</strong>服务器如何与该远程账号的通信并处理其内容。
       actions_no_posts: 该举报没有相关嘟文可供删除
       add_to_report: 添加更多内容到举报
@@ -954,14 +971,24 @@ zh-CN:
       statuses: 嘟文 (%{count})
       statuses_description_html: 在与该账号的通信中将引用违规内容
       summary:
+        account_action_preamble_html:
+          one: 来自举报 <a href="%{report_path}">#%{report}</a>，选择了 %{count} 条嘟文
+          other: 来自举报 <a href="%{report_path}">#%{report}</a>，选择了 %{count} 条嘟文
+          zero: 来自举报 <a href="%{report_path}">#%{report}</a>，没有选择嘟文
         action_preambles:
           delete_html: 你即将<strong>删除</strong> <strong>@%{acct}</strong> 的一些嘟文。 这将：
-          mark_as_sensitive_html: 你即将 <strong>标记</strong> <strong>@%{acct}</strong> 的帖一些子为 <strong>敏感</strong>。这将：
+          disable_html: 你即将<strong>冻结</strong> <strong>@%{acct}</strong> 的账号。 这将：
+          mark_as_sensitive_html: 你即将<strong>标记</strong> <strong>@%{acct}</strong> 的一些嘟文为<strong>敏感内容</strong>。这将：
+          none_html: 你即将<strong>警告</strong> <strong>@%{acct}</strong> 的账号。 这将：
+          sensitive_html: 你即将<strong>标记</strong> <strong>@%{acct}</strong> 的账号为<strong>敏感内容</strong>。这将：
           silence_html: 你即将<strong>限制</strong> <strong>@%{acct}</strong> 的账号。 这将：
           suspend_html: 你即将<strong>暂停</strong> <strong>@%{acct}</strong> 的账号。 这将：
         actions:
           delete_html: 删除违规嘟文
+          disable_html: 禁止用户使用账号，但不删除或隐藏账号内容
           mark_as_sensitive_html: 将违规嘟文的媒体标记为敏感
+          none_html: 向用户发送警告，不会触发其他操作
+          sensitive_html: 强制将此用户的全部媒体文件标记为敏感内容
           silence_html: 严格限制 <strong>@%{acct}</strong> 的影响力，方法是让他们的个人资料和内容仅对已经关注他们的人可见，或手动查找其个人资料时
           suspend_html: 暂停 <strong>@%{acct}</strong>，使他们的个人资料和内容无法访问，也无法与之互动
         close_report: '将举报 #%{id} 标记为已解决'
@@ -1170,7 +1197,7 @@ zh-CN:
         label: 恢复
       setup:
         label: 设置
-      title: 服务器状态
+      title: 服务器健康状态
     settings:
       about:
         manage_rules: 管理服务器规则
@@ -1193,6 +1220,9 @@ zh-CN:
         danger_zone: 危险操作区
         preamble: 控制用户生成的内容在 Mastodon 中如何存储。
         title: 内容保留
+      crawlers:
+        preamble: 控制（行为良好的）机器人，例如搜索引擎爬虫等，如何与你的Mastodon服务器交互。恶意的机器人会忽略这些设置，必须在网络层面直接屏蔽。
+        title: 爬虫控制
       default_noindex:
         desc_html: 影响全部尚未更改此设置的用户
         title: 默认不让用户被搜索引擎索引
@@ -1325,50 +1355,6 @@ zh-CN:
       appeal_approved: 已申诉
       appeal_pending: 申诉待处理
       appeal_rejected: 申诉已驳回
-    system_checks:
-      database_schema_check:
-        message_html: 有待处理的数据库迁移。请运行它们以确保应用程序正常运行。
-      elasticsearch_analysis_index_mismatch:
-        message_html: Elasticsearch索引分析器设置已过期。请运行<code>tootctl search deploy --only=%{value}</code>。
-      elasticsearch_health_red:
-        message_html: Elasticsearch 集群状态不健康（红色），搜索功能不可用
-      elasticsearch_health_yellow:
-        message_html: Elasticsearch 集群不健康(黄色状态)，你可能想要调查原因
-      elasticsearch_index_mismatch:
-        message_html: Elasticsearch索引映射已过时。请运行<code>tootctl search deploy --only=%{value}</code>。
-      elasticsearch_preset:
-        action: 阅读文档
-        message_html: 你的Elasticsearch集群有多个节点，但Mastodon未配置好使用它们。
-      elasticsearch_preset_single_node:
-        action: 阅读文档
-        message_html: 你的Elasticsearch集群只有一个节点，<code>ES_PRESET</code>应该设置为<code>single_node_cluster</code>。
-      elasticsearch_reset_chewy:
-        message_html: 你的Elasticsearch系统索引已过时，可能是由于设置更改导致的。请运行<code>tootctl search deploy --reset-chewy</code>命令来更新它。
-      elasticsearch_running_check:
-        message_html: 无法连接到 Elasticsearch。请检查它是否正在运行，或禁用全文搜索
-      elasticsearch_version_check:
-        message_html: '不兼容的 Elasticsearch 版本: %{value}'
-        version_comparison: Elasticsearch 最低版本要求 %{required_version}，正在运行的版本是 %{running_version}
-      rules_check:
-        action: 管理服务器规则
-        message_html: 你没有定义任何服务器规则。
-      sidekiq_process_check:
-        message_html: "%{value} 队列未运行任何 Sidekiq 进程。请检查你的 Sidekiq 配置"
-      software_version_check:
-        action: 查看可用更新
-        message_html: 有一个 Mastodon 更新可用。
-      software_version_critical_check:
-        action: 查看可用更新
-        message_html: 有一个紧急Mastodon紧急更新可用，请尽快更新。
-      software_version_patch_check:
-        action: 查看可用更新
-        message_html: 有一个Mastodon错误修复更新可用。
-      upload_check_privacy_error:
-        action: 点击这里查看更多信息
-        message_html: "<strong>你的网站服务器配置错误，你的用户的隐私处于危险中。</strong>"
-      upload_check_privacy_error_object_storage:
-        action: 点击这里查看更多信息
-        message_html: "<strong>你的对象存储空间配置错误，你的用户的隐私处于危险中。</strong>"
     tags:
       moderation:
         not_trendable: 不在热门中显示
@@ -1517,7 +1503,9 @@ zh-CN:
       delete: 删除
       dropdown:
         all_actions: 所有操作
+        delete: 删除
         disable: 停用
+        mark_as_sensitive: 标记为敏感内容
         none: 警告
         sensitive: 标记敏感内容
         silence: 限制
@@ -2205,6 +2193,8 @@ zh-CN:
           trillion: T
   otp_authentication:
     code_hint: 输入认证应用生成的代码以确认操作
+    delete: 删除
+    delete_confirmation: 你确定要从双因素认证方式中删除身份验证应用吗？
     description_html: 如果你使用身份验证应用并启用了<strong>双因素认证</strong>，登录时将需要用到你的手机，由它生成所需的令牌。
     enable: 启用
     instructions_html: "<strong>请使用 Google 身份验证器或其他的TOTP双重认证手机应用扫描此处的二维码</strong>。启用双重认证后，在登录时，你需要输入该应用生成的代码。"
@@ -2244,9 +2234,11 @@ zh-CN:
     privacy_hint_html: 控制你愿意向他人透露多少信息。通过浏览他人的关注列表和查看他们发嘟所用的应用，人们可以发现有趣的用户和酷炫的应用，但你可能更喜欢将其隐藏起来。
     reach: 范围
     reach_hint_html: 控制你是否希望被新人发现和关注。你是否希望你的嘟文出现在“探索”页面上？你是否希望其他人在关注推荐中看到你？你是想自动接受全部新关注者，还是对每个关注者都进行仔细的筛选？
+    relays_hint_html: 你可以额外选择加入预先配置的中继站，这些中继站可以帮助你的公开嘟文扩散到联邦宇宙中更广大的受众。
     search: 搜索
     search_hint_html: 控制你希望被找到的方式。你想让人们通过你公开发布的内容来找到你吗？当在网络上搜索时，你是否希望Mastodon之外的人能够找到你的个人资料？请注意，我们无法保证完全排除所有搜索引擎对公开信息的索引。
     title: 隐私与可达性
+    view_relays: 管理中继站
   privacy_policy:
     title: 隐私政策
   reactions:
@@ -2277,6 +2269,11 @@ zh-CN:
     remove_selected_followers: 移除选中的关注者
     remove_selected_follows: 取消关注所选用户
     status: 账号状态
+  relay_preferences:
+    explanation_html: 以下是 %{domain} 可以连接的中继站。<strong>联邦宇宙中继站可以帮助你的公开嘟文扩散到更广大的受众。</strong>如果你选择加入中继，你的<strong>公开</strong>嘟文将被分享至中继站，而中继站可以将嘟文进一步分享出去。其他类型的嘟文不会被发送至中继站。
+    opt_in: 选择加入分享
+    relay: 中继站
+    title: 中继偏好设置
   remote_follow:
     missing_resource: 无法确定你的账号的跳转 URL
   reports:
@@ -2678,7 +2675,6 @@ zh-CN:
     nickname_hint: 输入你的新安全密钥的昵称
     not_enabled: 你尚未启用WebAuthn
     not_supported: 此浏览器不支持安全密钥
-    otp_required: 要使用安全密钥，请先启用双因素认证。
     registered_on: 注册于 %{date}
   wrapstodon:
     description: 来看看%{name}今年是怎么使用Mastodon的！

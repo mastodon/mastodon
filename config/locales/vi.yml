@@ -34,10 +34,19 @@ vi:
     self_follow_error: Bạn không thể tự theo dõi chính bạn
   admin:
     account_actions:
-      action: Thực hiện hành động
       already_silenced: Tài khoản này đã bị hạn chế.
       already_suspended: Tài khoản này đã bị vô hiệu hóa.
-      title: Áp đặt kiểm duyệt với %{acct}
+      notification_title: Thông báo và Nhắn tin
+      text_box_title: Hậu quả của hành động này
+      title: 'Áp đặt kiểm duyệt với @%{acct}:'
+      types:
+        delete: Xóa tút
+        disable: Khóa tài khoản
+        mark_as_sensitive: Đánh dấu tút là nhạy cảm
+        none: Cảnh báo
+        sensitive: Đánh dấu tài khoản là nhạy cảm
+        silence: Hạn chế tài khoản
+        suspend: Vô hiệu hóa tài khoản
     account_moderation_notes:
       create: Thêm lưu ý
       created_msg: Thêm lưu ý kiểm duyệt thành công!
@@ -136,7 +145,7 @@ vi:
       perform_full_suspension: Vô hiệu hóa
       previous_strikes: Lịch sử kiểm duyệt
       previous_strikes_description_html:
-        other: Người này bị cảnh cáo <strong>%{count}</strong> lần.
+        other: Người này đã từng được cảnh báo <strong>%{count}</strong> lần.
       promote: Nâng vai trò
       protocol: Giao thức
       public: Công khai
@@ -200,7 +209,7 @@ vi:
       unsuspended_msg: Đã kích hoạt lại %{username} thành công
       username: Tài khoản
       view_domain: Xem mô tả tài khoản này
-      warn: Cảnh cáo
+      warn: Cảnh báo
       web: Web
       whitelisted: Danh sách trắng
     action_logs:
@@ -211,7 +220,7 @@ vi:
         change_email_user: Đổi email người dùng
         change_role_user: Đổi vai trò
         confirm_user: Xác minh
-        create_account_warning: Cảnh cáo
+        create_account_warning: Cảnh báo
         create_announcement: Tạo thông báo mới
         create_canonical_email_block: Chặn địa chỉ email biến thể
         create_custom_emoji: Tạo emoji
@@ -271,6 +280,7 @@ vi:
         update_ip_block: Cập nhật chặn IP
         update_report: Cập nhật báo cáo
         update_status: Cập nhật tút
+        update_tag: Cập nhật hashtag
         update_user_role: Cập nhật vai trò
         update_username_block: Cập nhật quy tắc tên người dùng
       actions:
@@ -280,7 +290,7 @@ vi:
         change_email_user_html: "%{name} đã thay đổi địa chỉ email của %{target}"
         change_role_user_html: "%{name} đã thay đổi vai trò của %{target}"
         confirm_user_html: "%{name} đã xác minh địa chỉ email của %{target}"
-        create_account_warning_html: "%{name} đã cảnh cáo %{target}"
+        create_account_warning_html: "%{name} đã cảnh báo %{target}"
         create_announcement_html: "%{name} đã tạo thông báo %{target}"
         create_canonical_email_block_html: "%{name} đã chặn địa chỉ email biến thể %{target}"
         create_custom_emoji_html: "%{name} đã tải lên biểu tượng cảm xúc mới %{target}"
@@ -354,12 +364,13 @@ vi:
         update_username_block_html: "%{name} đã cập nhật quy tắc cho tên người dùng chứa %{target}"
         usable_tag_html: có thể dùng;
       automated_actions:
-        create_domain_allow_html: Tự động cho phép các liên kết với tên miền %{target}
+        create_domain_allow_html: Tự động cho phép liên hợp với tên miền %{target}
         create_domain_block_html: Tự động chặn tên miền %{target}
-        destroy_domain_allow_html: Tự động từ chối các liên kết với tên miền %{target}
+        destroy_domain_allow_html: Tự động từ chối liên hợp với tên miền %{target}
         destroy_domain_block_html: Tự động bỏ chặn tên miền %{target}
         update_domain_block_html: Tự động cập nhật chặn tên miền với %{target}
       deleted_account: tài khoản đã xóa
+      deleted_suggestion: một gói đăng ký kiểm duyệt đã bị xóa
       empty: Không tìm thấy bản ghi.
       filter_by_action: Theo hành động
       filter_by_user: Theo người
@@ -449,6 +460,8 @@ vi:
         other: "<strong>%{count}</strong> khiếu nại đang chờ"
       pending_reports_html:
         other: "<strong>%{count}</strong> báo cáo đang chờ"
+      pending_server_checks_html:
+        other: Có <strong>%{count}</strong> vấn đề máy chủ cần giải quyết. Đến trang <a href="%{url}">Sức khỏe Máy chủ</a> để biết thêm chi tiết.
       pending_tags_html:
         other: "<strong>%{count}</strong> hashtag đang chờ"
       pending_users_html:
@@ -477,6 +490,7 @@ vi:
       confirm_downgrade:
         cancel: Hủy bỏ
         confirm: Giáng cấp
+        preamble_html: Bạn sắp hạ cấp việc chặn hiện có trên <strong>%{domain}</strong> và các tên miền phụ của nó.
         title: Xác nhận giáng cấp tên miền %{domain}
       confirm_suspension:
         cancel: Hủy bỏ
@@ -499,7 +513,7 @@ vi:
         create: Tạo chặn
         hint: Chặn máy chủ sẽ không ngăn việc hiển thị tút của máy chủ đó trong cơ sở dữ liệu, nhưng sẽ khiến tự động áp dụng các phương pháp kiểm duyệt cụ thể trên các tài khoản đó.
         severity:
-          desc_html: "<strong>Hạn chế</strong> sẽ làm cho tút của tài khoản trở nên vô hình đối với bất kỳ ai không theo dõi họ. <strong>Vô hiệu hóa</strong> sẽ xóa tất cả nội dung, phương tiện và dữ liệu khác của tài khoản. Dùng <strong>Cảnh cáo</strong> nếu bạn chỉ muốn cấm tải lên ảnh và video."
+          desc_html: "<strong>Hạn chế</strong> sẽ làm cho tút của tài khoản trở nên vô hình đối với bất kỳ ai không theo dõi họ. <strong>Vô hiệu hóa</strong> sẽ xóa tất cả nội dung, media và dữ liệu khác của tài khoản. Chọn <strong>Không</strong> nếu bạn chỉ muốn cấm tải lên ảnh và video."
           noop: Không hoạt động
           silence: Ẩn
           suspend: Vô hiệu hóa
@@ -676,6 +690,8 @@ vi:
       title: Gợi ý theo dõi
       unsuppress: Mở lại gợi ý theo dõi
     instances:
+      advisories:
+        title: Các thông báo từ các gói đăng ký kiểm duyệt
       audit_log:
         title: Kiểm duyệt gần đây
         view_all: Xem lịch sử đầy đủ
@@ -697,6 +713,7 @@ vi:
         comment: Lưu ý nội bộ
         description_html: Bạn có thể xác định các chính sách nội dung sẽ được áp dụng cho tất cả các tài khoản trên máy chủ này và bất kỳ tên miền phụ nào của nó.
         limited_federation_mode_description_html: Bạn có thể chọn nếu muốn cho phép liên hợp với máy chủ này.
+        moderation_subscription: Gói đăng ký kiểm duyệt
         policies:
           reject_media: Từ chối media
           reject_reports: Từ chối báo cáo
@@ -770,6 +787,7 @@ vi:
         '31556952': 1 năm
         '86400': 1 ngày
         '94670856': 3 năm
+      format_error: Dùng địa chỉ IP đầy đủ hoặc chặn CIDR.
       new:
         title: Chặn một IP mới
       no_ip_block_selected: Bạn chưa chọn bất kỳ IP nào
@@ -781,15 +799,30 @@ vi:
       advisory_action: 'Hành động: %{action}'
       advisory_actions:
         accept: cho phép
+        limit: hạn chế
+        reject: vô hiệu hóa
+      apply_automatically: Tự động áp dụng các khuyến nghị
       apply_conditions:
         always: Luôn luôn
         never: Không bao giờ
+        safely: Chỉ khi điều đó không làm đứt gãy các mối quan hệ
+      apply_conditions_hint:
+        always: Luôn tự động áp dụng các hành động được đề xuất. Chỉ sử dụng tùy chọn này cho các danh sách mà bạn hoàn toàn tin tưởng.
+        never: Không bao giờ tự động áp dụng các hành động được đề xuất. Thay vào đó, hãy luôn tạo ra một gợi ý.
+        safely: Áp dụng các hành động được đề xuất trừ khi chúng làm đứt gãy mối quan hệ theo dõi hiện có với người dùng máy chủ. Trong những trường hợp như vậy, một đề xuất sẽ được tạo ra để thay thế.
       delete: Xóa bỏ
+      destroyed_msg: Đã xóa thành công gói đăng ký kiểm duyệt
+      empty: Chưa đăng ký theo dõi danh sách kiểm duyệt nào.
       last_synced_at: Đồng bộ lần cuối lúc
+      list_action: Kiểu đăng ký
       list_actions:
         accept: Danh sách cho phép
         default: Hỗn hợp (Cho phép & Từ chối)
         reject: Danh sách chặn
+      list_actions_hint:
+        accept: Các mục không có hành động được chỉ định sẽ được coi là được phép. Các mục bị chặn sẽ bị bỏ qua.
+        default: Các mục không được chỉ định hành động cụ thể sẽ được coi là các mục bị chặn. Cả các mục được thiết lập là chặn hay cho phép đều sẽ được xử lý theo đúng phân loại đó.
+        reject: Các mục không có hành động được chỉ định sẽ được xử lý chặn. Các mục được cho phép sẽ bị bỏ qua.
       list_actions_short:
         accept: Danh sách cho phép
         default: Hỗn hợp
@@ -797,19 +830,70 @@ vi:
       name: Gói đăng ký
       new:
         create: Đăng ký
+        title: Gói đăng ký kiểm duyệt mới
+      override_unattributed: Ghi đè các lượt chặn thủ công
+      override_unattributed_hint: Cho phép gói đăng ký này tự động nâng cấp hoặc thay thế các mục chặn thủ công hiện có khi tự động áp dụng các khuyến nghị.
+      policies:
+        apply_advisories: Tự động áp dụng các khuyến nghị
+        apply_advisories_safely: Tự động áp dụng các khuyến nghị không làm đứt gãy các mối liên hệ
+        apply_retractions: Tự động áp dụng các đính chính
       priority: Ưu tiên
+      priority_hint: Các đăng ký kiểm duyệt được đánh giá theo thứ tự ưu tiên; các đăng ký có số thứ tự thấp hơn sẽ được ưu tiên áp dụng thay cho các đăng ký có số thứ tự cao hơn.
+      retract_automatically: Tự động thu hồi các thông báo
+      retract_automatically_hint: Xác định xem có cho phép thu hồi hoặc hạ cấp các thay đổi chính sách khi một mục tương ứng bị loại bỏ khỏi gói đăng ký hay không. Nếu tính năng tự động thu hồi được bật và một khuyến nghị tương đương tồn tại trong danh sách có mức ưu tiên thấp hơn, thì khuyến nghị đó sẽ được áp dụng. Nếu tính năng tự động thu hồi bị tắt, hệ thống sẽ đưa ra một gợi ý thay vì tự động thực hiện thay đổi.
+      show:
+        delete_confirm: Bạn có chắc muốn xóa đăng ký kiểm duyệt này?
+        edit: Sửa đăng ký
+        empty: Gói đăng ký này chưa có tư vấn nào.
+        title: 'Đăng ký kiểm duyệt: %{name}'
+      tabs:
+        logs: Nhật ký
+        subscriptions: Lượt đăng ký
+        suggestions: Đề xuất
+      title: Các gói đăng ký kiểm duyệt
+      type: Loại
+      types:
+        csv_list: Danh sách CSV
+      url: URL
+    moderation_subscriptions_logs:
+      title: Nhật ký đăng ký kiểm duyệt
+    moderation_suggestions:
+      actions:
+        accept: Cho phép
+        limit: Hạn chế
+        reject: Vô hiệu hóa
+        retract: Thu hồi chính sách hiện tại
+      applied_msg: Đã áp dụng thành công đề xuất về %{target_key}
+      apply_accept: Cho phép
+      apply_limit: Hạn chế
+      apply_reject: Vô hiệu hóa
+      apply_retract: Thu hồi
+      current_states:
+        accept: cho phép gần đây
+        limit: hạn chế gần đây
+        reject: vô hiệu hóa gần đây
+      description: Dưới đây là đề xuất từ ​​các đăng ký kiểm duyệt của bạn, được sắp xếp theo mức độ ưu tiên.
+      destroyed_msg: Đã bỏ qua thành công đề xuất về %{target_key}
+      dismiss: Bỏ qua đề xuất
+      empty: Hiện tại không có đề xuất kiểm duyệt nào.
+      retracted_msg: Đã thu hồi thành công chính sách đối với %{target_key}
+      suggested_from_html: Đề xuất bởi %{link}
+      title: Đề xuất kiểm duyệt
+      unable_to_apply_msg: Không thể áp dụng đề xuất đối với %{target_key}
     relationships:
       title: Mối quan hệ của %{acct}
     relays:
       add_new: Thêm liên hợp mới
+      bidirectional: Hai chiều
+      broadcast: Broadcast
       delete: Loại bỏ
       description_html: "<strong>Liên hợp</strong> nghĩa là cho phép bài đăng công khai của máy chủ này xuất hiện trên bảng tin của máy chủ khác và ngược lại. <strong>Nó giúp các máy chủ vừa và nhỏ tiếp cận nội dung từ các máy chủ lớn hơn</strong>. Nếu không chọn, người ở máy chủ này vẫn có thể theo dõi người khác trên các máy chủ khác."
       disable: Tắt
       disabled: Đã tắt
       enable: Kích hoạt
-      enable_hint: Sau khi kích hoạt, máy chủ của bạn sẽ nhận tất cả các tút công khai từ mạng liên hợp này và gửi các tút công khai của bạn tới nó.
       enabled: Đã kích hoạt
-      inbox_url: URL liên hợp
+      opt_in: Chọn tham gia
+      opt_out: Không tham gia
       pending: Chờ phê duyệt liên hợp
       save_and_enable: Lưu và kích hoạt
       setup: Kết nối mạng liên hợp
@@ -826,13 +910,15 @@ vi:
       action_log: Nhật ký kiểm duyệt
       action_taken_by: Quyết định bởi
       actions:
-        delete_description_html: Xóa các tút/gói khởi đầu và ghi lại 1 lần cảnh cáo.
-        mark_as_sensitive_description_html: Đánh dấu nhạy cảm media trong các tút và ghi lại 1 lần cảnh cáo.
-        other_description_html: Tùy chọn cách kiểm soát và giao tiếp với tài khoản bị báo cáo.
+        delete_description_html: Xóa các tút/gói khởi đầu và ghi lại 1 lần cảnh báo.
+        disable_description_html: Ngăn người dùng sử dụng tài khoản của họ, nhưng không xóa hoặc ẩn nội dung của họ. Hành động này có thể được hoàn tác. Đồng thời đóng tất cả các báo cáo liên quan đến tài khoản này.
+        force_sensitive_descption_html: Đánh dấu tất cả tệp media đính kèm của người dùng này là nhạy cảm. Thao tác này có thể hoàn tác. Đồng thời đóng tất cả các báo cáo.
+        mark_as_sensitive_description_html: Đánh dấu nhạy cảm media trong các tút và ghi lại 1 lần cảnh báo.
         resolve_description_html: Không áp dụng trừng phạt nào và đóng báo cáo.
-        silence_description_html: Chỉ hiển thị trang với những người đã theo dõi hoặc tìm kiếm thủ công.
-        suspend_description_html: Tài khoản và tất cả nội dung của nó sẽ không thể truy cập được và cuối cùng sẽ bị xóa, đồng thời không thể tương tác với tài khoản đó. Có thể đảo ngược trong vòng 30 ngày. Đóng tất cả các báo cáo đối với tài khoản này.
-      actions_description_html: Nếu áp đặt kiểm duyệt, một email thông báo sẽ được gửi cho người này, ngoại trừ <strong>Spam</strong>.
+        silence_description_html: Tài khoản này sẽ chỉ hiển thị với những người đã theo dõi hoặc tự tìm kiếm, điều này sẽ hạn chế đáng kể phạm vi tiếp cận của nó. Bạn luôn có thể hoàn tác thiết lập này. Đồng thời đóng tất cả các báo cáo liên quan đến tài khoản này.
+        suspend_description_html: Tài khoản và tất cả nội dung của nó sẽ không thể truy cập và cuối cùng sẽ bị xóa, việc tương tác với tài khoản này sẽ không thể thực hiện được. Thao tác này có thể được đảo ngược trong vòng 30 ngày. Đồng thời đóng tất cả các báo cáo liên quan đến tài khoản này.
+        warn_description_html: Dùng cái này để gửi cảnh báo cho người dùng mà không kích hoạt bất kỳ hành động nào khác.
+      actions_description_html: Quyết định hành động nào cần thực hiện để giải quyết báo cáo này. Nếu bạn thực hiện hành động trừng phạt đối với tài khoản bị báo cáo, bạn sẽ có thể chọn nội dung hiển thị trong thông báo email được gửi đến họ, ngoại trừ trường hợp mục <strong>Spam</strong> được chọn.
       actions_description_remote_html: Chọn hành động cần thực hiện để xử lý báo cáo này. Điều này sẽ chỉ ảnh hưởng đến cách máy chủ <strong>của bạn</strong> giao tiếp với tài khoản này và xử lý nội dung của nó.
       actions_no_posts: Báo cáo này không có tút liên quan để xóa
       add_to_report: Bổ sung báo cáo
@@ -885,21 +971,31 @@ vi:
       statuses: Tút (%{count})
       statuses_description_html: Lý do tài khoản hoặc nội dung này bị báo cáo sẽ được trích dẫn khi giao tiếp với họ
       summary:
+        account_action_preamble_html:
+          one: Từ báo cáo <a href="%{report_path}">#%{report}</a> với %{count} tút đã chọn
+          other: Từ báo cáo <a href="%{report_path}">#%{report}</a> với %{count} tút đã chọn
+          zero: Từ báo cáo <a href="%{report_path}">#%{report}</a> với không tút nào đã chọn
         action_preambles:
           delete_html: 'Bạn sắp <strong>xóa</strong> vài tút của <strong>@%{acct}</strong>. Việc này sẽ:'
+          disable_html: 'Bạn sắp <strong>hạn chế tài khoản</strong> <strong>@%{acct}</strong>. Việc này sẽ:'
           mark_as_sensitive_html: 'Bạn sắp <strong>đánh dấu</strong> vài tút của <strong>@%{acct}</strong> là <strong>nhạy cảm</strong>. Việc này sẽ:'
+          none_html: 'Bạn sắp <strong>cảnh báo</strong> <strong>@%{acct}</strong>. Việc này sẽ:'
+          sensitive_html: 'Bạn sắp <strong>đánh dấu tài khoản</strong> <strong>@%{acct}</strong> là <strong>nhạy cảm</strong>. Việc này sẽ:'
           silence_html: 'Bạn sắp <strong>hạn chế</strong> <strong>@%{acct}</strong>. Việc này sẽ:'
           suspend_html: 'Bạn sắp <strong>vô hiệu hóa</strong> <strong>@%{acct}</strong>. Việc này sẽ:'
         actions:
           delete_html: Xóa các tút vi phạm
+          disable_html: Tạm khóa đăng nhập tài khoản, nhưng không xóa hoặc ẩn tút
           mark_as_sensitive_html: Đánh dấu media trong tút vi phạm là nhạy cảm
+          none_html: Cảnh báo người dùng mà không kích hoạt bất kỳ hành động nào khác
+          sensitive_html: Gán nhãn nhạy cảm cho tất cả media của tài khoản này
           silence_html: Hạn chế mức ảnh hưởng của <strong>@%{acct}</strong> bằng cách làm cho trang và nội dung của họ chỉ hiển thị với những người đã theo dõi họ hoặc tìm kiếm theo cách thủ công
           suspend_html: Vô hiệu hóa <strong>@%{acct}</strong>, làm cho trang và nội dung của họ không thể truy cập và không thể tương tác
         close_report: 'Đánh dấu báo cáo #%{id} đã xử lý xong'
         close_reports_html: Đánh dấu <strong>tất cả</strong> báo cáo chống lại <strong>@%{acct}</strong> đã xử lý xong
         delete_data_html: Xóa trang <strong>@%{acct}</strong> và nội dung 30 ngày kể từ bây giờ trừ khi bỏ vô hiệu hóa
         preview_preamble_html: "<strong>@%{acct}</strong> sẽ nhận được cảnh báo với nội dung như sau:"
-        record_strike_html: Lưu lại cảnh cáo <strong>@%{acct}</strong> để giúp bạn đánh giá các vi phạm trong tương lai từ tài khoản này
+        record_strike_html: Lưu lại cảnh báo <strong>@%{acct}</strong> để giúp bạn đánh giá các vi phạm trong tương lai từ tài khoản này
         send_email_html: Gửi <strong>@%{acct}</strong> một email cảnh báo
         warning_placeholder: Lý do bổ sung cho hành động kiểm duyệt.
       target_origin: Nguồn báo cáo
@@ -972,8 +1068,8 @@ vi:
         view_dashboard_description: Cho phép truy cập trang tổng quan và các chỉ số khác
         view_devops: Nhà phát triển
         view_devops_description: Cho phép truy cập trang tổng quan Sidekiq và pgHero
-        view_feeds: Xem nguồn tin và chủ đề
-        view_feeds_description: Cho phép người dùng truy cập nguồn cấp dữ liệu trực tiếp và theo chủ đề bất kể cài đặt máy chủ
+        view_feeds: Xem nguồn tút và chủ đề
+        view_feeds_description: Cho phép người dùng truy cập nguồn tút và chủ đề bất kể cài đặt máy chủ
       requires_2fa: Bắt buộc xác thực 2 bước
       title: Danh sách vai trò
     rules:
@@ -1011,6 +1107,96 @@ vi:
             title: Đã xảy ra lỗi khi kiểm tra lược đồ cơ sở dữ liệu.
           ok:
             title: Hiện không có yêu cầu di chuyển cơ sở dữ liệu nào đang chờ xử lý.
+          pending:
+            lead_html: Vui lòng chạy chúng để đảm bảo ứng dụng hoạt động như mong đợi
+            title: Có tác vụ di chuyển cơ sở dữ liệu đang chờ xử lý
+          running:
+            title: Máy chủ của bạn đang kiểm tra lược đồ cơ sở dữ liệu
+          unprocessed:
+            title: Máy chủ của bạn chưa kiểm tra lược đồ cơ sở dữ liệu
+        elastic_search:
+          error:
+            title: Đã xảy ra lỗi khi kiểm tra cấu hình Elasticsearch
+          ok:
+            title: Elasticsearch đã được cấu hình mà không gặp vấn đề gì
+          pending:
+            lead:
+              analysis_index_mismatch_html: Các thiết lập phân tích cho chỉ mục trong Elasticsearch đã lỗi thời. Vui lòng chạy lệnh <code>tootctl search deploy --only-mapping --only=%{mismatched_specifications_indexes_str}</code>
+              cluster_health_red_html: Cụm Elasticsearch không ở trạng thái tốt (trạng thái đỏ), các tính năng tìm kiếm hiện không khả dụng
+              cluster_health_yellow_html: Cụm Elasticsearch đang ở trạng thái không ổn định (trạng thái vàng), bạn nên kiểm tra nguyên nhân
+              index_mismatch_html: Các ánh xạ chỉ mục trong Elasticsearch đã lỗi thời. Vui lòng chạy lệnh <code>tootctl search deploy --only=%{mismatched_indexes_str}</code>
+              preset_html: Cụm Elasticsearch của bạn có nhiều hơn một node, nhưng Mastodon chưa được cấu hình để sử dụng chúng
+              preset_single_node_html: Cụm Elasticsearch của bạn chỉ có một node, <code>ES_PRESET</code> cần được thiết lập thành <code>single_node_cluster</code>
+              reset_chewy_html: Chỉ mục hệ thống Elasticsearch của bạn đã lỗi thời do có thay đổi trong phần thiết lập. Vui lòng chạy lệnh <code>tootctl search deploy --reset-chewy</code> để cập nhật chỉ mục này
+              running_check_html: Không thể kết nối với Elasticsearch. Vui lòng kiểm tra xem dịch vụ này có đang chạy hay không, hoặc tắt tính năng tìm kiếm toàn văn
+              version_check_html: Elasticsearch %{running_version} đang chạy, trong khi yêu cầu phiên bản %{required_version}
+            title: Có các vấn đề với Elasticsearch
+          running:
+            title: Máy chủ đang kiểm tra cấu hình Elasticsearch
+          unprocessed:
+            title: Máy chủ vẫn chưa kiểm tra cấu hình Elasticsearch
+        media_privacy:
+          error:
+            title: Đã xảy ra lỗi khi kiểm tra quyền riêng tư media trên máy chủ của bạn
+          ok:
+            title: Quyền riêng tư đối với media trên máy chủ của bạn được bảo đảm
+          pending:
+            lead:
+              upload_check_privacy_error_html: Máy chủ web của bạn được cấu hình sai
+              upload_check_privacy_error_object_storage_html: Bộ lưu trữ đối tượng của bạn được cấu hình sai
+            title: Quyền riêng tư của người dùng của bạn đang gặp rủi ro
+          running:
+            title: Máy chủ đang kiểm tra trạng thái quyền riêng tư của nó
+          unprocessed:
+            title: Máy chủ vẫn chưa kiểm tra trạng thái quyền riêng tư của nó
+        rules:
+          error:
+            title: Đã xảy ra lỗi khi kiểm tra các nội quy máy chủ của bạn
+          ok:
+            title: Các nội quy máy chủ của bạn đã được thiết lập
+          pending:
+            lead_html: Máy chủ của bạn chưa có các nội quy được công bố. Những quy tắc rõ ràng sẽ hỗ trợ công tác kiểm duyệt và thiết lập các kỳ vọng
+            title: Thiết lập nội quy máy chủ
+          running:
+            title: Máy chủ đang kiểm tra các nội quy của bạn
+          unprocessed:
+            title: Máy chủ vẫn chưa kiểm tra xem có nội quy nào hay không
+        sidekiq_process:
+          error:
+            title: Đã xảy ra lỗi khi kiểm tra cấu hình Sidekiq
+          ok:
+            title: Sidekiq đã được cấu hình mà không gặp vấn đề gì
+          pending:
+            lead_html: Không có tiến trình Sidekiq nào đang chạy cho (các) hàng đợi %{missing_queues_str}
+            title: Vui lòng xem lại cấu hình Sidekiq của bạn
+          running:
+            title: Máy chủ đang kiểm tra cấu hình Sidekiq
+          unprocessed:
+            title: Máy chủ vẫn chưa kiểm tra cấu hình Sidekiq
+        software_version:
+          error:
+            title: Đã xảy ra lỗi khi kiểm tra cập nhật phần mềm của bạn
+          ok:
+            title: Máy chủ Mastodon của bạn đã được cập nhật
+          pending:
+            lead:
+              patch_html: Đã có bản cập nhật sửa lỗi cho Mastodon
+              regular_html: Đã có phiên bản Mastodon mới
+              urgent_html: Đã có bản cập nhật quan trọng cho Mastodon, vui lòng cập nhật sớm nhất có thể
+            title: Cập nhật máy chủ Mastodon của bạn
+          running:
+            title: Máy chủ đang kiểm tra xem có bản cập nhật phần mềm nào đang chờ xử lý hay không
+          unprocessed:
+            title: Máy chủ vẫn chưa kiểm tra các bản cập nhật phần mềm
+      ignore:
+        label: Bỏ qua
+      lead: Các đề xuất giúp máy chủ của bạn luôn an toàn, thân thiện và hoạt động hiệu quả.
+      recommendations:
+        title: Đề xuất
+      restore:
+        label: Khôi phục
+      setup:
+        label: Thiết lập
       title: Sức khỏe máy chủ
     settings:
       about:
@@ -1034,6 +1220,9 @@ vi:
         danger_zone: Khu vực nguy hiểm
         preamble: Kiểm soát cách lưu trữ nội dung cá nhân trong Mastodon.
         title: Lưu giữ nội dung
+      crawlers:
+        preamble: Kiểm soát cách thức các bot "tuân thủ quy tắc" (như trình thu thập dữ liệu của công cụ tìm kiếm) tương tác với máy chủ Mastodon của bạn. Các bot độc hại có thể phớt lờ những thiết lập này và cần phải được chặn ở cấp độ mạng.
+        title: Điều khiển trình thu thập thông tin
       default_noindex:
         desc_html: Ảnh hưởng đến tất cả người không tự thay đổi cài đặt này
         title: Mặc định người dùng không xuất hiện trong công cụ tìm kiếm
@@ -1159,57 +1348,13 @@ vi:
         delete_statuses: "%{name} đã xóa tút của %{target}"
         disable: "%{name} đã ẩn %{target}"
         mark_statuses_as_sensitive: "%{name} đã đánh dấu tút của %{target} là nhạy cảm"
-        none: "%{name} đã gửi cảnh cáo %{target}"
+        none: "%{name} đã gửi cảnh báo %{target}"
         sensitive: "%{name} đã đánh dấu %{target} là nhạy cảm"
         silence: "%{name} đã ẩn %{target}"
         suspend: "%{name} đã vô hiệu hóa %{target}"
       appeal_approved: Khiếu nại được chấp nhận
       appeal_pending: Đang khiếu nại
       appeal_rejected: Khiếu nại bị từ chối
-    system_checks:
-      database_schema_check:
-        message_html: Có cơ sở dữ liệu đang chờ xử lý. Xin khởi động nó để ứng dụng có thể hoạt động một cách ổn định nhất
-      elasticsearch_analysis_index_mismatch:
-        message_html: Chuẩn đoán chỉ mục Elasticsearch đã lỗi thời. Hãy chạy <code>tootctl search deploy --only-mapping --only=%{value}</code>
-      elasticsearch_health_red:
-        message_html: Cụm Elaticsearch không tốt (trạng thái đỏ), tính năng tìm kiếm không khả dụng
-      elasticsearch_health_yellow:
-        message_html: Cụm Elaticsearch không tốt (trạng thái vàng), bạn có thể muốn biết lý do
-      elasticsearch_index_mismatch:
-        message_html: Mapping chỉ mục Elaticsearch đã lỗi thời. Hãy chạy <code>tootctl search deploy --only=%{value}</code>
-      elasticsearch_preset:
-        action: Xem tài liệu
-        message_html: Cụm Elaticsearch của bạn có nhiều node nhưng Mastodon không được định cấu hình để sử dụng chúng.
-      elasticsearch_preset_single_node:
-        action: Xem tài liệu
-        message_html: Cụm Elaticsearch của bạn chỉ có một node, <code>ES_PRESET</code> nên đặt thành <code>single_node_cluster</code>.
-      elasticsearch_reset_chewy:
-        message_html: Chỉ mục hệ thống Elaticsearch của bạn đã lỗi thời do thay đổi cài đặt. Hãy chạy <code>tootctl search deploy --reset-chewy</code> để cập nhật.
-      elasticsearch_running_check:
-        message_html: Không thể kết nối Elasticsearch. Hãy kiểm tra xem nó có đang chạy, hay tìm kiếm full-text bị tắt
-      elasticsearch_version_check:
-        message_html: 'Phiên bản Elasticsearch không tương thích: %{value}'
-        version_comparison: Đang dùng Elasticsearch %{running_version} trong khi bắt buộc phải có %{required_version}
-      rules_check:
-        action: Sửa nội quy máy chủ
-        message_html: Bạn chưa cập nhật nội quy máy chủ.
-      sidekiq_process_check:
-        message_html: Sidekiq không hoạt động khi truy vấn %{value}. Hãy kiểm tra lại cấu hình Sidekiq
-      software_version_check:
-        action: Bản cập nhật mới
-        message_html: Có bản cập nhật Mastodon mới.
-      software_version_critical_check:
-        action: Bản cập nhật mới
-        message_html: Có bản cập nhật quan trọng của Mastodon, vui lòng cập nhật nhanh nhất có thể.
-      software_version_patch_check:
-        action: Bản cập nhật mới
-        message_html: Có bản cập nhật sửa lỗi Mastodon.
-      upload_check_privacy_error:
-        action: Nhấn vào đây để biết thêm thông tin
-        message_html: "<strong>Máy chủ web của bạn bị cấu hình sai. Có nguy cơ ảnh hưởng bảo mật của người dùng.</strong>"
-      upload_check_privacy_error_object_storage:
-        action: Nhấn vào đây để biết thêm thông tin
-        message_html: "<strong>Lưu trữ đối tượng của bạn bị cấu hình sai. Có nguy cơ ảnh hưởng bảo mật của người dùng.</strong>"
     tags:
       moderation:
         not_trendable: Không xu hướng
@@ -1358,7 +1503,9 @@ vi:
       delete: Xóa bỏ
       dropdown:
         all_actions: Mọi hành động
+        delete: Xóa
         disable: Khóa
+        mark_as_sensitive: Đánh dấu nhạy cảm
         none: Cảnh báo
         sensitive: Nhạy cảm
         silence: Hạn chế
@@ -1414,6 +1561,9 @@ vi:
     new_critical_software_updates:
       body: Các phiên bản quan trọng mới của Mastodon đã được phát hành, bạn nên cập nhật càng sớm càng tốt!
       subject: Các bản cập nhật quan trọng của Mastodon cho %{instance}!
+    new_moderation_suggestions:
+      body: Các danh sách kiểm duyệt mà máy chủ của bạn đã đăng ký vừa công bố những đề xuất mới.
+      subject: Các đề xuất kiểm duyệt mới đã có trên %{instance}!
     new_pending_account:
       body: Thông tin chi tiết của tài khoản mới ở phía dưới. Bạn có thể phê duyệt hoặc từ chối người này.
       subject: Tài khoản chờ xét duyệt trên %{instance} (%{username})
@@ -1505,7 +1655,7 @@ vi:
     progress:
       confirm: Xác nhận email
       details: Điền thông tin
-      list: Quy trình đăng ký
+      list: Tiến độ đăng ký
       review: Đợi duyệt
       rules: Đọc nội quy
     providers:
@@ -1551,7 +1701,7 @@ vi:
       pending: Đơn đăng ký của bạn đang chờ phê duyệt. Điều này có thể mất một thời gian. Bạn sẽ nhận được email nếu đơn đăng ký của bạn được chấp thuận.
       redirecting_to: Tài khoản của bạn không hoạt động vì hiện đang chuyển hướng đến %{acct}.
       self_destruct: Vì %{domain} đang đóng cửa, bạn sẽ chỉ có quyền truy cập hạn chế vào tài khoản của mình.
-      view_strikes: Xem những lần cảnh cáo cũ
+      view_strikes: Xem những lần cảnh báo cũ
     too_fast: Nghi vấn đăng ký spam, xin thử lại.
     use_security_key: Dùng khóa bảo mật
     user_agreement_html: Tôi đã đọc và đồng ý với <a href="%{terms_of_service_path}" target="_blank">điều khoản dịch vụ</a> và <a href="%{privacy_policy_path}" target="_blank">chính sách bảo mật</a>
@@ -1626,7 +1776,7 @@ vi:
     strikes:
       action_taken: Hành động áp dụng
       appeal: Khiếu nại
-      appeal_approved: Khiếu nại đã được chấp nhận và cảnh cáo không còn giá trị
+      appeal_approved: Khiếu nại đã được chấp nhận và cảnh báo không còn giá trị
       appeal_handled_by: Kháng cáo được xử lý bởi
       appeal_rejected: Khiếu nại bị từ chối
       appeal_submitted_at: Đã gửi khiếu nại
@@ -1636,7 +1786,7 @@ vi:
       approve_appeal: Chấp nhận khiếu nại
       associated_report: Báo cáo đính kèm
       created_at: Ngày
-      description_html: Đây là những cảnh cáo và áp đặt kiểm duyệt đối với bạn bởi đội ngũ %{instance}.
+      description_html: Đây là những cảnh báo và áp đặt kiểm duyệt đối với bạn bởi đội ngũ %{instance}.
       recipient: Người nhận
       reject_appeal: Từ chối khiếu nại
       status: 'Tút #%{id}'
@@ -1646,7 +1796,7 @@ vi:
         delete_statuses: Xóa tút
         disable: Đóng băng tài khoản
         mark_statuses_as_sensitive: Đánh dấu tút là nhạy cảm
-        none: Cảnh cáo
+        none: Cảnh báo
         sensitive: Đánh dấu tài khoản là nhạy cảm
         silence: Hạn chế tài khoản
         suspend: Vô hiệu hóa tài khoản
@@ -1978,7 +2128,7 @@ vi:
       summary_html: Bạn đang sử dụng một ứng dụng không hỗ trợ phiên bản Mastodon mới nhất. %{link} để có đầy đủ tính năng.
     moderation_warning:
       summary_html: Bạn đang sử dụng một ứng dụng không hỗ trợ phiên bản Mastodon mới nhất. %{link}.
-      title: Bạn vừa nhận một cảnh cáo kiểm duyệt.
+      title: Bạn vừa nhận một cảnh báo kiểm duyệt.
     severed_relationships:
       summary_html: Quản trị viên %{from} vừa vô hiệu hóa %{target}, điều này nghĩa là bạn không thể nhận được thông báo cập nhật từ họ hoặc tương tác với họ nữa. %{link} để khôi phục danh sách các mối quan hệ đã mất.
       title: Mất kết nối với %{name}
@@ -2043,6 +2193,8 @@ vi:
           trillion: T
   otp_authentication:
     code_hint: Nhập mã được tạo bởi ứng dụng xác thực của bạn để xác nhận
+    delete: Xóa
+    delete_confirmation: Bạn có chắc muốn xóa ứng dụng xác thực của bạn khỏi các phương thức xác thực 2 bước?
     description_html: Bạn sẽ đăng nhập bằng mã token được tạo ra bởi điện thoại của bạn.
     enable: Kích hoạt
     instructions_html: "<strong>Quét mã QR bằng Google Authenticator hoặc một ứng dụng TOTP tương tự trên điện thoại của bạn</strong>. Kể từ bây giờ, ứng dụng đó sẽ tạo những token để bạn đăng nhập."
@@ -2082,9 +2234,11 @@ vi:
     privacy_hint_html: Kiểm soát mức độ tiết lộ chi tiết. Mọi người khám phá các hồ sơ thú vị và các ứng dụng thú vị bằng cách xem bạn theo dõi ai và bạn đăng bằng ứng dụng nào, nhưng có thể bạn muốn ẩn nó đi.
     reach: Tiếp cận
     reach_hint_html: Kiểm soát cách bạn được đề xuất và theo dõi. Bạn có muốn tút của mình xuất hiện trên trang Khám phá không? Bạn có muốn bạn xuất hiện trong các đề xuất theo dõi của người khác không? Bạn muốn tự động chấp nhận tất cả những người theo dõi mới hay tự duyệt từng người theo dõi?
+    relays_hint_html: Bạn cũng có thể chọn tham gia các relay chuyển tiếp được cấu hình sẵn để phân phối tút công khai của mình đến nhiều người hơn nữa trên toàn bộ mạng liên hợp.
     search: Tìm kiếm
     search_hint_html: Kiểm soát cách tìm thấy bạn. Bạn có muốn mọi người tìm thấy bạn bằng những gì bạn đã đăng công khai không? Bạn có muốn những người bên ngoài Mastodon tìm thấy hồ sơ của bạn khi tìm kiếm trên web không? Lưu ý là không thể đảm bảo tránh khỏi các công cụ tìm kiếm đối với thông tin công khai.
     title: Riêng tư và tiếp cận
+    view_relays: Quản lý relay của bạn
   privacy_policy:
     title: Chính sách bảo mật
   reactions:
@@ -2115,6 +2269,11 @@ vi:
     remove_selected_followers: Xóa những người theo dõi đã chọn
     remove_selected_follows: Bỏ theo dõi những người đã chọn
     status: Trạng thái
+  relay_preferences:
+    explanation_html: Đây là các relay mà %{domain} có thể kết nối đến. <strong>Các relay Fediverse có thể giúp tút công khai của bạn tiếp cận được nhiều người hơn.</strong> Nếu bạn chọn tham gia relay, tút <strong>công khai</strong> của bạn sẽ được chia sẻ với relay, và máy chủ này có thể chia sẻ chúng rộng rãi hơn. Các loại tút khác sẽ không bao giờ được gửi đến relay.
+    opt_in: Tham gia để chia sẻ
+    relay: Relay
+    title: Thiết lập relay
   remote_follow:
     missing_resource: Không tìm thấy URL chuyển hướng cho tài khoản của bạn
   reports:
@@ -2200,7 +2359,7 @@ vi:
     relationships: Quan hệ
     severed_relationships: Quan hệ đứt gãy
     statuses_cleanup: Xóa tút cũ tự động
-    strikes: Lần cảnh cáo
+    strikes: Lần cảnh báo
     two_factor_authentication: Xác thực 2 bước
     webauthn_authentication: Khóa bảo mật
   severed_relationships:
@@ -2256,7 +2415,7 @@ vi:
       direct: Nhắn riêng
       private: Chỉ người theo dõi
       public: Công khai
-      public_long: Bất kỳ ai trong và ngoài Mastodon
+      public_long: Trong và ngoài Mastodon
       unlisted: Hạn chế
       unlisted_long: Ẩn khỏi kết quả tìm kiếm, xu hướng và bảng tin công khai
   statuses_cleanup:
@@ -2429,7 +2588,7 @@ vi:
         delete_statuses: Những tút %{acct} của bạn đã bị xóa bỏ
         disable: Tài khoản %{acct} của bạn đã bị vô hiệu hóa
         mark_statuses_as_sensitive: Tút của bạn trên %{acct} bị đánh dấu nhạy cảm
-        none: Cảnh cáo %{acct}
+        none: Cảnh báo %{acct}
         sensitive: Tút của bạn trên %{acct} sẽ bị đánh dấu nhạy cảm kể từ bây giờ
         silence: Tài khoản %{acct} của bạn đã bị hạn chế
         suspend: Tài khoản %{acct} của bạn đã bị vô hiệu hóa
@@ -2437,7 +2596,7 @@ vi:
         delete_statuses: Xóa tút
         disable: Tài khoản bị đóng băng
         mark_statuses_as_sensitive: Tút đã bị đánh dấu nhạy cảm
-        none: Cảnh cáo
+        none: Cảnh báo
         sensitive: Tài khoản đã bị đánh dấu nhạy cảm
         silence: Tài khoản bị hạn chế
         suspend: Tài khoản bị vô hiệu hóa
@@ -2516,7 +2675,6 @@ vi:
     nickname_hint: Nhập tên mới cho khóa bảo mật của bạn
     not_enabled: Bạn chưa kích hoạt WebAuthn
     not_supported: Trình duyệt của bạn không hỗ trợ khóa bảo mật
-    otp_required: Để dùng khóa bảo mật, trước tiên hãy kích hoạt xác thực 2 bước.
     registered_on: Đăng ký vào %{date}
   wrapstodon:
     description: Xem năm nay %{name} đã dùng Mastodon như thế nào!

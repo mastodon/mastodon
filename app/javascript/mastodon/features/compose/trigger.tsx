@@ -1,4 +1,13 @@
-import { useCallback, useEffect, useLayoutEffect, useState } from 'react';
+import {
+  addTransitionType,
+  startTransition,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  ViewTransition,
+} from 'react';
 
 import { FormattedMessage } from 'react-intl';
 
@@ -6,24 +15,47 @@ import classNames from 'classnames';
 import { useRouteMatch } from 'react-router';
 
 import { PenNibIcon, ReadCvLogoIcon } from '@phosphor-icons/react';
+import { isIPad } from '@react-aria/utils';
 
-import type { IconButtonProps } from '@/mastodon/components/button/redesign';
-import { IconButton } from '@/mastodon/components/button/redesign';
-import { useResizeObserver } from '@/mastodon/hooks/useObserver';
+import type { IconButtonProps } from '@/mastodon/components/button';
+import { IconButton } from '@/mastodon/components/button';
+import { useBodyScrollLock } from '@/mastodon/hooks/useBodyScrollLock';
+import { useCloseOnHistoryBack } from '@/mastodon/hooks/useCloseOnHistoryBack';
+import { useConfirmBeforePageClose } from '@/mastodon/hooks/useConfirmBeforePageClose';
+import { useViewportSize } from '@/mastodon/hooks/useViewportSize';
 import { useIdentity } from '@/mastodon/identity_context';
 import {
+  closeOrMinimizeComposer,
   minimizeComposerToggle,
   openNewComposer,
+  selectComposerIsChanged,
 } from '@/mastodon/reducers/slices/composer';
 import { useAppDispatch, useAppSelector } from '@/mastodon/store';
 import { includeMultiColumnPaths } from '@/mastodon/utils/react_router';
 
-import { useBreakpoint } from '../ui/hooks/useBreakpoint';
+import { BREAKPOINTS, useBreakpoint } from '../ui/hooks/useBreakpoint';
 
 import { ComposeFormHeader } from './components/header';
 import { ComposeForm } from './form';
-import composerClasses from './styles.module.scss';
 import classes from './trigger.module.scss';
+
+const NARROW_HEIGHT = 500;
+
+const MINIMIZE: Keyframe[] = [
+  { transform: 'translate(0, 0) scale(1)', opacity: 1, offset: 0 },
+  { opacity: 1, offset: 0.7 },
+  { transform: 'translate(25%, 25%) scale(0.5)', opacity: 0, offset: 1 },
+];
+
+const EXPAND: Keyframe[] = [
+  { transform: 'translate(0, 0) scale(1)', opacity: 1, offset: 0 },
+  { opacity: 1, offset: 0.7 },
+  { transform: 'translate(-50%, -50%) scale(2)', opacity: 0, offset: 1 },
+];
+
+const disableAnimation =
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+  document.documentElement.classList.contains('reduce-motion');
 
 export const ComposeButton: React.FC<{
   /**
@@ -33,24 +65,13 @@ export const ComposeButton: React.FC<{
 }> = ({ inline = false }) => {
   const displayState = useAppSelector((state) => state.composer.displayState);
   const isMobile = useBreakpoint('openable');
+  const isComposerChanged = useAppSelector(selectComposerIsChanged);
 
   const hasMobileFloatingActionButton = useHasMobileFloatingActionButton({
     isMobile,
   });
 
-  // Update viewport based on visual size in order to account for the virtual keyboard.
-  const [viewportHeight, setViewportHeight] = useState<null | number>(null);
-  useEffect(() => {
-    const updateHeight = () => {
-      setViewportHeight(visualViewport?.height ?? null);
-    };
-
-    visualViewport?.addEventListener('resize', updateHeight);
-
-    return () => {
-      visualViewport?.removeEventListener('resize', updateHeight);
-    };
-  }, []);
+  const viewport = useViewportSize();
 
   const dispatch = useAppDispatch();
   const handleComposerOpen: React.MouseEventHandler<HTMLButtonElement> =
@@ -62,82 +83,207 @@ export const ComposeButton: React.FC<{
     dispatch(minimizeComposerToggle());
   }, [dispatch]);
 
+  // Sync minimized React state to Redux, as it's required for ViewTransitions.
+  const isShowing = displayState === 'showing';
+  const [isMinimized, setMinimized] = useState(displayState === 'minimized');
+  if (displayState === 'hidden' && isMinimized) {
+    setMinimized(false);
+  } else if (
+    // When animation is disabled, just change state without the transition.
+    disableAnimation &&
+    isMinimized !== (displayState === 'minimized')
+  ) {
+    setMinimized(displayState === 'minimized');
+  }
+
+  // Update the state in a transition when it changes.
+  useEffect(() => {
+    if (disableAnimation) {
+      return;
+    }
+
+    if (isMinimized !== (displayState === 'minimized')) {
+      startTransition(() => {
+        addTransitionType(
+          displayState === 'showing' ? 'composer-expand' : 'composer-minimize',
+        );
+        setMinimized(!isMinimized);
+      });
+    }
+  }, [displayState, isMinimized]);
+
+  // Set the correct animation.
+  const handleViewTransitionUpdate: NonNullable<
+    React.ViewTransitionProps['onUpdate']
+  > = useCallback(
+    (instance) => {
+      const animation = document.documentElement.animate(
+        isMinimized ? MINIMIZE : EXPAND,
+        {
+          duration: 100,
+          easing: 'ease-out',
+          pseudoElement: `::view-transition-old(${instance.name})`,
+        },
+      );
+      return () => {
+        animation.cancel();
+      };
+    },
+    [isMinimized],
+  );
+
   const handleMinimizedTextClick: React.MouseEventHandler<HTMLDivElement> =
     useCallback(
       (event) => {
         if (
+          isMinimized &&
           event.target instanceof HTMLElement &&
           !event.target.closest('button')
         ) {
           dispatch(minimizeComposerToggle());
         }
       },
-      [dispatch],
+      [dispatch, isMinimized],
     );
 
+  useConfirmBeforePageClose(isComposerChanged && displayState !== 'hidden');
+  useBodyScrollLock(isShowing);
+  useCloseOnHistoryBack(
+    () => {
+      dispatch(closeOrMinimizeComposer());
+    },
+    { active: isShowing },
+  );
+  const rootRef = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const nodes = rootRef.current?.parentElement?.childNodes;
+    if (!nodes) {
+      return;
+    }
+
+    let inert = false;
+    if (isShowing) {
+      inert = true;
+    }
+
+    for (const node of nodes) {
+      if (
+        node !== rootRef.current &&
+        node instanceof HTMLElement &&
+        !node.dataset.noInert
+      ) {
+        node.inert = inert;
+      }
+    }
+
+    return () => {
+      for (const node of nodes) {
+        if (node instanceof HTMLElement) {
+          node.inert = false;
+        }
+      }
+    };
+  }, [isShowing]);
+  const handleOverlayClick = useCallback(() => {
+    dispatch(minimizeComposerToggle());
+  }, [dispatch]);
+
   const { signedIn } = useIdentity();
-
-  const trackComposerHeight = useTrackComposerHeight();
-
   if (!signedIn) {
     return null;
   }
 
-  const floatingButtonProps = {
-    inline,
-    hidden: !hasMobileFloatingActionButton,
-  } as const;
+  if (isMobile) {
+    const floatingButtonProps = {
+      inline,
+      hidden: !hasMobileFloatingActionButton,
+    } as const;
+
+    if (isMinimized) {
+      return (
+        <FloatingActionButton
+          icon={ReadCvLogoIcon}
+          onClick={toggleMinimize}
+          {...floatingButtonProps}
+          hidden={false} // never hide minimized composer button
+        >
+          <FormattedMessage
+            id='compose.expand'
+            defaultMessage='Expand composer'
+          />
+        </FloatingActionButton>
+      );
+    } else if (displayState === 'hidden') {
+      return (
+        <FloatingActionButton
+          icon={PenNibIcon}
+          onClick={handleComposerOpen}
+          {...floatingButtonProps}
+        >
+          <FormattedMessage id='tabs_bar.publish' defaultMessage='New Post' />
+        </FloatingActionButton>
+      );
+    }
+  }
+
+  if (displayState === 'hidden') {
+    return null;
+  }
 
   // Pass the viewport height as a CSS variable so it's only used for mobile.
   const style = {
-    '--viewport-height': viewportHeight ? `${viewportHeight}px` : undefined,
+    '--viewport-height': `${viewport.height}px`,
   } as React.CSSProperties;
-
-  if (displayState === 'minimized') {
-    return isMobile ? (
-      <FloatingActionButton
-        icon={ReadCvLogoIcon}
-        onClick={toggleMinimize}
-        {...floatingButtonProps}
-        hidden={false} // never hide minimized composer button
-        color='neutral'
-      >
-        <FormattedMessage id='compose.expand' defaultMessage='Show composer' />
-      </FloatingActionButton>
-    ) : (
-      <div className={classes.root} style={style}>
-        {/* eslint-disable jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */}
-        <div
-          onClick={handleMinimizedTextClick}
-          className={classNames(
-            classes.composerMinimized,
-            composerClasses.root,
-          )}
-          ref={trackComposerHeight}
-        >
-          <ComposeFormHeader />
-        </div>
-        {/* eslint-enable */}
-      </div>
-    );
-  }
-
-  if (displayState === 'showing') {
-    return (
-      <div className={classes.root} style={style} ref={trackComposerHeight}>
-        <ComposeForm autoFocus className={classes.composer} />
-      </div>
-    );
-  }
+  const isFullscreen =
+    viewport.height < NARROW_HEIGHT || viewport.width < BREAKPOINTS.openable;
 
   return (
-    <FloatingActionButton
-      icon={PenNibIcon}
-      onClick={handleComposerOpen}
-      {...floatingButtonProps}
-    >
-      <FormattedMessage id='tabs_bar.publish' defaultMessage='New Post' />
-    </FloatingActionButton>
+    <>
+      {/* eslint-disable jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */}
+      <ViewTransition
+        name='COMPOSER'
+        default='none'
+        update={{
+          'composer-expand': 'auto',
+          'composer-minimize': 'auto',
+          default: 'none',
+        }}
+        onUpdate={handleViewTransitionUpdate}
+      >
+        <div
+          data-fullscreen={isFullscreen}
+          style={style}
+          ref={rootRef}
+          className={classNames(
+            isMinimized ? classes.composerMinimized : classes.composer,
+            isMinimized &&
+              typeof document.startViewTransition !== 'function' &&
+              classes.noTransitions,
+          )}
+          onClick={handleMinimizedTextClick}
+        >
+          {!isMinimized ? (
+            // Disable autofocus for iPad as it causes scrolling.
+            <ComposeForm
+              autoFocus={!isIPad()}
+              className={classes.composeForm}
+            />
+          ) : (
+            <ComposeFormHeader />
+          )}
+        </div>
+      </ViewTransition>
+      <div
+        onClick={handleOverlayClick}
+        className={classNames(
+          classes.modalBackground,
+          isFullscreen && classes.isMobile,
+          isMinimized && classes.minimized,
+        )}
+        data-no-inert
+      />
+      {/* eslint-enable */}
+    </>
   );
 };
 
@@ -190,43 +336,4 @@ function useHasMobileFloatingActionButton({ isMobile }: { isMobile: boolean }) {
     isRouteWithoutMobileComposeButton;
 
   return !shouldHideMobileComposeButton;
-}
-
-function useTrackComposerHeight() {
-  const [height, setHeight] = useState(0);
-
-  useLayoutEffect(() => {
-    document.documentElement.style.setProperty(
-      '--current-composer-height',
-      height ? `${height}px` : null,
-    );
-  }, [height]);
-
-  const onResize: ResizeObserverCallback = useCallback((entries) => {
-    for (const { target } of entries) {
-      if (target instanceof HTMLElement) {
-        setHeight(target.offsetHeight);
-      }
-    }
-  }, []);
-
-  const observer = useResizeObserver(onResize);
-
-  const ref = useCallback(
-    (node: HTMLDivElement | null) => {
-      if (node instanceof HTMLElement) {
-        observer.observe(node);
-        setHeight(node.offsetHeight);
-
-        return () => {
-          observer.unobserve(node);
-          setHeight(0);
-        };
-      }
-      return () => undefined;
-    },
-    [observer],
-  );
-
-  return ref;
 }

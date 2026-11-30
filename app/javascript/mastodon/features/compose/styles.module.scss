@@ -12,11 +12,15 @@
   padding-bottom: calc(max(env(safe-area-inset-bottom), var(--space-4)));
   position: relative;
 
-  @media (width >= #{variables.$mobile-menu-breakpoint}) {
+  [data-fullscreen='true'] & {
+    overflow-y: scroll;
+  }
+
+  [data-fullscreen='false'] & {
     @include mixins.elevation-2;
 
     border-bottom: none;
-    border-radius: var(--radius-6) var(--radius-6) 0 0;
+    border-radius: var(--radius-6);
     overflow: hidden;
   }
 }
@@ -39,22 +43,12 @@
 }
 
 .background {
-  mask-repeat: repeat;
-  mask-image: url('@/images/composer_message.svg');
-  mask-size: 311.36px auto;
-  background-color: var(--color-border-brand);
-  opacity: 0.15;
-  position: absolute;
-  bottom: 0;
-  right: 0;
-  top: 0;
-  left: 0;
-  pointer-events: none;
+  @include mixins.message-background;
 }
 
 .header {
   display: flex;
-  align-items: start;
+  align-items: center;
 
   h2 {
     @include mixins.type-heading-sm;
@@ -86,10 +80,9 @@
 }
 
 .toolbarMessage {
-  display: flex;
   gap: var(--space-1);
-  align-items: center;
   color: var(--color-text-secondary);
+  width: min-content;
 
   svg {
     width: var(--space-5);
@@ -100,58 +93,106 @@
 .textareaWrapper {
   --fade-size: var(--space-6);
 
-  overflow-y: auto;
   flex-grow: 1;
   display: flex;
   flex-direction: column;
-  scrollbar-width: thin;
-  overscroll-behavior-y: contain;
   position: relative;
-  margin-inline: calc(-1 * var(--space-1));
-  padding-inline: var(--space-1);
+  margin-inline: calc(-1 * var(--space-2));
+  padding-inline: var(--space-2);
 
-  &::after {
-    content: '';
-    height: var(--fade-size);
-    background: linear-gradient(
-      to top,
-      var(--color-bg-primary),
-      transparent var(--fade-size)
-    );
-    position: sticky;
-    bottom: 0;
-    flex-shrink: 0;
-    margin-top: calc(-1 * var(--fade-size));
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 200ms;
+  [data-fullscreen='false'] & {
+    overflow: hidden auto;
+    overscroll-behavior-y: contain;
+    scrollbar-width: thin;
+
+    // Only show fade in desktop.
+    &::after {
+      content: '';
+      height: var(--fade-size);
+      background: linear-gradient(
+        to top,
+        var(--color-bg-primary),
+        transparent var(--fade-size)
+      );
+      position: sticky;
+      bottom: 0;
+      flex-shrink: 0;
+      margin-top: calc(-1 * var(--fade-size));
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 200ms;
+    }
   }
 
   &[data-scroll-down='true']::after {
     opacity: 1;
   }
+
+  [data-fullscreen='true'] & {
+    flex-shrink: 0;
+
+    &[data-scroll-down='true']::after {
+      opacity: 0;
+    }
+  }
+}
+
+.sensitiveWrapper,
+.textarea {
+  border-radius: var(--radius-2);
+  padding: var(--space-2);
+  margin-inline: calc(-1 * var(--space-2));
+
+  &:hover {
+    outline: var(--border-thin);
+    outline-offset: -1px;
+  }
+
+  &:focus-within {
+    outline: var(--outline-focus-default);
+    outline-offset: -2px;
+
+    &,
+    input {
+      &::placeholder {
+        color: transparent;
+      }
+    }
+  }
 }
 
 .sensitiveWrapper {
-  margin-block-end: var(--space-4);
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-block-end: var(--space-half);
+  color: var(--color-text-tertiary);
+  cursor: text;
 
-  [data-input] {
-    display: flex;
-    align-items: center;
-    gap: var(--space-1);
+  &:focus-within,
+  &[data-contents='true'] {
+    color: var(--color-text-primary);
+  }
+
+  > svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
   }
 }
 
 .sensitive {
-  outline-offset: -2px;
   flex-grow: 1;
+  outline: none;
+  border: 0;
+  padding: 0;
+  border-radius: 0;
 }
 
+.sensitive,
 .textarea,
 .textareaMirror {
   @include mixins.type-body;
-
-  padding: var(--space-1);
 
   // Prevent automatic page zoom in Safari when focusing
   // text fields with font-sizes below 16px
@@ -163,19 +204,16 @@
 .textarea {
   flex-grow: 1;
   flex-shrink: 0;
-  border-radius: var(--radius-2);
-  transition: border 200ms;
+  transition: outline-color 0.1s ease-out;
   cursor: text;
   border: none;
-  width: 100%;
-  outline: none;
+  width: auto;
   background: none;
   min-height: 3lh;
+  caret-color: var(--color-text-brand);
+  outline: transparent;
 
   &:focus {
-    outline: var(--outline-focus-default);
-    outline-offset: -2px;
-
     &::placeholder {
       color: transparent;
     }
@@ -198,6 +236,8 @@ textarea.textarea {
   left: 0;
   right: 0;
   white-space: pre-wrap; // This makes the formatting match the text area.
+  padding: var(--space-2); // Matches the default textarea component.
+  margin-inline: calc(-1 * var(--space-2));
 }
 
 .attachments {

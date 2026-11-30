@@ -20,6 +20,7 @@ ga:
         text: Is féidir leat comhréir na bpost a úsáid, mar URLanna, hashtags agus lua
         title: Roghnach. Níl sé le feiceáil ag an bhfaighteoir
       admin_account_action:
+        include_rule_violations: Beidh san ríomhphost cén sárú ar rialacha ba chúis leis an ngníomh measarthachta
         include_statuses: Feicfidh an t-úsáideoir cé na poist ba chúis leis an ngníomh modhnóireachta nó leis an rabhadh
         send_email_notification: Gheobhaidh an t-úsáideoir míniú ar an méid a tharla lena chuntas
         text: Roghnach. Is féidir leat comhréir postála a úsáid. Beidh sé le feiceáil faoin bhfreagra réamhullmhaithe
@@ -30,7 +31,8 @@ ga:
           sensitive: Iallach a chur ar cheangaltáin meán an úsáideora seo go léir a bheith íogair.
           silence: Cosc a chur ar an úsáideoir ó bheith in ann postáil le hinfheictheacht phoiblí, a gcuid postálacha agus fógraí a cheilt ar dhaoine nach leanann iad. Dúnann sé gach tuairisc i gcoinne an chuntais seo.
           suspend: Cosc ar aon idirghníomhaíocht ón gcuntas seo nó chuig an gcuntas seo agus scrios a bhfuil ann. Inchúlaithe laistigh de 30 lá. Dúnann sé gach tuairisc i gcoinne an chuntais seo.
-        warning_preset_html: Roghnach. Is féidir leat <a href="%{path}">iad a bhainistiú anseo</a>
+        warning_preset: Roghnach. Is féidir leat téacs saincheaptha a chur le deireadh an réamhshocraithe fós
+        warning_preset_explanation: Níl aon fhreagraí réamhullmhaithe sábháilte agat go fóill. Is teachtaireachtaí iad freagraí réamhullmhaithe ar féidir leat a shábháil agus a athúsáid i do thuairiscí.
       announcement:
         all_day: Nuair a dhéantar iad a sheiceáil, ní thaispeánfar ach dátaí an raon ama
         ends_at: Roghnach. Beidh an fógra neamhfhoilsithe go huathoibríoch ag an am seo
@@ -62,7 +64,6 @@ ga:
         setting_default_quote_policy_private: Ní féidir le daoine eile poist atá scríofa ar Mastodon agus atá dírithe ar leanúna amháin a lua.
         setting_default_quote_policy_unlisted: Nuair a luann daoine thú, beidh a bpost i bhfolach ó amlínte treochta freisin.
         setting_default_sensitive: Tá meáin íogair i bhfolach de réir réamhshocraithe agus is féidir iad a nochtadh le cliceáil
-        setting_default_spoiler_field: Coinníonn sé an réimse rabhaidh ábhair ar oscailt laistigh den uirlis chumtha. Is féidir leat an téacs a shaincheapadh do gach postáil.
         setting_display_media_default: Tabhair rabhadh sula dtaispeántar meáin atá marcáilte mar íogair
         setting_display_media_hide_all: Rabhadh sula dtaispeántar na meáin go léir
         setting_display_media_show_all: Taispeáin na meáin go léir gan rabhadh, lena n-áirítear meáin atá marcáilte mar íogair
@@ -93,12 +94,14 @@ ga:
         closed_registrations_message: Ar taispeáint nuair a dhúntar clárúcháin
         content_cache_retention_period: Scriosfar gach postáil ó fhreastalaithe eile (lena n-áirítear treisithe agus freagraí) tar éis an líon sonraithe laethanta, gan aird ar aon idirghníomhaíocht úsáideora áitiúil leis na postálacha sin. Áirítear leis seo postálacha ina bhfuil úsáideoir áitiúil tar éis é a mharcáil mar leabharmharcanna nó mar cheanáin. Caillfear tagairtí príobháideacha idir úsáideoirí ó chásanna éagsúla freisin agus ní féidir iad a athchóiriú. Tá úsáid an tsocraithe seo beartaithe le haghaidh cásanna sainchuspóra agus sáraítear go leor ionchais úsáideoirí nuair a chuirtear i bhfeidhm é le haghaidh úsáid ghinearálta.
         custom_css: Is féidir leat stíleanna saincheaptha a chur i bhfeidhm ar an leagan gréasáin de Mastodon.
+        custom_robots_html: <a href="%{path}">Comhréir</a>
         email_footer_text: Téacs roghnach a thaispeántar i mbunús ríomhphoist nuachtlitir amháin.
         favicon: WEBP, PNG, GIF nó JPG. Sáraíonn sé an favicon Mastodon réamhshocraithe le deilbhín saincheaptha.
         landing_page: Roghnaíonn sé seo an leathanach a fheiceann cuairteoirí nua nuair a shroicheann siad do fhreastalaí den chéad uair. Má roghnaíonn tú "Treochtaí", ní mór treochtaí a chumasú sna Socruithe Fionnachtana. Má roghnaíonn tú "Fotha Áitiúil", ní mór "Rochtain ar fhothaí beo ina bhfuil poist áitiúla" a shocrú go "Gach Duine" sna Socruithe Fionnachtana.
         mascot: Sáraíonn sé an léaráid san ardchomhéadan gréasáin.
         media_cache_retention_period: Déantar comhaid meán ó phoist a dhéanann cianúsáideoirí a thaisceadh ar do fhreastalaí. Nuair a bheidh luach dearfach socraithe, scriosfar na meáin tar éis an líon sonraithe laethanta. Má iarrtar na sonraí meán tar éis é a scriosadh, déanfar é a ath-íoslódáil, má tá an t-ábhar foinse fós ar fáil. Mar gheall ar shrianta ar cé chomh minic is atá cártaí réamhamhairc ag vótaíocht do shuíomhanna tríú páirtí, moltar an luach seo a shocrú go 14 lá ar a laghad, nó ní dhéanfar cártaí réamhamhairc naisc a nuashonrú ar éileamh roimh an am sin.
         min_age: Iarrfar ar úsáideoirí a ndáta breithe a dhearbhú le linn clárúcháin
+        override_robots: Cuireann sé ar do chumas rialacha rochtana a shaincheapadh do róbait dea-iompartha
         peers_api_enabled: Liosta de na hainmneacha fearainn ar tháinig an freastalaí seo orthu sa choinbhleacht. Níl aon sonraí san áireamh anseo faoi cé acu an ndéanann tú cónascadh le freastalaí ar leith, díreach go bhfuil a fhios ag do fhreastalaí faoi. Úsáideann seirbhísí a bhailíonn staitisticí ar chónaidhm go ginearálta é seo.
         postpone_confirmation_emails: Nuair a bhíonn an socrú seo cumasaithe, ní sheoltar ríomhphoist dheimhnithe do chuntais atá ar feitheamh le formheas ach amháin nuair a bheidh na cuntais sin ceadaithe. D’fhéadfadh sé seo eispéireas clárúcháin níos measa a sholáthar d’úsáideoirí mar beidh orthu a seoladh ríomhphoist a dheimhniú go tráthúil tar éis dóibh an ríomhphost a fháil ach ní bheidh smacht acu a thuilleadh ar cathain a sheolfar é. Ina theannta sin, d’fhéadfadh sé seo ualach oibre méadaithe a chruthú do mhodhnóirí, mar ní bheidh Mastodon in ann cuntais atá ar feitheamh le seoladh ríomhphoist neamhbhailí a scagadh amach sula gceadaítear iad.
         profile_directory: Liostaíonn an t-eolaire próifíle na húsáideoirí go léir a roghnaigh isteach le bheith in-aimsithe.
@@ -131,6 +134,13 @@ ga:
           sign_up_block: Ní bheidh clárú nua indéanta
           sign_up_requires_approval: Beidh do cheadú ag teastáil le haghaidh clárúcháin nua
         severity: Roghnaigh cad a tharlóidh le hiarratais ón IP seo
+      relay:
+        acct: Sa fhormáid ainm úsáideora@fearann.
+        direction: Conas ba mhaith leat páirt a ghlacadh san athsheachadán
+        directions:
+          bidirectional: Craol chuig an athsheachadán agus glac le hábhar ó bhaill eile an athsheachadáin
+          broadcast: Craol chuig an athsheachadán amháin
+        requires_opt_in: Ná seol ábhar chuig an athsheachadán ach amháin i gcás úsáideoirí a thugann toiliú sainráite chun páirt a ghlacadh san athsheachadán seo
       rule:
         hint: Roghnach. Tabhair tuilleadh sonraí faoin riail
         text: Déan cur síos ar riail nó riachtanas d'úsáideoirí ar an bhfreastalaí seo. Déan iarracht é a choinneáil gearr agus simplí
@@ -201,6 +211,8 @@ ga:
         text: Téacs freagartha
         title: Teideal
       admin_account_action:
+        canned_response_back_link: bainistigh freagraí réamhullmhaithe
+        include_rule_violatins: Cuir sáruithe rialacha tuairiscithe san áireamh
         include_statuses: Cuir postálacha tuairiscithe san áireamh sa ríomhphost
         send_email_notification: Cuir an t-úsáideoir ar an eolas trí ríomhphost
         text: Freagra saincheaptha
@@ -258,7 +270,6 @@ ga:
         setting_default_privacy: Infheictheacht postála
         setting_default_quote_policy: Cé a fhéadfaidh lua
         setting_default_sensitive: Marcáil na meáin mar íogair i gcónaí
-        setting_default_spoiler_field: Bain úsáid as rabhaidh ábhair de réir réamhshocraithe
         setting_delete_modal: Tabhair rabhadh dom sula scriostar post
         setting_disable_hover_cards: Díchumasaigh réamhamharc próifíle ar ainlíon
         setting_disable_swiping: Díchumasaigh gluaiseachtaí swiping
@@ -274,6 +285,7 @@ ga:
         setting_missing_alt_text_modal: Tabhair rabhadh dom sula bpostálann tú meáin gan téacs malartach
         setting_quick_boosting: Cumasaigh borradh tapa
         setting_reduce_motion: Laghdú ar an tairiscint i beochan
+        setting_show_stats_in_feed: Taispeáin staitisticí idirghníomhaíochta i bhfothaí
         setting_split_default_privacy_discoverable: Déan mo chuid postálacha in-aimsithe sa bhfuilseán poiblí agus i dtorthaí cuardaigh
         setting_system_font_ui: Úsáid cló réamhshocraithe an chórais
         setting_system_scrollbars_ui: Bain úsáid as scrollbharra réamhshocraithe an chórais
@@ -307,6 +319,7 @@ ga:
         closed_registrations_message: Teachtaireacht saincheaptha nuair nach bhfuil sínithe suas ar fáil
         content_cache_retention_period: Tréimhse choinneála inneachair cianda
         custom_css: CSS saincheaptha
+        custom_robots: Robots.txt saincheaptha
         email_footer_text: Téacs breise sa bhuntásc
         favicon: Favicon
         landing_page: Leathanach tuirlingthe do chuairteoirí nua
@@ -315,6 +328,7 @@ ga:
         mascot: Mascóg saincheaptha (oidhreacht)
         media_cache_retention_period: Tréimhse choinneála taisce meán
         min_age: Riachtanas aoise íosta
+        override_robots: Sáraigh an robots.txt réamhshocraithe
         peers_api_enabled: Foilsigh liosta de na freastalaithe aimsithe san API
         postpone_confirmation_emails: Cuir ríomhphoist dheimhniúcháin ar athló tar éis formheasa
         profile_directory: Cumasaigh eolaire próifíle
@@ -376,6 +390,13 @@ ga:
           none: Ná cuir nuashonruithe ar an eolas choíche (ní mholtar é)
           patch: Fógra ar nuashonruithe bugfix
         trending_tag: Teastaíonn athbhreithniú ar threocht nua
+      relay:
+        acct: Láimhseáil an Athsheachadán
+        direction: Leibhéal rannpháirtíochta
+        directions:
+          bidirectional: Déthreoch
+          broadcast: Craoladh amháin
+        requires_opt_in: Éiligh rogha isteach úsáideora
       rule:
         hint: Eolas breise
         text: Riail
