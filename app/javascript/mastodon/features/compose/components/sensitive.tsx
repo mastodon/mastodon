@@ -89,7 +89,6 @@ export const ComposeSensitiveField: React.FC<
       <Icon icon={focused || sensitive ? EyeSlashIcon : PlusIcon} />
       <TextInput
         {...props}
-        autoFocus
         ref={inputRef}
         aria-required='true'
         value={sensitiveText}
