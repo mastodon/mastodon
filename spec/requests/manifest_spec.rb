@@ -19,5 +19,10 @@ RSpec.describe 'Manifest' do
           name: 'Mastodon'
         )
     end
+
+    it 'does not specify theme or background colors' do
+      expect(response.parsed_body)
+        .to_not include(:theme_color, :background_color)
+    end
   end
 end
