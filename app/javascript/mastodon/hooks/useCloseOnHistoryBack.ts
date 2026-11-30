@@ -54,6 +54,10 @@ export function useCloseOnHistoryBack(
     }
 
     const unlisten = history.listen((newLocation, action) => {
+      // If any other navigation occurs while this hook is active, we disable the
+      // `history.goBack()` call in the effect cleanup to prevent it from undoing
+      // that new navigation.
+      // When this happens, a superfluous history entry is left behind.
       shouldNavigateBackOnUnmount = false;
       if (action === 'POP' && newLocation.state?.mastodonModalKey !== key) {
         close();
