@@ -20,7 +20,11 @@ class Vacuum::PreviewCardsVacuum
   end
 
   def preview_cards_past_retention_period
-    PreviewCard.cached.where(PreviewCard.arel_table[:updated_at].lt(@retention_period.ago))
+    PreviewCard.cached.where(PreviewCard.arel_table[:updated_at].lt(@retention_period.ago)).where.not(id: pinned_preview_card_ids)
+  end
+
+  def pinned_preview_card_ids
+    PreviewCardsStatus.where(status_id: StatusPin.select(:status_id)).select(:preview_card_id)
   end
 
   def retention_period?
