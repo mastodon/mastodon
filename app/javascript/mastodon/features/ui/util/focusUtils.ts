@@ -104,6 +104,7 @@ export function focusColumn(index = 1) {
   }
 
   title.focus();
+  title.closest('[data-column-root')?.scrollIntoView();
   return true;
 }
 
