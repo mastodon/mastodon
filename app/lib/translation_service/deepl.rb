@@ -44,7 +44,8 @@ class TranslationService::DeepL < TranslationService
 
   def request(verb, path, **)
     req = Request.new(verb, "#{base_url}#{path}", **)
-    req.add_headers(Authorization: "DeepL-Auth-Key #{@api_key}", 'Content-Type': 'application/json')
+    req.add_headers(Authorization: "DeepL-Auth-Key #{@api_key}")
+    req.add_headers('Content-Type': 'application/json') if verb == :post
     req.perform do |res|
       case res.code
       when 429

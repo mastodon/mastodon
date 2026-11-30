@@ -98,6 +98,13 @@ RSpec.describe TranslationService::DeepL do
     it 'returns target languages for auto-detection' do
       expect(service.languages[nil]).to eq %w(en pt en-GB zh)
     end
+
+    it 'does not send a JSON content type for bodyless requests' do
+      service.languages
+
+      expect(a_request(:get, 'https://api.deepl.com/v2/languages?type=source').with { |request| request.headers.key?('Content-Type') }).to_not have_been_made
+      expect(a_request(:get, 'https://api.deepl.com/v2/languages?type=target').with { |request| request.headers.key?('Content-Type') }).to_not have_been_made
+    end
   end
 
   describe 'the paid and free plan api hostnames' do
