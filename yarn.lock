@@ -2561,6 +2561,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@formatjs/bigdecimal@npm:0.2.12":
+  version: 0.2.12
+  resolution: "@formatjs/bigdecimal@npm:0.2.12"
+  checksum: 10c0/a081b546a81606d9047cbef8fd4d0a8b5d9286860c0289ff5b2544dabe0908f246cda69926e5d71ffe8162b6124b5d53085d08acecf68a338c39f384c42f6f31
+  languageName: node
+  linkType: hard
+
 "@formatjs/cli@npm:6.14.4":
   version: 6.14.4
   resolution: "@formatjs/cli@npm:6.14.4"
@@ -2653,12 +2660,12 @@ __metadata:
   linkType: hard
 
 "@formatjs/intl-durationformat@npm:^0.13.1":
-  version: 0.13.1
-  resolution: "@formatjs/intl-durationformat@npm:0.13.1"
+  version: 0.13.2
+  resolution: "@formatjs/intl-durationformat@npm:0.13.2"
   dependencies:
-    "@formatjs/bigdecimal": "npm:0.2.11"
-    "@formatjs/intl-localematcher": "npm:0.10.2"
-  checksum: 10c0/93a7494a2e7ec7cb794df1219f66f1649728fc18f26641a4cdfd9ef886bd63a21b47ac474dd1e8f8a0352f5467404518274970387171dadc47392f44ef66fc42
+    "@formatjs/bigdecimal": "npm:0.2.12"
+    "@formatjs/intl-localematcher": "npm:0.10.3"
+  checksum: 10c0/963bbfdf56a708bdb27509ae06ba9d5a33bae5dc6637080fb159832a4ddf166208acfbc143e325e7ff07cbe27134ea1da9868c7a479dd54795f970f82c36cbe9
   languageName: node
   linkType: hard
 
@@ -2668,6 +2675,15 @@ __metadata:
   dependencies:
     "@formatjs/fast-memoize": "npm:3.1.8"
   checksum: 10c0/8c17db1de961bbe99a4cbf1be60c98821e665ee646579f5a77f75b76df493f6f6c99a81e745e8dac577aa9ffb0f710af7b82e97ae2ac167506f4d658363ee7ce
+  languageName: node
+  linkType: hard
+
+"@formatjs/intl-localematcher@npm:0.10.3":
+  version: 0.10.3
+  resolution: "@formatjs/intl-localematcher@npm:0.10.3"
+  dependencies:
+    "@formatjs/fast-memoize": "npm:3.1.8"
+  checksum: 10c0/93552c7884295c55642c1e8af579abb76adff70e6c7e7f9107426ac43c8a3808279da56bd4c6ee9b2328ebe382dfed5f964e583c47612289099215a8a177f05e
   languageName: node
   linkType: hard
 
