@@ -140,6 +140,10 @@ class UserRole < ApplicationRecord
     id.nil?
   end
 
+  def display_name
+    everyone? ? I18n.t('admin.roles.everyone') : name
+  end
+
   def permissions_as_keys
     FLAGS.keys.select { |privilege| permissions & FLAGS[privilege] == FLAGS[privilege] }.map(&:to_s)
   end
