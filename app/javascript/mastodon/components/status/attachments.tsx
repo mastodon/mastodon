@@ -276,7 +276,7 @@ const MediaAttachments: React.FC<{
   if (isMediaAttachmentOfType(attachment, 'video')) {
     const original = attachment.meta?.original;
     return (
-      <MediaAttachmentWrapper {...wrapperProps} type='video'>
+      <MediaAttachmentWrapper {...wrapperProps} type='video' aspectRatioForce>
         <Video
           src={attachment.url}
           alt={description}
