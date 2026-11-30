@@ -159,6 +159,13 @@ const ComposeAudioUpload: React.FC<{
   const sensitive = useAppSelector((state) => !!state.compose.get('spoiler'));
 
   const dispatch = useAppDispatch();
+
+  const handleAltEdit = useCallback(() => {
+    dispatch(
+      openModal({ modalType: 'FOCAL_POINT', modalProps: { mediaId: id } }),
+    );
+  }, [dispatch, id]);
+
   const handleDelete = useCallback(() => {
     dispatch(undoUploadCompose(id));
   }, [dispatch, id]);
@@ -175,6 +182,25 @@ const ComposeAudioUpload: React.FC<{
         className={classes.audioControl}
         controlsList='nodownload noplaybackrate'
       />
+
+      <IconButton
+        size='md'
+        variant={attachment.description ? 'ghost' : 'solid'}
+        icon={attachment.description ? PencilSimpleIcon : PlusIcon}
+        onClick={handleAltEdit}
+      >
+        {attachment.description ? (
+          <FormattedMessage
+            id='account_edit.image_alt_modal.edit_title'
+            defaultMessage='Edit alt text'
+          />
+        ) : (
+          <FormattedMessage
+            id='account_edit.image_alt_modal.add_title'
+            defaultMessage='Add alt text'
+          />
+        )}
+      </IconButton>
 
       <IconButton
         size='md'
