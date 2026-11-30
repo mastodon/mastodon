@@ -11,7 +11,7 @@ class TranslationService::DeepL < TranslationService
   end
 
   def translate(texts, source_language, target_language)
-    body = { text: texts, source_lang: source_language&.upcase, target_lang: target_language, tag_handling: 'html' }.compact.to_json
+    body = { text: Array(texts), source_lang: source_language&.upcase, target_lang: target_language, tag_handling: 'html' }.compact.to_json
     request(:post, '/v2/translate', body:) do |res|
       transform_response(res.body_with_limit)
     end

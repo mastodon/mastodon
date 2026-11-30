@@ -69,6 +69,22 @@ RSpec.describe TranslationService::DeepL do
       expect(translation.text).to eq 'Good morning'
     end
 
+    it 'returns translation of a single string' do
+      stub_request(:post, 'https://api.deepl.com/v2/translate')
+        .with(
+          headers: { 'Content-Type' => 'application/json' },
+          body: { text: ['this is it today'], source_lang: 'EN', target_lang: 'fr', tag_handling: 'html' }
+        )
+        .to_return(body: '{"translations":[{"detected_source_language":"EN","text":"Voilà pour aujourd’hui"}]}')
+
+      translations = service.translate('this is it today', 'en', 'fr')
+
+      expect(translations.size).to eq 1
+      expect(translations.first.text).to eq 'Voilà pour aujourd’hui'
+      expect(translations.first.detected_source_language).to eq 'en'
+      expect(translations.first.provider).to eq 'DeepL.com'
+    end
+
     it 'returns translation of multiple texts' do
       stub_request(:post, 'https://api.deepl.com/v2/translate')
         .with(
