@@ -152,7 +152,7 @@ export const ComposeUpload: React.FC<
   );
 };
 
-const ComposeAudioUpload: React.FC<{
+export const ComposeAudioUpload: React.FC<{
   attachment: ComposeAttachment<ApiAudioAttachmentJSON>;
 }> = ({ attachment }) => {
   const { id, preview_url } = attachment;
@@ -183,24 +183,15 @@ const ComposeAudioUpload: React.FC<{
         controlsList='nodownload noplaybackrate'
       />
 
-      <IconButton
+      <Button
         size='md'
         variant={attachment.description ? 'ghost' : 'solid'}
-        icon={attachment.description ? PencilSimpleIcon : PlusIcon}
+        leadingIcon={attachment.description ? PencilSimpleIcon : PlusIcon}
         onClick={handleAltEdit}
+        className={classes.audioAltButton}
       >
-        {attachment.description ? (
-          <FormattedMessage
-            id='account_edit.image_alt_modal.edit_title'
-            defaultMessage='Edit alt text'
-          />
-        ) : (
-          <FormattedMessage
-            id='account_edit.image_alt_modal.add_title'
-            defaultMessage='Add alt text'
-          />
-        )}
-      </IconButton>
+        ALT
+      </Button>
 
       <IconButton
         size='md'

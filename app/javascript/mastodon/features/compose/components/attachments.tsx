@@ -20,7 +20,7 @@ import {
   selectComposeSensitive,
   selectComposeType,
 } from './selectors';
-import { ComposeUpload } from './upload';
+import { ComposeAudioUpload, ComposeUpload } from './upload';
 
 export const ComposeAttachments: React.FC<{ className?: string }> = ({
   className,
@@ -55,6 +55,11 @@ const ComposeMediaAttachments: React.FC = () => {
   const onShowMedia = useCallback(() => {
     dispatch(changeComposeSensitivity());
   }, [dispatch]);
+
+  const attachment = attachments.at(0);
+  if (totalAttachments === 1 && attachment?.type === 'audio') {
+    return <ComposeAudioUpload attachment={attachment} />;
+  }
 
   return (
     <StatusImageGrid
