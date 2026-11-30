@@ -61,7 +61,9 @@
   @include mixins.type-body-compact;
 
   @media (width < variables.$mobile-menu-breakpoint) {
-    min-height: 48px;
+    :global(.layout-single-column) & {
+      min-height: 48px;
+    }
   }
 
   &[aria-current='page']:not(:where(.linkMini)) {
@@ -85,9 +87,11 @@
   }
 
   @media (width < variables.$mobile-menu-breakpoint) {
-    --icon-size: 24px;
+    :global(.layout-single-column) & {
+      --icon-size: 24px;
 
-    padding-block: var(--space-3);
+      padding-block: var(--space-3);
+    }
   }
 }
 
