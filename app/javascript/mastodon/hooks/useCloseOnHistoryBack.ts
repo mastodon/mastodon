@@ -1,4 +1,4 @@
-import { useEffect, useEffectEvent } from 'react';
+import { useEffect, useEffectEvent, useId } from 'react';
 
 import { useHistory } from 'react-router';
 
@@ -25,6 +25,7 @@ export function useCloseOnHistoryBack(
     ignoreFocus?: boolean | typeof IGNORE_FOCUS_ON_OPEN;
   } = {},
 ) {
+  const modalKey = useId();
   const history = useHistory<LocationState>();
   const close = useEffectEvent(onClose);
   const getFocusTarget = useEffectEvent(
@@ -36,18 +37,17 @@ export function useCloseOnHistoryBack(
       return;
     }
 
-    const key = `${Date.now()}`;
-
     const { pathname, search, hash, state } = history.location;
+    const previousModalKey = state?.mastodonModalKey;
 
     let shouldNavigateBackOnUnmount = false;
-    if (state?.mastodonModalKey !== key) {
+    if (previousModalKey !== modalKey) {
       history.push(
         { pathname, search, hash },
         {
           ...state,
           focusTarget: getFocusTarget(),
-          mastodonModalKey: key,
+          mastodonModalKey: modalKey,
         },
       );
       shouldNavigateBackOnUnmount = true;
@@ -59,7 +59,10 @@ export function useCloseOnHistoryBack(
       // that new navigation.
       // When this happens, a superfluous history entry is left behind.
       shouldNavigateBackOnUnmount = false;
-      if (action === 'POP' && newLocation.state?.mastodonModalKey !== key) {
+      if (
+        action === 'POP' &&
+        newLocation.state?.mastodonModalKey !== modalKey
+      ) {
         close();
       }
     });
@@ -67,9 +70,9 @@ export function useCloseOnHistoryBack(
     return () => {
       unlisten();
 
-      if (shouldNavigateBackOnUnmount) {
+      if (modalKey === previousModalKey && shouldNavigateBackOnUnmount) {
         history.goBack();
       }
     };
-  }, [history, active]);
+  }, [history, modalKey, active]);
 }
