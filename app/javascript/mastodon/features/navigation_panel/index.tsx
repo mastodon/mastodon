@@ -8,9 +8,11 @@ import {
   GavelIcon,
   ShieldStarIcon,
   CompassIcon,
+  MagnifyingGlassIcon,
 } from '@phosphor-icons/react';
 
 import { Callout } from '@/mastodon/components/callout/redesign';
+import { FOCUS_TARGET } from '@/mastodon/components/navigation_focus_target';
 import { useScrollSensor } from '@/mastodon/hooks/useScrollSensor';
 import { useIdentity } from '@/mastodon/identity_context';
 import { disabledAccountId, trendsEnabled } from '@/mastodon/initial_state';
@@ -96,11 +98,11 @@ const ExpandedNavigationPanel: React.FC<NavigationPanelProps> = ({
       placement: 'bottom',
     });
 
-  const explore = trendsEnabled && (
+  const explore = trendsEnabled ? (
     <NavigationLink to='/explore' icon={CompassIcon}>
       <FormattedMessage id='tabs_bar.explore' defaultMessage='Explore' />
     </NavigationLink>
-  );
+  ) : null;
 
   const publicFeedsLink = usePublicFeedsLink();
   const publicFeeds = publicFeedsLink && (
@@ -236,7 +238,21 @@ const ExpandedNavigationPanel: React.FC<NavigationPanelProps> = ({
                 defaultMessage='About'
               />
             </NavigationLink>
-            {explore}
+            {explore ?? (
+              <NavigationLink
+                to={{
+                  pathname: '/search',
+                  state: { focusTarget: FOCUS_TARGET.SEARCH },
+                }}
+                icon={MagnifyingGlassIcon}
+                onClick={handleSearchLinkClick}
+              >
+                <FormattedMessage
+                  id='tabs_bar.search'
+                  defaultMessage='Search'
+                />
+              </NavigationLink>
+            )}
             {publicFeeds}
           </ul>
           <div className={classes.loggedOutContent}>
