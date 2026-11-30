@@ -140,10 +140,8 @@ export function getFocusedColumnIndex() {
  * or the first column if none
  */
 export function focusFirstItem() {
-  const focusedElement = document.activeElement;
-  const container =
-    focusedElement?.closest('.scrollable') ??
-    document.querySelector('.scrollable');
+  const focusedColumn = document.activeElement?.closest('[data-column-root]');
+  const container = (focusedColumn ?? document).querySelector('.scrollable');
 
   if (!container) return;
 
