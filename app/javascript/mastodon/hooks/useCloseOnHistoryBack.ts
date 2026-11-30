@@ -40,6 +40,7 @@ export function useCloseOnHistoryBack(
 
     const { pathname, search, hash, state } = history.location;
 
+    let shouldNavigateBackOnUnmount = false;
     if (state?.mastodonModalKey !== key) {
       history.push(
         { pathname, search, hash },
@@ -49,9 +50,11 @@ export function useCloseOnHistoryBack(
           mastodonModalKey: key,
         },
       );
+      shouldNavigateBackOnUnmount = true;
     }
 
     const unlisten = history.listen((newLocation, action) => {
+      shouldNavigateBackOnUnmount = false;
       if (action === 'POP' && newLocation.state?.mastodonModalKey !== key) {
         close();
       }
@@ -60,7 +63,7 @@ export function useCloseOnHistoryBack(
     return () => {
       unlisten();
 
-      if (state?.mastodonModalKey === key) {
+      if (shouldNavigateBackOnUnmount) {
         history.goBack();
       }
     };
