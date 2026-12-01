@@ -7,7 +7,7 @@
 }
 
 .mediaSingle {
-  width: max-content;
+  max-width: 400px;
 
   .image {
     min-width: 120px;
@@ -30,6 +30,10 @@
 
   &[data-number='2'] {
     grid-template-rows: 1fr;
+  }
+
+  &[data-number='3'] [data-index='0'] {
+    grid-row: span 2;
   }
 
   [data-index='0'] > :is(a, img) {
