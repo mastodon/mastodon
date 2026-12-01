@@ -2,12 +2,12 @@ const HASHTAG_SEPARATORS = '_\\u00b7\\u200c';
 export const ALPHA = '\\p{L}\\p{M}';
 export const WORD = '\\p{L}\\p{M}\\p{N}\\p{Pc}';
 
+// Source of a hashtag name (without the leading `#`), unanchored
+export const HASHTAG_NAME_PATTERN = `(?:[${WORD}_][${WORD}${HASHTAG_SEPARATORS}]*[${ALPHA}${HASHTAG_SEPARATORS}][${WORD}${HASHTAG_SEPARATORS}]*[${WORD}_])|(?:[${WORD}_]*[${ALPHA}][${WORD}_]*)`;
+
 const buildHashtagRegex = () => {
   try {
-    return new RegExp(
-      `^(([${WORD}_][${WORD}${HASHTAG_SEPARATORS}]*[${ALPHA}${HASHTAG_SEPARATORS}][${WORD}${HASHTAG_SEPARATORS}]*[${WORD}_])|([${WORD}_]*[${ALPHA}][${WORD}_]*))$`,
-      'giu',
-    );
+    return new RegExp(`^(${HASHTAG_NAME_PATTERN})$`, 'giu');
   } catch {
     return /^(\w*[a-zA-Z·]\w*)$/gi;
   }
