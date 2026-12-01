@@ -19,8 +19,7 @@
           %tr
             %td= link_to application.name, settings_application_path(application)
             %th
-              - application.scopes.to_s.split.each do |scope|
-                = tag.samp(scope, class: 'information-badge', title: t("doorkeeper.scopes.#{scope}"))
+              %abbr{ title: application.scopes.to_a.join(', ') }= t('doorkeeper.applications.index.scopes_count', count: application.scopes.count)
             %td
               = table_link_to 'close', t('doorkeeper.applications.index.delete'), settings_application_path(application), method: :delete, data: { confirm: t('doorkeeper.applications.confirmations.destroy') }
 
