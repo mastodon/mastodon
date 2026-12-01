@@ -13,7 +13,6 @@ import { Button, IconButton } from '@/mastodon/components/button';
 import { Menu, MenuList, MenuTrigger } from '@/mastodon/components/menu';
 import { FOCUS_TARGET } from '@/mastodon/components/navigation_focus_target';
 import { ComposeButton } from '@/mastodon/features/compose/trigger';
-import { useCloseOnHistoryBack } from '@/mastodon/hooks/useCloseOnHistoryBack';
 import { useIdentity } from '@/mastodon/identity_context';
 import {
   registrationsOpen,
@@ -241,16 +240,6 @@ const SlideOutNavigation: React.FC = () => {
   useEffect(() => {
     dispatch(closeMobileMenu());
   }, [pathWithSearch, dispatch]);
-
-  // Close after browser back navigation
-  useCloseOnHistoryBack(
-    () => {
-      dispatch(closeMobileMenu());
-    },
-    {
-      active: isOpen,
-    },
-  );
 
   return (
     <div
