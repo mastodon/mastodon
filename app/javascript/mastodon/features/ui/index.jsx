@@ -162,7 +162,7 @@ class SwitchingColumnsArea extends PureComponent {
     const { signedIn } = this.props.identity;
     const pathName = this.props.location.pathname;
 
-    const defaultHomepage = '/home';
+    const defaultHomepage = singleColumn ? '/home' : '/';
 
     let rootRedirect;
     if (signedIn) {
