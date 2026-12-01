@@ -68,7 +68,7 @@ class SearchService < BaseService
   end
 
   def url_query?
-    @resolve && %r{\Ahttps?://}.match?(@query)
+    @resolve && %r{\Ahttps?://}i.match?(@query)
   end
 
   def url_resource_results
