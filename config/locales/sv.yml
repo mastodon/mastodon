@@ -240,6 +240,7 @@ sv:
         destroy_account: Radera kontodata
         destroy_announcement: Radera notis
         destroy_canonical_email_block: Ta bort e-post block
+        destroy_collection: Radera samling
         destroy_custom_emoji: Radera egen emoji
         destroy_domain_allow: Ta bort tillåten domän
         destroy_domain_block: Ta bort blockerad domän
@@ -254,11 +255,11 @@ sv:
         disable_2fa_user: Inaktivera 2FA
         disable_custom_emoji: Inaktivera egna emojis
         disable_relay: Inaktivera ombud
-        disable_sign_in_token_auth_user: Inaktivera autentisering med pollett via e-post för användare
+        disable_sign_in_token_user: Inaktivera e-post-token-autentisering
         disable_user: Inaktivera användare
         enable_custom_emoji: Aktivera egna emojis
         enable_relay: Aktivera ombud
-        enable_sign_in_token_auth_user: Aktivera autentisering med pollett via e-post för användare
+        enable_sign_in_token_user: Aktivera e-post-token-autentisering
         enable_user: Aktivera användare
         memorialize_account: Minnesmärk konto
         promote_user: Befordra användare
@@ -266,6 +267,7 @@ sv:
         reject_appeal: Avvisa överklagande
         reject_user: Avvisa användare
         remove_avatar_user: Ta bort avatar
+        remove_header_user: Ta bort sidhuvud
         reopen_report: Öppna rapporten igen
         resend_user: Skicka bekräftelse på nytt
         reset_password_user: Återställ lösenord
@@ -279,6 +281,7 @@ sv:
         unsilence_account: Ångra begränsa konto
         unsuspend_account: Ångra avstängning av konto
         update_announcement: Uppdatera notis
+        update_collection: Uppdatera samling
         update_custom_emoji: Uppdatera egna emojis
         update_domain_block: Uppdatera blockerad domän
         update_ip_block: Uppdatera IP-regel
@@ -327,11 +330,11 @@ sv:
         disable_2fa_user_html: "%{name} inaktiverade tvåfaktorsautentiseringskrav för användaren %{target}"
         disable_custom_emoji_html: "%{name} inaktiverade emoji %{target}"
         disable_relay_html: "%{name} inaktiverade ombudet %{target}"
-        disable_sign_in_token_auth_user_html: "%{name} inaktiverade e-posttokenautentisering för %{target}"
+        disable_sign_in_token_user_html: "%{name} inaktiverade e-post-token-autentisering för %{target}"
         disable_user_html: "%{name} stängde av inloggning för användaren %{target}"
         enable_custom_emoji_html: "%{name} aktiverade emoji %{target}"
         enable_relay_html: "%{name} aktiverat ombudet %{target}"
-        enable_sign_in_token_auth_user_html: "%{name} aktiverade e-posttokenautentisering för %{target}"
+        enable_sign_in_token_user_html: "%{name} aktiverade e-post-token-autentisering för %{target}"
         enable_user_html: "%{name} aktiverade inloggning för användaren %{target}"
         listable_tag_html: kan föreslås
         memorialize_account_html: "%{name} gjorde %{target}s konto till en minnessida"
@@ -343,6 +346,7 @@ sv:
         reject_appeal_html: "%{name} avvisade överklagande av modereringsbeslut från %{target}"
         reject_user_html: "%{name} avvisade registrering från %{target}"
         remove_avatar_user_html: "%{name} tog bort %{target}s avatar"
+        remove_header_user_html: "%{name} tog bort %{target}s sidhuvud"
         reopen_report_html: "%{name} öppnade rapporten igen %{target}"
         resend_user_html: "%{name} skickade bekräftelsemail för %{target} på nytt"
         reset_password_user_html: "%{name} återställ användarens lösenord %{target}"
@@ -1166,7 +1170,10 @@ sv:
         rules:
           error:
             title: Det gick inte att kontrollera dina serverregler
+          ok:
+            title: Dina serverregler är inställda
           pending:
+            lead_html: Din server har inga publicerade regler. Tydliga regler underlättar modereringen och sätter förväntningar
             title: Ställ in serverregler
           running:
             title: Servern kontrollerar dina regler
