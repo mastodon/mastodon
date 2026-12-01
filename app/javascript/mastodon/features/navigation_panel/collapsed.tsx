@@ -1,4 +1,4 @@
-import { useCallback } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 
 import { defineMessages, FormattedMessage, useIntl } from 'react-intl';
 
@@ -30,6 +30,8 @@ import { trendsEnabled } from '@/mastodon/initial_state';
 import { openNewComposer } from '@/mastodon/reducers/slices/composer';
 import { useAppDispatch } from '@/mastodon/store';
 
+import { getNavigationSkipLinkId } from '../ui/components/skip_links';
+
 import { handleSearchLinkClick } from '.';
 import classes from './collapsed.module.scss';
 import {
@@ -60,7 +62,8 @@ const MAX_MENU_ITEM_COUNT = 10;
 export const CollapsedNavigationPanel: React.FC<{
   multiColumn?: boolean;
   onToggleCollapsed?: () => void;
-}> = ({ multiColumn, onToggleCollapsed }) => {
+  shouldFocusToggleButtonRef?: React.RefObject<boolean>;
+}> = ({ multiColumn, onToggleCollapsed, shouldFocusToggleButtonRef }) => {
   const intl = useIntl();
   const dispatch = useAppDispatch();
   const { customFeeds } = useCustomFeeds();
@@ -71,6 +74,14 @@ export const CollapsedNavigationPanel: React.FC<{
   const openComposer = useCallback(() => {
     dispatch(openNewComposer({ type: 'post' }));
   }, [dispatch]);
+
+  const toggleButtonRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (shouldFocusToggleButtonRef?.current) {
+      toggleButtonRef.current?.focus();
+      shouldFocusToggleButtonRef.current = false;
+    }
+  }, [shouldFocusToggleButtonRef]);
 
   const tooltipPlacement = 'right';
 
@@ -85,6 +96,8 @@ export const CollapsedNavigationPanel: React.FC<{
         tooltipPlacement={tooltipPlacement}
         onClick={onToggleCollapsed}
         className={classNames(classes.expandButton, 'rtl-flip')}
+        id={getNavigationSkipLinkId()}
+        ref={toggleButtonRef}
       >
         <FormattedMessage
           id='navigation_bar.expand'

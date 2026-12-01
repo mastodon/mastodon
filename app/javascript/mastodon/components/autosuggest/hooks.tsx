@@ -117,13 +117,10 @@ export function useAutosuggestMenu({
 
         const key = normalizeKey(event.key);
         if (key === 'escape') {
-          event.preventDefault();
           // Dismiss the suggestions if we're displaying any.
           if (suggestions.length > 0) {
+            event.preventDefault();
             onClear?.();
-          } else {
-            // Otherwise lose focus on the textarea.
-            event.currentTarget.blur();
           }
         } else if (key === 'tab' && event.shiftKey) {
           onClear?.();
