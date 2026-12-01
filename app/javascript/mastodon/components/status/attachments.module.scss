@@ -4,6 +4,7 @@
   position: relative;
   border-radius: var(--radius-4);
   overflow: hidden;
+  filter: blur(0); // Fixes issue in Chromium where the child blur radius is ignoring overflow: hidden.
 
   :global(.media-gallery) {
     margin-top: 0;
