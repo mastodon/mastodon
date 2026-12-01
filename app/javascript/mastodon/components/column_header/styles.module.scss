@@ -13,9 +13,11 @@
   background: var(--color-bg-desktop);
 
   @media (width < variables.$mobile-menu-breakpoint) {
-    padding-top: 0;
-    margin-inline: 0;
-    background: var(--color-bg-primary);
+    :global(.layout-single-column) & {
+      padding-top: 0;
+      margin-inline: 0;
+      background: var(--color-bg-primary);
+    }
   }
 
   // Drop shadow when scrolled down
@@ -87,15 +89,19 @@
   min-height: 48px;
   text-align: center;
   background: var(--color-bg-primary);
+  border: var(--border-column);
+  border-bottom: none;
+  border-radius: var(--radius-6) var(--radius-6) 0 0;
 
   .rootScrolledDown & {
     cursor: pointer;
   }
 
-  @media (width >= variables.$mobile-menu-breakpoint) {
-    border: var(--border-column);
-    border-bottom: none;
-    border-radius: var(--radius-6) var(--radius-6) 0 0;
+  @media (width < variables.$mobile-menu-breakpoint) {
+    :global(.layout-single-column) & {
+      border: none;
+      border-radius: 0;
+    }
   }
 }
 
@@ -141,8 +147,11 @@
 
 .extraStickyContent {
   background: var(--color-bg-primary);
+  border-inline: var(--border-column);
 
-  @media (width >= variables.$mobile-menu-breakpoint) {
-    border-inline: var(--border-column);
+  @media (width < variables.$mobile-menu-breakpoint) {
+    :global(.layout-single-column) & {
+      border-inline: none;
+    }
   }
 }
