@@ -236,6 +236,7 @@ zh-CN:
         destroy_account: 删除账号数据
         destroy_announcement: 删除公告
         destroy_canonical_email_block: 解除邮箱封禁
+        destroy_collection: 删除收藏列表
         destroy_custom_emoji: 删除自定义表情符号
         destroy_domain_allow: 撤销联合许可
         destroy_domain_block: 撤销站点屏蔽
@@ -250,11 +251,11 @@ zh-CN:
         disable_2fa_user: 停用双因素认证
         disable_custom_emoji: 禁用自定义表情符号
         disable_relay: 禁用中继站
-        disable_sign_in_token_auth_user: 为用户禁用邮件令牌身份验证
+        disable_sign_in_token_user: 禁用邮件令牌身份验证
         disable_user: 禁用用户
         enable_custom_emoji: 启用自定义表情符号
         enable_relay: 启用中继站
-        enable_sign_in_token_auth_user: 为用户启用邮件令牌身份验证
+        enable_sign_in_token_user: 启用邮件令牌身份验证
         enable_user: 启用用户
         memorialize_account: 转为纪念账号
         promote_user: 指派管理员
@@ -262,6 +263,7 @@ zh-CN:
         reject_appeal: 驳回申诉
         reject_user: 拒绝用户
         remove_avatar_user: 移除头像
+        remove_header_user: 移除封面图
         reopen_report: 重开举报
         resend_user: 重新发送确认邮件
         reset_password_user: 重置密码
@@ -275,6 +277,7 @@ zh-CN:
         unsilence_account: 解除账号隐藏
         unsuspend_account: 解除账号封禁
         update_announcement: 更新公告
+        update_collection: 更新收藏列表
         update_custom_emoji: 更新自定义表情符号
         update_domain_block: 更新站点屏蔽
         update_ip_block: 编辑 IP 封禁规则
@@ -323,11 +326,11 @@ zh-CN:
         disable_2fa_user_html: "%{name} 停用了用户 %{target} 的双因素认证"
         disable_custom_emoji_html: "%{name} 停用了自定义表情 %{target}"
         disable_relay_html: "%{name} 停用了中继站 %{target}"
-        disable_sign_in_token_auth_user_html: "%{name} 为 %{target} 禁用了邮件令牌身份验证"
+        disable_sign_in_token_user_html: "%{name} 为 %{target} 禁用了邮件令牌身份验证"
         disable_user_html: "%{name} 将用户 %{target} 设置为禁止登录"
         enable_custom_emoji_html: "%{name} 启用了自定义表情 %{target}"
         enable_relay_html: "%{name} 启用了中继站 %{target}"
-        enable_sign_in_token_auth_user_html: "%{name} 为 %{target} 启用了邮件令牌身份验证"
+        enable_sign_in_token_user_html: "%{name} 为 %{target} 启用了邮件令牌身份验证"
         enable_user_html: "%{name} 将用户 %{target} 设置为允许登录"
         listable_tag_html: 可被推荐
         memorialize_account_html: "%{name} 将 %{target} 转为纪念账号"
@@ -339,6 +342,7 @@ zh-CN:
         reject_appeal_html: "%{name} 驳回了 %{target} 对审核结果的申诉"
         reject_user_html: "%{name} 拒绝了用户 %{target} 的注册"
         remove_avatar_user_html: "%{name} 删除了 %{target} 的头像"
+        remove_header_user_html: "%{name} 删除了 %{target} 的封面图"
         reopen_report_html: "%{name} 重开了举报 %{target}"
         resend_user_html: "%{name} 向 %{target} 重新发送了确认邮件"
         reset_password_user_html: "%{name} 重置了用户 %{target} 的密码"
