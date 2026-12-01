@@ -55,6 +55,20 @@ RSpec.describe SearchService do
           expect(results).to eq empty_results.merge(statuses: [status])
         end
       end
+
+      context 'when the scheme has uppercase letters' do
+        let(:query) { 'HttPs://test.host/query' }
+
+        it 'resolves the url' do
+          status = Status.new
+          service = instance_double(ResolveURLService, call: status)
+          allow(ResolveURLService).to receive(:new).and_return(service)
+
+          results = subject.call(query, nil, 10, resolve: true)
+          expect(service).to have_received(:call).with(query, on_behalf_of: nil)
+          expect(results).to eq empty_results.merge(statuses: [status])
+        end
+      end
     end
 
     describe 'with a non-url query' do
