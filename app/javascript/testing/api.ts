@@ -102,6 +102,10 @@ export const mockHandlers = {
     action('fetching follow request data')();
     return HttpResponse.json([]);
   }),
+  announcementsData: http.get('/api/v1/announcements', () => {
+    action('fetching announcements data')();
+    return HttpResponse.json([]);
+  }),
   listsData: http.get('/api/v1/lists', () => {
     action('fetching lists data')();
     return HttpResponse.json([]);
