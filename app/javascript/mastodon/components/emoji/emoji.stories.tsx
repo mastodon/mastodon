@@ -33,7 +33,15 @@ const meta = {
       },
       options: ['auto', 'native', 'twemoji'],
       name: 'Emoji Style',
-      reduxPath: 'meta.emoji_style',
+    },
+  },
+  parameters: {
+    stateFn({ style }: EmojiProps) {
+      return {
+        meta: {
+          emoji_style: style,
+        },
+      };
     },
   },
   render(args) {

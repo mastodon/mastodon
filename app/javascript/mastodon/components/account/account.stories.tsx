@@ -20,12 +20,10 @@ const meta = {
     name: {
       type: 'string',
       description: 'The display name of the account',
-      reduxPath: 'accounts.1.display_name_html',
     },
     username: {
       type: 'string',
       description: 'The username of the account',
-      reduxPath: 'accounts.1.acct',
     },
     size: {
       type: 'number',
@@ -70,6 +68,16 @@ const meta = {
     withBorder: true,
   },
   parameters: {
+    stateFn({ name, username }: Props) {
+      return {
+        accounts: {
+          '1': {
+            display_name_html: name,
+            acct: username,
+          },
+        },
+      };
+    },
     state: {
       accounts: {
         '1': accountFactoryImmutable(),
