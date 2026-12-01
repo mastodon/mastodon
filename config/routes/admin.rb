@@ -51,7 +51,7 @@ namespace :admin do
   end
 
   resources :action_logs, only: [:index]
-  resources :warning_presets, except: [:new, :show]
+  resources :warning_presets, except: [:show]
 
   namespace :terms_of_service do
     resource :generate, only: [:show, :create]
