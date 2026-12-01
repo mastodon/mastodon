@@ -1,4 +1,4 @@
-import { useEffect, useEffectEvent } from 'react';
+import { useEffect, useEffectEvent, useId } from 'react';
 
 import { useHistory } from 'react-router';
 
@@ -25,6 +25,7 @@ export function useCloseOnHistoryBack(
     ignoreFocus?: boolean | typeof IGNORE_FOCUS_ON_OPEN;
   } = {},
 ) {
+  const modalKey = useId();
   const history = useHistory<LocationState>();
   const close = useEffectEvent(onClose);
   const getFocusTarget = useEffectEvent(
@@ -36,23 +37,32 @@ export function useCloseOnHistoryBack(
       return;
     }
 
-    const key = `${Date.now()}`;
-
     const { pathname, search, hash, state } = history.location;
+    const previousModalKey = state?.mastodonModalKey;
 
-    if (state?.mastodonModalKey !== key) {
+    let shouldNavigateBackOnUnmount = false;
+    if (previousModalKey !== modalKey) {
       history.push(
         { pathname, search, hash },
         {
           ...state,
           focusTarget: getFocusTarget(),
-          mastodonModalKey: key,
+          mastodonModalKey: modalKey,
         },
       );
+      shouldNavigateBackOnUnmount = true;
     }
 
     const unlisten = history.listen((newLocation, action) => {
-      if (action === 'POP' && newLocation.state?.mastodonModalKey !== key) {
+      // If any other navigation occurs while this hook is active, we disable the
+      // `history.goBack()` call in the effect cleanup to prevent it from undoing
+      // that new navigation.
+      // When this happens, a superfluous history entry is left behind.
+      shouldNavigateBackOnUnmount = false;
+      if (
+        action === 'POP' &&
+        newLocation.state?.mastodonModalKey !== modalKey
+      ) {
         close();
       }
     });
@@ -60,9 +70,9 @@ export function useCloseOnHistoryBack(
     return () => {
       unlisten();
 
-      if (state?.mastodonModalKey === key) {
+      if (modalKey === previousModalKey && shouldNavigateBackOnUnmount) {
         history.goBack();
       }
     };
-  }, [history, active]);
+  }, [history, modalKey, active]);
 }
