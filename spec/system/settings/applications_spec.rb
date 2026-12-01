@@ -25,11 +25,27 @@ RSpec.describe 'Settings applications page' do
     context 'with a single scope' do
       let(:scopes) { 'read' }
 
-      it 'uses the singular scope label' do
+      it 'uses the singular scope label and marks default scopes' do
         visit settings_applications_path
 
         expect(page)
           .to have_css('abbr[title="read"]', text: '1 scope')
+          .and have_css('abbr + .information-badge', text: 'Defaults')
+      end
+    end
+
+    context 'with custom configured default scopes' do
+      before do
+        allow(Doorkeeper.config)
+          .to receive(:default_scopes)
+          .and_return(Doorkeeper::OAuth::Scopes.from_string('read write follow'))
+      end
+
+      it 'marks scopes matching the configured defaults' do
+        visit settings_applications_path
+
+        expect(page)
+          .to have_css('abbr + .information-badge', text: 'Defaults')
       end
     end
   end
