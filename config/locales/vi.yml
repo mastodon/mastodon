@@ -236,6 +236,7 @@ vi:
         destroy_account: Xóa dữ liệu tài khoản
         destroy_announcement: Xóa thông báo
         destroy_canonical_email_block: Bỏ chặn địa chỉ email biến thể
+        destroy_collection: Xóa gói khởi đầu
         destroy_custom_emoji: Xóa emoji
         destroy_domain_allow: Bỏ máy chủ cho phép
         destroy_domain_block: Bỏ chặn máy chủ
@@ -250,11 +251,11 @@ vi:
         disable_2fa_user: Vô hiệu hóa 2FA
         disable_custom_emoji: Vô hiệu hóa emoji
         disable_relay: Tắt relay
-        disable_sign_in_token_auth_user: Tắt xác minh bằng email cho người dùng
+        disable_sign_in_token_user: Tắt xác thực token email
         disable_user: Vô hiệu hóa đăng nhập
         enable_custom_emoji: Cho phép emoji
         enable_relay: Bật relay
-        enable_sign_in_token_auth_user: Bật xác minh bằng email cho người dùng
+        enable_sign_in_token_user: Bật xác thực token email
         enable_user: Cho phép đăng nhập
         memorialize_account: Gán tưởng niệm
         promote_user: Nâng vai trò
@@ -262,6 +263,7 @@ vi:
         reject_appeal: Từ chối khiếu nại
         reject_user: Từ chối đăng ký
         remove_avatar_user: Xóa ảnh đại diện
+        remove_header_user: Gỡ ảnh bìa
         reopen_report: Mở lại báo cáo
         resend_user: Gửi lại email xác minh
         reset_password_user: Đặt lại mật khẩu
@@ -275,6 +277,7 @@ vi:
         unsilence_account: Bỏ ẩn
         unsuspend_account: Bỏ vô hiệu hóa
         update_announcement: Cập nhật thông báo
+        update_collection: Cập nhật gói khởi đầu
         update_custom_emoji: Cập nhật emoji
         update_domain_block: Cập nhật máy chủ chặn
         update_ip_block: Cập nhật chặn IP
@@ -323,11 +326,11 @@ vi:
         disable_2fa_user_html: "%{name} đã vô hiệu hóa xác thực 2 bước của %{target}"
         disable_custom_emoji_html: "%{name} đã ẩn emoji %{target}"
         disable_relay_html: "%{name} đã tắt relay %{target}"
-        disable_sign_in_token_auth_user_html: "%{name} đã tắt xác minh email của %{target}"
+        disable_sign_in_token_user_html: "%{name} đã tắt xác thực token email cho %{target}"
         disable_user_html: "%{name} đã vô hiệu hóa đăng nhập %{target}"
         enable_custom_emoji_html: "%{name} đã cho phép emoji %{target}"
         enable_relay_html: "%{name} đã bật relay %{target}"
-        enable_sign_in_token_auth_user_html: "%{name} đã bật xác minh email của %{target}"
+        enable_sign_in_token_user_html: "%{name} đã bật xác thực token email cho %{target}"
         enable_user_html: "%{name} đã bỏ vô hiệu hóa đăng nhập %{target}"
         listable_tag_html: có thể đề xuất
         memorialize_account_html: "%{name} đã biến tài khoản %{target} thành một trang tưởng niệm"
@@ -339,6 +342,7 @@ vi:
         reject_appeal_html: "%{name} đã từ chối khiếu nại từ %{target}"
         reject_user_html: "%{name} đã từ chối đăng ký từ %{target}"
         remove_avatar_user_html: "%{name} đã xóa ảnh đại diện của %{target}"
+        remove_header_user_html: "%{name} đã gỡ ảnh bìa của %{target}"
         reopen_report_html: "%{name} đã mở lại báo cáo %{target}"
         resend_user_html: "%{name} đã gửi lại email xác minh cho %{target}"
         reset_password_user_html: "%{name} đã đặt lại mật khẩu của %{target}"

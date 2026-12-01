@@ -240,6 +240,7 @@ de:
         destroy_account: Kontodaten löschen
         destroy_announcement: Ankündigung löschen
         destroy_canonical_email_block: E-Mail-Sperre entfernen
+        destroy_collection: Sammlung löschen
         destroy_custom_emoji: Eigenes Emojis löschen
         destroy_domain_allow: Erlaube das Löschen von Domains
         destroy_domain_block: Domain-Sperre entfernen
@@ -254,11 +255,11 @@ de:
         disable_2fa_user: 2FA deaktivieren
         disable_custom_emoji: Eigenes Emoji deaktivieren
         disable_relay: Relais deaktivieren
-        disable_sign_in_token_auth_user: E-Mail-Token-Authentisierung für dieses Konto deaktivieren
+        disable_sign_in_token_user: E-Mail-Token-Authentisierung deaktivieren
         disable_user: Profil deaktivieren
         enable_custom_emoji: Eigenes Emoji aktivieren
         enable_relay: Relais aktivieren
-        enable_sign_in_token_auth_user: E-Mail-Token-Authentisierung für dieses Konto aktivieren
+        enable_sign_in_token_user: E-Mail-Token-Authentisierung aktivieren
         enable_user: Benutzer*in aktivieren
         memorialize_account: Gedenkkonto
         promote_user: Benutzer*in hochstufen
@@ -266,6 +267,7 @@ de:
         reject_appeal: Einspruch ablehnen
         reject_user: Profil ablehnen
         remove_avatar_user: Profilbild entfernen
+        remove_header_user: Titelbild entfernen
         reopen_report: Meldung wieder eröffnen
         resend_user: Bestätigungs-E-Mail erneut zuschicken
         reset_password_user: Passwort zurücksetzen
@@ -279,6 +281,7 @@ de:
         unsilence_account: Konto nicht mehr stummschalten
         unsuspend_account: Kontosperre aufheben
         update_announcement: Ankündigung aktualisieren
+        update_collection: Sammlung aktualisieren
         update_custom_emoji: Eigenes Emoji aktualisieren
         update_domain_block: Domain-Sperre aktualisieren
         update_ip_block: IP-Regel aktualisieren
@@ -327,11 +330,11 @@ de:
         disable_2fa_user_html: "%{name} deaktivierte die Zwei-Faktor-Authentisierung für %{target}"
         disable_custom_emoji_html: "%{name} deaktivierte das Emoji %{target}"
         disable_relay_html: "%{name} deaktivierte das Relais %{target}"
-        disable_sign_in_token_auth_user_html: "%{name} deaktivierte die E-Mail-Token-Authentisierung für %{target}"
+        disable_sign_in_token_user_html: "%{name} deaktivierte die E-Mail-Token-Authentisierung für %{target}"
         disable_user_html: "%{name} deaktivierte den Zugang für %{target}"
         enable_custom_emoji_html: "%{name} aktivierte das Emoji %{target}"
         enable_relay_html: "%{name} aktivierte das Relais %{target}"
-        enable_sign_in_token_auth_user_html: "%{name} aktivierte die E-Mail-Token-Authentisierung für %{target}"
+        enable_sign_in_token_user_html: "%{name} aktivierte die E-Mail-Token-Authentisierung für %{target}"
         enable_user_html: "%{name} aktivierte den Zugang für %{target}"
         listable_tag_html: darf vorgeschlagen werden
         memorialize_account_html: "%{name} wandelte das Konto von %{target} in eine Gedenkseite um"
@@ -343,6 +346,7 @@ de:
         reject_appeal_html: "%{name} lehnte den Einspruch gegen eine Moderationsmaßnahme von %{target} ab"
         reject_user_html: "%{name} hat die Registrierung von %{target} abgelehnt"
         remove_avatar_user_html: "%{name} entfernte das Profilbild von %{target}"
+        remove_header_user_html: "%{name} entfernte das Titelbild von %{target}"
         reopen_report_html: "%{name} öffnete die Meldung %{target} wieder"
         resend_user_html: "%{name} verschickte erneut die E-Mail-Bestätigung für %{target}"
         reset_password_user_html: "%{name} setzte das Passwort von %{target} zurück"
