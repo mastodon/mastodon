@@ -1,4 +1,4 @@
-import { useCallback } from 'react';
+import { useCallback, useRef } from 'react';
 
 import classNames from 'classnames';
 
@@ -25,12 +25,14 @@ export const ColumnsArea: React.FC<{
   const isMobile = useBreakpoint('openable');
 
   const { accountId } = useIdentity();
+  const shouldFocusToggleButtonRef = useRef(false);
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useStorageState<boolean>(
     `navigation-sidebar-collapsed${singleColumn ? '' : '-multi-column'}`,
     singleColumn ? false : true,
     { prefix: accountId },
   );
   const toggleIsCollapsed = useCallback(() => {
+    shouldFocusToggleButtonRef.current = true;
     setIsSidebarCollapsed(!isSidebarCollapsed);
   }, [isSidebarCollapsed, setIsSidebarCollapsed]);
 
@@ -60,6 +62,7 @@ export const ColumnsArea: React.FC<{
           <NavigationPanel
             collapsed={isSidebarCollapsed}
             onToggleCollapsed={toggleIsCollapsed}
+            shouldFocusToggleButtonRef={shouldFocusToggleButtonRef}
           />
         </div>
         {isMobile ? <MobileNavigation /> : <ComposeButton />}
@@ -83,6 +86,7 @@ export const ColumnsArea: React.FC<{
           multiColumn
           collapsed={isSidebarCollapsed}
           onToggleCollapsed={toggleIsCollapsed}
+          shouldFocusToggleButtonRef={shouldFocusToggleButtonRef}
         />
       </div>
       {multiColScrollSensor.sensor}

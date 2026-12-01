@@ -7,7 +7,7 @@ import { insertEmojiCompose } from '@/mastodon/actions/compose';
 import type { OnEmojiPick } from '@/mastodon/components/emoji/picker';
 import { normalizeKey } from '@/mastodon/components/hotkeys/utils';
 import {
-  closeComposer,
+  closeOrMinimizeComposer,
   getComposerTextarea,
   submitComposer,
 } from '@/mastodon/reducers/slices/composer';
@@ -118,7 +118,7 @@ function useComposeHandlers({
       }
 
       if (!event.defaultPrevented) {
-        dispatch(closeComposer());
+        dispatch(closeOrMinimizeComposer());
       }
     }
 
