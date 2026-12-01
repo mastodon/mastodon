@@ -20,7 +20,6 @@ import { isIPad } from '@react-aria/utils';
 import type { IconButtonProps } from '@/mastodon/components/button';
 import { IconButton } from '@/mastodon/components/button';
 import { useBodyScrollLock } from '@/mastodon/hooks/useBodyScrollLock';
-import { useCloseOnHistoryBack } from '@/mastodon/hooks/useCloseOnHistoryBack';
 import { useConfirmBeforePageClose } from '@/mastodon/hooks/useConfirmBeforePageClose';
 import { useViewportSize } from '@/mastodon/hooks/useViewportSize';
 import { useIdentity } from '@/mastodon/identity_context';
@@ -148,12 +147,7 @@ export const ComposeButton: React.FC<{
 
   useConfirmBeforePageClose(isComposerChanged && displayState !== 'hidden');
   useBodyScrollLock(isShowing);
-  useCloseOnHistoryBack(
-    () => {
-      dispatch(closeOrMinimizeComposer());
-    },
-    { active: isShowing },
-  );
+
   const rootRef = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     const nodes = rootRef.current?.parentElement?.childNodes;

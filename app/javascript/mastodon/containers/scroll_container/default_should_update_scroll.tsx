@@ -1,5 +1,7 @@
 import type { ShouldUpdateScroll } from 'scroll-behavior';
 
+import { getShouldLockBodyScroll } from '@/mastodon/hooks/useBodyScrollLock';
+import { store } from '@/mastodon/store';
 import type { MastodonLocation } from 'mastodon/components/router';
 
 export type ShouldUpdateScrollFn = ShouldUpdateScroll<MastodonLocation>;
@@ -10,15 +12,8 @@ export type ShouldUpdateScrollFn = ShouldUpdateScroll<MastodonLocation>;
  * need to prevent this.
  */
 
-export const defaultShouldUpdateScroll: ShouldUpdateScrollFn = (
-  prevLocation,
-  location,
-) => {
-  // If the change is caused by opening a modal, do not scroll to top
-  const shouldUpdateScroll = !(
-    location.state?.mastodonModalKey &&
-    location.state.mastodonModalKey !== prevLocation?.state?.mastodonModalKey
-  );
+export const defaultShouldUpdateScroll: ShouldUpdateScrollFn = () => {
+  const shouldUpdateScroll = !getShouldLockBodyScroll(store.getState());
 
   return shouldUpdateScroll;
 };
