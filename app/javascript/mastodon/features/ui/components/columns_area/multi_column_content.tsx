@@ -69,13 +69,10 @@ export const MultiColumnContent: React.FC<{
   const columns = useAppSelector(
     (state) => state.settings.get('columns') as List<Record<Column>>,
   );
-  const isHomeRoute = !!useRouteMatch({
-    path: ['/deck/home', '/deck'],
+  const isBaseRoute = !!useRouteMatch({
+    path: '/deck',
     exact: true,
   });
-  const isHomepagePinned = columns.some(
-    (column) => column.get('id') === 'HOME',
-  );
 
   return (
     <>
@@ -114,7 +111,7 @@ export const MultiColumnContent: React.FC<{
 
       <ColumnIndexContext.Provider value={columns.size}>
         {Children.map(children, (child) => {
-          if (isHomeRoute && isHomepagePinned) {
+          if (isBaseRoute) {
             return <MultiColumnPlaceholderColumn />;
           }
           if (isValidElement<{ multiColumn?: boolean }>(child)) {
