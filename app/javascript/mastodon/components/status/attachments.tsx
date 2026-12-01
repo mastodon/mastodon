@@ -381,7 +381,8 @@ const MediaAttachmentWrapper: React.FC<MediaAttachmentWrapperProps> = ({
         >
           {children}
         </Suspense>
-        {visible && (
+
+        {visible && !statusHidden && (
           <IconButton
             icon={EyeSlashIcon}
             className={classes.gallerySpoilerButton}
