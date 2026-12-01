@@ -7035,6 +7035,9 @@ noscript {
       align-items: center;
       color: var(--color-text-primary);
 
+      // Keep arrows above cards, including after scroll
+      will-change: transform;
+
       // Increase the button's click area to the entire slider's height
       & button::after {
         content: '';
