@@ -14,9 +14,11 @@ RSpec.describe AnnouncementReaction do
   describe 'Validations' do
     subject { Fabricate.build :announcement_reaction }
 
-    it { is_expected.to validate_presence_of(:name) }
-    it { is_expected.to allow_values('😀').for(:name) }
-    it { is_expected.to_not allow_values('INVALID').for(:name) }
+    specify(:aggregate_failures) do
+      expect(subject).to validate_presence_of(:name)
+      expect(subject).to allow_values('😀').for(:name)
+      expect(subject).to_not allow_values('INVALID').for(:name)
+    end
 
     context 'when reaction limit is reached' do
       subject { Fabricate.build :announcement_reaction, announcement: announcement_reaction.announcement }
