@@ -132,8 +132,7 @@ export const StatusHeaderAuthors: React.FC<
                 <DisplayName account={firstMentionAccount} variant='simple' />
               </Link>
             ),
-            // Minus two, as we're removing the current user as well.
-            count: Math.max(status.mentions.length - 2, 0),
+            count: Math.max(status.mentions.length - 1, 0),
           }}
         />
       );
