@@ -8,6 +8,14 @@ fa:
     hosted_on: ماستودون میزبانی شده روی %{domain}
     title: درباره
   accounts:
+    api_errors:
+      2fa_required: حسابتان نمی‌تواند بدون عامل هویت‌سنجی دوم برپا شود
+      account_deleted: حسابتان حذف شده
+      account_suspended: حسابتان معلّق شده
+      login_disabled: حسابتان اکنون از کار افتاده
+      memorial: حسابتان به یادبود تبدیل شده
+      pending_approval: حسابتان اکنون منتظر تأیید مدیریتی است
+      pending_confirmation: حسابتان نشانی رایانامهٔ تأیید شده‌ای ندارد
     errors:
       cannot_be_added_to_collections: این حساب نمی‌تواند به مجموعه‌ها اضافه شود.
     followers:
@@ -31,6 +39,17 @@ fa:
     account_actions:
       already_silenced: این حساب از پیش محدود شده.
       already_suspended: این حساب از پیش معلّق شده.
+      notification_title: پیام و آگاهی کاربر
+      text_box_title: عواقب این کنش
+      title: 'انجام کنش مدیریتی روی ‪@%{acct}‬:'
+      types:
+        delete: حذف فرسته‌ها
+        disable: انجماد حساب
+        mark_as_sensitive: علامت زدن فرسته‌ها به عنوان حسّاس
+        none: ارسال هشدار
+        sensitive: علامت زدن حساب به عنوان حسّاس
+        silence: محدود کردن حساب
+        suspend: تعلیق حساب
     account_moderation_notes:
       create: گذاشتن یادداشت
       created_msg: یادداشت مدیر با موفقیت ساخته شد!
@@ -63,13 +82,17 @@ fa:
       delete: حذف داده‌ها
       deleted: حذف شده
       deletion_irreversible: داده‌های این حساب به طور غیرقابل برگشت حذف شده است.
+      deletion_reversible_hint_html: این حساب در انتظار حذف بوده و داده‌ها در %{date} به طور کامل برداشته خواهند شد.
       demote: تنزل‌دادن
       destroyed_msg: داده‌های %{username} در صف حدف قرار گرفتند
       disable: از کار انداختن
+      disable_sign_in_token: از کار انداختن موقّتی چالش کد امنیتی
       disable_sign_in_token_auth: از کار انداختن تأیید هویت ژتون رایانامه‌ای
       disable_two_factor_authentication: از کار انداختن ورود دومرحله‌ای
       disabled: از کار افتاده
       discoverable:
+        disabled: نگارنده نخواسته کشف‌پذیر باشد
+        enabled: نگارنده خواسته کشف‌پذیر باشد
         title: کشف‌پذیر
       display_name: نام نمایشی
       domain: دامنه
@@ -77,11 +100,17 @@ fa:
       email: رایانامه
       email_status: وضعیت رایانامه
       enable: به کار انداختن
+      enable_sign_in_token: به کار انداختن چالش کد امنیتی
       enable_sign_in_token_auth: به کار انداختن تأیید هویت ژتون رایانامه‌ای
+      enable_unconfirmed: اجازه به رایانامهٔ تأیید
       enabled: به کار افتاده
       enabled_msg: حساب %{username} با موفقیت به کار انداخته شد
       follow_recommendations:
         allowed: مجاز
+        suppress: سرکوب هر توصیهٔ پی‌گیری
+        suppressed: سرکوب شده
+        title: توصیه‌های پی‌گیری
+        unsuppress: بازگردانی توصیه‌های پی‌گیری
       followers: پیگیران
       follows: پی می‌گیرد
       header: تصویر زمینه
@@ -127,6 +156,7 @@ fa:
       push_subscription_expires: عضویت از راه PuSH منقضی شد
       redownload: نوسازی نمایه
       redownloaded_msg: حساب %{username} با موفقیت از ابتدا نوسازی شد
+      registration_app: کارهٔ ثبت نام
       reject: نپذیرفتن
       rejected_msg: کارهٔ ثبت‌نام %{username} با موفقیت رد شد
       remote_suspension_irreversible: داده‌های این حساب به طور غیرقابل برگشت حذف شده است.
@@ -207,8 +237,10 @@ fa:
         create_user_role: ایجاد نقش
         create_username_block: ایجاد قانون نام‌کاربری
         demote_user: تنزل کاربر
+        destroy_account: حذف داده‌های حساب
         destroy_announcement: حذف اعلامیه
         destroy_canonical_email_block: حذف انسداد رایانامه
+        destroy_collection: حذف مجموعه
         destroy_custom_emoji: حذف شکلک سفارشی
         destroy_domain_allow: حذف اجازهٔ دامنه
         destroy_domain_block: حذف انسداد دامنه
@@ -223,9 +255,11 @@ fa:
         disable_2fa_user: از کار انداختن ورود دومرحله‌ای
         disable_custom_emoji: از کار انداختن شکلک سفارشی
         disable_relay: غیرفعال‌سازی رله
+        disable_sign_in_token_user: از کار انداختن هویت‌سنجی ژتونی با رایانامه
         disable_user: از کار انداختن کاربر
         enable_custom_emoji: به کار انداختن شکلک سفارشی
         enable_relay: فعال‌سازی رله
+        enable_sign_in_token_user: به کار انداختن هویت‌سنجی ژتونی با رایانامه
         enable_user: به کار انداختن کاربر
         memorialize_account: یادسپاری حساب
         promote_user: ترفیع کاربر
@@ -233,6 +267,7 @@ fa:
         reject_appeal: رد کردن درخواست تجدیدنظر
         reject_user: رد کاربر
         remove_avatar_user: برداشتن تصویر نمایه
+        remove_header_user: برداشتن سرایند
         reopen_report: بازگشایی گزارش
         resend_user: ارسال مجدد رایانامه تایید
         reset_password_user: بازنشانی گذرواژه
@@ -246,11 +281,13 @@ fa:
         unsilence_account: رفع خموشی حساب
         unsuspend_account: رفع تعلیق حساب
         update_announcement: به‌روز رسانی اعلامیه
+        update_collection: به‌روز رسانی مجموعه
         update_custom_emoji: به‌روز رسانی شکلک سفارشی
         update_domain_block: به‌روزرسانی مسدودسازی دامنه
         update_ip_block: بروزرسانی قاعدهٔ آی‌پی
         update_report: به‌روز رسانی گزارش
         update_status: به‌روز رسانی وضعیت
+        update_tag: به‌روز رسانی برچسب
         update_user_role: به روزرسانی نقش
         update_username_block: به‌روزرسانی قانون نام‌کاربری
       actions:
@@ -327,10 +364,19 @@ fa:
         update_tag_html: "%{name} تنظیمات %{target} را تغییر داد به: "
         update_user_role_html: "%{name} نقش %{target} را تغییر داد"
         update_username_block_html: "‫‏%{name} قانونی برای نام‌های کاربری دارای %{target} را به‌روز کرد"
+        usable_tag_html: قابل استفاده;
+      automated_actions:
+        create_domain_allow_html: خودگردانی با دامنهٔ %{target} به طور خودکار مجاز شد
+        create_domain_block_html: دامنهٔ %{target} به طور خودکار مسدود شد
+        destroy_domain_allow_html: خودگردانی با دامنهٔ %{target} به طور خودکار غیرمجاز شد
+        destroy_domain_block_html: دامنهٔ %{target} به طور خودکار نامسدود شد
+        update_domain_block_html: انسداد دامنهٔ %{target} به طور خودکار به‌روز شد
       deleted_account: حساب حذف شد
+      deleted_suggestion: اشتراک مدیریتی حذف شده
       empty: هیچ گزارشی پیدا نشد.
       filter_by_action: پالایش بر اساس کنش
       filter_by_user: پالایش بر اساس کاربر
+      suggested_by_html: کنش به دست %{subscription} پیشنهاد شده
       title: سیاههٔ بازرسی
       unavailable_instance: "(نام دامنه ناموجود)"
     announcements:
@@ -723,16 +769,66 @@ fa:
       reset: بازنشانی
       search: جست‌و‌جو
       title: قوانین آی پی
+    moderation_subscriptions:
+      delete: حذف
+      destroyed_msg: اشتراک مدیریتی با موفّقیت حذف شد
+      list_actions:
+        accept: سیاههٔ مجاز
+        default: ترکیبی (مجاز و غیرمُجاز)
+        reject: سیاههٔ انسداد
+      list_actions_short:
+        accept: سیاههٔ مجاز
+        default: ترکیبی
+        reject: سیاههٔ انسداد
+      name: نام
+      new:
+        create: اشتراک
+        title: اشتراک مدیریتی جدید
+      override_unattributed: پایمالی انسداد‌های دستی
+      priority: اولویت
+      show:
+        edit: ویرایش اشتراک
+      tabs:
+        logs: گزارش‌ها
+        subscriptions: اشتراک‌ها
+        suggestions: پیشنهادها
+      title: اشتراک‌های مدیریتی
+      type: گونه
+      types:
+        csv_list: سیاههٔ CSV
+      url: نشانی
+    moderation_subscriptions_logs:
+      title: گزارش‌های اشتراک‌های مدیریتی
+    moderation_suggestions:
+      actions:
+        accept: اجازه
+        limit: تحدید
+        reject: تعلیق
+        retract: پس گرفتن سیاست کنونی
+      applied_msg: پیشنهاد با موفّقیت برای %{target_key} اعمال شد
+      apply_accept: اجازه
+      apply_limit: تحدید
+      apply_reject: تعلیق
+      apply_retract: پس گرفتن
+      current_states:
+        accept: اکنون مجاز
+        limit: اکنون محدود
+        reject: اکنون معلّق
+      title: پیشنهادهای مدیریتی
     relationships:
       title: روابط %{acct}
     relays:
       add_new: افزودن رلهٔ تازه
+      bidirectional: دوجهته
+      broadcast: پخش عمومی
       delete: حذف
       description_html: "<strong>رله فدراسیون</strong> یک سرور واسطه است که حجم زیادی از پست‌های عمومی را بین سرورهایی که مشترک و منتشر می‌کنند رد و بدل می‌کند. <strong>می‌تواند به سرورهای کوچک و متوسط ​​کمک کند تا محتوایی را از طرف دیگر پیدا کنند</strong>، که در غیر این صورت از کاربران محلی می‌خواهد به‌طور دستی افراد دیگر را در سرورهای راه دور دنبال کنند."
       disable: از کار انداختن
       disabled: از کار افتاده
       enable: به کار انداختن
       enabled: فعال
+      opt_in: اجازه دادن
+      opt_out: اجازه ندادن
       pending: در انتظار پذیرش رله
       save_and_enable: ذخیره و فعال‌سازی
       setup: برپا سازی یک اتّصال رله
@@ -908,6 +1004,31 @@ fa:
       translation: ترجمه
       translations: ترجمه‌ها
       translations_explanation: می‌توانید به صورت اختیاری نقش‌ها را ترجمه کنید. در صورت موجود نبودن نگارش ترجمه شده مقدار پیش‌گزیده نشان داده خواهد شد. لطفاً همواره مطمئن شوید که ترجمه‌ها با مقدار پیش‌گزیده هماهنگند.
+    server_checks:
+      categories:
+        completed:
+          title: کامل شده
+        critical:
+          title: بحرانی
+        error:
+          title: خطاها
+        ignored:
+          title: چشم‌پوشیده
+        suggestion:
+          title: پیشنهادها
+        unprocessed:
+          title: پردازش نشده
+        warning:
+          title: هشدارها
+      ignore:
+        label: چشم‌پوشی
+      recommendations:
+        title: توصیه‌ها
+      restore:
+        label: بازیابی
+      setup:
+        label: برپایی
+      title: سلامتی کارساز
     settings:
       about:
         manage_rules: مدیریت قانون‌های کارساز
@@ -930,6 +1051,8 @@ fa:
         danger_zone: منطقهٔ خطر
         preamble: نحوه ذخیره محتوای تولید شده توسط کاربر در ماستودون را کنترل کنید.
         title: حفظ محتوا
+      crawlers:
+        title: واپایش‌های خزنده
       default_noindex:
         desc_html: بر همه کاربرانی که خودشان این تنظیم را تغییر نداده اند تأثیر می گذارد
         title: درخواست خروج از اندیس‌گذاری پیش‌گزیدهٔ موتور جست‌وجو
@@ -945,6 +1068,11 @@ fa:
         all: برای همه
         disabled: برای هیچ‌کدام
         users: برای کاربران محلی واردشده
+      external:
+        directory: شاخهٔ کارساز
+        privacy: محرمانگی
+        publish_statistics: آمار انتشار
+        title: کشف خارجی
       feed_access:
         modes:
           authenticated: تنها کاربران تأیید شده
@@ -1178,6 +1306,19 @@ fa:
     warning_presets:
       add_new: افزودن تازه
       delete: زدودن
+      dropdown:
+        all_actions: تمامی کنش‌ها
+        delete: حذف
+        disable: انجماد
+        mark_as_sensitive: علامت به حسّاس
+        none: هشدار
+        sensitive: حسّاس
+        silence: محدود
+        suspend: معلّق
+      edit_preset: ویرایش پاسخ آماده
+      empty: هنز هیچ پاسخ آماده‌ای تعریف نکرده‌اید.
+      navigation_title: پاسخ های آماده
+      title: پاسخ‌های آمادهٔ مدیریتی
     webhooks:
       add_new: افزودن نقطهٔ پایانی
       delete: حذف
@@ -1368,6 +1509,12 @@ fa:
     auto: خودکار
     dark: تیره
     light: روشن
+  color_theme:
+    cyan: فیروزه‌ای
+    indigo: نیلی
+    lime: لیمویی
+    orange: نارنجی
+    pink: صورتی
   contrast:
     auto: خودکار
     high: زیاد
@@ -1395,6 +1542,7 @@ fa:
   deletes:
     challenge_not_passed: اطلاعاتی که وارد کردید اشتباه بود
     confirm_password: گذرواژه کنونی خود را وارد کنید تا هویتتان را تایید کنید
+    confirm_username: تأیید نام کاربری
     proceed: پاک‌کردن حساب
     success_msg: حساب شما با موفقیت پاک شد
     warning:
@@ -1820,6 +1968,7 @@ fa:
           trillion: ت
   otp_authentication:
     code_hint: برای تأیید، کدی را که برنامهٔ تأییدکننده ساخته است وارد کنید
+    delete: حذف
     description_html: اگر <strong>تأیید هویت دو مرحله‌ای</strong> را با استفاده از برنامه احراز هویت فعال کنید، برای ورود به سیستم باید تلفن خود را در اختیار داشته باشید، که توکن‌هایی را برای ورود شما ایجاد می‌کند.
     enable: به کار انداختن
     instructions_html: "<strong>این کد QR را با برنامهٔ Google Authenticator یا برنامه‌های TOTP مشابه اسکن کنید</strong>. از این به بعد، آن برنامه کدهایی موقتی خواهد ساخت که برای ورود باید آن‌ها را وارد کنید."
@@ -1860,6 +2009,7 @@ fa:
     search: جست‌وجو
     search_hint_html: واپایش این که چگونه می‌خواهید پیدا شوید. می‌خواهید افراد با آن‌چه به صورت عمومی درباره‌اش فرستاده‌اید پیدایتان کنند؟ می‌خواهید افراد خارج از ماستودون هنگام جست‌وجوی وب نمایه‌تان را بیابند؟ لطفاً‌به خاطر داشته باشید که خروج کامل از تمامی موتورهای جست‌وجو برای اطّلاعات عمومی قابل تضمین نیست.
     title: محرمانگی و دسترسی
+    view_relays: مدیریت رله‌هایتان
   privacy_policy:
     title: سیاست محرمانگی
   reactions:
@@ -1890,6 +2040,10 @@ fa:
     remove_selected_followers: پیگیران انتخاب‌شده را بردار
     remove_selected_follows: به پیگیری از کاربران انتخاب‌شده پایان بده
     status: وضعیت حساب
+  relay_preferences:
+    opt_in: اجازه به هم‌رسانی
+    relay: رله
+    title: ترجیحات رله
   remote_follow:
     missing_resource: نشانی اینترنتی برای رسیدن به حساب شما پیدا نشد
   reports:
@@ -2155,6 +2309,11 @@ fa:
       further_actions_html: اگر این شما نبودید، توصیه می کنیم فورا %{action} را انجام دهید زیرا ممکن است به خطر بیفتد.
       subject: عدم موفقیت در تأیید هویت عامل دوم
       title: احراز هویت عامل دوم ناموفق بود
+    sign_in_token:
+      change_password: تغییر گذرواژه‌تان
+      details: 'جزییات تلاش:'
+      subject: لطفاً تلاش برای ورود را تأیید کنید
+      title: تلاش برای ورود
     suspicious_sign_in:
       change_password: تغییر گذرواژه‌تان
       details: 'جزییات ورود:'
@@ -2245,7 +2404,9 @@ fa:
   users:
     follow_limit_reached: شما نمی‌توانید بیش از %{limit} نفر را پی بگیرید
     go_to_sso_account_settings: به تنظیمات حساب فراهمگر هوبتتان بروید
+    inactive_sign_in_title: لطفاً کد امنیتی را تأیید کنید
     invalid_otp_token: کد ورود دومرحله‌ای نامعتبر است
+    invalid_sign_in_token: کد امنیتی نادرست
     otp_lost_help_html: اگر به هیچ‌کدامشان دسترسی ندارید با %{email} تماس بگیرید
     rate_limited: تلاش ّای هویت‌سنجی بیش از حد. لطفاً بعداً دوباره تلاش کنید.
     seamless_external_login: با خدمتی خارجی وارد شده‌اید، برای همین تنظیمات رایانامه و گذرواژه در دسترس نیستند.
