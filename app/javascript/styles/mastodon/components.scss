@@ -6703,6 +6703,14 @@ noscript {
       box-sizing: border-box;
       width: 50%;
       padding: 20px;
+
+      .about__mail {
+        display: block;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
     }
 
     &__divider {
