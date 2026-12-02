@@ -240,6 +240,7 @@ fr-CA:
         destroy_account: Supprimer les données de compte
         destroy_announcement: Supprimer l’annonce
         destroy_canonical_email_block: Supprimer un blocage de courriel
+        destroy_collection: Supprimer la collection
         destroy_custom_emoji: Supprimer des émojis personnalisés
         destroy_domain_allow: Supprimer le domaine autorisé
         destroy_domain_block: Supprimer le blocage de domaine
@@ -254,9 +255,11 @@ fr-CA:
         disable_2fa_user: Désactiver l’A2F
         disable_custom_emoji: Désactiver les émojis personnalisés
         disable_relay: Désactiver le relais
+        disable_sign_in_token_user: Désactiver l'authentification via jeton par courriel
         disable_user: Désactiver le compte
         enable_custom_emoji: Activer les émojis personnalisées
         enable_relay: Activer le relais
+        enable_sign_in_token_user: Activer l'authentification via jeton par courriel
         enable_user: Activer l’utilisateur
         memorialize_account: Ériger en mémorial
         promote_user: Promouvoir l’utilisateur
@@ -264,6 +267,7 @@ fr-CA:
         reject_appeal: Rejeter l'appel
         reject_user: Rejeter l’utilisateur
         remove_avatar_user: Supprimer l’avatar
+        remove_header_user: Supprimer la photo de couverture
         reopen_report: Rouvrir le signalement
         resend_user: Renvoyer l'e-mail de confirmation
         reset_password_user: Réinitialiser le mot de passe
@@ -277,6 +281,7 @@ fr-CA:
         unsilence_account: Annuler la limitation du compte
         unsuspend_account: Annuler la suspension du compte
         update_announcement: Modifier l’annonce
+        update_collection: Modifier la collection
         update_custom_emoji: Mettre à jour les émojis personnalisés
         update_domain_block: Mettre à jour le blocage de domaine
         update_ip_block: Mettre à jour la règle IP
@@ -324,10 +329,12 @@ fr-CA:
         destroy_username_block_html: "%{name} a supprimé une règle pour les noms d'utilisateurs contenant %{target}"
         disable_2fa_user_html: "%{name} a désactivé l'authentification à deux facteurs pour l'utilisateur·rice %{target}"
         disable_custom_emoji_html: "%{name} a désactivé l'émoji %{target}"
-        disable_relay_html: "%{name} a désactivé le relais %{target}"
+        disable_relay_html: "%{name} a désactivé le relai %{target}"
+        disable_sign_in_token_user_html: "%{name} a désactivé l'authentification via jeton par courriel pour %{target}"
         disable_user_html: "%{name} a désactivé la connexion de l'utilisateur·rice %{target}"
         enable_custom_emoji_html: "%{name} a activé l'émoji %{target}"
         enable_relay_html: "%{name} a activé le relais %{target}"
+        enable_sign_in_token_user_html: "%{name} a activé l'authentification via jeton par courriel pour %{target}"
         enable_user_html: "%{name} a activé la connexion de l'utilisateur·rice %{target}"
         listable_tag_html: peut être suggéré
         memorialize_account_html: "%{name} a converti le compte de %{target} en un mémorial"
@@ -339,6 +346,7 @@ fr-CA:
         reject_appeal_html: "%{name} a rejeté l'appel de la décision de modération émis par %{target}"
         reject_user_html: "%{name} a rejeté l’inscription de %{target}"
         remove_avatar_user_html: "%{name} a supprimé l'avatar de %{target}"
+        remove_header_user_html: "%{name} a supprimé la photo de couverture de %{target}"
         reopen_report_html: "%{name} a rouvert le signalement %{target}"
         resend_user_html: "%{name} a renvoyé le courriel de confirmation pour %{target}"
         reset_password_user_html: "%{name} a réinitialisé le mot de passe de l'utilisateur·rice %{target}"
