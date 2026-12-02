@@ -136,11 +136,16 @@
   border-radius: var(--avatar-border-radius);
 }
 
-.altHint {
+.altHint:global(.prose) {
+  font-size: 12px;
+
   ul {
-    padding-left: 1em;
-    list-style: disc;
-    margin-bottom: 1em;
+    margin-top: 0.25em;
+  }
+
+  li {
+    margin-top: 0.25em;
+    margin-bottom: 0.25em;
   }
 }
 
