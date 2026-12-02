@@ -28,6 +28,7 @@ import { useAppDispatch, useAppSelector } from '@/mastodon/store';
 import { NavigationPanel, handleSearchLinkClick } from '.';
 import { AccountMenuItems } from './account_menu_items';
 import { LogoLockup } from './header';
+import { useFollowRequestsCount } from './hooks';
 import {
   AccountButton,
   MiniHomeLink,
@@ -40,6 +41,7 @@ import { MiniNavigationLink } from './navigation_link';
 export const MobileNavigation: React.FC = () => {
   const dispatch = useAppDispatch();
   const { signedIn } = useIdentity();
+  const followRequestsCount = useFollowRequestsCount({ fetch: signedIn });
 
   const openMobileNav = useCallback(() => {
     dispatch(openMobileMenu());
@@ -84,14 +86,21 @@ export const MobileNavigation: React.FC = () => {
             </li>
             <li>
               <Menu>
-                <MenuTrigger as={AccountButton}>
+                <MenuTrigger
+                  as={AccountButton}
+                  badgeCount={followRequestsCount}
+                  badgeType='dot'
+                >
                   <FormattedMessage
                     id='tabs_bar.account'
                     defaultMessage='Account'
                   />
                 </MenuTrigger>
                 <MenuList placement='top-end' offset={8}>
-                  <AccountMenuItems context='mobile' />
+                  <AccountMenuItems
+                    context='mobile'
+                    followRequestsCount={followRequestsCount}
+                  />
                 </MenuList>
               </Menu>
             </li>
