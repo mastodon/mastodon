@@ -45,7 +45,10 @@ RSpec.describe User do
   end
 
   describe 'Validations' do
-    it { is_expected.to_not allow_value('john@').for(:email) }
+    it 'allows a local email address and rejects an incomplete address' do
+      expect(subject).to allow_value('admin@localhost').for(:email)
+      expect(subject).to_not allow_value('john@').for(:email)
+    end
 
     it 'is valid with an invalid e-mail that has already been saved' do
       user = Fabricate.build(:user, email: 'invalid-email')
@@ -53,15 +56,15 @@ RSpec.describe User do
       expect(user.valid?).to be true
     end
 
-    it { is_expected.to allow_value('admin@localhost').for(:email) }
-
     context 'when registration form time is present' do
       subject { Fabricate.build :user }
 
       before { stub_const 'RegistrationFormTimeValidator::REGISTRATION_FORM_MIN_TIME', 3.seconds }
 
-      it { is_expected.to allow_value(10.seconds.ago).for(:registration_form_time) }
-      it { is_expected.to_not allow_value(1.second.ago).for(:registration_form_time).against(:base) }
+      it 'allows sufficient form completion time and rejects submissions that are too fast' do
+        expect(subject).to allow_value(10.seconds.ago).for(:registration_form_time)
+        expect(subject).to_not allow_value(1.second.ago).for(:registration_form_time).against(:base)
+      end
     end
 
     context 'when invite request is required by settings' do
