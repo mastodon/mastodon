@@ -1007,9 +1007,7 @@ a.name-tag,
 
         &,
         .username {
-          white-space: nowrap;
-          overflow: hidden;
-          text-overflow: ellipsis;
+          @include mixins.text-ellipsis;
         }
       }
 
@@ -1040,9 +1038,7 @@ a.name-tag,
 }
 
 .one-line {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  @include mixins.text-ellipsis;
 }
 
 .ellipsized-ip {
@@ -1321,9 +1317,7 @@ a.name-tag,
 
   .announcements-list__item__title {
     min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    @include mixins.text-ellipsis;
   }
 
   .announcements-list__item__meta {
@@ -1760,9 +1754,8 @@ a.sparkline {
 
       .button {
         min-width: 0;
-        white-space: nowrap;
-        text-overflow: ellipsis;
-        overflow: hidden;
+        @include mixins.text-ellipsis;
+
         max-width: 100%;
       }
     }

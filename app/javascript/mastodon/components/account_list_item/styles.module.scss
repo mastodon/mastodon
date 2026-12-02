@@ -1,3 +1,5 @@
+@use '@/styles/mastodon/mixins';
+
 .wrapper {
   display: flex;
   flex-direction: column;
@@ -25,9 +27,7 @@
 
 .handle {
   display: block;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  @include mixins.text-ellipsis;
 }
 
 .button {

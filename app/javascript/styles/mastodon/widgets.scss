@@ -1,5 +1,6 @@
 @use 'sass:color';
 @use 'variables' as *;
+@use 'mixins';
 
 .directory {
   &__tag {
@@ -42,9 +43,7 @@
       font-size: 18px;
       font-weight: 700;
       color: var(--color-text-primary);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      @include mixins.text-ellipsis;
 
       small {
         display: block;

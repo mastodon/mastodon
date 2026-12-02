@@ -1,4 +1,5 @@
 @use '../fonts/inter-mailer';
+@use '../mastodon/mixins';
 
 body {
   accent-color: #6364ff;
@@ -974,9 +975,7 @@ table + p {
     font-weight: 400;
     line-height: 16px;
     word-break: break-all;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    @include mixins.text-ellipsis;
   }
 }
 

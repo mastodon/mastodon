@@ -1,3 +1,5 @@
+@use '@/styles/mastodon/mixins';
+
 .moved {
   opacity: 0.5;
 }
@@ -65,9 +67,7 @@
     line-height: 22px;
     color: var(--color-text-primary);
     font-weight: 600;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
+    @include mixins.text-ellipsis;
   }
 
   :global(.emojione) {
