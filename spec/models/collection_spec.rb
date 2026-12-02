@@ -6,32 +6,26 @@ RSpec.describe Collection do
   describe 'Validations' do
     subject { Fabricate.build :collection }
 
-    it { is_expected.to validate_presence_of(:name) }
-
-    it { is_expected.to validate_length_of(:name).is_at_most(40) }
-
-    it { is_expected.to validate_length_of(:description).is_at_most(100) }
-
-    it { is_expected.to_not allow_value(nil).for(:local) }
-
-    it { is_expected.to_not allow_value(nil).for(:sensitive) }
-
-    it { is_expected.to_not allow_value(nil).for(:discoverable) }
-
-    it { is_expected.to allow_value('en').for(:language) }
-
-    it { is_expected.to_not allow_value('randomstuff').for(:language) }
+    specify(:aggregate_failures) do
+      expect(subject).to validate_presence_of(:name)
+      expect(subject).to validate_length_of(:name).is_at_most(40)
+      expect(subject).to validate_length_of(:description).is_at_most(100)
+      expect(subject).to allow_value('en').for(:language)
+      expect(subject).to_not allow_value('randomstuff').for(:language)
+      expect(subject).to_not allow_value(nil).for(:local)
+      expect(subject).to_not allow_value(nil).for(:sensitive)
+      expect(subject).to_not allow_value(nil).for(:discoverable)
+    end
 
     context 'when collection is remote' do
       subject { Fabricate.build :collection, local: false }
 
-      it { is_expected.to validate_length_of(:name).is_at_most(Collection::NAME_LENGTH_HARD_LIMIT) }
-
-      it { is_expected.to validate_length_of(:description_html).is_at_most(Collection::DESCRIPTION_LENGTH_HARD_LIMIT) }
-
-      it { is_expected.to validate_presence_of(:original_number_of_items, :uri) }
-
-      it { is_expected.to allow_value('randomstuff').for(:language) }
+      specify(:aggregate_failures) do
+        expect(subject).to validate_length_of(:name).is_at_most(Collection::NAME_LENGTH_HARD_LIMIT)
+        expect(subject).to validate_length_of(:description_html).is_at_most(Collection::DESCRIPTION_LENGTH_HARD_LIMIT)
+        expect(subject).to validate_presence_of(:original_number_of_items, :uri)
+        expect(subject).to allow_value('randomstuff').for(:language)
+      end
     end
 
     context 'when using a hashtag as category' do
