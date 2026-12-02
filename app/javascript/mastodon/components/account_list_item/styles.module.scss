@@ -1,3 +1,5 @@
+@use '@/styles/mastodon/mixins';
+
 .wrapper {
   display: flex;
   flex-direction: column;
@@ -39,11 +41,7 @@
 }
 
 .bio {
-  overflow: hidden;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  line-clamp: 3;
+  @include mixins.line-clamp(3);
 
   :any-link {
     color: var(--color-text-status-links);

@@ -748,14 +748,11 @@ body > [data-popover-placement] {
   }
 
   .status__content {
-    display: -webkit-box;
+    @include line-clamp(4);
+
     font-size: 14px;
     letter-spacing: 0.25px;
     line-height: 20px;
-    -webkit-line-clamp: 4;
-    line-clamp: 4;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
 
     p {
       margin-bottom: 20px;
@@ -857,14 +854,11 @@ body > [data-popover-placement] {
   }
 
   &__note {
+    @include line-clamp(1);
+
     font-size: var(--account-bio-size);
     font-weight: 400;
-    overflow: hidden;
     text-overflow: ellipsis;
-    display: -webkit-box;
-    line-clamp: 1;
-    -webkit-line-clamp: 1;
-    -webkit-box-orient: vertical;
     margin-top: 10px;
     color: var(--account-bio-color);
 
@@ -2194,10 +2188,7 @@ a.status-card {
 
 .status-card.expanded .status-card__title {
   white-space: normal;
-  display: -webkit-box;
-  line-clamp: 2;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
+  @include line-clamp(2);
 }
 
 .status-card__content {
@@ -7434,15 +7425,12 @@ noscript {
     cursor: pointer;
 
     &__content {
-      display: -webkit-box;
+      @include line-clamp(4);
+
       font-size: 15px;
       line-height: 22px;
       color: var(--color-text-secondary);
-      -webkit-line-clamp: 4;
-      line-clamp: 4;
-      -webkit-box-orient: vertical;
       max-height: none;
-      overflow: hidden;
 
       p,
       a {
@@ -7606,15 +7594,12 @@ noscript {
   }
 
   &__bio {
+    @include line-clamp(2);
+
     color: var(--color-text-primary);
     font-size: 14px;
     line-height: 20px;
-    display: -webkit-box;
-    line-clamp: 2;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
     max-height: 2 * 20px;
-    overflow: hidden;
     overflow-wrap: anywhere;
 
     p {
@@ -7642,13 +7627,10 @@ noscript {
     }
 
     dd {
+      @include line-clamp(3);
+
       white-space: pre-line;
       color: var(--color-text-primary);
-      overflow: hidden;
-      line-clamp: 3; // Not yet supported in browers
-      display: -webkit-box; // The next 3 properties are needed
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
     }
   }
 
