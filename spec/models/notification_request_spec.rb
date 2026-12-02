@@ -12,11 +12,9 @@ RSpec.describe NotificationRequest do
         subject.reconsider_existence!
       end
 
-      it 'leaves request intact' do
+      it 'leaves the request intact and updates notifications_count' do
         expect(subject.destroyed?).to be false
-      end
 
-      it 'updates notifications_count' do
         expect(subject.notifications_count).to eq 1
       end
     end
