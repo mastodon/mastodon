@@ -1,6 +1,6 @@
 import { Extractor, extractUrlsWithIndices } from '@agulbra/uts58';
 
-import { HASHTAG_REGEX } from '@/mastodon/utils/hashtags';
+import { HASHTAG_NAME_PATTERN } from '@/mastodon/utils/hashtags';
 
 const extractor = new Extractor();
 
@@ -87,6 +87,15 @@ export function replaceMentions(
   return out;
 }
 
+// Finds hashtags within a text. Like the server-side Tag::HASHTAG_RE, a hashtag
+// must be at the start of the text or preceded by whitespace. The leading
+// group is a capture group rather than a lookbehind for the same reason as
+// MENTION_RE above.
+const HASHTAG_IN_TEXT_RE = new RegExp(
+  `(^|\\s)[#＃](?:${HASHTAG_NAME_PATTERN})`,
+  'giu',
+);
+
 export function removeHashtags(text: string) {
-  return text.replaceAll(HASHTAG_REGEX, '');
+  return text.replaceAll(HASHTAG_IN_TEXT_RE, '$1');
 }
