@@ -12,11 +12,11 @@ RSpec.describe Relay do
   describe 'Validations' do
     subject { described_class.new(account: Fabricate(:account)) }
 
-    it { is_expected.to validate_presence_of(:acct).on(:preflight) }
-    it { is_expected.to validate_presence_of(:inbox_url).on(:create) }
-    it { is_expected.to validate_presence_of(:uri).on(:create) }
-    it { is_expected.to validate_presence_of(:account_id).on(:create) }
-    it { is_expected.to validate_uniqueness_of(:uri).on(:create) }
+    specify(:aggregate_failures) do
+      expect(subject).to validate_uniqueness_of(:uri).on(:create)
+      expect(subject).to validate_presence_of(:acct).on(:preflight)
+      expect(subject).to validate_presence_of(:inbox_url, :uri, :account_id).on(:create)
+    end
   end
 
   describe 'Enumerations' do
