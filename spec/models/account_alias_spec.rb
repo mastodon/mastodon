@@ -14,9 +14,10 @@ RSpec.describe AccountAlias do
 
     let(:account) { Fabricate :account }
 
-    it { is_expected.to_not allow_values(nil, '').for(:uri).against(:acct).with_message(not_found_message) }
-
-    it { is_expected.to_not allow_values(account_uri).for(:uri).against(:acct).with_message(self_move_message) }
+    specify(:aggregate_failures) do
+      expect(subject).to_not allow_values(nil, '').for(:uri).against(:acct).with_message(not_found_message)
+      expect(subject).to_not allow_values(account_uri).for(:uri).against(:acct).with_message(self_move_message)
+    end
 
     def account_uri
       ActivityPub::TagManager.instance.uri_for(subject.account)
