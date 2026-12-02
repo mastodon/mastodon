@@ -72,12 +72,13 @@ RSpec.describe Tag do
   end
 
   describe 'Normalizations' do
-    it { is_expected.to normalize(:display_name).from('#HelloWorld').to('HelloWorld') }
-    it { is_expected.to normalize(:display_name).from('Hello❤️World').to('HelloWorld') }
-
-    it { is_expected.to normalize(:name).from('#hello_world').to('hello_world') }
-    it { is_expected.to normalize(:name).from('hello world').to('helloworld') }
-    it { is_expected.to normalize(:name).from('.abcdef123').to('abcdef123') }
+    specify(:aggregate_failures) do
+      expect(subject).to normalize(:display_name).from('#HelloWorld').to('HelloWorld')
+      expect(subject).to normalize(:display_name).from('Hello❤️World').to('HelloWorld')
+      expect(subject).to normalize(:name).from('#hello_world').to('hello_world')
+      expect(subject).to normalize(:name).from('hello world').to('helloworld')
+      expect(subject).to normalize(:name).from('.abcdef123').to('abcdef123')
+    end
   end
 
   describe 'HASHTAG_RE' do

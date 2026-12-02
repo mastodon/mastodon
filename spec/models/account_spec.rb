@@ -6,9 +6,11 @@ RSpec.describe Account do
   it_behaves_like 'Reviewable'
 
   describe 'Associations' do
-    it { is_expected.to have_many(:account_notes).inverse_of(:account) }
-    it { is_expected.to have_many(:action_logs).class_name('Admin::ActionLog') }
-    it { is_expected.to have_many(:targeted_account_notes).inverse_of(:target_account) }
+    specify(:aggregate_failures) do
+      expect(subject).to have_many(:account_notes).inverse_of(:account)
+      expect(subject).to have_many(:action_logs).class_name('Admin::ActionLog')
+      expect(subject).to have_many(:targeted_account_notes).inverse_of(:target_account)
+    end
   end
 
   context 'with an account record' do
@@ -534,9 +536,11 @@ RSpec.describe Account do
     end
 
     describe 'attribution_domains' do
-      it { is_expected.to normalize(:attribution_domains).from(['example.com', ' example.com ', ' example.net ']).to(['example.com', 'example.net']) }
-      it { is_expected.to normalize(:attribution_domains).from(['https://example.com', 'http://example.net', '*.example.org']).to(['example.com', 'example.net', 'example.org']) }
-      it { is_expected.to normalize(:attribution_domains).from(['', ' ', nil]).to([]) }
+      specify(:aggregate_failures) do
+        expect(subject).to normalize(:attribution_domains).from(['example.com', ' example.com ', ' example.net ']).to(['example.com', 'example.net'])
+        expect(subject).to normalize(:attribution_domains).from(['https://example.com', 'http://example.net', '*.example.org']).to(['example.com', 'example.net', 'example.org'])
+        expect(subject).to normalize(:attribution_domains).from(['', ' ', nil]).to([])
+      end
     end
   end
 

@@ -80,9 +80,11 @@ RSpec.describe CustomEmoji, :attachment_processing do
 
   describe 'Normalizations' do
     describe 'domain' do
-      it { is_expected.to normalize(:domain).from('  www.mastodon.host   ').to('www.mastodon.host') }
-      it { is_expected.to normalize(:domain).from('wWw.MaStOdOn.CoM').to('www.mastodon.com') }
-      it { is_expected.to normalize(:domain).from(nil).to(nil) }
+      specify(:aggregate_failures) do
+        expect(subject).to normalize(:domain).from('  www.mastodon.host   ').to('www.mastodon.host')
+        expect(subject).to normalize(:domain).from('wWw.MaStOdOn.CoM').to('www.mastodon.com')
+        expect(subject).to normalize(:domain).from(nil).to(nil)
+      end
     end
   end
 

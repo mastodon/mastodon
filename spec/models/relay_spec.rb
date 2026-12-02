@@ -20,8 +20,10 @@ RSpec.describe Relay do
   end
 
   describe 'Enumerations' do
-    it { is_expected.to define_enum_for(:state) }
-    it { is_expected.to define_enum_for(:direction) }
+    specify(:aggregate_failures) do
+      expect(subject).to define_enum_for(:state)
+      expect(subject).to define_enum_for(:direction)
+    end
   end
 
   describe 'Scopes' do

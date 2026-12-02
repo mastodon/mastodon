@@ -4,9 +4,11 @@ require 'rails_helper'
 
 RSpec.describe AnnouncementReaction do
   describe 'Associations' do
-    it { is_expected.to belong_to(:account) }
-    it { is_expected.to belong_to(:announcement).inverse_of(:announcement_reactions) }
-    it { is_expected.to belong_to(:custom_emoji).optional }
+    specify(:aggregate_failures) do
+      expect(subject).to belong_to(:account)
+      expect(subject).to belong_to(:announcement).inverse_of(:announcement_reactions)
+      expect(subject).to belong_to(:custom_emoji).optional
+    end
   end
 
   describe 'Validations' do

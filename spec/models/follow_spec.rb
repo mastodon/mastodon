@@ -4,8 +4,10 @@ require 'rails_helper'
 
 RSpec.describe Follow do
   describe 'Associations' do
-    it { is_expected.to belong_to(:account).required }
-    it { is_expected.to belong_to(:target_account).required }
+    specify(:aggregate_failures) do
+      expect(subject).to belong_to(:account).required
+      expect(subject).to belong_to(:target_account).required
+    end
   end
 
   describe 'Validations' do
