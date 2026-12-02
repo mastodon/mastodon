@@ -9,8 +9,10 @@ RSpec.describe Account, '#fields' do
     context 'when account is local' do
       subject { Fabricate.build :account, domain: nil }
 
-      it { is_expected.to allow_value(fields_empty_name_value).for(:fields) }
-      it { is_expected.to_not allow_values(fields_over_limit, fields_empty_name).for(:fields) }
+      specify(:aggregate_failures) do
+        expect(subject).to allow_value(fields_empty_name_value).for(:fields)
+        expect(subject).to_not allow_values(fields_over_limit, fields_empty_name).for(:fields)
+      end
 
       def fields_empty_name_value
         Array.new(described_class::DEFAULT_FIELDS_SIZE) { %w(name value).index_with('') }
