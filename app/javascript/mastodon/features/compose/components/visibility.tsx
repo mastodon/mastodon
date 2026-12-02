@@ -37,7 +37,7 @@ export const ComposeVisibility: React.FC<{ className?: string }> = ({
       <div className={classNames(className, classes.toolbarMessage)}>
         <FormattedMessage
           id='compose.privacy.direct.hint'
-          defaultMessage='Visible to mentions, including people you reply to or quote. Not encrypted.'
+          defaultMessage='Visible to mentions, including people you reply to. Not encrypted.'
         />
       </div>
     );
