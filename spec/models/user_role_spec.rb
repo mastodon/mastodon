@@ -27,8 +27,10 @@ RSpec.describe UserRole do
     end
 
     describe 'color' do
-      it { is_expected.to allow_values('#112233', '#aabbcc', '').for(:color) }
-      it { is_expected.to_not allow_values('x', '112233445566', '#xxyyzz').for(:color) }
+      it 'allows blank or hexadecimal colors and rejects invalid colors' do
+        expect(subject).to allow_values('#112233', '#aabbcc', '').for(:color)
+        expect(subject).to_not allow_values('x', '112233445566', '#xxyyzz').for(:color)
+      end
     end
 
     describe 'collection_limit' do
@@ -44,16 +46,19 @@ RSpec.describe UserRole do
 
       before { subject.current_account = account }
 
-      it { is_expected.to_not allow_value(999_999).for(:position).with_message(:elevated) }
-
-      it { is_expected.to_not allow_value(999_999).for(:permissions).against(:permissions_as_keys).with_message(:elevated) }
+      it 'rejects elevated positions and permissions' do
+        expect(subject).to_not allow_value(999_999).for(:position).with_message(:elevated)
+        expect(subject).to_not allow_value(999_999).for(:permissions).against(:permissions_as_keys).with_message(:elevated)
+      end
 
       context 'when current_account is changing their own role' do
         let(:account) { Fabricate :account, user: Fabricate(:user, role: subject) }
 
-        it { is_expected.to_not allow_value(100).for(:permissions).against(:permissions_as_keys).with_message(:own_role) }
-        it { is_expected.to_not allow_value(100).for(:position).with_message(:own_role) }
-        it { is_expected.to_not allow_value(true).for(:require_2fa).with_message(:own_role) }
+        it 'rejects changes to their own permissions, position, and 2FA requirement' do
+          expect(subject).to_not allow_value(100).for(:permissions).against(:permissions_as_keys).with_message(:own_role)
+          expect(subject).to_not allow_value(100).for(:position).with_message(:own_role)
+          expect(subject).to_not allow_value(true).for(:require_2fa).with_message(:own_role)
+        end
       end
 
       context 'when current_account is changing their own role and is an admin' do
@@ -61,9 +66,11 @@ RSpec.describe UserRole do
 
         let(:account) { Fabricate :account, user: Fabricate(:user, role: subject) }
 
-        it { is_expected.to_not allow_value(100).for(:permissions).against(:permissions_as_keys).with_message(:own_role) }
-        it { is_expected.to_not allow_value(100).for(:position).with_message(:own_role) }
-        it { is_expected.to allow_value(true).for(:require_2fa) }
+        it 'allows requiring 2FA but rejects changes to their own permissions and position' do
+          expect(subject).to allow_value(true).for(:require_2fa)
+          expect(subject).to_not allow_value(100).for(:permissions).against(:permissions_as_keys).with_message(:own_role)
+          expect(subject).to_not allow_value(100).for(:position).with_message(:own_role)
+        end
       end
     end
   end
