@@ -104,8 +104,8 @@ export const AccountMenuItems: React.FC<{
               }
             >
               <FormattedMessage
-                id='column.follow_requests'
-                defaultMessage='Follow requests'
+                id='navigation_bar.follow_requests'
+                defaultMessage='Follow Requests'
               />
             </MenuItemLink>
           )}

@@ -202,8 +202,8 @@ export const CollapsedNavigationPanel: React.FC<{
               tooltipPlacement={tooltipPlacement}
             >
               <FormattedMessage
-                id='column.follow_requests'
-                defaultMessage='Follow requests'
+                id='navigation_bar.follow_requests'
+                defaultMessage='Follow Requests'
               />
             </MiniNavigationLink>
           </li>

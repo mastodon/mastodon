@@ -162,8 +162,8 @@ const ExpandedNavigationPanel: React.FC<NavigationPanelProps> = ({
                 badgeCount={followRequestsCount}
               >
                 <FormattedMessage
-                  id='column.follow_requests'
-                  defaultMessage='Follow requests'
+                  id='navigation_bar.follow_requests'
+                  defaultMessage='Follow Requests'
                 />
               </NavigationLink>
             )}
