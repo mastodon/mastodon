@@ -19,11 +19,8 @@ RSpec.describe SearchQueryParser do
   end
 
   context 'with operator' do
-    it 'consumes "+"' do
+    it 'consumes positive and negative operators' do
       expect(parser.operator).to parse('+')
-    end
-
-    it 'consumes "-"' do
       expect(parser.operator).to parse('-')
     end
   end
@@ -41,57 +38,24 @@ RSpec.describe SearchQueryParser do
   end
 
   context 'with clause' do
-    it 'consumes "foo"' do
+    it 'consumes terms, prefixed terms and phrases, and incomplete input' do
       expect(parser.clause).to parse('foo')
-    end
-
-    it 'consumes "-foo"' do
       expect(parser.clause).to parse('-foo')
-    end
-
-    it 'consumes "foo:bar"' do
       expect(parser.clause).to parse('foo:bar')
-    end
-
-    it 'consumes "-foo:bar"' do
       expect(parser.clause).to parse('-foo:bar')
-    end
-
-    it 'consumes \'foo:"hello world"\'' do
       expect(parser.clause).to parse('foo:"hello world"')
-    end
-
-    it 'consumes \'-foo:"hello world"\'' do
       expect(parser.clause).to parse('-foo:"hello world"')
-    end
-
-    it 'consumes "foo:"' do
       expect(parser.clause).to parse('foo:')
-    end
-
-    it 'consumes \'"\'' do
       expect(parser.clause).to parse('"')
     end
   end
 
   context 'with query' do
-    it 'consumes "hello -world"' do
+    it 'consumes multiple clauses and incomplete quotes' do
       expect(parser.query).to parse('hello -world')
-    end
-
-    it 'consumes \'foo "hello world"\'' do
       expect(parser.query).to parse('foo "hello world"')
-    end
-
-    it 'consumes "foo:bar hello"' do
       expect(parser.query).to parse('foo:bar hello')
-    end
-
-    it 'consumes \'"hello" world "\'' do
       expect(parser.query).to parse('"hello" world "')
-    end
-
-    it 'consumes "foo:bar bar: hello"' do
       expect(parser.query).to parse('foo:bar bar: hello')
     end
   end
