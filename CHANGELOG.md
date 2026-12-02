@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
+## [4.7.7] - 2026-12-02
+
+### Security
+
+- Fix LD-Signature verification bypass ([GHSA-5j82-r5fw-73xp](https://github.com/mastodon/mastodon/security/advisories/GHSA-5j82-r5fw-73xp))
+
+### Fixed
+
+- Fix REST API serving suspended user’s collections (#41869 by @oneiros)
+- Fix trend FASPs being notified of non-public posts (#41867 by @oneiros)
+- Fix remote profile fields being ignored when `attachment` is a single object (#41659 by @lazerg)
+
 ## [4.7.6] - 2026-11-19
 
 ### Security
