@@ -6703,14 +6703,6 @@ noscript {
       box-sizing: border-box;
       width: 50%;
       padding: 20px;
-
-      .about__mail {
-        display: block;
-        max-width: 100%;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-      }
     }
 
     &__divider {
@@ -6777,9 +6769,13 @@ noscript {
   }
 
   &__mail {
+    @include text-ellipsis;
+
     color: var(--color-text-primary);
-    text-decoration: none;
+    display: block;
     font-weight: bold;
+    max-width: 100%;
+    text-decoration: none;
 
     &:hover,
     &:focus,
