@@ -62,14 +62,6 @@ const expandNormalizedConversations = (state, conversations, next, isLoadingRece
         list = list.concat(items);
 
         return list.sortBy(x => x.get('last_status'), (a, b) => {
-          // compare the last status if it is null stably.
-          if (a === null) {
-            return b === null ? 0 : -1;
-          }
-          if (b === null) {
-            return 1;
-          }
-
           return compareId(a, b) * -1;
         });
       });
