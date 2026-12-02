@@ -12,8 +12,10 @@ RSpec.describe Form::AdminSettings do
       context 'with an account' do
         before { Fabricate(:account, username: 'Glorp') }
 
-        it { is_expected.to_not allow_value('Test').for(:site_contact_username) }
-        it { is_expected.to allow_value('Glorp').for(:site_contact_username) }
+        specify(:aggregate_failures) do
+          expect(subject).to allow_value('Glorp').for(:site_contact_username)
+          expect(subject).to_not allow_value('Test').for(:site_contact_username)
+        end
       end
     end
   end
