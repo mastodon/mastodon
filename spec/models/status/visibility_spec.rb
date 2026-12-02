@@ -7,8 +7,10 @@ RSpec.describe Status::Visibility do
     context 'when status is a reblog' do
       subject { Fabricate.build :status, reblog: Fabricate(:status) }
 
-      it { is_expected.to allow_values('public', 'unlisted', 'private').for(:visibility) }
-      it { is_expected.to_not allow_values('direct', 'limited').for(:visibility) }
+      specify(:aggregate_failures) do
+        expect(subject).to allow_values('public', 'unlisted', 'private').for(:visibility)
+        expect(subject).to_not allow_values('direct', 'limited').for(:visibility)
+      end
     end
 
     context 'when status is not reblog' do
