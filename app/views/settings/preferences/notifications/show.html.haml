@@ -39,9 +39,9 @@
 
       .fields-group
         = ff.input :'notification_emails.end_of_support',
-                   wrapper: :with_label,
+                   recommended: :recommended,
                    label: I18n.t('simple_form.labels.notification_emails.end_of_support'),
-                   recommended: true
+                   wrapper: :with_label
 
       .fields-group
         = ff.input :'notification_emails.software_updates',
