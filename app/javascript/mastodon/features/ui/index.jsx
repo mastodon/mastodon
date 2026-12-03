@@ -147,8 +147,9 @@ class SwitchingColumnsArea extends PureComponent {
       const isRtlLayout = document.getElementsByTagName('body')[0]
         ?.classList.contains('rtl');
   	  const modifier = isRtlLayout ? -1 : 1;
+      const scroller = this.node.querySelector('main');
 
-  	  scrollRight(this.node, (this.node.scrollWidth - this.node.clientWidth) * modifier);
+  	  scrollRight(scroller, (scroller.scrollWidth - scroller.clientWidth) * modifier);
   	}
   }
 
