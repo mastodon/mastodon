@@ -281,7 +281,7 @@ a.base {
 .clipPadding {
   margin-inline-start: calc(-1 * (var(--inline-padding) + var(--space-1)));
 
-  &:has(:global(.icon-leading)) {
+  &:has(:global(.icon-leading), .loading) {
     margin-inline-start: calc(-1 * var(--inline-padding));
   }
 }
