@@ -99,7 +99,7 @@ export const DomainBlockModal: React.FC<{
                   <strong>
                     <FormattedMessage
                       id='domain_block_modal.you_will_lose_num_followers'
-                      defaultMessage='You will lose {followersCount, plural, one {{followersCountDisplay} follower} other {{followersCountDisplay} followers}} and {followingCount, plural, one {{followingCountDisplay} person you follow} other {{followingCountDisplay} people you follow}}.'
+                      defaultMessage='You will lose {followersCount, plural, =1 {{followersCountDisplay} follower} other {{followersCountDisplay} followers}} and {followingCount, plural, =1 {{followingCountDisplay} person you follow} other {{followingCountDisplay} people you follow}}.'
                       values={{
                         followersCount: preview.followers_count,
                         followersCountDisplay: (

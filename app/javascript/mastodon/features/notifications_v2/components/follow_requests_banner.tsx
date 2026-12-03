@@ -34,7 +34,7 @@ export const FollowRequestsBanner: React.FC = () => {
       subtitle={
         <FormattedMessage
           id='follow_requests.pending_requests'
-          defaultMessage='From {count, plural, =0 {no one} one {one person} other {# people}} you may know'
+          defaultMessage='From {count, plural, =0 {no one} =1 {one person} other {# people}} you may know'
           values={{ count: followRequestsCount }}
         />
       }
