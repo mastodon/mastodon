@@ -10,7 +10,7 @@ import { statusInteraction } from '@/mastodon/actions/interactions';
 import { fetchStatus } from '@/mastodon/actions/statuses';
 import { useCurrentAccountId } from '@/mastodon/hooks/useAccountId';
 import { useDismissible } from '@/mastodon/hooks/useDismissible';
-import { useAccountStatus } from '@/mastodon/hooks/useStatus';
+import { useAccountStatus, useStatus } from '@/mastodon/hooks/useStatus';
 import { quickBoosting } from '@/mastodon/initial_state';
 import type { AccountStatusShape, StatusShape } from '@/mastodon/models/status';
 import {
@@ -203,9 +203,20 @@ export const StatusReblogButton: React.FC<{
     [boost],
   );
 
-  const preventMenuOpenOnShiftClick = useCallback((e?: React.MouseEvent) => {
-    return !e?.shiftKey;
-  }, []);
+  const dispatch = useAppDispatch();
+  const quoteApproval = useStatus(statusId)?.quote_approval;
+
+  const handleMenuOpen = useCallback(
+    (e?: React.MouseEvent) => {
+      if (!e?.shiftKey && !quoteApproval) {
+        dispatch(
+          fetchStatus(statusId, { forceFetch: true, alsoFetchContext: false }),
+        );
+      }
+      return !e?.shiftKey;
+    },
+    [dispatch, quoteApproval, statusId],
+  );
 
   if (quickBoosting) {
     return (
@@ -229,7 +240,7 @@ export const StatusReblogButton: React.FC<{
   }
 
   return (
-    <Menu onOpen={preventMenuOpenOnShiftClick}>
+    <Menu onOpen={handleMenuOpen}>
       <MenuTrigger
         as={ToggleButton}
         size='sm'
