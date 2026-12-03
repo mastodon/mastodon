@@ -10,6 +10,7 @@
       = f.input :enabled,
                 as: :boolean,
                 hint: t('statuses_cleanup.enabled_hint'),
+                input_html: { data: { cleanup_policy_toggle: true } },
                 label: t('statuses_cleanup.enabled'),
                 wrapper: :with_label
     .fields-row__column.fields-row__column-6.fields-group
