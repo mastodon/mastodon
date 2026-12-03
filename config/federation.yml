@@ -1,0 +1,4 @@
+---
+shared:
+  inline_signing:
+    usable_algorithms: <%= ENV.fetch('MASTODON_ACCEPTED_INLINE_SIGNING_ALGORITHMS', 'rsa').split(',') %>

@@ -4,6 +4,7 @@
 class ActivityPub::ObjectIntegrityProof
   include JsonLdHelper
 
+  SUPPORTED_KEY_TYPES = %w(ed25519 ml-dsa-44).freeze
   SUPPORTED_CRYPTOSUITES = %w(eddsa-jcs-2022 mldsa44-jcs-2024).freeze
 
   def initialize(json)
