@@ -2,7 +2,6 @@
 @use '@/styles/mastodon/mixins';
 
 .root {
-  --multi-column-gap: var(--space-1);
   --sidebar-width: var(--main-navigation-width);
 
   &[data-collapsed='true'] {
@@ -10,22 +9,7 @@
   }
 
   position: relative;
-  display: flex;
-  flex: 1 1 auto;
-  justify-content: flex-start;
-  gap: var(--multi-column-gap);
-  padding-inline-end: var(--multi-column-gap);
-  margin-inline-start: var(--sidebar-width);
-  overflow-x: auto;
-
-  &:focus-visible {
-    // Scrollable elements are made focusable by some browsers, this adds
-    // a visible outline in this case. Using `border` instead of `outline`
-    // causes a light layout jump shift on focus, but an outline would be
-    // rendered below the navbar and columns and didn't look right.
-    border: var(--outline-focus-default);
-    border-radius: var(--radius-2);
-  }
+  height: 100%;
 }
 
 .navigationWrapper {
@@ -41,5 +25,27 @@
     box-shadow:
       0 0 var(--space-half) 0 var(--color-border-primary),
       var(--space-1) 0 var(--space-2) 0 var(--color-bg-highlight);
+  }
+}
+
+.main {
+  --multi-column-gap: var(--space-1);
+
+  position: relative;
+  display: flex;
+  height: 100%;
+  flex: 1 1 auto;
+  gap: var(--multi-column-gap);
+  padding-inline-end: var(--multi-column-gap);
+  margin-inline-start: var(--sidebar-width);
+  overflow-x: auto;
+
+  &:focus-visible {
+    // Scrollable elements are made focusable by some browsers, this adds
+    // a visible outline in this case. Using `border` instead of `outline`
+    // causes a light layout jump shift on focus, but an outline would be
+    // rendered below the navbar and columns and didn't look right.
+    border: var(--outline-focus-default);
+    border-radius: var(--radius-2);
   }
 }
