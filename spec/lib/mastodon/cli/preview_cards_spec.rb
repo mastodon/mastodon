@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 require 'rails_helper'
-require 'mastodon/cli/preview_cards'
 
 RSpec.describe Mastodon::CLI::PreviewCards do
   subject { cli.invoke(action, arguments, options) }

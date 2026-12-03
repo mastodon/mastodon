@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 require 'rails_helper'
-require 'mastodon/cli/main'
 
 RSpec.describe Mastodon::CLI::Main do
   subject { cli.invoke(action, arguments, options) }

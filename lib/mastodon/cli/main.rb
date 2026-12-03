@@ -2,23 +2,6 @@
 
 require_relative 'base'
 
-require_relative 'accounts'
-require_relative 'cache'
-require_relative 'canonical_email_blocks'
-require_relative 'domains'
-require_relative 'email_domain_blocks'
-require_relative 'emoji'
-require_relative 'federation'
-require_relative 'feeds'
-require_relative 'ip_blocks'
-require_relative 'maintenance'
-require_relative 'media'
-require_relative 'preview_cards'
-require_relative 'search'
-require_relative 'settings'
-require_relative 'statuses'
-require_relative 'upgrade'
-
 module Mastodon::CLI
   class Main < Base
     desc 'media SUBCOMMAND ...ARGS', 'Manage media files'
