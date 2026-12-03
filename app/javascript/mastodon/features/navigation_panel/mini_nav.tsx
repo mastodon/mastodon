@@ -78,39 +78,38 @@ export const MiniNav: React.FC = () => {
 
   return (
     <div className={classes.root}>
-      {isSearchOpen ? (
+      <div hidden={!isSearchOpen}>
         <Search
           singleColumn
           context='sidebar'
           ref={searchFieldRef}
-          onClose={closeSearch}
+          onClose={isSearchOpen ? closeSearch : undefined}
         />
-      ) : (
-        <ul className={classes.list}>
-          <li>
-            <MiniHomeLink />
-          </li>
-          <li>
-            <MiniNavigationLink
-              as='button'
-              icon={MagnifyingGlassIcon}
-              onClick={openSearch}
-              ref={searchButtonRef}
-            >
-              <FormattedMessage id='tabs_bar.search' defaultMessage='Search' />
-            </MiniNavigationLink>
-          </li>
-          <li>
-            <MiniMessagesLink />
-          </li>
-          <li>
-            <MiniNotificationsLink />
-          </li>
-          <li>
-            <MiniAccountLink />
-          </li>
-        </ul>
-      )}
+      </div>
+      <ul className={classes.list} hidden={isSearchOpen}>
+        <li>
+          <MiniHomeLink />
+        </li>
+        <li>
+          <MiniNavigationLink
+            as='button'
+            icon={MagnifyingGlassIcon}
+            onClick={openSearch}
+            ref={searchButtonRef}
+          >
+            <FormattedMessage id='tabs_bar.search' defaultMessage='Search' />
+          </MiniNavigationLink>
+        </li>
+        <li>
+          <MiniMessagesLink />
+        </li>
+        <li>
+          <MiniNotificationsLink />
+        </li>
+        <li>
+          <MiniAccountLink />
+        </li>
+      </ul>
     </div>
   );
 };
