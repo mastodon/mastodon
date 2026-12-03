@@ -53,6 +53,9 @@ const meta = {
     },
     leadingIcon: iconArgType,
     trailingIcon: iconArgType,
+    clipPadding: {
+      control: 'boolean',
+    },
     onClick: {
       table: {
         disable: true,
