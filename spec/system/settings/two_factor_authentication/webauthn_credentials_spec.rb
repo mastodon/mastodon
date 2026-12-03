@@ -68,7 +68,7 @@ RSpec.describe 'Settings TwoFactorAuthentication WebauthnCredentials', :js, :str
       click_on I18n.t('auth.use_security_key')
 
       expect(page)
-        .to have_current_path(settings_profile_path)
+        .to have_current_path(settings_verification_path)
     end
   end
 end
