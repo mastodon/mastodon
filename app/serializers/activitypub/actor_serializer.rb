@@ -25,6 +25,7 @@ class ActivityPub::ActorSerializer < ActivityPub::Serializer
 
   has_one :keypair, key: :public_key, serializer: ActivityPub::PublicKeySerializer
 
+  has_many :keypairs, key: :assertion_method, serializer: ActivityPub::AssertionMethodSerializer, if: -> { object.keypairs.usable.where.not(type: :rsa).exists? }
   has_many :virtual_tags, key: :tag
   has_many :virtual_attachments, key: :attachment
 

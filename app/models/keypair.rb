@@ -66,6 +66,17 @@ class Keypair < ApplicationRecord
     end
   end
 
+  def public_to_multibase(base: 'z')
+    case type
+    when 'rsa'
+      Multibase.encode(Multibase::MULTICODEC_PREFIXES[:'rsa-pub'] + keypair.public_to_der, base:)
+    when 'ed25519'
+      Multibase.encode(Multibase::MULTICODEC_PREFIXES[:'ed25519-pub'] + keypair.public_to_der.delete_prefix(Multibase::ED25519_PUB_DER_HEADER), base:)
+    when 'ml-dsa-44'
+      Multibase.encode(Multibase::MULTICODEC_PREFIXES[:'mldsa-44-pub'] + keypair.public_to_der.delete_prefix(Multibase::ML_DSA_44_PUB_DER_HEADER), base:)
+    end
+  end
+
   def linzer_public_key
     @linzer_public_key ||= begin
       case type
