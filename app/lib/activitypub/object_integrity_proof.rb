@@ -41,6 +41,25 @@ class ActivityPub::ObjectIntegrityProof
     false
   end
 
+  def sign!(creator, sign_with: nil, expires_in: 2.days)
+    keypair = sign_with.presence || creator.keypair(type: %w(ed25519 ml-dsa-44))
+
+    # Mastodon's context is either an array or a single URL
+    context_with_security = Array(@json['@context'])
+    context_with_security << 'https://w3id.org/security/data-integrity/v2'
+    context_with_security.uniq!
+    context_with_security = context_with_security.first if context_with_security.size == 1
+
+    json = @json.merge('@context' => context_with_security)
+
+    case keypair.type
+    when 'ed25519'
+      ActivityPub::ObjectIntegrityProof.sign_jcs('eddsa-jcs-2022', json, keypair.full_uri, keypair.keypair, expires_in:)
+    when 'ml-dsa-44'
+      ActivityPub::ObjectIntegrityProof.sign_jcs('mldsa44-jcs-2024', json, keypair.full_uri, keypair.keypair, expires_in:)
+    end
+  end
+
   # https://www.w3.org/TR/vc-di-eddsa/#verify-proof-eddsa-jcs-2022
   def self.verify_eddsa_jcs_2022(document, keypair) # rubocop:disable Naming/VariableNumber
     unsecured_document = document.without('proof')
@@ -61,6 +80,25 @@ class ActivityPub::ObjectIntegrityProof
     to_be_verified = Digest::SHA256.digest(proof_config) + Digest::SHA256.digest(transformed_data)
 
     keypair.verify(nil, proof_bytes, to_be_verified)
+  end
+
+  def self.sign_jcs(cryptosuite, unsecured_document, keyid, keypair, expires_in: 2.days)
+    proof_options = {
+      type: 'DataIntegrityProof',
+      cryptosuite: cryptosuite,
+      verificationMethod: keyid,
+      proofPurpose: 'assertionMethod',
+      created: Time.now.utc.iso8601,
+      '@context': unsecured_document['@context'],
+      expires: expires_in.from_now.utc.iso8601,
+    }.stringify_keys
+
+    transformed_data = unsecured_document.to_json_c14n
+    proof_config = proof_options.to_json_c14n
+    hash_data = Digest::SHA256.digest(proof_config) + Digest::SHA256.digest(transformed_data)
+    proof_value = Multibase.encode(keypair.sign(nil, hash_data))
+
+    unsecured_document.merge('proof' => proof_options.merge('proofValue' => proof_value))
   end
 
   # https://www.w3.org/TR/2026/WD-vc-di-quantum-resistant-1.0-20260616/#verify-proof-ml-dsa

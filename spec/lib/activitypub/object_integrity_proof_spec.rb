@@ -59,7 +59,7 @@ RSpec.describe ActivityPub::ObjectIntegrityProof do
 
     context 'when the signature is incorrect' do
       before do
-        Fabricate(:keypair, account: actor, uri: 'https://server.example/users/alice#ed25519-key', type: :ed25519, public_key: OpenSSL::PKey.generate_key('Ed25519').public_to_pem)
+        Fabricate(:keypair, account: actor, uri: 'https://server.example/users/alice#ed25519-key', type: :ed25519, public_key: SigningKeysHelpers::PUBLIC_ED25519_TEST_KEY)
       end
 
       it 'returns nil' do
@@ -154,6 +154,67 @@ RSpec.describe ActivityPub::ObjectIntegrityProof do
 
       it 'returns nil' do
         expect(described_class.new(json).verify_actor!).to be_nil
+      end
+    end
+  end
+
+  describe '#sign!' do
+    subject { described_class.new(json).sign!(account, sign_with: keypair) }
+
+    let(:account) { Fabricate(:account, keypairs: []) }
+
+    let(:json) do
+      JSON.parse(<<~JSON)
+        {
+            "@context": [
+                "https://www.w3.org/ns/activitystreams",
+                "https://w3id.org/security/data-integrity/v2"
+            ],
+            "id": "https://server.example/activities/1",
+            "type": "Create",
+            "actor": "https://server.example/users/alice",
+            "object": {
+                "id": "https://server.example/objects/1",
+                "type": "Note",
+                "attributedTo": "https://server.example/users/alice",
+                "content": "Hello world",
+                "location": {
+                    "type": "Place",
+                    "longitude": -71.184902,
+                    "latitude": 25.273962
+                }
+            }
+        }
+      JSON
+    end
+
+    context 'with an Ed25519 key' do
+      let!(:keypair) do
+        Fabricate(:keypair, account: account, public_key: SigningKeysHelpers::PUBLIC_ED25519_TEST_KEY, private_key: SigningKeysHelpers::PRIVATE_ED25519_TEST_KEY, type: :ed25519)
+      end
+
+      before do
+        # Verification requires fetching the key, which we don't support for local keys
+        allow(Keypair).to receive(:from_keyid).with(keypair.full_uri).and_return(keypair)
+      end
+
+      it 'verifies to the epxected actor' do
+        expect(described_class.new(subject).verify_actor!).to eq account
+      end
+    end
+
+    context 'with a ML-DSA-44 key' do
+      let!(:keypair) do
+        Fabricate(:keypair, account: account, public_key: SigningKeysHelpers::PUBLIC_MLDSA44_TEST_KEY, private_key: SigningKeysHelpers::PRIVATE_MLDSA44_TEST_KEY, type: :'ml-dsa-44')
+      end
+
+      before do
+        # Verification requires fetching the key, which we don't support for local keys
+        allow(Keypair).to receive(:from_keyid).with(keypair.full_uri).and_return(keypair)
+      end
+
+      it 'verifies to the epxected actor' do
+        expect(described_class.new(subject).verify_actor!).to eq account
       end
     end
   end
