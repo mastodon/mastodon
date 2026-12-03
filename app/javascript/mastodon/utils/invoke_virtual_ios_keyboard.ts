@@ -33,5 +33,5 @@ export function invokeVirtualIosKeyboard() {
   };
 
   document.body.appendChild(dummyInput);
-  dummyInput.focus();
+  dummyInput.focus({ preventScroll: true });
 }
