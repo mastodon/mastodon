@@ -465,14 +465,11 @@ RSpec.describe ActivityPub::ProcessAccountService do
       stub_webfinger!
     end
 
-    it 'properly updates the existing account, without creating a new one or calling AccountMergingWorker' do
+    it 'properly updates the existing account, without creating a new one' do
       expect { subject.call(payload) }
         .to change { account.reload.uri }.from('https://example.com/users/alice').to('https://example.com/ap/users/1234')
         .and not_change { account.reload.acct }
         .and(not_change { Account.count })
-
-      expect(AccountMergingWorker)
-        .to_not have_enqueued_sidekiq_job(AccountMergingWorker)
 
       expect(account.fields)
         .to be_an(Array)
@@ -523,15 +520,12 @@ RSpec.describe ActivityPub::ProcessAccountService do
       stub_request(:get, 'https://example.com/.well-known/webfinger?resource=acct:alice@example.com').to_return(body: webfinger.to_json, headers: { 'Content-Type': 'application/jrd+json' })
     end
 
-    it 'parses property values, avatar and profile header as expected, updates account username without creating a new one or calling AccountMergingWorker' do
+    it 'parses property values, avatar and profile header as expected, updates account username without creating a new one' do
       expect { subject.call(payload) }
         .to change { account.reload.username }.from('bob').to('alice')
         .and change { account.reload.domain }.from('foo.test').to('example.com')
         .and not_change { account.reload.uri }
         .and(not_change { Account.count })
-
-      expect(AccountMergingWorker)
-        .to_not have_enqueued_sidekiq_job(AccountMergingWorker)
 
       expect(account.fields)
         .to be_an(Array)
@@ -553,7 +547,7 @@ RSpec.describe ActivityPub::ProcessAccountService do
     context 'when the destination handle is already occupied' do
       let!(:conflicting_account) { Fabricate(:remote_account, username: 'alice', domain: 'example.com', uri: 'https://foo.test/original_alice', inbox_url: 'https://foo.test/original_alice/inbox') }
 
-      it 'updates the profile without creating a new one or calling AccountMergingWorker, renames conflicting and schedules refresh' do
+      it 'updates the profile without creating a new one and renames conflicting and schedules refresh' do
         expect { subject.call(payload) }
           .to change { account.reload.username }.from('bob').to('alice')
           .and change { account.reload.domain }.from('foo.test').to('example.com')
@@ -563,9 +557,6 @@ RSpec.describe ActivityPub::ProcessAccountService do
 
         expect(AccountRefreshWorker)
           .to have_enqueued_sidekiq_job(conflicting_account.id, { 'request_id' => /.*-.*@.*/ })
-
-        expect(AccountMergingWorker)
-          .to_not have_enqueued_sidekiq_job
 
         expect(account.fields)
           .to be_an(Array)
@@ -606,14 +597,11 @@ RSpec.describe ActivityPub::ProcessAccountService do
       stub_webfinger!
     end
 
-    it 'parses property values, avatar and profile header as expected, updates account username without creating a new one or calling AccountMergingWorker' do
+    it 'parses property values, avatar and profile header as expected, updates account username without creating a new one' do
       expect { subject.call(payload) }
         .to change { account.reload.username }.from('bob').to('alice')
         .and not_change { account.reload.uri }
         .and(not_change { Account.count })
-
-      expect(AccountMergingWorker)
-        .to_not have_enqueued_sidekiq_job
 
       expect(account.fields)
         .to be_an(Array)
@@ -635,7 +623,7 @@ RSpec.describe ActivityPub::ProcessAccountService do
     context 'when the destination handle is already occupied' do
       let!(:conflicting_account) { Fabricate(:remote_account, username: 'alice', domain: 'foo.test', uri: 'https://foo.test/original_alice', inbox_url: 'https://foo.test/original_alice/inbox') }
 
-      it 'updates the profile without creating a new one or calling AccountMergingWorker, renames conflicting and schedules refresh' do
+      it 'updates the profile without creating a new one, renames conflicting and schedules refresh' do
         expect { subject.call(payload) }
           .to change { account.reload.username }.from('bob').to('alice')
           .and not_change { account.reload.domain }
@@ -645,9 +633,6 @@ RSpec.describe ActivityPub::ProcessAccountService do
 
         expect(AccountRefreshWorker)
           .to have_enqueued_sidekiq_job(conflicting_account.id, { 'request_id' => /.*-.*@.*/ })
-
-        expect(AccountMergingWorker)
-          .to_not have_enqueued_sidekiq_job
 
         expect(account.fields)
           .to be_an(Array)

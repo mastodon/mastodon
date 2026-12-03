@@ -76,10 +76,6 @@ class ActivityPub::ProcessAccountService < BaseService
 
       update_account
       process_tags
-
-      # NOTE: while this case is unlikely due to the `rename_account!` above,
-      # we do not have a uniqueness constraint on URI, so this still needs to run
-      process_duplicate_accounts! if @webfinger_verified
     end
 
     after_protocol_change! if protocol_changed?
@@ -334,12 +330,6 @@ class ActivityPub::ProcessAccountService < BaseService
 
   def check_links!
     VerifyAccountLinksWorker.perform_in(rand(VERIFY_DELAY), @account.id)
-  end
-
-  def process_duplicate_accounts!
-    return unless Account.where(uri: @account.uri).where.not(id: @account.id).exists?
-
-    AccountMergingWorker.perform_async(@account.id)
   end
 
   def actor_type

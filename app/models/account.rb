@@ -107,7 +107,6 @@ class Account < ApplicationRecord
   include Account::InteractionPolicyConcern
   include Account::Interactions
   include Account::Mappings
-  include Account::Merging
   include Account::Search
   include Account::Sensitizes
   include Account::Silences
