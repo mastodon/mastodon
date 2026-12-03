@@ -16,39 +16,17 @@ RSpec.describe REST::Admin::ServerCheckSerializer do
 
   let(:record) { Fabricate('Admin::ServerCheck', key: 'rules', status: 'pending') }
 
-  it 'includes key attribute' do
-    expect(subject).to include('key' => record.key)
-  end
-
-  it 'includes status attribute' do
-    expect(subject).to include('status' => record.status)
-  end
-
-  it 'includes ignored attribute' do
-    expect(subject).to include('ignored' => record.ignored)
-  end
-
-  it 'includes severity attribute' do
-    expect(subject).to include('severity' => record.severity)
-  end
-
-  it 'includes category attribute' do
-    expect(subject).to include('category' => record.category)
-  end
-
-  it 'includes checked_at attribute' do
-    expect(subject).to include('checked_at' => match_api_datetime_format)
-  end
-
-  it 'includes a translated title' do
-    expect(subject).to include('title' => be_a(String))
-  end
-
-  it 'includes a translated explanation' do
-    expect(subject).to include('explanation' => be_a(String))
-  end
-
-  it 'includes a setup_url' do
-    expect(subject).to include('setup_url' => be_a(String))
+  it 'includes server check attributes' do
+    expect(subject).to include(
+      'key' => record.key,
+      'status' => record.status,
+      'ignored' => record.ignored,
+      'severity' => record.severity,
+      'category' => record.category,
+      'checked_at' => match_api_datetime_format,
+      'title' => be_a(String),
+      'explanation' => be_a(String),
+      'setup_url' => be_a(String)
+    )
   end
 end
