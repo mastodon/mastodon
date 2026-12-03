@@ -16,7 +16,7 @@ export const NewPosts: React.FC<{
       <div className={styles.title}>
         <FormattedMessage
           id='annual_report.summary.new_posts.new_posts'
-          defaultMessage='{count, plural, one {new post} other {new posts}}'
+          defaultMessage='{count, plural, =1 {new post} other {new posts}}'
           values={{ count }}
         />
       </div>

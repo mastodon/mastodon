@@ -8,7 +8,7 @@ export const StatusesCounter = (
 ) => (
   <FormattedMessage
     id='account.statuses_counter'
-    defaultMessage='{count, plural, one {{counter} Post} other {{counter} Posts}}'
+    defaultMessage='{count, plural, =1 {{counter} Post} other {{counter} Posts}}'
     values={{
       count: pluralReady,
       counter: <strong>{displayNumber}</strong>,
@@ -23,7 +23,7 @@ export const FollowingCounter = (
 ) => (
   <FormattedMessage
     id='account.following_counter'
-    defaultMessage='{count, plural, one {{counter} Following} other {{counter} Following}}'
+    defaultMessage='{count, plural, =1 {{counter} Following} other {{counter} Following}}'
     values={{
       count: pluralReady,
       counter: <strong>{displayNumber}</strong>,
@@ -38,7 +38,7 @@ export const FollowersCounter = (
 ) => (
   <FormattedMessage
     id='account.followers_counter'
-    defaultMessage='{count, plural, one {{counter} Follower} other {{counter} Followers}}'
+    defaultMessage='{count, plural, =1 {{counter} Follower} other {{counter} Followers}}'
     values={{
       count: pluralReady,
       counter: <strong>{displayNumber}</strong>,

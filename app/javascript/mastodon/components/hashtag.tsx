@@ -49,7 +49,7 @@ export const accountsCountRenderer = (
 ) => (
   <FormattedMessage
     id='trends.counter_by_accounts'
-    defaultMessage='{count, plural, one {{counter} person} other {{counter} people}} in the past {days, plural, one {day} other {# days}}'
+    defaultMessage='{count, plural, =1 {{counter} person} other {{counter} people}} in the past {days, plural, =1 {day} other {# days}}'
     values={{
       count: pluralReady,
       counter: <strong>{displayNumber}</strong>,

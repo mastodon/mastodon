@@ -72,7 +72,7 @@ export const StatusMeta: React.FC<{
       <ul className={classes.list}>
         <FormattedMessage
           id='status.replies_count'
-          defaultMessage='{count, plural, one {{counter} reply} other {{counter} replies}}'
+          defaultMessage='{count, plural, =1 {{counter} reply} other {{counter} replies}}'
           values={{
             count: status.replies_count,
             counter: <AnimatedNumber value={status.replies_count} />,
@@ -83,7 +83,7 @@ export const StatusMeta: React.FC<{
           <Link to={`${baseStatusLink}/quotes`}>
             <FormattedMessage
               id='status.quotes_count'
-              defaultMessage='{count, plural, one {{counter} quote} other {{counter} quotes}}'
+              defaultMessage='{count, plural, =1 {{counter} quote} other {{counter} quotes}}'
               values={{
                 count: status.quotes_count,
                 counter: <AnimatedNumber value={status.quotes_count} />,
@@ -95,7 +95,7 @@ export const StatusMeta: React.FC<{
           <Link to={`${baseStatusLink}/reblogs`}>
             <FormattedMessage
               id='status.reblogs_count'
-              defaultMessage='{count, plural, one {{counter} boost} other {{counter} boosts}}'
+              defaultMessage='{count, plural, =1 {{counter} boost} other {{counter} boosts}}'
               values={{
                 count: status.reblogs_count,
                 counter: <AnimatedNumber value={status.reblogs_count} />,
@@ -107,7 +107,7 @@ export const StatusMeta: React.FC<{
           <Link to={`${baseStatusLink}/favourites`}>
             <FormattedMessage
               id='status.likes_count'
-              defaultMessage='{count, plural, one {{counter} like} other {{counter} likes}}'
+              defaultMessage='{count, plural, =1 {{counter} like} other {{counter} likes}}'
               values={{
                 count: status.favourites_count,
                 counter: <AnimatedNumber value={status.favourites_count} />,

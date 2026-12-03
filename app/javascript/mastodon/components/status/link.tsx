@@ -81,7 +81,7 @@ export const LinkCardAuthors: React.FC<Pick<CardShape, 'authors'>> = ({
     <CardActions className={classes.cardAuthors}>
       <FormattedMessage
         id='status.link_preview.authors'
-        defaultMessage='{count, plural, one {Find the author in the Fediverse:} other {Find the authors in the Fediverse:}}'
+        defaultMessage='{count, plural, =1 {Find the author in the Fediverse:} other {Find the authors in the Fediverse:}}'
         values={{
           count: authorIds.length,
         }}

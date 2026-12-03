@@ -271,7 +271,7 @@ export const CollectionAccountsList: React.FC<{
             subtitle: (
               <FormattedMessage
                 id='collections.hidden_accounts_description'
-                defaultMessage='You’ve blocked or muted {count, plural, one {this user} other {these users}}'
+                defaultMessage='You’ve blocked or muted {count, plural, =1 {this user} other {these users}}'
                 values={{ count: hiddenAccounts.length }}
               />
             ),
