@@ -38,7 +38,7 @@ import { MiniNavigationLink } from './navigation_link';
  */
 export const MiniNav: React.FC = () => {
   const dispatch = useAppDispatch();
-  const shouldHandleFocusRef = useRef(false);
+  const shouldFocusSearchButtonRef = useRef(false);
   const searchFieldRef = useRef<HTMLInputElement>(null);
   const searchButtonRef = useRef<HTMLButtonElement>(null);
   const isSearchOpen = useAppSelector(
@@ -47,25 +47,24 @@ export const MiniNav: React.FC = () => {
 
   const openSearch = useCallback(() => {
     dispatch(openInlineSearch());
-    shouldHandleFocusRef.current = true;
     handleSearchLinkClick();
   }, [dispatch]);
 
   const closeSearch = useCallback(
     (shouldHandleFocus: boolean) => {
       dispatch(closeInlineSearch());
-      shouldHandleFocusRef.current = shouldHandleFocus;
+      shouldFocusSearchButtonRef.current = shouldHandleFocus;
     },
     [dispatch],
   );
 
   useEffect(() => {
-    if (shouldHandleFocusRef.current) {
-      if (isSearchOpen) {
-        searchFieldRef.current?.focus();
-      } else {
-        searchButtonRef.current?.focus();
-      }
+    if (isSearchOpen) {
+      searchFieldRef.current?.focus();
+    } else if (shouldFocusSearchButtonRef.current) {
+      // We only focus the search button if the search was manually
+      // closed, not if it was closed after submitting a search
+      searchButtonRef.current?.focus();
     }
   }, [isSearchOpen]);
 
@@ -77,7 +76,7 @@ export const MiniNav: React.FC = () => {
   }, [pathWithSearch, dispatch]);
 
   return (
-    <div className={classes.root}>
+    <div className={classes.root} data-mini-nav>
       <div hidden={!isSearchOpen}>
         <Search
           singleColumn
