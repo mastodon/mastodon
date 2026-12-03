@@ -57,12 +57,12 @@ es-AR:
         password: Usá al menos 8 caracteres
         phrase: Se aplicará sin importar las mayúsculas o las advertencias de contenido de un mensaje
         scopes: Qué APIs de la aplicación tendrán acceso. Si seleccionás el alcance de nivel más alto, no necesitás seleccionar las individuales.
-        setting_advanced_layout: Mostrar Mastodon como una disposición de varias columnas, permitiéndote ver la línea temporal, las notificaciones y una tercera columna de tu elección. No recomendado para pantallas pequeñas.
+        setting_advanced_layout: Mostrar Mastodon como una disposición de varias columnas, permitiéndote ver la cronología, las notificaciones y una tercera columna de tu elección. No recomendado para pantallas pequeñas.
         setting_aggregate_reblogs: No mostrar nuevas adhesiones de los mensajes que fueron recientemente adheridos (solo afecta a las adhesiones recibidas recientemente)
         setting_always_send_emails: Normalmente las notificaciones por correo electrónico no se enviarán cuando estés usando Mastodon activamente
         setting_boost_modal: Al estar activado, la adhesión abrirá primero un diálogo de confirmación en el que podés cambiar su visibilidad.
         setting_default_quote_policy_private: Los mensajes solo para seguidores redactados en Mastodon no pueden ser citados por otras cuentas.
-        setting_default_quote_policy_unlisted: Cuando otras cuentas te citen, sus publicaciones también se ocultarán de las líneas temporales de tendencias.
+        setting_default_quote_policy_unlisted: Cuando otras cuentas te citen, sus publicaciones también se ocultarán de las cronologías de tendencias.
         setting_default_sensitive: El contenido de medios sensibles está oculto predeterminadamente y puede ser mostrado con un clic
         setting_display_media_default: Advertir antes de mostrar medios marcados como sensibles
         setting_display_media_hide_all: Advertir antes de mostrar todos los medios
@@ -70,7 +70,7 @@ es-AR:
         setting_emoji_style: Cómo se mostrarán los emojis. "Automático" intentará usar emojis nativos, cambiando a Twemoji en navegadores antiguos.
         setting_quick_boosting_html: Al estar habilitado, haciendo clic en el ícono de adhesión %{boost_icon} vas a adherir al mensaje inmediatamente, en lugar de abrir el menú desplegable de adhesión/citas. Esto cambia la acción de citas al menú de opciones %{options_icon}.
         setting_use_blurhash: Los gradientes se basan en los colores de las imágenes ocultas pero haciendo borrosos los detalles
-        setting_use_pending_items: Ocultar actualizaciones de la línea temporal detrás de un clic en lugar de desplazar automáticamente el flujo
+        setting_use_pending_items: Ocultar actualizaciones de la cronología detrás de un clic en lugar de desplazar automáticamente el flujo
         username: Podés usar letras, números y subguiones ("_")
         whole_word: Cuando la palabra clave o frase sea solo alfanumérica, solamente será aplicado si coincide con toda la palabra
       domain_allow:
@@ -97,7 +97,7 @@ es-AR:
         custom_robots_html: <a href="%{path}">Sintaxis</a>
         email_footer_text: Texto opcional que aparece solo en el pie de los correos electrónicos del boletín de noticias.
         favicon: WEBP, PNG, GIF o JPG. Reemplaza el favicón predeterminado de Mastodon con uno personalizado.
-        landing_page: Selecciona qué página se carga para los nuevos visitantes cuando llegan por primera vez a tu servidor. Si seleccionás «Tendencias», entonces las tendencias tienen que estar habilitadas en la configuración de «Descubrimiento». Si seleccionás «Línea temporal local», entonces «Acceso a líneas temporales en vivo, destacando mensajes locales» tiene que estar establecida a «Todos» en la configuración de «Descubrimiento».
+        landing_page: Selecciona qué página se carga para los nuevos visitantes cuando llegan por primera vez a tu servidor. Si seleccionás «Tendencias», entonces las tendencias tienen que estar habilitadas en la configuración de «Descubrimiento». Si seleccionás «Cronología local», entonces «Acceso a cronologías en vivo, destacando mensajes locales» tiene que estar establecida a «Todos» en la configuración de «Descubrimiento».
         mascot: Reemplaza la ilustración en la interface web avanzada.
         media_cache_retention_period: Los archivos de medios de mensajes publicados por usuarios remotos se almacenan en la memoria caché en tu servidor. Cuando se establece un valor positivo, los medios se eliminarán después del número especificado de días. Si los datos multimedia se solicitan después de eliminarse, se volverán a descargar, si es que el contenido fuente todavía está disponible. Debido a restricciones en la frecuencia con la que las tarjetas de previsualización de enlace consultan a sitios web de terceros, se recomienda establecer este valor a, al menos, 14 días, o las tarjetas de previsualización de enlaces no se actualizarán a pedido antes de ese momento.
         min_age: Se pedirá a los usuarios que confirmen su fecha de nacimiento durante el registro
@@ -168,7 +168,7 @@ es-AR:
         jurisdiction: Listá el país donde vive quien paga las facturas. Si es una empresa u otra entidad, enumerá el país donde está basada y la ciudad, región, territorio o provincia/estado, según corresponda.
         min_age: No debería estar por debajo de la edad mínima requerida por las leyes de su jurisdicción.
       user:
-        chosen_languages: Cuando está marcado, solo los mensajes en los idiomas seleccionados se mostrarán en las líneas temporales públicas. Esta configuración no afecta a tu línea temporal principal ni a tus listas.
+        chosen_languages: Cuando está marcado, solo los mensajes en los idiomas seleccionados se mostrarán en las cronologías públicas. Esta configuración no afecta a tu cronología principal ni a tus listas.
         date_of_birth:
           one: Tenemos que asegurarnos de que al menos tenés %{count} años de edad para usar %{domain}. No almacenaremos esta información.
           other: Tenemos que asegurarnos de que al menos tenés %{count} años de edad para usar %{domain}. No almacenaremos esta información.
@@ -257,7 +257,7 @@ es-AR:
         password: Contraseña
         phrase: Palabra clave o frase
         setting_advanced_layout: Habilitar interface web avanzada
-        setting_aggregate_reblogs: Agrupar adhesiones en las líneas temporales
+        setting_aggregate_reblogs: Agrupar adhesiones en las cronologías
         setting_always_send_emails: Siempre enviar notificaciones por correo electrónico
         setting_auto_play_gif: Reproducir automáticamente los GIFs animados
         setting_boost_modal: Control de visibilidad de adhesiones
@@ -274,16 +274,16 @@ es-AR:
         setting_display_media_default: Predeterminada
         setting_display_media_hide_all: Ocultar todo
         setting_display_media_show_all: Mostrar todo
-        setting_display_own_boosts: Mostrar mis propias adhesiones en mi línea temporal principal
-        setting_display_own_posts: Mostrar mis propios mensajes en mi línea temporal principal
+        setting_display_own_boosts: Mostrar mis propias adhesiones en mi cronología principal
+        setting_display_own_posts: Mostrar mis propios mensajes en mi cronología principal
         setting_emoji_style: Estilo de emoji
         setting_expand_spoilers: Siempre expandir los mensajes marcados con advertencias de contenido
         setting_hide_network: Ocultá tu gráfica social
         setting_missing_alt_text_modal: Advertirme antes de enviar medios sin texto alternativo
         setting_quick_boosting: Habilitar adhesión rápida
         setting_reduce_motion: Reducir el movimiento de las animaciones
-        setting_show_stats_in_feed: Mostrar estadísticas de interacciones en las líneas temporales
-        setting_split_default_privacy_discoverable: Hacer que mis mensajes aparezcan en líneas temporales públicas y resultados de búsqueda
+        setting_show_stats_in_feed: Mostrar estadísticas de interacciones en las cronologías
+        setting_split_default_privacy_discoverable: Hacer que mis mensajes aparezcan en cronologías públicas y resultados de búsqueda
         setting_system_font_ui: Utilizar la tipografía predeterminada del sistema
         setting_system_scrollbars_ui: Usar la barra de desplazamiento predeterminada del sistema operativo
         setting_theme: Tema del sitio
@@ -320,8 +320,8 @@ es-AR:
         email_footer_text: Texto de pie de página adicional
         favicon: Favicón
         landing_page: Página de carga para nuevos visitantes
-        local_live_feed_access: Acceso a líneas temporales en vivo, destacando mensajes locales
-        local_topic_feed_access: Acceso a líneas temporales de etiquetas y enlaces, destacando mensajes locales
+        local_live_feed_access: Acceso a cronologías en vivo, destacando mensajes locales
+        local_topic_feed_access: Acceso a cronologías de etiquetas y enlaces, destacando mensajes locales
         mascot: Mascota personalizada (legado)
         media_cache_retention_period: Período de retención de la caché de medios
         min_age: Edad mínima requerida
@@ -330,8 +330,8 @@ es-AR:
         postpone_confirmation_emails: Posponer correos electrónicos de confirmación después de la aprobación
         profile_directory: Habilitar directorio de perfiles
         registrations_mode: Quién puede registrarse
-        remote_live_feed_access: Acceso a líneas temporales en vivo, destacando mensajes remotos
-        remote_topic_feed_access: Acceso a líneas temporales de etiquetas y enlaces, destacando mensajes remotos
+        remote_live_feed_access: Acceso a cronologías en vivo, destacando mensajes remotos
+        remote_topic_feed_access: Acceso a cronologías de etiquetas y enlaces, destacando mensajes remotos
         require_invite_text: Requerir un motivo para unirse
         show_domain_blocks: Mostrar dominios bloqueados
         show_domain_blocks_rationale: Mostrar por qué se bloquearon los dominios

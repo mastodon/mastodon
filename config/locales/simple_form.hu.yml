@@ -20,6 +20,7 @@ hu:
         text: Használhatod a bejegyzésekben szokásos szintaxist, URL-eket, hashtageket, megemlítéseket
         title: Nem kötelező. A címzett számára nem látható.
       admin_account_action:
+        include_rule_violations: Az e-mail tartalmazni fogja az összes szabálysértést, amely a moderátori műveletet okozta
         include_statuses: A felhasználó látni fogja, melyik bejegyzés okozta a moderációs műveletet vagy figyelmeztetést
         send_email_notification: A felhasználó magyarázatot kap arra, mi történt a fiókjával
         text: Nem kötelező. Használhatod a bejegyzések szintaktikáját. A konzervválasz alatt fog megjelenni.
@@ -30,6 +31,8 @@ hu:
           sensitive: Ennek a felhasználónak minden médiatartalmát jelöljük meg kényesként.
           silence: A felhasználó megakadályozása abban, hogy nyilvános bejegyzéseket tehessen közzé, bejegyzései és tőle származó értesítések elrejtése az őt követők számára. A fiók ellen indított minden bejelentés lezárása.
           suspend: A fiókkal való minden kapcsolat megakadályozása és a tartalmak törlése. 30 napig visszaállítható. A fiók ellen indított minden bejelentés lezárása.
+        warning_preset: Nem kötelező. A figyelmeztetés végére saját szöveget is írhatsz
+        warning_preset_explanation: Még nincsenek mentett konzervválaszaid. A konzervválaszok olyan üzenetek, melyeket elmenthetsz és újból használhatsz a jelentéseidnél.
       announcement:
         all_day: Bejelölve csak a dátumok számítanak majd a megadott intervallumból
         ends_at: Opcionális. A közleményt ekkor automatikusan levesszük
@@ -61,9 +64,9 @@ hu:
         setting_default_quote_policy_private: A Mastodonon írt, csak követőknek szóló bejegyzéseket mások nem idézhetik.
         setting_default_quote_policy_unlisted: Amikor idéznek tőled, a bejegyzésük rejtve lesz a felkapott bejegyzések hírfolyamain is.
         setting_default_sensitive: A kényes médiatartalmat alapesetben elrejtjük, de egyetlen kattintással előhozható
-        setting_display_media_default: Figyelmeztetés megjelenítése a kényesnek jelölt média megjelenítése előtt
+        setting_display_media_default: Figyelmeztetés megjelenítése az érzékenynek jelölt média megjelenítése előtt
         setting_display_media_hide_all: Figyelmeztetés az összes média megjelenítése előtt
-        setting_display_media_show_all: Figyelmeztetés minden média megjelenítése esetén, köztük a kényesnek jelöltek esetén is
+        setting_display_media_show_all: Figyelmeztetés minden média megjelenítése esetén, köztük az érzékenynek jelöltek esetén is
         setting_emoji_style: Az emodzsik megjelenítési módja. Az „Automatikus” megpróbálja a natív emodzsikat használni, de az örökölt böngészők esetén a Twemojira vált vissza.
         setting_quick_boosting_html: Ha engedélyezve van, akkor a %{boost_icon} Megtolás azonnal megtörténik, ahelyett hogy megnyitná a megtolás/idézés legördülő menüjét. Az idézési műveletet áthelyezi a %{options_icon} (Beállítások) menübe.
         setting_use_blurhash: A kihomályosítás az eredeti képből történik, de minden részletet elrejt
@@ -204,6 +207,7 @@ hu:
         title: Cím
       admin_account_action:
         canned_response_back_link: konzervválaszok kezelése
+        include_rule_violatins: Jelentett szabálysértések belevétele
         include_statuses: Tedd az e-mailbe a bejelentett bejegyzéseket
         send_email_notification: Figyelmeztessük a felhasználót e-mailben
         text: Egyéni válasz
