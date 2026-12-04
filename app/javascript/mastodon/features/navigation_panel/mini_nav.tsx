@@ -38,7 +38,7 @@ import { MiniNavigationLink } from './navigation_link';
  */
 export const MiniNav: React.FC = () => {
   const dispatch = useAppDispatch();
-  const shouldHandleFocusRef = useRef(false);
+  const shouldFocusSearchButtonRef = useRef(false);
   const searchFieldRef = useRef<HTMLInputElement>(null);
   const searchButtonRef = useRef<HTMLButtonElement>(null);
   const isSearchOpen = useAppSelector(
@@ -47,25 +47,24 @@ export const MiniNav: React.FC = () => {
 
   const openSearch = useCallback(() => {
     dispatch(openInlineSearch());
-    shouldHandleFocusRef.current = true;
     handleSearchLinkClick();
   }, [dispatch]);
 
   const closeSearch = useCallback(
     (shouldHandleFocus: boolean) => {
       dispatch(closeInlineSearch());
-      shouldHandleFocusRef.current = shouldHandleFocus;
+      shouldFocusSearchButtonRef.current = shouldHandleFocus;
     },
     [dispatch],
   );
 
   useEffect(() => {
-    if (shouldHandleFocusRef.current) {
-      if (isSearchOpen) {
-        searchFieldRef.current?.focus();
-      } else {
-        searchButtonRef.current?.focus();
-      }
+    if (isSearchOpen) {
+      searchFieldRef.current?.focus();
+    } else if (shouldFocusSearchButtonRef.current) {
+      // We only focus the search button if the search was manually
+      // closed, not if it was closed after submitting a search
+      searchButtonRef.current?.focus();
     }
   }, [isSearchOpen]);
 
@@ -77,40 +76,39 @@ export const MiniNav: React.FC = () => {
   }, [pathWithSearch, dispatch]);
 
   return (
-    <div className={classes.root}>
-      {isSearchOpen ? (
+    <div className={classes.root} data-mini-nav>
+      <div hidden={!isSearchOpen}>
         <Search
           singleColumn
           context='sidebar'
           ref={searchFieldRef}
-          onClose={closeSearch}
+          onClose={isSearchOpen ? closeSearch : undefined}
         />
-      ) : (
-        <ul className={classes.list}>
-          <li>
-            <MiniHomeLink />
-          </li>
-          <li>
-            <MiniNavigationLink
-              as='button'
-              icon={MagnifyingGlassIcon}
-              onClick={openSearch}
-              ref={searchButtonRef}
-            >
-              <FormattedMessage id='tabs_bar.search' defaultMessage='Search' />
-            </MiniNavigationLink>
-          </li>
-          <li>
-            <MiniMessagesLink />
-          </li>
-          <li>
-            <MiniNotificationsLink />
-          </li>
-          <li>
-            <MiniAccountLink />
-          </li>
-        </ul>
-      )}
+      </div>
+      <ul className={classes.list} hidden={isSearchOpen}>
+        <li>
+          <MiniHomeLink />
+        </li>
+        <li>
+          <MiniNavigationLink
+            as='button'
+            icon={MagnifyingGlassIcon}
+            onClick={openSearch}
+            ref={searchButtonRef}
+          >
+            <FormattedMessage id='tabs_bar.search' defaultMessage='Search' />
+          </MiniNavigationLink>
+        </li>
+        <li>
+          <MiniMessagesLink />
+        </li>
+        <li>
+          <MiniNotificationsLink />
+        </li>
+        <li>
+          <MiniAccountLink />
+        </li>
+      </ul>
     </div>
   );
 };
