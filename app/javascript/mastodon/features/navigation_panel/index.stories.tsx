@@ -24,7 +24,6 @@ const meta = {
     siteName: 'Site name',
   },
   parameters: {
-    redesign: true,
     state: {
       accounts: {
         '123': accountFactoryImmutable(),
