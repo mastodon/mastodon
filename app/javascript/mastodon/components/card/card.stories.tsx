@@ -94,9 +94,6 @@ const meta = {
       </div>
     ),
   ],
-  parameters: {
-    redesign: true,
-  },
 } satisfies Meta<StoryProps>;
 
 export default meta;

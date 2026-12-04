@@ -19,7 +19,6 @@ const meta = {
   ],
   parameters: {
     layout: 'fullscreen',
-    redesign: true,
   },
 } satisfies Meta<ColumnHeaderProps>;
 
