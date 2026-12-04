@@ -88,6 +88,22 @@ RSpec.describe UserRole do
     end
   end
 
+  describe '#display_name' do
+    subject { role.display_name }
+
+    context 'when everyone' do
+      let(:role) { Fabricate.build :user_role, id: described_class::EVERYONE_ROLE_ID }
+
+      it { is_expected.to eq I18n.t('admin.roles.everyone') }
+    end
+
+    context 'when not everyone' do
+      let(:role) { Fabricate.build :user_role, name: 'Moderator' }
+
+      it { is_expected.to eq 'Moderator' }
+    end
+  end
+
   describe '#can?' do
     subject { Fabricate :user_role }
 
