@@ -303,4 +303,52 @@ RSpec.describe ApplicationHelper do
       end
     end
   end
+
+  describe '#render_initial_state' do
+    subject(:initial_state) { JSON.parse(Nokogiri::HTML.fragment(helper.render_initial_state).at_css('script#initial-state').text) }
+
+    let!(:contact_account) { Fabricate(:account, username: 'contact') }
+
+    before do
+      Fabricate(:account, username: 'first')
+      helper.define_singleton_method(:current_account) { nil }
+      helper.define_singleton_method(:user_signed_in?) { false }
+    end
+
+    context 'when in single user mode' do
+      before do
+        helper.define_singleton_method(:single_user_mode?) { true }
+        allow(Rails.configuration.x).to receive(:single_user_mode).and_return(true)
+      end
+
+      it 'sets the owner to the configured site contact' do
+        Setting.site_contact_username = 'contact'
+
+        expect(initial_state.dig('meta', 'owner')).to eq contact_account.id.to_s
+      end
+
+      it 'handles a site contact with a leading at sign and whitespace' do
+        Setting.site_contact_username = ' @contact '
+
+        expect(initial_state.dig('meta', 'owner')).to eq contact_account.id.to_s
+      end
+
+      it 'does not set an owner when the site contact is not a local account' do
+        Setting.site_contact_username = 'missing'
+
+        expect(initial_state.dig('meta', 'owner')).to be_nil
+      end
+    end
+
+    context 'when not in single user mode' do
+      before do
+        helper.define_singleton_method(:single_user_mode?) { false }
+        Setting.site_contact_username = 'contact'
+      end
+
+      it 'does not set an owner' do
+        expect(initial_state.dig('meta', 'owner')).to be_nil
+      end
+    end
+  end
 end
