@@ -503,6 +503,9 @@ hu:
       add_new: Új tiltott domain hozzáadása
       confirm_downgrade:
         cancel: Mégse
+        confirm: Lazítás
+        preamble_html: A(z) <strong>%{domain}</strong> és az aldomainjainak meglévő tiltásának lazítására készülsz.
+        title: "%{domain} domain tiltása lazításának megerősítése"
       confirm_suspension:
         cancel: Mégsem
         confirm: Felfüggesztés
@@ -907,6 +910,8 @@ hu:
       disabled: Kikapcsolva
       enable: Bekapcsolás
       enabled: Bekapcsolva
+      opt_in: Feliratkozás
+      opt_out: Leiratkozás
       pending: Várakozás a továbbító jóváhagyására
       save_and_enable: Mentés és engedélyezés
       setup: Továbbító kapcsolat felállítása
@@ -1152,6 +1157,10 @@ hu:
           unprocessed:
             title: A kiszolgáló még nem ellenőrizte az Elasticsearch konfigurációját
         media_privacy:
+          error:
+            title: Hiba történt a kiszolgálód média-adatvédelmének ellenőrzése során
+          ok:
+            title: A kiszolgálód média-adatvédelme biztonságos
           pending:
             lead:
               upload_check_privacy_error_html: A webkiszolgáló hibásan van beállítva
@@ -1233,6 +1242,7 @@ hu:
         preamble: A felhasználók által előállított tartalom Mastodonon való tárolásának szabályozása.
         title: Tartalom megtartása
       crawlers:
+        preamble: Add meg, hogy a (jól viselkedő) botok – például a keresőmotorok indexelői – hogyan léphetnek kapcsolatba a Mastodon-kiszolgálóddal. A rosszindulatú botok figyelmen kívül hagyhatják ezeket a beállításokat, ezért azokat hálózati szinten kell tiltani.
         title: Keresőrobot-vezérlők
       default_noindex:
         desc_html: Azokat a felhasználókat érinti, akik nem módosították ezt a beállítást
@@ -1698,6 +1708,7 @@ hu:
       correct_email: Cím javítása
       email_below_hint_html: Nézd meg a levélszemét mappát, vagy kérj egy újat. Módosíthatod az e-mail-címet, ha az hibás.
       email_settings_hint_html: A Mastodon használatának megkezdéséhez kattints a(z) %{email} címre küldött hivatkozásra. Itt fogunk várni.
+      email_settings_hint_wait_html: 'A jelentkezésed jóváhagyásra vár. Hamarosan kapnod kell egy e-mailt erre a címre: %{email}. Ha megkapod, akkor kattints a benne lévő hivatkozásra a Mastodon használatának megkezdéséhez. Itt várunk.'
       link_not_received: Nem kaptad meg a hivatkozást?
       new_confirmation_instructions_sent: Néhány perc múlva új e-mailt fogsz kapni a megerősítési hivatkozással.
       title: Bejövő postaláda ellenőrzése
@@ -1821,7 +1832,6 @@ hu:
       your_appeal_pending: Beküldtél egy fellebbezést
       your_appeal_rejected: A fellebbezésedet visszautasították
   edit_profile:
-    other: Egyéb
     privacy_redesign_body: A döntés, hogy megjeleníted-e a követettjeidet és követőidet, most már közvetlenül a profilodon tehető meg.
     redesign_body: A profil szerkesztése most már közvetlenül elérhető a profiloldalon.
     redesign_button: Ugrás oda
@@ -2277,6 +2287,7 @@ hu:
     privacy_hint_html: Szabályozd, hogy mások számára miket szeretnél nyilvánosságra hozni. Az emberek érdekes profilokat és nagyszerű alkalmazásokat fedezhetnek fel, amikor böngésznek mások követései között és látják, hogy mely alkalmazásokból tesznek közzé bejegyzéseket, de az is lehet, hogy inkább elrejtenéd ezeket az infókat.
     reach: Elérés
     reach_hint_html: Szabályozd, hogy szeretnéd-e, hogy új emberek felfedezzenek és kövessenek. Szeretnéd, hogy a bejegyzéseid megjelenjenek a Felfedezés képernyőn? Szeretnéd, hogy mások is lássanak téged a követési ajánlataikban? Szeretnéd automatikusan elfogadni az összes új követőt vagy egyesével szabályozni mindegyiket?
+    relays_hint_html: Továbbá feliratkozhatsz előre beállított továbbítókra, melyek szélesebb közösséggel osztják meg a nyilvános bejegyzéseidet a födiverzumban.
     search: Keresés
     search_hint_html: Irányítsd, hogyan találjanak meg. Szeretnéd, hogy az emberek megtaláljanak az alapján, amiről nyilvános bejegyzést írtál? Szeretnéd, hogy a Mastodonon kívüli emberek megtalálják a profilodat, amikor az interneten keresnek? Ne feledd, hogy a nyilvános információk esetében nem garantálható az összes keresőmotorból való teljes kizárás.
     title: Adatvédelem és elérés
@@ -2312,6 +2323,8 @@ hu:
     remove_selected_follows: Kiválasztottak követésének abbahagyása
     status: Fiók állapota
   relay_preferences:
+    explanation_html: Ezek olyan továbbítók, melyekhez a(z) %{domain} kapcsolódhat. <strong>A Födiverzum továbbítói segíthetnek abban, hogy a nyilvános bejegyzéseid nagyobb közönséget érjenek el.</strong> Ha feliratkozol egy továbbítóra, akkor a <strong>nyilvános</strong> bejegyzéseid meg lesznek osztva a továbbítóval, amely továbboszthatja őket. Más bejegyzések nem kerülnek a továbbítókhoz.
+    opt_in: Feliratkozás a megosztáshoz
     relay: Továbbító
     title: Továbbító beállításai
   remote_follow:
