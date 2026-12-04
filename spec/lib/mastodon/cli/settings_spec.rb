@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 require 'rails_helper'
-require 'mastodon/cli/settings'
 
 RSpec.describe Mastodon::CLI::Settings do
   it_behaves_like 'CLI Command'
