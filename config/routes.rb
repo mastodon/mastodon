@@ -178,7 +178,7 @@ Rails.application.routes.draw do
   end
 
   get '/@:username_with_domain/(*any)', to: 'remote_accounts#index', constraints: { username_with_domain: %r{([^/])+?} }, as: :account_with_domain, format: false
-  get '/settings', to: redirect('/settings/profile')
+  get '/settings', to: redirect('/settings/verification')
 
   draw(:settings)
 
