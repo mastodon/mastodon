@@ -103,6 +103,7 @@ hu:
         min_age: A felhasználók a regisztráció során arra lesznek kérve, hogy erősítsek meg a születési dátumukat
         override_robots: Lehetővé teszi, hogy testreszadb a jól viselkedő botok hozzáférési szabályait
         peers_api_enabled: Azon domainek listája, melyekkel ez a kiszolgáló találkozott a fediverzumban. Nem csatolunk adatot arról, hogy föderált kapcsolatban vagy-e az adott kiszolgálóval, csak arról, hogy a kiszolgálód tud a másikról. Ezt olyan szolgáltatások használják, melyek általában a föderációról készítenek statisztikákat.
+        postpone_confirmation_emails: Ha ez a beállítás engedélyezve van, a jóváhagyásra váró fiókokhoz tartozó megerősítő e-mailek csak akkor lesznek elküldve, ha a fiókokat jóváhagyták. Ez ronthatja a felhasználók regisztrációs élményét, mivel az e-mail kézhezvétele után továbbra is időben meg kell erősíteniük az e-mail-címüket, de már nem ők dönthetik el, hogy mikor kerül elküldésre az e-mail. Ezen felül ez megnövelheti a moderátorok munkaterhelését, mivel a Mastodon nem lesz képes időben kiszűrni az érvénytelen e-mail-címmel rendelkező, jóváhagyásra váró fiókokat.
         profile_directory: A profilok jegyzéke minden olyan felhasználót felsorol, akik engedélyezték a felfedezhetőségüket.
         require_invite_text: Ha a regisztrációhoz manuális jóváhagyásra van szükség, akkor a „Miért akarsz csatlakozni?” válasz kitöltése legyen kötelező, és ne opcionális
         site_contact_email: Hogyan érhetnek el jogi vagy támogatási kérésekkel.
@@ -139,6 +140,7 @@ hu:
         directions:
           bidirectional: Szétküldés a továbbítónak, és a továbbító más tagjai tartalmainak elfogadása
           broadcast: Szétküldés csak a továbbítónak
+        requires_opt_in: Csak azon felhasználók tartalmának elküldése a továbbítók felé, akik kifejezetten feliratkoztak a továbbítóra
       rule:
         hint: Nem kötelező. Adj meg további részleteket a szabályról.
         text: Írd le, mi a szabály vagy elvárás ezen a kiszolgálón a felhasználók felé. Próbálj röviden, egyszerűen fogalmazni.
@@ -391,6 +393,7 @@ hu:
         directions:
           bidirectional: Kétirányú
           broadcast: Csak szétküldés
+        requires_opt_in: Felhasználói feliratkozás megkövetelése
       rule:
         hint: További információk
         text: Szabály
