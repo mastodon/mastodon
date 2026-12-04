@@ -143,6 +143,28 @@
 }
 
 /**
+ * Form control styles
+ */
+
+@mixin form-control-base {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  padding: var(--space-2);
+  font-family: inherit;
+  @include type-body-compact;
+
+  color: var(--color-text-primary);
+  background: var(--color-bg-primary);
+  border: var(--bw-thin) solid var(--color-border-input);
+  border-radius: var(--space-2);
+
+  @media screen and (width <= 600px) {
+    font-size: 16px;
+  }
+}
+
+/**
  * Search input styles
  */
 
