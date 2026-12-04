@@ -57,7 +57,7 @@ class Links extends PureComponent {
       <div className='explore__links scrollable' data-nosnippet>
         {isLoading ? (<LoadingIndicator />) : links.map((link, i) => (
           <Story
-            key={link.get('id')}
+            key={link.get('url')}
             expanded={i === 0}
             lang={link.get('language')}
             url={link.get('url')}
