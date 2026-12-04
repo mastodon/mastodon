@@ -52,7 +52,7 @@ class OEmbedSerializer < ActiveModel::Serializer
   end
 
   def author_name
-    object.account.display_name.presence || object.account.username
+    object.account.display_name_or_username
   end
 
   def author_url
