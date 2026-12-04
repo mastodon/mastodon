@@ -32,9 +32,9 @@ RSpec.describe Admin::ServerCheck::MediaPrivacyRunner do
         stub_request(:get, dir).to_return(status: 200, body: filename)
       end
 
-      it { is_expected.to be_pending }
+      it 'is pending and adds a reason' do
+        expect(result).to be_pending
 
-      it 'adds a reason' do
         expect(result.data).to include(reason: :upload_check_privacy_error)
       end
     end
@@ -59,9 +59,9 @@ RSpec.describe Admin::ServerCheck::MediaPrivacyRunner do
         stub_request(:get, %r{\Ahttps://storage\.example\.com/mastodon/}).to_return(status: 200, body: '<ListBucketResult></ListBucketResult>')
       end
 
-      it { is_expected.to be_pending }
+      it 'is pending and adds a reason' do
+        expect(result).to be_pending
 
-      it 'adds a reason' do
         expect(result.data).to include(reason: :upload_check_privacy_error_object_storage)
       end
     end
