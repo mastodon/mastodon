@@ -6,7 +6,7 @@ RSpec.describe 'Manifest' do
   describe 'GET /manifest' do
     before { get '/manifest' }
 
-    it 'returns http success' do
+    it 'returns http success with manifest data and no theme or background colors' do
       expect(response)
         .to have_http_status(200)
         .and have_cacheable_headers
@@ -18,9 +18,7 @@ RSpec.describe 'Manifest' do
           id: '/home',
           name: 'Mastodon'
         )
-    end
 
-    it 'does not specify theme or background colors' do
       expect(response.parsed_body)
         .to_not include(:theme_color, :background_color)
     end
