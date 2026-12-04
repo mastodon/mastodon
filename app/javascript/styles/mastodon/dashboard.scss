@@ -1,4 +1,5 @@
 @use 'variables' as *;
+@use 'admin';
 
 .dashboard__counters {
   display: flex;
@@ -66,17 +67,46 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 
+  @media screen and (width <= admin.$admin-compact-breakpoint) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  & + & {
+    margin-top: 10px;
+  }
+
+  &--one-column,
+  &--two-columns,
+  &--three-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  @media screen and (width > $mobile-breakpoint) {
+    &--three-columns {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    &--two-columns {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
   &__item {
-    &--span-double-column {
-      grid-column: span 2;
-    }
-
-    &--span-double-row {
-      grid-row: span 2;
-    }
-
     h4 {
       padding-top: 20px;
+    }
+  }
+
+  .dimension__item {
+    &__key {
+      width: 100%;
+      max-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    &__value {
+      white-space: nowrap;
     }
   }
 

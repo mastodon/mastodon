@@ -3,6 +3,7 @@
 @use 'variables' as *;
 @use 'mixins';
 
+$admin-compact-breakpoint: 480px;
 $no-columns-breakpoint: 890px;
 $sidebar-width: 288px;
 $main-column-width: 600px;
@@ -1354,6 +1355,15 @@ a.name-tag,
   }
 
   &__table {
+    width: 100%;
+
+    @media screen and (width <= $admin-compact-breakpoint) {
+      thead tr > :nth-last-child(-n + 2),
+      tbody > tr:nth-child(-n + 2) {
+        display: none;
+      }
+    }
+
     &__number {
       color: var(--color-bg-primary);
       padding: 10px;
@@ -1382,7 +1392,7 @@ a.name-tag,
 
     &__box {
       box-sizing: border-box;
-      width: 52px;
+      min-width: 52px;
       margin: 1px;
       padding: 10px;
       font-weight: bold;
