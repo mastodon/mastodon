@@ -42,26 +42,16 @@ ignore_missing:
   - 'auth.providers.*'
 
 ignore_unused:
-  - 'activemodel.errors.*'
   - 'activerecord.attributes.*'
   - 'activerecord.errors.*'
   - '{devise,pagination,doorkeeper}.*'
   - '{date,datetime,time,number}.*'
-  - 'simple_form.{placeholders,hints,labels}.*'
-  - 'simple_form.{error_notification,required}.:'
+  - 'simple_form.{hints,labels}.*'
+  - 'simple_form.{required}.:'
   - 'errors.messages.*'
-  - 'activerecord.errors.models.doorkeeper/*'
-  - 'admin.accounts.roles.*'
-  - 'admin.action_logs.actions.*'
-  - 'admin.reports.summary.action_preambles.*'
-  - 'admin.reports.summary.actions.*'
   - 'admin_mailer.new_appeal.actions.*'
-  - 'statuses.attached.*'
   - 'email_subscription_mailer.notification.*' # View uses ternary key selection
   - 'notification_mailer.admin.*' # Used in Notification::PROPERTIES
-  - 'imports.overwrite_preambles.{following,blocking,muting,domain_blocking,bookmarks,lists,custom_filters}_html.*'
-  - 'imports.preambles.{following,blocking,muting,domain_blocking,bookmarks,lists,custom_filters}_html.*'
-  - 'mail_subscriptions.unsubscribe.emails.*'
   - 'preferences.other' # some locales are missing other keys, therefore leading i18n-tasks to detect `preferences` as plural and not finding use
   - 'admin.terms_of_service.generate' # temporarily disabled
   - 'accounts.api_errors.{2fa_required,account_deleted,account_suspended,login_disabled,memorial,pending_approval,pending_confirmation}'
