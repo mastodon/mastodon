@@ -13,7 +13,7 @@ end
 module RecommendedComponent
   def recommended(_wrapper_options = nil)
     if options[:recommended].present?
-      options[:label_text] = lambda { |raw_label_text, *|
+      options[:label_text] = lambda { |raw_label_text, _required_label_text, _label_present|
         safe_join([raw_label_text, ' ', text(options[:recommended])])
       }
     end
