@@ -22,7 +22,10 @@ RSpec.describe TranslationService::DeepL do
     context 'with invalid body response' do
       before do
         stub_request(:post, 'https://api.deepl.com/v2/translate')
-          .with(body: 'text=Hasta+la+vista&source_lang=ES&target_lang=en&tag_handling=html')
+          .with(
+            headers: { 'Content-Type' => 'application/json' },
+            body: { text: ['Hasta la vista'], source_lang: 'ES', target_lang: 'en', tag_handling: 'html' }
+          )
           .to_return(body: 'XXX')
       end
 
@@ -34,7 +37,10 @@ RSpec.describe TranslationService::DeepL do
 
     it 'returns translation with specified source language' do
       stub_request(:post, 'https://api.deepl.com/v2/translate')
-        .with(body: 'text=Hasta+la+vista&source_lang=ES&target_lang=en&tag_handling=html')
+        .with(
+          headers: { 'Content-Type' => 'application/json' },
+          body: { text: ['Hasta la vista'], source_lang: 'ES', target_lang: 'en', tag_handling: 'html' }
+        )
         .to_return(body: '{"translations":[{"detected_source_language":"ES","text":"See you soon"}]}')
 
       translations = service.translate(['Hasta la vista'], 'es', 'en')
@@ -48,7 +54,10 @@ RSpec.describe TranslationService::DeepL do
 
     it 'returns translation with auto-detected source language' do
       stub_request(:post, 'https://api.deepl.com/v2/translate')
-        .with(body: 'text=Guten+Tag&source_lang&target_lang=en&tag_handling=html')
+        .with(
+          headers: { 'Content-Type' => 'application/json' },
+          body: { text: ['Guten Tag'], target_lang: 'en', tag_handling: 'html' }
+        )
         .to_return(body: '{"translations":[{"detected_source_language":"DE","text":"Good morning"}]}')
 
       translations = service.translate(['Guten Tag'], nil, 'en')
@@ -60,9 +69,28 @@ RSpec.describe TranslationService::DeepL do
       expect(translation.text).to eq 'Good morning'
     end
 
+    it 'returns translation of a single string' do
+      stub_request(:post, 'https://api.deepl.com/v2/translate')
+        .with(
+          headers: { 'Content-Type' => 'application/json' },
+          body: { text: ['this is it today'], source_lang: 'EN', target_lang: 'fr', tag_handling: 'html' }
+        )
+        .to_return(body: '{"translations":[{"detected_source_language":"EN","text":"Voilà pour aujourd’hui"}]}')
+
+      translations = service.translate('this is it today', 'en', 'fr')
+
+      expect(translations.size).to eq 1
+      expect(translations.first.text).to eq 'Voilà pour aujourd’hui'
+      expect(translations.first.detected_source_language).to eq 'en'
+      expect(translations.first.provider).to eq 'DeepL.com'
+    end
+
     it 'returns translation of multiple texts' do
       stub_request(:post, 'https://api.deepl.com/v2/translate')
-        .with(body: 'text=Guten+Morgen&text=Gute+Nacht&source_lang=DE&target_lang=en&tag_handling=html')
+        .with(
+          headers: { 'Content-Type' => 'application/json' },
+          body: { text: ['Guten Morgen', 'Gute Nacht'], source_lang: 'DE', target_lang: 'en', tag_handling: 'html' }
+        )
         .to_return(body: '{"translations":[{"detected_source_language":"DE","text":"Good morning"},{"detected_source_language":"DE","text":"Good night"}]}')
 
       translations = service.translate(['Guten Morgen', 'Gute Nacht'], 'de', 'en')
@@ -85,6 +113,13 @@ RSpec.describe TranslationService::DeepL do
 
     it 'returns target languages for auto-detection' do
       expect(service.languages[nil]).to eq %w(en pt en-GB zh)
+    end
+
+    it 'does not send a JSON content type for bodyless requests' do
+      service.languages
+
+      expect(a_request(:get, 'https://api.deepl.com/v2/languages?type=source').with { |request| request.headers.key?('Content-Type') }).to_not have_been_made
+      expect(a_request(:get, 'https://api.deepl.com/v2/languages?type=target').with { |request| request.headers.key?('Content-Type') }).to_not have_been_made
     end
   end
 
