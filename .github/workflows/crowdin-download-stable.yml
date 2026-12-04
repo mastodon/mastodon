@@ -24,7 +24,7 @@ jobs:
 
       # Download the translation files from Crowdin
       - name: crowdin action
-        uses: crowdin/github-action@d651c77756acbe11a31d77a6fb79d8a239e1e05a # v3
+        uses: crowdin/github-action@c056ce8775da27bb0648edc1b2164349b2a25cc0 # v3
         with:
           upload_sources: false
           upload_translations: false
