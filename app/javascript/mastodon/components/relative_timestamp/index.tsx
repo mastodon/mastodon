@@ -16,7 +16,7 @@ const dateFormatOptions = {
   month: 'short',
   day: 'numeric',
   hour: 'numeric',
-  minute: '2-digit',
+  minute: 'numeric',
 } as const;
 
 export const RelativeTimestamp: FC<

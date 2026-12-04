@@ -459,7 +459,7 @@ export function useTextForScreenReader({
         : undefined,
       intl.formatDate(status.created_at, {
         hour: 'numeric',
-        minute: '2-digit',
+        minute: 'numeric',
         month: 'short',
         day: 'numeric',
       }),

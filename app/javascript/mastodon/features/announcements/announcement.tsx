@@ -105,7 +105,7 @@ const Timestamp: FC<Pick<AnnouncementProps, 'announcement'>> = ({
           month='short'
           day='numeric'
           hour={skipTime ? undefined : 'numeric'}
-          minute={skipTime ? undefined : '2-digit'}
+          minute={skipTime ? undefined : 'numeric'}
         />{' '}
         -{' '}
         <FormattedDate
@@ -118,7 +118,7 @@ const Timestamp: FC<Pick<AnnouncementProps, 'announcement'>> = ({
           month={skipEndDate ? undefined : 'short'}
           day={skipEndDate ? undefined : 'numeric'}
           hour={skipTime ? undefined : 'numeric'}
-          minute={skipTime ? undefined : '2-digit'}
+          minute={skipTime ? undefined : 'numeric'}
         />
       </>
     );
@@ -133,7 +133,7 @@ const Timestamp: FC<Pick<AnnouncementProps, 'announcement'>> = ({
       month='short'
       day='numeric'
       hour={skipTime ? undefined : 'numeric'}
-      minute={skipTime ? undefined : '2-digit'}
+      minute={skipTime ? undefined : 'numeric'}
     />
   );
 };

@@ -205,7 +205,7 @@ const StatusTimestampMeta: React.FC<
               month='short'
               day='numeric'
               hour='numeric'
-              minute='2-digit'
+              minute='numeric'
             />
           </MenuTrigger>
         )}
