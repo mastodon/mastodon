@@ -208,7 +208,10 @@ export const StatusReblogButton: React.FC<{
 
   const handleMenuOpen = useCallback(
     (e?: React.MouseEvent) => {
-      if (!e?.shiftKey && !quoteApproval) {
+      // Public and hashtag streams do not send personalized quote policies,
+      // so posts from these streams have `quote_approval` set to `null`.
+      // So we fetch the post again to know if it can be quoted.
+      if (!e?.shiftKey && quoteApproval === null) {
         dispatch(
           fetchStatus(statusId, { forceFetch: true, alsoFetchContext: false }),
         );
