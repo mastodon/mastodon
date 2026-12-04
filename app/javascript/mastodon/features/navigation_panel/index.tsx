@@ -233,21 +233,21 @@ const ExpandedNavigationPanel: React.FC<NavigationPanelProps> = ({
                 />
               </NavigationLink>
             )}
-          </ul>
 
-          {isAdmin && (
-            <NavigationLink
-              withDivider={!isManager}
-              as='a'
-              href='/admin/dashboard'
-              icon={GavelIcon}
-            >
-              <FormattedMessage
-                id='navigation_bar.administration'
-                defaultMessage='Administration'
-              />
-            </NavigationLink>
-          )}
+            {isAdmin && (
+              <NavigationLink
+                withDivider={!isManager}
+                as='a'
+                href='/admin/dashboard'
+                icon={GavelIcon}
+              >
+                <FormattedMessage
+                  id='navigation_bar.administration'
+                  defaultMessage='Administration'
+                />
+              </NavigationLink>
+            )}
+          </ul>
 
           <footer className={classes.footer}>
             <FooterLinks multiColumn={multiColumn} />
