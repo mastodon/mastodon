@@ -103,8 +103,8 @@ const Timestamp: FC<Pick<AnnouncementProps, 'announcement'>> = ({
               : 'numeric'
           }
           month='short'
-          day='2-digit'
-          hour={skipTime ? undefined : '2-digit'}
+          day='numeric'
+          hour={skipTime ? undefined : 'numeric'}
           minute={skipTime ? undefined : '2-digit'}
         />{' '}
         -{' '}
@@ -116,8 +116,8 @@ const Timestamp: FC<Pick<AnnouncementProps, 'announcement'>> = ({
               : 'numeric'
           }
           month={skipEndDate ? undefined : 'short'}
-          day={skipEndDate ? undefined : '2-digit'}
-          hour={skipTime ? undefined : '2-digit'}
+          day={skipEndDate ? undefined : 'numeric'}
+          hour={skipTime ? undefined : 'numeric'}
           minute={skipTime ? undefined : '2-digit'}
         />
       </>
@@ -131,8 +131,8 @@ const Timestamp: FC<Pick<AnnouncementProps, 'announcement'>> = ({
         publishedAt.getFullYear() === now.getFullYear() ? undefined : 'numeric'
       }
       month='short'
-      day='2-digit'
-      hour={skipTime ? undefined : '2-digit'}
+      day='numeric'
+      hour={skipTime ? undefined : 'numeric'}
       minute={skipTime ? undefined : '2-digit'}
     />
   );

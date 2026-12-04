@@ -458,7 +458,7 @@ export function useTextForScreenReader({
         ? intl.formatMessage(screenReaderMessages.contains_quote)
         : undefined,
       intl.formatDate(status.created_at, {
-        hour: '2-digit',
+        hour: 'numeric',
         minute: '2-digit',
         month: 'short',
         day: 'numeric',

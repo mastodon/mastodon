@@ -173,8 +173,8 @@ export const StatusHeaderAuthors: React.FC<
                   <FormattedDateWrapper
                     value={status.edited_at}
                     month='short'
-                    day='2-digit'
-                    hour='2-digit'
+                    day='numeric'
+                    hour='numeric'
                     minute='2-digit'
                   />
                 ),
