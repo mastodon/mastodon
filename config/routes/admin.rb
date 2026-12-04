@@ -94,7 +94,7 @@ namespace :admin do
 
   resources :site_uploads, only: [:destroy]
 
-  resources :invites, only: [:index, :create, :destroy] do
+  resources :invites, only: [:index, :destroy] do
     collection do
       post :deactivate_all
     end
