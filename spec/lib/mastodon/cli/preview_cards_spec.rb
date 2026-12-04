@@ -15,6 +15,19 @@ RSpec.describe Mastodon::CLI::PreviewCards do
   describe '#remove' do
     let(:action) { :remove }
 
+    context 'with a preview card on a pinned status' do
+      let(:preview_card) { Fabricate(:preview_card, updated_at: 10.years.ago) }
+      let(:status) { Fabricate(:status_pin).status }
+
+      before { PreviewCardsStatus.create!(preview_card:, status:) }
+
+      it 'preserves the preview card image' do
+        expect { subject }
+          .to output_results('Removed media from 0 preview cards')
+          .and not_change { preview_card.reload.image.present? }.from(true)
+      end
+    end
+
     context 'with relevant preview cards' do
       before do
         Fabricate(:preview_card, updated_at: 10.years.ago, type: :link)

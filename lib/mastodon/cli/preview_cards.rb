@@ -15,6 +15,8 @@ module Mastodon::CLI
     long_desc <<-DESC
       Removes local thumbnails for preview cards.
 
+      Media for preview cards on pinned statuses are preserved.
+
       The --days option sets the age a preview card must be before attached
       media will be removed. Preview cards will not be re-fetched unless the
       link is posted again two weeks after the last usage, so it is not
@@ -26,7 +28,7 @@ module Mastodon::CLI
     def remove
       time_ago = options[:days].days.ago
       link     = options[:link] ? 'link-type ' : ''
-      scope    = PreviewCard.cached
+      scope    = PreviewCard.cached.without_pinned_statuses
       scope    = scope.where(type: :link) if options[:link]
       scope    = scope.where(updated_at: ...time_ago)
 
