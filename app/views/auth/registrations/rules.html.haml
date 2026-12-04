@@ -27,4 +27,4 @@
       - pre_auth.error = Doorkeeper::Errors::AccessDenied
       = link_to t('generic.cancel'), pre_auth.error_response.redirect_uri, class: 'button button-secondary'
     - else
-      = link_to t('auth.rules.back'), root_path, class: 'button button-secondary'
+      = link_to t('auth.rules.back'), :back, class: 'button button-secondary'
