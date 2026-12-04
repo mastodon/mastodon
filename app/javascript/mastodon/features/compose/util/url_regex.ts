@@ -1,8 +1,6 @@
-import { Extractor, extractUrlsWithIndices } from '@agulbra/uts58';
+import { extractUrlsWithIndices } from '@agulbra/uts58';
 
 import { HASHTAG_NAME_PATTERN } from '@/mastodon/utils/hashtags';
-
-const extractor = new Extractor();
 
 // Replaces every URL uts58 finds in `text` with `replacement`. Walks
 // the entities back-to-front so earlier indices stay valid.
@@ -57,7 +55,7 @@ export function extractMentionsWithIndices(text: string) {
       host = host.slice(0, -trail[0].length);
     }
 
-    if (!host || !extractor.isPlausibleHost(host)) {
+    if (!host) {
       continue;
     }
 
