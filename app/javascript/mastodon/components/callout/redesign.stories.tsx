@@ -4,8 +4,8 @@ import { fn } from 'storybook/test';
 
 import { Button } from '../button';
 
-import type { CalloutProps } from './redesign';
 import { Callout } from './redesign';
+import type { CalloutProps } from './redesign';
 
 const meta = {
   title: 'Redesign/Callout',
