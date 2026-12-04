@@ -249,6 +249,9 @@ jobs:
 
       - run: bin/rspec spec/system --tag streaming --tag js
 
+      - name: Storybook testing
+        run: yarn test:storybook
+
       - name: Archive logs
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: failure()
