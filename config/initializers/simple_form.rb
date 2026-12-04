@@ -12,12 +12,15 @@ end
 
 module RecommendedComponent
   def recommended(_wrapper_options = nil)
-    return unless options[:recommended]
+    if options[:recommended].present?
+      options[:label_text] = lambda { |raw_label_text, _required_label_text, _label_present|
+        safe_join([raw_label_text, ' ', text(options[:recommended])])
+      }
+    end
+  end
 
-    key = options[:recommended].is_a?(Symbol) ? options[:recommended] : :recommended
-    options[:label_text] = ->(raw_label_text, _required_label_text, _label_present) { safe_join([raw_label_text, ' ', content_tag(:span, I18n.t(key, scope: 'simple_form'), class: key)]) }
-
-    nil
+  def text(value)
+    tag.span(I18n.t("simple_form.#{value}"), class: value)
   end
 end
 
@@ -111,6 +114,7 @@ SimpleForm.setup do |config|
 
   config.wrappers :with_block_label, class: [:input, :with_block_label], hint_class: :field_with_hint, error_class: :field_with_errors do |b|
     b.use :html5
+    b.optional :recommended
     b.use :label
     b.use :warning_hint, wrap_with: { tag: :span, class: [:hint, 'warning-hint'] }
     b.use :hint, wrap_with: { tag: :span, class: :hint }

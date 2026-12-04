@@ -12,7 +12,7 @@
       = ff.input :aggregate_reblogs,
                  hint: I18n.t('simple_form.hints.defaults.setting_aggregate_reblogs'),
                  label: I18n.t('simple_form.labels.defaults.setting_aggregate_reblogs'),
-                 recommended: true,
+                 recommended: :recommended,
                  wrapper: :with_label
 
   %h2= t 'preferences.public_timelines'
