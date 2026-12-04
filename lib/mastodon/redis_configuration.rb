@@ -86,7 +86,7 @@ class Mastodon::RedisConfiguration
 
     Addressable::URI.parse("redis://#{host}:#{port}/#{db}").tap do |uri|
       uri.user = user if user.present?
-      uri.password = password if password.present?
+      uri.password = Addressable::URI.encode_component(password, Addressable::URI::CharacterClasses::UNRESERVED) if password.present?
     end.normalize.to_str
   end
 

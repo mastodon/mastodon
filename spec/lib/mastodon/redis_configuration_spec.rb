@@ -188,6 +188,18 @@ RSpec.describe Mastodon::RedisConfiguration do
       end
     end
 
+    context 'when the password contains reserved characters' do
+      around do |example|
+        ClimateControl.modify REDIS_PASSWORD: 'test#pass/word+1', REDIS_HOST: 'redis.example.com' do
+          example.run
+        end
+      end
+
+      it 'percent-encodes it in the url' do
+        expect(subject[:url]).to eq 'redis://:test%23pass%2Fword%2B1@redis.example.com:6379/0'
+      end
+    end
+
     it_behaves_like 'setting a different driver'
     it_behaves_like 'sentinel support'
   end
