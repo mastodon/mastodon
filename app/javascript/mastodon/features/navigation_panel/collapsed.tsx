@@ -16,6 +16,8 @@ import {
   HashIcon,
   CaretLineLeftIcon,
   UserPlusIcon,
+  GavelIcon,
+  ShieldStarIcon,
 } from '@phosphor-icons/react';
 
 import { IconButton } from '@/mastodon/components/button';
@@ -29,6 +31,10 @@ import {
 import { FOCUS_TARGET } from '@/mastodon/components/navigation_focus_target';
 import { useIdentity } from '@/mastodon/identity_context';
 import { trendsEnabled } from '@/mastodon/initial_state';
+import {
+  canManageReports,
+  canViewAdminDashboard,
+} from '@/mastodon/permissions';
 import { openNewComposer } from '@/mastodon/reducers/slices/composer';
 import { useAppDispatch } from '@/mastodon/store';
 
@@ -68,12 +74,14 @@ export const CollapsedNavigationPanel: React.FC<{
   shouldFocusToggleButtonRef?: React.RefObject<boolean>;
 }> = ({ multiColumn, onToggleCollapsed, shouldFocusToggleButtonRef }) => {
   const intl = useIntl();
-  const { signedIn } = useIdentity();
+  const { signedIn, permissions } = useIdentity();
   const dispatch = useAppDispatch();
   const { customFeeds } = useCustomFeeds();
   const { followedHashtags } = useFollowedHashtags();
 
   const publicFeedsLink = usePublicFeedsLink();
+  const isManager = canManageReports(permissions);
+  const isAdmin = canViewAdminDashboard(permissions);
   const followRequestsCount = useFollowRequestsCount({ fetch: signedIn });
   const hasFollowRequests = followRequestsCount > 0;
 
@@ -209,7 +217,13 @@ export const CollapsedNavigationPanel: React.FC<{
           </li>
         )}
 
-        <li>
+        <li
+          className={
+            (isManager || isAdmin) && followedHashtags.length <= 0
+              ? classes.itemWithBottomBorder
+              : ''
+          }
+        >
           <MenuSection
             icon={RssSimpleIcon}
             title={
@@ -248,7 +262,9 @@ export const CollapsedNavigationPanel: React.FC<{
         </li>
 
         {followedHashtags.length > 0 && (
-          <li>
+          <li
+            className={isManager || isAdmin ? classes.itemWithBottomBorder : ''}
+          >
             <MenuSection
               icon={HashIcon}
               title={
@@ -277,6 +293,38 @@ export const CollapsedNavigationPanel: React.FC<{
                 </MenuItemLink>
               )}
             </MenuSection>
+          </li>
+        )}
+
+        {isManager && (
+          <li>
+            <MiniNavigationLink
+              as='a'
+              href='/admin/reports'
+              icon={ShieldStarIcon}
+              tooltipPlacement={tooltipPlacement}
+            >
+              <FormattedMessage
+                id='navigation_bar.moderation'
+                defaultMessage='Moderation'
+              />
+            </MiniNavigationLink>
+          </li>
+        )}
+
+        {isAdmin && (
+          <li>
+            <MiniNavigationLink
+              as='a'
+              href='/admin/dashboard'
+              icon={GavelIcon}
+              tooltipPlacement={tooltipPlacement}
+            >
+              <FormattedMessage
+                id='navigation_bar.administration'
+                defaultMessage='Administration'
+              />
+            </MiniNavigationLink>
           </li>
         )}
       </ul>
