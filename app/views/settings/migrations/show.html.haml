@@ -26,8 +26,8 @@
     .flash-message
       %p.hint= t('migrations.on_cooldown', count: @cooldown.remaining_cooldown_days)
   - else
-    .flash-message
-      %p.hint= t('migrations.warning.before')
+    .flash-message.warning
+      %p.warning-hint= t('migrations.warning.before')
       %ul.hint
         %li= t('migrations.warning.followers')
         %li= t('migrations.warning.other_data')

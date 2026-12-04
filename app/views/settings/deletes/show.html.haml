@@ -2,8 +2,8 @@
   = t('deletes.title', acct: current_account.local_username_and_domain)
 
 = simple_form_for @confirmation, url: settings_delete_path, method: :delete do |f|
-  .flash-message
-    %p.hint= t('deletes.warning.before')
+  .flash-message.warning
+    %p.warning-hint= t('deletes.warning.before')
 
     %ul.hint
       - if current_user.confirmed? && current_user.approved?

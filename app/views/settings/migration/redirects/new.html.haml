@@ -2,8 +2,8 @@
   = t('settings.migrate')
 
 = simple_form_for @redirect, url: settings_migration_redirect_path do |f|
-  .flash-message
-    %p.hint= t('migrations.warning.before')
+  .flash-message.warning
+    %p.warning-hint= t('migrations.warning.before')
     %ul.hint
       %li= t('migrations.warning.redirect')
       %li= t('migrations.warning.other_data')
