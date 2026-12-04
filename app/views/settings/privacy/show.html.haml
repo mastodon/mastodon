@@ -14,10 +14,7 @@
   %p.lead= t('privacy.reach_hint_html')
 
   .fields-group
-    = f.input :discoverable,
-              as: :boolean,
-              recommended: :recommended,
-              wrapper: :with_label
+    = f.input :discoverable, as: :boolean, wrapper: :with_label, recommended: :recommended
 
   .fields-group
     = f.input :unlocked, as: :boolean, wrapper: :with_label
