@@ -220,23 +220,9 @@ const ExpandedNavigationPanel: React.FC<NavigationPanelProps> = ({
               </ListSection>
             )}
 
-            {isAdmin && (
-              <NavigationLink
-                withDivider
-                as='a'
-                href='/admin/dashboard'
-                icon={GavelIcon}
-              >
-                <FormattedMessage
-                  id='navigation_bar.administration'
-                  defaultMessage='Administration'
-                />
-              </NavigationLink>
-            )}
-
             {isManager && (
               <NavigationLink
-                withDivider={!isAdmin}
+                withDivider
                 as='a'
                 href='/admin/reports'
                 icon={ShieldStarIcon}
@@ -248,6 +234,20 @@ const ExpandedNavigationPanel: React.FC<NavigationPanelProps> = ({
               </NavigationLink>
             )}
           </ul>
+
+          {isAdmin && (
+            <NavigationLink
+              withDivider={!isManager}
+              as='a'
+              href='/admin/dashboard'
+              icon={GavelIcon}
+            >
+              <FormattedMessage
+                id='navigation_bar.administration'
+                defaultMessage='Administration'
+              />
+            </NavigationLink>
+          )}
 
           <footer className={classes.footer}>
             <FooterLinks multiColumn={multiColumn} />
