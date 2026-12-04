@@ -90,9 +90,7 @@
         @include mixins.type-caption;
 
         color: var(--color-text-secondary);
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
+        @include mixins.text-ellipsis;
       }
 
       .menuButton {
