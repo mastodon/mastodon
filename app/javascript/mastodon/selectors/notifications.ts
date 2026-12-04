@@ -66,10 +66,6 @@ export const selectUnreadNotificationGroupsCount = createSelector(
     function filterRelevantNotifications(
       group: NotificationGap | NotificationGroup,
     ) {
-      if (group.type === 'follow_request') {
-        // Pending follow requests are counted separately in the redesign
-        return false;
-      }
       return (
         group.type !== 'gap' &&
         group.page_max_id &&
@@ -85,18 +81,20 @@ export const selectUnreadNotificationGroupsCount = createSelector(
 );
 
 // Whether there is any unread notification according to the user-facing state
-export const selectAnyPendingNotification = createSelector(
+export const selectPendingNotificationsCount = createSelector(
   [
     (s: RootState) => s.notificationGroups.readMarkerId,
     selectNotificationGroups,
   ],
   (notificationMarker, groups) => {
-    return groups.some(
-      (group) =>
-        group.type !== 'gap' &&
-        group.page_max_id &&
-        compareId(group.page_max_id, notificationMarker) > 0,
-    );
+    return groups
+      .map(
+        (group) =>
+          group.type !== 'gap' &&
+          group.page_max_id &&
+          compareId(group.page_max_id, notificationMarker) > 0,
+      )
+      .filter(Boolean).length;
   },
 );
 

@@ -46,7 +46,7 @@ import type { NotificationGap } from 'mastodon/reducers/notification_groups';
 import {
   selectUnreadNotificationGroupsCount,
   selectPendingNotificationGroupsCount,
-  selectAnyPendingNotification,
+  selectPendingNotificationsCount,
   selectNotificationGroups,
 } from 'mastodon/selectors/notifications';
 import {
@@ -126,11 +126,17 @@ export const Notifications: React.FC<{
 
   const numPending = useAppSelector(selectPendingNotificationGroupsCount);
 
+  // This is the count of notifications shown in the navigation bar,
+  // it resets once the notifications have loaded
   const unreadNotificationsCount = useAppSelector(
     selectUnreadNotificationGroupsCount,
   );
 
-  const anyPendingNotification = useAppSelector(selectAnyPendingNotification);
+  // This is the count of notifications shown at the top of the page,
+  // it matches the number of notifications marked as unread on the page
+  const pendingNotificationsCount = useAppSelector(
+    selectPendingNotificationsCount,
+  );
 
   const needsReload = useAppSelector(
     (state) => state.notificationGroups.mergedNotifications === 'needs-reload',
@@ -140,7 +146,7 @@ export const Notifications: React.FC<{
 
   const canMarkAsRead =
     useAppSelector(selectSettingsNotificationsShowUnread) &&
-    anyPendingNotification;
+    pendingNotificationsCount > 0;
 
   const needsNotificationPermission = useAppSelector(
     selectNeedsNotificationPermission,
@@ -275,7 +281,10 @@ export const Notifications: React.FC<{
       {needsNotificationPermission && <NotificationsPermissionBanner />}
       {shouldShowAnnouncements && <Announcements />}
       <UnreadBar
-        unreadCount={unreadNotificationsCount}
+        unreadCount={Math.max(
+          pendingNotificationsCount,
+          unreadNotificationsCount,
+        )}
         onMarkAsRead={canMarkAsRead ? handleMarkAsRead : null}
       />
       <div className={classes.topLinks}>
