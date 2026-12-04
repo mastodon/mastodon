@@ -52,7 +52,7 @@ export const DisplayNameDefault: FC<
     >
       {' '}
       <span className='display-name__account'>
-        {username ?? <Skeleton width='7ch' />}
+        {username ? <bdi>{username}</bdi> : <Skeleton width='7ch' />}
       </span>
     </DisplayNameWithoutDomain>
   );
