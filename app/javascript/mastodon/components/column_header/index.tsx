@@ -8,7 +8,6 @@ import { useLocation } from 'react-router';
 import { ArrowLeftIcon, ListIcon } from '@phosphor-icons/react';
 import type { DistributedOmit } from 'type-fest';
 
-import { openNavigation } from '@/mastodon/actions/navigation';
 import type { IconButtonProps } from '@/mastodon/components/button';
 import { Button, IconButton } from '@/mastodon/components/button';
 import {
@@ -21,7 +20,9 @@ import { useAppHistory } from '@/mastodon/components/router';
 import { Tooltip } from '@/mastodon/components/tooltip';
 import { getColumnSkipLinkId } from '@/mastodon/features/ui/components/skip_links';
 import { useBreakpoint } from '@/mastodon/features/ui/hooks/useBreakpoint';
+import { useColumnsContext } from '@/mastodon/features/ui/util/columns_context';
 import { useResizeObserver } from '@/mastodon/hooks/useObserver';
+import { openMobileMenu } from '@/mastodon/reducers/slices/navigation';
 import { useAppDispatch } from '@/mastodon/store';
 import { hasReactChildren } from '@/mastodon/utils/has_react_children';
 
@@ -99,7 +100,6 @@ export const ColumnHeader: React.FC<ColumnHeaderProps> = ({
       className={classNames(
         className,
         classes.root,
-        hasExtraStickyContent && classes.withStickyContent,
         !isScrolledToTop && classes.rootScrolledDown,
         hasUnreadIndicator && classes.withGlow,
       )}
@@ -164,14 +164,20 @@ export const ColumnHeaderButton: React.FC<ColumnHeaderButtonProps> = ({
 
   if (showTextOnDesktop && !isMobile) {
     return (
-      <Button {...props} variant={variant} size='sm'>
+      <Button expandHitArea={2} {...props} variant={variant} size='sm'>
         {children}
       </Button>
     );
   }
 
   return (
-    <IconButton icon={icon} {...props} variant={variant} size='sm'>
+    <IconButton
+      icon={icon}
+      expandHitArea={2}
+      {...props}
+      variant={variant}
+      size='sm'
+    >
       {children}
     </IconButton>
   );
@@ -201,12 +207,14 @@ const MobileMenuButton: React.FC = () => {
   const dispatch = useAppDispatch();
 
   const openMobileNavigation = useCallback(() => {
-    dispatch(openNavigation());
+    dispatch(openMobileMenu());
   }, [dispatch]);
 
   const isMobile = useBreakpoint('openable');
 
-  if (!isMobile) {
+  const { multiColumn } = useColumnsContext();
+
+  if (!isMobile || multiColumn) {
     return null;
   }
 

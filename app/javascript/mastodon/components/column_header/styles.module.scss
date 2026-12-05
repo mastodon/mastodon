@@ -12,10 +12,12 @@
   color: var(--color-text-primary);
   background: var(--color-bg-desktop);
 
-  @media (width <= variables.$mobile-menu-breakpoint) {
-    padding-top: 0;
-    margin-inline: 0;
-    background: var(--color-bg-primary);
+  @media (width < variables.$mobile-menu-breakpoint) {
+    :global(.layout-single-column) & {
+      padding-top: 0;
+      margin-inline: 0;
+      background: var(--color-bg-primary);
+    }
   }
 
   // Drop shadow when scrolled down
@@ -70,7 +72,8 @@
 }
 
 .layout {
-  --column-header-padding: var(--space-2) var(--space-3);
+  --column-header-padding: var(--space-3) var(--space-3) var(--space-2)
+    var(--space-3);
 
   position: relative;
   display: grid;
@@ -85,29 +88,20 @@
   // Ensure that a header without buttons is as tall as one with buttons
   min-height: 48px;
   text-align: center;
+  background: var(--color-bg-primary);
+  border: var(--border-column);
+  border-bottom: none;
+  border-radius: var(--radius-6) var(--radius-6) 0 0;
 
   .rootScrolledDown & {
     cursor: pointer;
   }
 
-  @media (width > variables.$mobile-menu-breakpoint) {
-    background: var(--color-bg-primary);
-    border: var(--border-column);
-    border-bottom: none;
-    border-radius: var(--radius-6) var(--radius-6) 0 0;
-  }
-}
-
-.unreadButton {
-  position: absolute;
-  top: 100%;
-  inset-inline: 0;
-  margin-inline: auto;
-  width: max-content;
-  max-width: 100%;
-
-  :global(body.layout-multiple-columns) & {
-    margin-top: var(--space-1);
+  @media (width < variables.$mobile-menu-breakpoint) {
+    :global(.layout-single-column) & {
+      border: none;
+      border-radius: 0;
+    }
   }
 }
 
@@ -129,29 +123,35 @@
 
 .title {
   @include mixins.type-heading-sm;
+  @include mixins.text-ellipsis;
 
   grid-area: 1 / 2;
   white-space: nowrap;
   min-width: 0;
   padding: var(--column-header-padding);
+  padding-inline: 0;
   border-radius: var(--radius-4);
 
   &:focus-visible,
   &:has(+ .scrollTopButton:focus-visible) {
     outline: var(--outline-focus-default);
-    outline-offset: calc(-1 * var(--space-1));
   }
 }
 
 .scrollTopButton {
+  @include mixins.text-ellipsis;
+
   grid-area: 1 / 2;
   opacity: 0;
 }
 
 .extraStickyContent {
   background: var(--color-bg-primary);
+  border-inline: var(--border-column);
 
-  @media (width > variables.$mobile-menu-breakpoint) {
-    border-inline: var(--border-column);
+  @media (width < variables.$mobile-menu-breakpoint) {
+    :global(.layout-single-column) & {
+      border-inline: none;
+    }
   }
 }

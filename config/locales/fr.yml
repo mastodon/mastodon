@@ -37,10 +37,19 @@ fr:
     self_follow_error: Suivre votre propre compte n'est pas autorisé
   admin:
     account_actions:
-      action: Effectuer l'action
       already_silenced: Ce compte est déjà limité.
       already_suspended: Ce compte est déjà suspendu.
-      title: Effectuer une action de modération sur %{acct}
+      notification_title: Notification et message à l'utilisateur·rice
+      text_box_title: Conséquences de cette action
+      title: 'Effectuer une action de modération sur @%{acct} :'
+      types:
+        delete: Supprimer les messages
+        disable: Désactiver le compte
+        mark_as_sensitive: Marquer les messages comme sensibles
+        none: Envoyer un avertissement
+        sensitive: Marquer le compte comme sensible
+        silence: Limiter le compte
+        suspend: Suspendre le compte
     account_moderation_notes:
       create: Laisser une remarque
       created_msg: Note de modération créée avec succès !
@@ -231,6 +240,7 @@ fr:
         destroy_account: Supprimer les données de compte
         destroy_announcement: Supprimer une annonce
         destroy_canonical_email_block: Supprimer un blocage de courriel
+        destroy_collection: Supprimer la collection
         destroy_custom_emoji: Supprimer un émoji personnalisé
         destroy_domain_allow: Supprimer un domaine autorisé
         destroy_domain_block: Supprimer un blocage de domaine
@@ -245,11 +255,11 @@ fr:
         disable_2fa_user: Désactiver l’authentification à deux facteurs
         disable_custom_emoji: Désactiver les émojis personnalisés
         disable_relay: Désactiver le relais
-        disable_sign_in_token_auth_user: Désactiver le jeton d'authentification par courriel pour l'utilisateur·rice
+        disable_sign_in_token_user: Désactiver l'authentification via jeton par courriel
         disable_user: Désactiver le compte
         enable_custom_emoji: Activer les émojis personnalisées
         enable_relay: Activer le relais
-        enable_sign_in_token_auth_user: Activer le jeton d'authentification par courriel pour l'utilisateur·rice
+        enable_sign_in_token_user: Activer l'authentification via jeton par courriel
         enable_user: Activer le compte
         memorialize_account: Ériger en mémorial
         promote_user: Promouvoir le compte
@@ -257,24 +267,27 @@ fr:
         reject_appeal: Rejeter l'appel
         reject_user: Rejeter le compte
         remove_avatar_user: Supprimer l’avatar
+        remove_header_user: Supprimer la photo de couverture
         reopen_report: Rouvrir le signalement
         resend_user: Renvoyer le courriel de confirmation
         reset_password_user: Réinitialiser le mot de passe
         resolve_report: Traiter le signalement
         sensitive_account: Marquer le compte comme sensible
-        silence_account: Masquer le compte
+        silence_account: Limiter le compte
         suspend_account: Suspendre le compte
         unassigned_report: Ne plus assigner le signalement
         unblock_email_account: Débloquer l’adresse de courriel
-        unsensitive_account: Ne pas marquer les médias de votre compte comme sensibles
+        unsensitive_account: Ne plus marquer le compte comme sensible
         unsilence_account: Annuler la limitation du compte
         unsuspend_account: Annuler la suspension du compte
         update_announcement: Modifier l’annonce
+        update_collection: Modifier la collection
         update_custom_emoji: Mettre à jour les émojis personnalisés
         update_domain_block: Mettre à jour le blocage de domaine
         update_ip_block: Mettre à jour la règle IP
         update_report: Mettre à jour le rapport
         update_status: Mettre à jour le message
+        update_tag: Mettre à jour le hashtag
         update_user_role: Mettre à jour le rôle
         update_username_block: Mettre à jour la règle de nom d'utilisateur·rice
       actions:
@@ -316,12 +329,12 @@ fr:
         destroy_username_block_html: "%{name} a supprimé une règle pour les noms d'utilisateurs contenant %{target}"
         disable_2fa_user_html: "%{name} a désactivé l'authentification à deux facteurs pour l'utilisateur·rice %{target}"
         disable_custom_emoji_html: "%{name} a désactivé l'émoji %{target}"
-        disable_relay_html: "%{name} a désactivé le relais %{target}"
-        disable_sign_in_token_auth_user_html: "%{name} a désactivé l'authentification par jeton de courriel pour %{target}"
+        disable_relay_html: "%{name} a désactivé le relai %{target}"
+        disable_sign_in_token_user_html: "%{name} a désactivé l'authentification via jeton par courriel pour %{target}"
         disable_user_html: "%{name} a désactivé la connexion de l'utilisateur·rice %{target}"
         enable_custom_emoji_html: "%{name} a activé l'émoji %{target}"
         enable_relay_html: "%{name} a activé le relais %{target}"
-        enable_sign_in_token_auth_user_html: "%{name} a activé l'authentification par jeton de courriel pour %{target}"
+        enable_sign_in_token_user_html: "%{name} a activé l'authentification via jeton par courriel pour %{target}"
         enable_user_html: "%{name} a activé la connexion de l'utilisateur·rice %{target}"
         listable_tag_html: peut être suggéré
         memorialize_account_html: "%{name} a converti le compte de %{target} en un mémorial"
@@ -333,12 +346,13 @@ fr:
         reject_appeal_html: "%{name} a rejeté l'appel de la décision de modération émis par %{target}"
         reject_user_html: "%{name} a rejeté l’inscription de %{target}"
         remove_avatar_user_html: "%{name} a supprimé l'avatar de %{target}"
+        remove_header_user_html: "%{name} a supprimé la photo de couverture de %{target}"
         reopen_report_html: "%{name} a rouvert le signalement %{target}"
         resend_user_html: "%{name} a renvoyé le courriel de confirmation pour %{target}"
         reset_password_user_html: "%{name} a réinitialisé le mot de passe de l'utilisateur·rice %{target}"
         resolve_report_html: "%{name} a traité le signalement %{target}"
         sensitive_account_html: "%{name} a marqué le média de %{target} comme sensible"
-        silence_account_html: "%{name} a masqué le compte de %{target}"
+        silence_account_html: "%{name} a limité le compte de %{target}"
         suspend_account_html: "%{name} a suspendu le compte de %{target}"
         trendable_tag_html: peut apparaître dans les tendances
         unassigned_report_html: "%{name} a désassigné le signalement %{target}"
@@ -457,6 +471,9 @@ fr:
       pending_reports_html:
         one: "<strong>%{count}</strong> rapport en attente"
         other: "<strong>%{count}</strong> rapports en attente"
+      pending_server_checks_html:
+        one: Il y a <strong>%{count}</strong> problème en attente sur le serveur. Allez à la <a href="%{url}">page État du serveur</a> pour plus de détails.
+        other: Il y a <strong>%{count}</strong> problèmes en attente sur le serveur. Allez à la <a href="%{url}">page État du serveur</a> pour plus de détails.
       pending_tags_html:
         one: "<strong>%{count}</strong> hashtag en attente"
         other: "<strong>%{count}</strong> hashtags en attente"
@@ -720,7 +737,7 @@ fr:
           silence: Limiter
           suspend: Suspendre
         policy: Règlement
-        reason: Raison publique
+        reason: Motif public
         title: Politiques de contenu
       dashboard:
         instance_accounts_dimension: Comptes les plus suivis
@@ -772,9 +789,9 @@ fr:
     invites:
       deactivate_all: Tout désactiver
       filter:
-        all: Tout
-        available: Disponible
-        expired: Expiré
+        all: Toutes
+        available: Disponibles
+        expired: Expirées
         title: Filtre
       title: Invitations
     ip_blocks:
@@ -788,6 +805,7 @@ fr:
         '31556952': 1 an
         '86400': 1 jour
         '94670856': 3 ans
+      format_error: Utilisez une adresse IP complète ou un bloc CIDR.
       new:
         title: Créer une nouvelle règle IP
       no_ip_block_selected: Aucune règle IP n’a été modifiée car aucune n’a été sélectionnée
@@ -884,17 +902,19 @@ fr:
       title: Relations de %{acct}
     relays:
       add_new: Ajouter un nouveau relais
+      bidirectional: Bidirectionnel
+      broadcast: Diffusion
       delete: Supprimer
       description_html: Un <strong>relai de fédération</strong> est un serveur intermédiaire qui échange de grandes quantités de messages publics entre les serveurs qui s’inscrivent et ceux qui publient dessus. <strong>Il peut aider les petits et moyens serveurs à découvrir du contenu sur le fediverse</strong>, ce qui normalement nécessiterait que leurs membres suivent des gens inscrits sur d’autres serveurs.
       disable: Désactiver
       disabled: Désactivé
       enable: Activer
-      enable_hint: Une fois activé, votre serveur souscrira à tous les messages publics de ce relais et y enverra ses propres messages publics.
       enabled: Activé
-      inbox_url: URL du relais
+      opt_in: Option d'adhésion
+      opt_out: Option de retrait
       pending: En attente de l’approbation du relai
       save_and_enable: Sauvegarder et activer
-      setup: Paramétrer une connexion de relais
+      setup: Paramétrer une connexion à un relai
       signatures_not_enabled: Les relais peuvent ne pas fonctionner correctement lorsque les modes sécurisé ou de fédération limitée sont activés
       status: Statut
       title: Relais
@@ -910,14 +930,16 @@ fr:
       action_taken_by: Intervention de
       actions:
         delete_description_html: Les messages ou les collections signalés seront supprimés et une sanction sera enregistrée pour vous aider à prendre les mesures appropriées en cas de nouvelles infractions par le même compte.
+        disable_description_html: Empêcher l'utilisation du compte, sans supprimer ni masquer son contenu. Cette action est réversible et clôt tous les signalements envers ce compte.
+        force_sensitive_descption_html: Forcer tous les médias de ce compte à être marqués comme sensibles. Cette action est réversible et clôt tous les signalements envers ce compte.
         mark_as_sensitive_description_html: Les médias des messages signalés seront marqués comme sensibles et une sanction sera enregistrée pour vous aider à prendre les mesures appropriées en cas d'infractions futures par le même compte.
-        other_description_html: Voir plus d'options pour contrôler le comportement du compte et personnaliser la communication vers le compte signalé.
-        resolve_description_html: Aucune mesure ne sera prise contre le compte signalé, aucune sanction ne sera enregistrée et le sigalement sera clôturé.
-        silence_description_html: Le compte ne sera visible que par ceux qui le suivent déjà ou qui le recherchent manuellement, ce qui limite fortement sa portée. Cette action peut toujours être annulée. Cloture tous les signalements concernant ce compte.
-        suspend_description_html: Le compte et tous ses contenus seront inaccessibles et finalement supprimés, et il sera impossible d'interagir avec lui. Réversible dans les 30 jours. Cloture tous les signalements concernant ce compte.
-      actions_description_html: Décider de l'action à entreprendre pour traiter ce signalement. Si vous prenez une mesure punitive à l'encontre du compte signalé, une notification sera envoyée par courriel, sauf si la catégorie <strong>Spam</strong> est sélectionnée.
+        resolve_description_html: Aucune mesure ne sera prise contre le compte signalé, aucune sanction ne sera enregistrée et le signalement sera clos.
+        silence_description_html: Le compte sera visible uniquement pour les personnes qui le suivent déjà ou qui le recherchent manuellement, limitant fortement sa portée. Cette action est réversible et clôt tous les signalements envers ce compte.
+        suspend_description_html: Le compte et son contenu seront inaccessibles puis supprimés, et toute interaction sera impossible. Cette action est réversible pendant 30 jours et clôt tous les signalements envers ce compte.
+        warn_description_html: Utilisez ceci pour envoyer un avertissement à l’utilisateur·rice, sans déclencher aucune autre action.
+      actions_description_html: Décider de l'action à prendre pour traiter ce signalement. Si vous prenez une mesure punitive à l'encontre du compte signalé, vous pourrez choisir ce qui apparaîtra dans la notification envoyée par courriel, sauf si la catégorie <strong>Spam</strong> est sélectionnée.
       actions_description_remote_html: Décider des mesures à prendre pour traiter ce signalement. Cela n'affectera que la manière dont <strong>votre</strong> serveur communique avec ce compte distant et traite son contenu.
-      actions_no_posts: Ce signalement n'a pas de messages qui lui sont associés et qui devraient être supprimés
+      actions_no_posts: Ce signalement n'a pas de messages associés à supprimer
       add_to_report: Ajouter davantage au rapport
       already_suspended_badges:
         local: Déjà suspendu sur ce serveur
@@ -968,23 +990,33 @@ fr:
       statuses: Messages (%{count})
       statuses_description_html: Le contenu offensant sera cité dans la communication avec le compte signalé
       summary:
+        account_action_preamble_html:
+          one: À partir du signalement <a href="%{report_path}">n°%{report}</a> avec %{count} message sélectionné
+          other: À partir du signalement <a href="%{report_path}">n°%{report}</a> avec %{count} messages sélectionnés
+          zero: À partir du signalement <a href="%{report_path}">n°%{report}</a> sans message sélectionné
         action_preambles:
           delete_html: 'Vous êtes sur le point de <strong>supprimer</strong> certains messages de <strong>@%{acct}</strong>. Cela va :'
+          disable_html: 'Vous êtes sur le point de <strong>désactiver</strong> le compte de <strong>@%{acct}</strong>. Cela va :'
           mark_as_sensitive_html: 'Vous êtes sur le point de <strong>marquer</strong> certains messages de <strong>@%{acct}</strong> comme <strong>sensibles</strong>. Cela va :'
+          none_html: 'Vous êtes sur le point d''<strong>avertir</strong> le compte de <strong>@%{acct}</strong>. Cela va :'
+          sensitive_html: 'Vous êtes sur le point de <strong>marquer</strong> le compte de <strong>@%{acct}</strong> comme <strong>sensible</strong>. Cela va :'
           silence_html: 'Vous êtes sur le point de <strong>limiter</strong> le compte de <strong>@%{acct}</strong>. Cela va :'
           suspend_html: 'Vous êtes sur le point de <strong>suspendre</strong> le compte de <strong>@%{acct}</strong>. Cela va :'
         actions:
-          delete_html: supprimer les messages incriminés
-          mark_as_sensitive_html: marquer le média des messages incriminés comme sensible
-          silence_html: limiter drastiquement la portée du compte de <strong>@%{acct}</strong> en rendant son profil, ainsi que ses contenus, visibles uniquement des personnes déjà abonnées ou qui le recherchent manuellement
-          suspend_html: suspendre le compte de <strong>@%{acct}</strong>, ce qui empêche toute interaction avec son profil et tout accès à ses contenus
+          delete_html: Supprimer les messages incriminés
+          disable_html: Empêcher l’utilisateur·rice d’utiliser son compte, mais ne supprimera ou ne masquera pas son contenu
+          mark_as_sensitive_html: Marquer le média des messages incriminés comme sensible
+          none_html: Envoyer un avertissement à l'utilisateur·rice, sans déclencher d'autres actions
+          sensitive_html: Forcer tous les médias de ce compte à être marqués comme sensibles
+          silence_html: Limiter drastiquement la portée du compte de <strong>@%{acct}</strong> en rendant son profil, ainsi que son contenu, visibles uniquement des personnes déjà abonnées ou qui le recherchent manuellement
+          suspend_html: Suspendre le compte de <strong>@%{acct}</strong>, ce qui empêche toute interaction avec son profil et tout accès à ses contenus
         close_report: Marquer le signalement n°%{id} comme traité
         close_reports_html: Marquer <strong>tous</strong> les signalements de <strong>@%{acct}</strong> comme traités
-        delete_data_html: effacer le profil de <strong>@%{acct}</strong> et ses contenus dans 30 jours, à moins que la suspension du compte ne soit annulée entre temps
+        delete_data_html: Effacer le profil de <strong>@%{acct}</strong> et son contenu dans 30 jours, à moins que la suspension du compte ne soit annulée entre temps
         preview_preamble_html: "<strong>@%{acct}</strong> recevra un avertissement contenant les éléments suivants :"
-        record_strike_html: enregistrer une sanction contre <strong>@%{acct}</strong> pour vous aider à prendre des mesures supplémentaires en cas d'infractions futures de ce compte
+        record_strike_html: Enregistrer une sanction contre <strong>@%{acct}</strong> pour vous aider à prendre des mesures supplémentaires en cas d'infractions futures de ce compte
         send_email_html: Envoyer un courriel d'avertissement à <strong>@%{acct}</strong>
-        warning_placeholder: Arguments supplémentaires pour l'action de modération (facultatif).
+        warning_placeholder: Informations complémentaires concernant l'action de modération.
       target_origin: Origine du compte signalé
       title: Signalements
       unassign: Dés-assigner
@@ -1344,50 +1376,6 @@ fr:
       appeal_approved: Appel soumis
       appeal_pending: Appel en attente
       appeal_rejected: Appel rejeté
-    system_checks:
-      database_schema_check:
-        message_html: Vous avez des migrations de base de données en attente. Veuillez les exécuter pour vous assurer que l'application se comporte comme prévu
-      elasticsearch_analysis_index_mismatch:
-        message_html: Les paramètres de l'analyseur d'index d'Elasticsearch ne sont plus à jour. Veuillez lancer <code>tootctl search deploy --only=%{value}</code>
-      elasticsearch_health_red:
-        message_html: Le cluster Elasticsearch n’est pas sain (statut rouge), les fonctionnalités de recherche ne sont pas disponible
-      elasticsearch_health_yellow:
-        message_html: Le cluster Elasticsearch n’est pas sain (statut jaune), il est possible que vous souhaitiez en investiguer la raison
-      elasticsearch_index_mismatch:
-        message_html: Les correspondances (mappings) des indexes Elasticsearch ne sont plus à jour. Veuillez lancer <code>tootctl search deploy --only=%{value}</code>
-      elasticsearch_preset:
-        action: Voir la documentation
-        message_html: Votre cluster Elasticsearch a plus d’un nœud, mais Mastodon n’a pas été configuré pour les utiliser.
-      elasticsearch_preset_single_node:
-        action: Voir la documentation
-        message_html: Votre cluster Elasticsearch n’a qu’un seul nœud, <code>ES_PRESET</code> devrait avoir la valeur <code>single_node_cluster</code>.
-      elasticsearch_reset_chewy:
-        message_html: L’index de votre système Elasticsearch n’est plus à jour à cause d’un changement de paramètre. Veuillez lancer <code>tootctl search deploy --reset-chewy</code> pour le mettre à jour.
-      elasticsearch_running_check:
-        message_html: Impossible de se connecter à Elasticsearch. Veuillez vérifier qu’il est en cours d’exécution ou désactiver la recherche en plein texte
-      elasticsearch_version_check:
-        message_html: 'Version d’Elasticsearch incompatible : %{value}'
-        version_comparison: Elasticsearch %{running_version} est en cours d’exécution alors que %{required_version} est requise
-      rules_check:
-        action: Gérer les règles du serveur
-        message_html: Vous n'avez pas défini de règles pour le serveur.
-      sidekiq_process_check:
-        message_html: Aucun processus Sidekiq en cours d'exécution pour la/les file(s) d'attente %{value}. Veuillez vérifier votre configuration de Sidekiq
-      software_version_check:
-        action: Voir les mises à jour disponibles
-        message_html: Une mise à jour de Mastodon est disponible.
-      software_version_critical_check:
-        action: Voir les mises à jour disponibles
-        message_html: Une mise à jour critique de Mastodon est disponible, veuillez mettre à jour le plus rapidement possible.
-      software_version_patch_check:
-        action: Voir les mises à jour disponibles
-        message_html: Une mise à jour de correction de bug de Mastodon est disponible.
-      upload_check_privacy_error:
-        action: Pour plus d'informations, cliquez ici
-        message_html: "<strong>Votre serveur web est mal configuré. La confidentialité de vos utilisateurs est en péril.</strong>"
-      upload_check_privacy_error_object_storage:
-        action: Pour plus d'informations, cliquez ici
-        message_html: "<strong>Votre serveur web est mal configuré. La confidentialité de vos utilisateurs est en péril.</strong>"
     tags:
       moderation:
         not_trendable: Ne peut être en tendance
@@ -1542,10 +1530,12 @@ fr:
       delete: Supprimer
       dropdown:
         all_actions: Toutes les actions
+        delete: Supprimer
         disable: Désactiver
+        mark_as_sensitive: Marquer comme sensible
         none: Avertissement
         sensitive: Sensible
-        silence: Masquer
+        silence: Limiter
         suspend: Suspendre
       edit_preset: Modifier la réponse standard
       empty: Vous n'avez pas encore défini de réponses standards.
@@ -1591,7 +1581,7 @@ fr:
         mark_statuses_as_sensitive: marquer les messages comme sensibles
         none: un avertissement
         sensitive: marquer le compte comme sensible
-        silence: masquer le compte
+        silence: limiter le compte
         suspend: suspendre le compte
       body: "%{target} fait appel de la décision de modération émise par %{action_taken_by} le %{date} et qui était : %{type}. Cette personne a écrit :"
       next_steps: Vous pouvez approuver l'appel pour annuler la décision de modération, ou l'ignorer.
@@ -1842,7 +1832,6 @@ fr:
       your_appeal_pending: Vous avez soumis un appel
       your_appeal_rejected: Votre appel a été rejeté
   edit_profile:
-    other: Autre
     privacy_redesign_body: Le choix de montrer vos abonnements et vos abonné·e·s est maintenant fait directement depuis votre profil.
     redesign_body: La modification du profil est maintenant accessible directement depuis la page de profil.
     redesign_button: Accéder
@@ -2257,6 +2246,8 @@ fr:
           trillion: T
   otp_authentication:
     code_hint: Entrez le code généré par votre application d'authentification pour confirmer
+    delete: Supprimer
+    delete_confirmation: Voulez-vous vraiment supprimer votre application d'authentification de vos méthodes d'authentification à deux facteurs ?
     description_html: Si vous activez <strong>l’authentification à deux facteurs</strong> en utilisant une application d'authentification, votre connexion vous imposera d'être en possession de votre téléphone, ce qui génèrera des jetons que vous devrez saisir.
     enable: Activer
     instructions_html: "<strong>Scannez ce code QR dans Google Authenticator ou une application TOTP similaire sur votre téléphone</strong>. À partir de maintenant, cette application générera des jetons que vous devrez entrer lorsque vous vous connecterez."
@@ -2296,9 +2287,11 @@ fr:
     privacy_hint_html: Contrôler ce que vous souhaitez divulguer. Les utilisateur·rice·s découvrent des profils intéressants en parcourant ceux suivis par d’autres personnes et des applications sympas en voyant celles utilisées pour publier des messages, mais vous préférez peut-être ne pas dévoiler ces informations.
     reach: Portée
     reach_hint_html: Contrôler si vous souhaitez être découvert et suivi par de nouvelles personnes. Voulez-vous que vos messages puissent apparaître dans les tendances ? Voulez-vous que d’autres personnes vous voient dans leurs recommandations de suivi ? Souhaitez-vous approuver automatiquement tous les nouveaux abonnés ou avoir un contrôle granulaire sur chacun d’entre eux ?
+    relays_hint_html: Vous pouvez également autoriser l'utilisation de relais préconfigurés qui distribuent vos messages publics à une plus large audience à travers le Fédivers.
     search: Recherche
     search_hint_html: Contrôlez la façon dont vous voulez être retrouvé. Voulez-vous que les gens vous trouvent selon ce que vous avez publié publiquement ? Voulez-vous que des personnes extérieures à Mastodon trouvent votre profil en faisant des recherches sur le web ? N’oubliez pas que l’exclusion totale de tous les moteurs de recherche ne peut être garantie pour les informations publiques.
     title: Vie privée et visibilité
+    view_relays: Gérer vos relais
   privacy_policy:
     title: Politique de confidentialité
   reactions:
@@ -2329,16 +2322,21 @@ fr:
     remove_selected_followers: Supprimer les abonné·e·s sélectionné·e·s
     remove_selected_follows: Ne plus suivre les comptes sélectionnés
     status: État du compte
+  relay_preferences:
+    explanation_html: Voici les relais auxquels %{domain} peut se connecter. <strong>Les relais du Fédivers permettent à vos messages publics d'atteindre une plus large audience.</strong> Si vous autorisez l'utilisation d'un relai, vos messages <strong>publics</strong> seront partagés avec le relai, qui pourra à son tour les partager. Les autres types de messages ne sont jamais envoyés aux relais.
+    opt_in: Accepter de partager
+    relay: Relai
+    title: Préférences de relai
   remote_follow:
     missing_resource: L’URL de redirection requise pour votre compte n’a pas pu être trouvée
   reports:
     errors:
       invalid_rules: ne fait pas référence à des règles valides
   rss:
-    content_warning: 'Avertissement de contenu :'
+    content_warning: 'Avertissement au public :'
     descriptions:
       account: Messages publics de @%{acct}
-      tag: 'Messages publics taggés #%{hashtag}'
+      tag: 'Messages publics marqués #%{hashtag}'
   scheduled_statuses:
     over_daily_limit:
       one: Vous avez dépassé la limite de %{count} message planifié pour aujourd'hui
@@ -2737,7 +2735,6 @@ fr:
     nickname_hint: Entrez le nom de votre nouvelle clé de sécurité
     not_enabled: Vous n'avez pas encore activé WebAuthn
     not_supported: Ce navigateur ne prend pas en charge les clés de sécurité
-    otp_required: Pour utiliser les clés de sécurité, veuillez d'abord activer l'authentification à deux facteurs.
     registered_on: Inscrit le %{date}
   wrapstodon:
     description: Voir comment %{name} a utilisé Mastodon cette année !

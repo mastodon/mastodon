@@ -1,14 +1,20 @@
 @use 'sass:color';
 @use 'sass:math';
 @use 'variables' as *;
+@use 'mixins';
 
 $no-columns-breakpoint: 890px;
-$sidebar-width: 300px;
-$content-width: 840px;
+$sidebar-width: 288px;
+$main-column-width: 600px;
+$content-width: $main-column-width + $sidebar-width;
 
 .admin-wrapper {
-  display: flex;
-  justify-content: center;
+  // Borrow front-end grid, extend admin content into far column
+  display: grid;
+  grid-template-columns:
+    minmax($sidebar-width, 1fr)
+    minmax(0, $main-column-width)
+    minmax(0, 1fr);
   box-sizing: border-box;
   width: 100%;
   min-height: 100vh;
@@ -28,7 +34,6 @@ $content-width: 840px;
     min-height: 100dvh;
     overflow: hidden;
     pointer-events: none;
-    flex: 1 1 auto;
 
     &__inner {
       display: flex;
@@ -89,9 +94,9 @@ $content-width: 840px;
 
     .logo {
       display: block;
-      margin: 40px auto;
-      width: 100px;
-      height: 100px;
+      margin: 0;
+      width: 40px;
+      height: 40px;
     }
 
     .logo--wordmark {
@@ -117,11 +122,11 @@ $content-width: 840px;
       }
 
       a {
-        font-size: 14px;
         display: flex;
         align-items: center;
         gap: 6px;
         padding: 15px;
+        border-radius: var(--radius-3);
         color: color-mix(
           in oklab,
           var(--color-text-primary),
@@ -135,6 +140,11 @@ $content-width: 840px;
           color: var(--color-text-primary);
           transition: all 100ms linear;
           transition-property: color, background-color;
+        }
+
+        &:hover,
+        &:focus-visible {
+          background-color: var(--color-bg-highlight);
         }
 
         &:focus-visible {
@@ -162,24 +172,67 @@ $content-width: 840px;
         border-bottom: 0;
       }
     }
+
+    @media screen and (min-width: ($no-columns-breakpoint + 1px)) {
+      & > a:first-child {
+        display: block;
+        width: fit-content;
+        margin: var(--space-6) var(--space-5);
+      }
+
+      & > nav > ul {
+        margin-inline: var(--space-4);
+        margin-bottom: var(--space-6);
+      }
+
+      ul {
+        li {
+          padding-bottom: var(--space-1);
+        }
+
+        a {
+          @include mixins.type-body-compact;
+
+          box-sizing: border-box;
+          min-height: 36px;
+          gap: var(--space-2);
+          padding: var(--space-2);
+          overflow-wrap: anywhere;
+
+          .icon {
+            flex-shrink: 0;
+            width: 20px;
+            height: 20px;
+            margin: 0;
+          }
+        }
+
+        ul a {
+          padding: var(--space-2);
+          padding-inline-start: var(--space-8);
+        }
+
+        .simple-navigation-active-leaf > a {
+          font-weight: 700;
+        }
+      }
+    }
   }
 
   .content-wrapper {
+    grid-column: 2 / -1;
     box-sizing: border-box;
     width: 100%;
-    max-width: $content-width;
-    flex: 1 1 auto;
+    min-width: 0;
+    background: var(--color-bg-primary);
     isolation: isolate;
-  }
 
-  @media screen and (max-width: ($content-width + $sidebar-width)) {
-    .sidebar-wrapper--empty {
-      display: none;
-    }
-
-    .sidebar-wrapper {
-      width: $sidebar-width;
-      flex: 0 0 auto;
+    @media screen and (min-width: ($no-columns-breakpoint + 1px)) {
+      max-width: $content-width;
+      margin-top: var(--space-1);
+      border: var(--border-column);
+      border-bottom: none;
+      border-radius: var(--radius-6) var(--radius-6) 0 0;
     }
   }
 
@@ -190,10 +243,7 @@ $content-width: 840px;
   }
 
   .content {
-    padding-top: 55px;
-    padding-bottom: 20px;
-    padding-inline-start: 25px;
-    padding-inline-end: 15px;
+    padding: var(--space-6);
 
     @media screen and (max-width: $no-columns-breakpoint) {
       max-width: none;
@@ -233,12 +283,16 @@ $content-width: 840px;
           display: inline-flex;
           align-items: center;
           padding: 7px 10px;
-          border-radius: 4px;
+          border-radius: var(--radius-round);
           color: var(--color-text-secondary);
           text-decoration: none;
           font-weight: bold;
           gap: 5px;
           white-space: nowrap;
+          transition:
+            background-color 200ms,
+            color 200ms,
+            opacity 200ms;
 
           @media screen and (max-width: $mobile-breakpoint) {
             flex: 1 0 50%;
@@ -642,76 +696,9 @@ kbd {
   }
 }
 
-.report-accounts {
-  display: flex;
-  flex-wrap: wrap;
-  margin-bottom: 20px;
-}
-
-.report-accounts__item {
-  display: flex;
-  flex: 250px;
-  flex-direction: column;
-  margin: 0 5px;
-
-  & > strong {
-    display: block;
-    margin: 0 0 10px -5px;
-    font-weight: bold;
-    font-size: 14px;
-    line-height: 18px;
-    color: var(--color-text-primary);
-
-    @each $lang in $cjk-langs {
-      &:lang(#{$lang}) {
-        font-weight: 700;
-      }
-    }
-  }
-
-  .account-card {
-    flex: 1 1 auto;
-  }
-}
-
-.report-status,
-.account-status {
-  display: flex;
-  margin-bottom: 10px;
-}
-
-.report-status__actions,
-.account-status__actions {
-  flex: 0 0 auto;
-  display: flex;
-  flex-direction: column;
-
-  .icon-button {
-    font-size: 24px;
-    width: 24px;
-    text-align: center;
-    margin-bottom: 10px;
-  }
-}
-
 .simple_form.new_report_note,
 .simple_form.new_account_moderation_note {
   max-width: 100%;
-}
-
-.batch-form-box {
-  display: flex;
-  flex-wrap: wrap;
-  margin-bottom: 5px;
-
-  #form_status_batch_action {
-    margin: 0 5px 5px 0;
-    font-size: 14px;
-  }
-
-  input.button {
-    margin: 0 5px 5px 0;
-  }
 }
 
 .back-link {
@@ -728,7 +715,6 @@ kbd {
   }
 }
 
-.special-action-button,
 .back-link {
   text-align: end;
   flex: 1 1 auto;
@@ -742,6 +728,29 @@ kbd {
 
 .spacer {
   flex: 1 1 auto;
+}
+
+.admin-row-with-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+
+  &__content {
+    flex: 1 1 12rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  > .information-badge {
+    box-sizing: border-box;
+    max-width: 100%;
+    margin-inline-start: auto;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 18px;
+    text-align: center;
+  }
 }
 
 .log-entry {
@@ -1289,6 +1298,40 @@ a.name-tag,
   }
 }
 
+.announcements-list--rules {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+
+  .rule-counter {
+    @media screen and (max-width: $no-columns-breakpoint) {
+      display: none;
+    }
+  }
+
+  .announcements-list__item {
+    display: grid;
+    grid-template-columns: subgrid;
+    grid-column: 1 / -1;
+    align-items: center;
+  }
+
+  .rule-content {
+    min-width: 0;
+  }
+
+  .announcements-list__item__title {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .announcements-list__item__meta {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
 .rule-actions {
   display: flex;
   flex-direction: column;
@@ -1300,10 +1343,6 @@ a.name-tag,
 
 .dashboard__counters.admin-account-counters {
   margin-top: 10px;
-}
-
-.account-badges {
-  margin: -2px 0;
 }
 
 .retention {
@@ -1488,6 +1527,7 @@ a.sparkline {
     &__key {
       font-weight: bold;
       padding: 11px 10px;
+      white-space: nowrap;
     }
 
     &__value {
@@ -2553,6 +2593,17 @@ a.sparkline {
   padding: 0;
 }
 
+.server-checks {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) max-content max-content;
+  column-gap: 8px;
+
+  > h3,
+  > hr {
+    grid-column: 1 / -1;
+  }
+}
+
 h3.server-checks-category {
   text-transform: uppercase;
   font-size: 16px;
@@ -2563,9 +2614,11 @@ h3.server-checks-category {
 }
 
 .server-check__container {
-  display: flex;
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  align-items: center;
   color: var(--color-text-primary);
-  flex-flow: row wrap;
   gap: 8px;
   padding-top: 8px;
   padding-bottom: 16px;
@@ -2589,7 +2642,7 @@ h3.server-checks-category {
 
   .server-check {
     &__info {
-      flex: 3 50%;
+      overflow-wrap: anywhere;
 
       &__lead,
       &__date,
@@ -2608,8 +2661,6 @@ h3.server-checks-category {
     }
 
     &__icon {
-      flex: 0 6%;
-      align-self: center;
       display: inline-flex;
       place-items: center center;
 
@@ -2638,10 +2689,12 @@ h3.server-checks-category {
       }
     }
 
-    &__ignore,
-    &__setup {
-      flex: 0 12.5%;
-      align-self: center;
+    &__actions {
+      display: grid;
+      grid-template-columns: subgrid;
+      grid-column: 3 / -1;
+      align-items: center;
+      gap: 8px;
     }
   }
 }

@@ -37,10 +37,19 @@ sv:
     self_follow_error: Det är inte tillåtet att följa ditt eget konto
   admin:
     account_actions:
-      action: Utför åtgärd
       already_silenced: Detta konto är redan begränsat.
       already_suspended: Detta konto är redan avstängt.
-      title: Utför aktivitet för moderering på %{acct}
+      notification_title: Användarnotis & meddelande
+      text_box_title: Konsekvenser för denna åtgärd
+      title: 'Utför modereringsåtgärd på @%{acct}:'
+      types:
+        delete: Radera inlägg
+        disable: Frys konto
+        mark_as_sensitive: Markera inlägg som känsliga
+        none: Skicka en varning
+        sensitive: Markera kontot som känsligt
+        silence: Begränsa konto
+        suspend: Stäng av konto
     account_moderation_notes:
       create: Lämna kommentar
       created_msg: Modereringsnotering skapad utan problem!
@@ -231,6 +240,7 @@ sv:
         destroy_account: Radera kontodata
         destroy_announcement: Radera notis
         destroy_canonical_email_block: Ta bort e-post block
+        destroy_collection: Radera samling
         destroy_custom_emoji: Radera egen emoji
         destroy_domain_allow: Ta bort tillåten domän
         destroy_domain_block: Ta bort blockerad domän
@@ -245,11 +255,11 @@ sv:
         disable_2fa_user: Inaktivera 2FA
         disable_custom_emoji: Inaktivera egna emojis
         disable_relay: Inaktivera ombud
-        disable_sign_in_token_auth_user: Inaktivera autentisering med pollett via e-post för användare
+        disable_sign_in_token_user: Inaktivera e-post-token-autentisering
         disable_user: Inaktivera användare
         enable_custom_emoji: Aktivera egna emojis
         enable_relay: Aktivera ombud
-        enable_sign_in_token_auth_user: Aktivera autentisering med pollett via e-post för användare
+        enable_sign_in_token_user: Aktivera e-post-token-autentisering
         enable_user: Aktivera användare
         memorialize_account: Minnesmärk konto
         promote_user: Befordra användare
@@ -257,6 +267,7 @@ sv:
         reject_appeal: Avvisa överklagande
         reject_user: Avvisa användare
         remove_avatar_user: Ta bort avatar
+        remove_header_user: Ta bort sidhuvud
         reopen_report: Öppna rapporten igen
         resend_user: Skicka bekräftelse på nytt
         reset_password_user: Återställ lösenord
@@ -270,11 +281,13 @@ sv:
         unsilence_account: Ångra begränsa konto
         unsuspend_account: Ångra avstängning av konto
         update_announcement: Uppdatera notis
+        update_collection: Uppdatera samling
         update_custom_emoji: Uppdatera egna emojis
         update_domain_block: Uppdatera blockerad domän
         update_ip_block: Uppdatera IP-regel
         update_report: Uppdatera rapport
         update_status: Uppdatera inlägg
+        update_tag: Uppdatera hashtagg
         update_user_role: Uppdatera roll
         update_username_block: Uppdatera användarnamnsregel
       actions:
@@ -317,11 +330,11 @@ sv:
         disable_2fa_user_html: "%{name} inaktiverade tvåfaktorsautentiseringskrav för användaren %{target}"
         disable_custom_emoji_html: "%{name} inaktiverade emoji %{target}"
         disable_relay_html: "%{name} inaktiverade ombudet %{target}"
-        disable_sign_in_token_auth_user_html: "%{name} inaktiverade e-posttokenautentisering för %{target}"
+        disable_sign_in_token_user_html: "%{name} inaktiverade e-post-token-autentisering för %{target}"
         disable_user_html: "%{name} stängde av inloggning för användaren %{target}"
         enable_custom_emoji_html: "%{name} aktiverade emoji %{target}"
         enable_relay_html: "%{name} aktiverat ombudet %{target}"
-        enable_sign_in_token_auth_user_html: "%{name} aktiverade e-posttokenautentisering för %{target}"
+        enable_sign_in_token_user_html: "%{name} aktiverade e-post-token-autentisering för %{target}"
         enable_user_html: "%{name} aktiverade inloggning för användaren %{target}"
         listable_tag_html: kan föreslås
         memorialize_account_html: "%{name} gjorde %{target}s konto till en minnessida"
@@ -333,6 +346,7 @@ sv:
         reject_appeal_html: "%{name} avvisade överklagande av modereringsbeslut från %{target}"
         reject_user_html: "%{name} avvisade registrering från %{target}"
         remove_avatar_user_html: "%{name} tog bort %{target}s avatar"
+        remove_header_user_html: "%{name} tog bort %{target}s sidhuvud"
         reopen_report_html: "%{name} öppnade rapporten igen %{target}"
         resend_user_html: "%{name} skickade bekräftelsemail för %{target} på nytt"
         reset_password_user_html: "%{name} återställ användarens lösenord %{target}"
@@ -457,6 +471,9 @@ sv:
       pending_reports_html:
         one: "<strong>%{count}</strong> väntande rapport"
         other: "<strong>%{count}</strong> väntande rapporter"
+      pending_server_checks_html:
+        one: Det finns <strong>%{count}</strong> väntande problem med servern. Gå till <a href="%{url}">Serverhälsa-sidan</a> för att se mer dealjer.
+        other: Det finns <strong>%{count}</strong> väntande problem med servern. Gå till <a href="%{url}">Serverhälsa-sidan</a> för att se mer detaljer.
       pending_tags_html:
         one: "<strong>%{count}</strong> väntande hashtagg"
         other: "<strong>%{count}</strong> väntande hashtaggar"
@@ -788,6 +805,7 @@ sv:
         '31556952': 1 år
         '86400': 1 dag
         '94670856': 3 år
+      format_error: Använd en fullständig IP-adress eller CIDR-block.
       new:
         title: Skapa ny IP-regel
       no_ip_block_selected: Inga IP-regler ändrades då inga var valda
@@ -884,14 +902,16 @@ sv:
       title: "%{acct}s relationer"
     relays:
       add_new: Lägg till nytt ombud
+      bidirectional: Dubbelriktad
+      broadcast: Sändning
       delete: Radera
       description_html: Ett <strong>federeringsombud</strong> är en mellanliggande server som utbyter höga antal offentliga inlägg mellan servrar som prenumererar på och publicerar till det. <strong>Det kan hjälpa små och medelstora servrar upptäcka innehåll från fediversumet</strong>, vilket annars skulle kräva att lokala användare manuellt följer personer på fjärrservrar.
       disable: Inaktivera
       disabled: Inaktiverad
       enable: Aktivera
-      enable_hint: Vid aktivering kommer din server börja prenumerera på alla offentliga inlägg från detta ombud, och kommer börja sända denna servers offentliga inlägg till den.
       enabled: Aktivera
-      inbox_url: Ombuds-URL
+      opt_in: Inkludera
+      opt_out: Exkludera
       pending: Väntar på ombudets godkännande
       save_and_enable: Spara och aktivera
       setup: Konfigurera ett ombud
@@ -910,12 +930,14 @@ sv:
       action_taken_by: Åtgärder vidtagna av
       actions:
         delete_description_html: De rapporterade inläggen och/eller samlingarna kommer raderas och en markör kommer registreras för att hjälpa dig att eskalera framtida överträdelser från samma konto.
+        disable_description_html: Förhindra användaren från att använda sitt konto, men ta inte bort eller dölj deras innehåll. Denna åtgärd kan återställas. Detta stänger alla anmälningar mot detta konto.
+        force_sensitive_descption_html: Tvinga alla denna användares mediebilagor att flaggas som känsliga. Detta kan återställas. Detta stänger alla anmälningar mot detta konto.
         mark_as_sensitive_description_html: Medierna i de rapporterade inläggen kommer markeras som känsliga och en prick kommer registreras för att hjälpa dig eskalera framtida överträdelser av samma konto.
-        other_description_html: Se fler alternativ för att kontrollera kontots beteende och anpassa kommunikationen till det rapporterade kontot.
         resolve_description_html: Ingen åtgärd vidtas mot det rapporterade kontot, ingen prick registreras och rapporten stängs.
-        silence_description_html: Kontot kommer endast synas för de som redan följer den eller manuellt söker på den, vilket dramatiskt minskar dess räckvidd. Kan alltid ångras. Stänger alla anmälningar mot detta konto.
-        suspend_description_html: Kontot och allt dess innehåll kommer att vara oåtkomligt och så småningom tas bort, det kommer inte gå att interagera med kontot. Kan ångras inom 30 dagar. Stänger alla anmälningar mot detta konto.
-      actions_description_html: Välj vilken åtgärd som skall vidtas för att lösa denna rapport. Om du vidtar en bestraffningsåtgärd mot det rapporterade kontot kommer en e-postnotis att skickas till dem, förutom om du valt kategorin <strong>Skräppost</strong>.
+        silence_description_html: Kontot kommer endast synas för de som redan följer den eller manuellt söker på den, vilket dramatiskt minskar dess räckvidd. Detta kan alltid ångras. Detta stänger alla anmälningar mot detta konto.
+        suspend_description_html: Kontot och allt dess innehåll kommer att vara oåtkomligt och så småningom tas bort, det kommer inte gå att interagera med kontot. Detta kan ångras inom 30 dagar. Detta stänger alla anmälningar mot detta konto.
+        warn_description_html: Använd detta för att skicka en varning till användaren, utan att utlösa någon annan åtgärd.
+      actions_description_html: Välj vilken åtgärd som skall vidtas för att lösa denna rapport. Om du vidtar en bestraffningsåtgärd mot det rapporterade kontot kommer du att kunna välja vad som visas i notisen som skickas till dem via e-post, förutom om du valt kategorin <strong>Skräppost</strong>.
       actions_description_remote_html: Bestäm vilka åtgärder som ska vidtas för att lösa denna rapport. Detta kommer bara att påverka hur <strong>din</strong> server kommunicerar med detta fjärrkonto och hanterar dess innehåll.
       actions_no_posts: Denna rapport har inga associerade inlägg att ta bort
       add_to_report: Lägg till mer i rapporten
@@ -968,14 +990,24 @@ sv:
       statuses: Inlägg (%{count})
       statuses_description_html: Stötande innehåll kommer att citeras i kommunikationen med det rapporterade kontot
       summary:
+        account_action_preamble_html:
+          one: Från rapport <a href="%{report_path}">#%{report}</a> med %{count} valda inlägg
+          other: Från rapport <a href="%{report_path}">#%{report}</a> med %{count} valda inlägg
+          zero: Från rapport <a href="%{report_path}">#%{report}</a> utan valda inlägg
         action_preambles:
           delete_html: 'Du håller på att <strong>ta bort</strong> några av <strong>@%{acct}</strong>s inlägg. Detta kommer:'
+          disable_html: 'Du är på väg att <strong>frysa</strong> <strong>@%{acct}</strong>s konto. Detta kommer att:'
           mark_as_sensitive_html: 'Du håller på att <strong>markera</strong> några av <strong>@%{acct}</strong>s inlägg som <strong>känsliga</strong>. Detta kommer:'
+          none_html: 'Du är på väg att <strong>varna</strong> <strong>@%{acct}</strong>. Detta kommer att:'
+          sensitive_html: 'Du är på väg att <strong>markera</strong> <strong>@%{acct}</strong>s konto som <strong>känsligt</strong>. Detta kommer att:'
           silence_html: 'Du håller på att <strong>begränsa</strong> <strong>@%{acct}</strong>s konto. Detta kommer:'
           suspend_html: 'Du håller på att <strong>stänga av</strong> <strong>@%{acct}</strong>s konto. Detta kommer:'
         actions:
           delete_html: Ta bort kränkande inlägg
+          disable_html: Förhindra användaren från att använda sitt konto, men kommer inte att ta bort eller dölja deras innehåll
           mark_as_sensitive_html: Markera de anmälda inläggens media som känslig
+          none_html: Skicka en varning till användaren, utan att utlösa någon annan åtgärd
+          sensitive_html: Tvinga alla den här användarens mediebilagor att flaggas som känsliga
           silence_html: Begränsa kraftigt <strong>@%{acct}</strong> räckvidd genom att göra deras profil och innehåll bara synligt till folk som redan följer dom eller som manuellt söker upp deras profil
           suspend_html: Stäng av <strong>@%{acct}</strong>, vilket gör deras profil och innehåll oåtkomligt och omöjligt att interagera med
         close_report: 'Markera anmälningen #%{id} som löst'
@@ -1108,6 +1140,73 @@ sv:
             title: Det gick inte att kontrollera Elasticsearch-konfigurationen
           ok:
             title: Elasticsearch är konfigurerad utan problem
+          pending:
+            lead:
+              analysis_index_mismatch_html: Inställningarna för indexanalys med elastisk sökning är utdaterade. Var god kör <code>tootctl search deploy --only-mapping --only=%{mismatched_specifications_indexes_str}</code>
+              cluster_health_red_html: Elasticsearch kluster är ohälsosamt (röd status), sökfunktioner är otillgängliga
+              cluster_health_yellow_html: Elasticsearch kluster är ohälsosamt (gul status), du kanske vill undersöka orsaken
+              index_mismatch_html: Elasticsearch index-kartläggningar är utdaterade. Vänligen kör <code>tootctl search deploy --only=%{mismatched_indexes_str}</code>
+              preset_html: Din Elasticsearch-kluster har mer än en nod, men Mastodon är inte konfigurerad att använda dem
+              preset_single_node_html: Ditt Elasticsearch-kluster har bara en nod, <code>ES_PRESET</code> borde vara satt till <code>single_node_cluster</code>
+              reset_chewy_html: Ditt systemindex för Elasticsearch är föråldrat på grund av en inställningsändring. Vänligen kör <code>tootctl search deploy --reset-chewy</code> för att uppdatera det
+            title: Det finns problem med Elasticsearch
+          running:
+            title: Servern kontrollerar Elasticsearch-konfigurationen
+          unprocessed:
+            title: Servern har inte kontrollerat Elasticsearch-konfigurationen ännu
+        media_privacy:
+          error:
+            title: Det gick inte att kontrollera din servers mediesekretess
+          ok:
+            title: Din integritet för servermedia är säker
+          pending:
+            lead:
+              upload_check_privacy_error_html: Din webbserver är felkonfigurerad
+              upload_check_privacy_error_object_storage_html: Din objektlagring är felkonfigurerad
+            title: Dina användares integritet är i riskzonen
+          running:
+            title: Servern kontrollerar sin sekretessstatus
+          unprocessed:
+            title: Servern har inte kontrollerat sin sekretessstatus ännu
+        rules:
+          error:
+            title: Det gick inte att kontrollera dina serverregler
+          ok:
+            title: Dina serverregler är inställda
+          pending:
+            lead_html: Din server har inga publicerade regler. Tydliga regler underlättar modereringen och sätter förväntningar
+            title: Ställ in serverregler
+          running:
+            title: Servern kontrollerar dina regler
+          unprocessed:
+            title: Servern har inte kontrollerat om det finns några regler ännu
+        sidekiq_process:
+          error:
+            title: Det gick inte att kontrollera Sidekiq-konfigurationen
+          ok:
+            title: Sidekiq är konfigurerad utan problem
+          pending:
+            lead_html: Ingen Sidekiq-process körs för %{missing_queues_str} kö(er)
+            title: Vänligen granska din Sidekiq-konfiguration
+          running:
+            title: Servern kontrollerar Sidekiq-konfigurationen
+          unprocessed:
+            title: Servern har inte kontrollerat Sidekiq-konfigurationen ännu
+        software_version:
+          error:
+            title: Det gick inte att söka efter programuppdateringar
+          ok:
+            title: Din Mastodon-instans är uppdaterad
+          pending:
+            lead:
+              patch_html: Det finns en buggfix-Mastodon-uppdatering tillgänglig
+              regular_html: Det finns en ny version av Mastodon tillgänglig
+              urgent_html: En kritisk uppdatering för Mastodon är tillgänglig, uppdatera så snart som möjligt
+            title: Uppdatera din Mastodon-instans
+          running:
+            title: Servern kontrollerar om det finns någon pågående programuppdatering
+          unprocessed:
+            title: Servern har inte kontrollerat programuppdateringar ännu
       ignore:
         label: Ignorera
       recommendations:
@@ -1271,50 +1370,6 @@ sv:
       appeal_approved: Överklagad
       appeal_pending: Överklagande väntar
       appeal_rejected: Överklagan avslagen
-    system_checks:
-      database_schema_check:
-        message_html: Det finns väntande databasmigreringar. Vänligen kör dem för att säkerställa att programmet beter sig som förväntat
-      elasticsearch_analysis_index_mismatch:
-        message_html: Inställningarna för indexanalys med elastisk sökning är inte uppdaterade. Var god kör <code>tootctl search deploy --only-mapping --only=%{value}</code>
-      elasticsearch_health_red:
-        message_html: Elasticsearch kluster är ohälsosamt (röd status), sökfunktioner är otillgängliga
-      elasticsearch_health_yellow:
-        message_html: Elasticsearch kluster är ohälsosamt (gul status), du kanske vill undersöka orsaken
-      elasticsearch_index_mismatch:
-        message_html: Elasticsearch index mappningar är föråldrade. Vänligen kör <code>tootctl search deploy --only=%{value}</code>
-      elasticsearch_preset:
-        action: Se dokumentation
-        message_html: Din Elasticsearch-kluster har mer än en nod, men Mastodon är inte konfigurerad att använda dem.
-      elasticsearch_preset_single_node:
-        action: Se dokumentation
-        message_html: Ditt Elasticsearch-kluster har bara en nod, <code>ES_PRESET</code> borde vara satt till <code>single_node_cluster</code>.
-      elasticsearch_reset_chewy:
-        message_html: Ditt systemindex för Elasticsearch är föråldrat på grund av en inställningsändring. Vänligen kör <code>tootctl search deploy --reset-chewy</code> för att uppdatera det.
-      elasticsearch_running_check:
-        message_html: Kunde inte ansluta till Elasticsearch. Kontrollera att det körs, eller inaktivera fulltextsökning
-      elasticsearch_version_check:
-        message_html: 'Inkompatibel Elasticsearch-version: %{value}'
-        version_comparison: Elasticsearch %{running_version} körs medan %{required_version} krävs
-      rules_check:
-        action: Hantera serverregler
-        message_html: Du har inte definierat några serverregler.
-      sidekiq_process_check:
-        message_html: Ingen Sidekiq-process körs för kön/köerna %{value}. Vänligen kontrollera din Sidekiq-konfiguration
-      software_version_check:
-        action: Se tillgängliga uppdateringar
-        message_html: En Mastodon-uppdatering är tillgänglig.
-      software_version_critical_check:
-        action: Se tillgängliga uppdateringar
-        message_html: En kritisk uppdatering för Mastodon är tillgänglig. Uppdatera så snart som möjligt.
-      software_version_patch_check:
-        action: Se tillgängliga uppdateringar
-        message_html: En buggfix Mastodon-uppdatering är tillgänglig.
-      upload_check_privacy_error:
-        action: Kolla här för mer information
-        message_html: "<strong>Din webbserver är felkonfigurerad. Sekretessen för dina användare är i fara.</strong>"
-      upload_check_privacy_error_object_storage:
-        action: Kolla här för mer information
-        message_html: "<strong>Din objektlagring är felkonfigurerad. Sekretessen för dina användare är i riskzonen.</strong>"
     tags:
       moderation:
         not_trendable: Kan inte trenda
@@ -1469,7 +1524,9 @@ sv:
       delete: Radera
       dropdown:
         all_actions: Alla åtgärder
+        delete: Radera
         disable: Frys
+        mark_as_sensitive: Markera som känsligt
         none: Varning
         sensitive: Känsligt
         silence: Begränsa
@@ -1769,7 +1826,6 @@ sv:
       your_appeal_pending: Du har lämnat in en överklagan
       your_appeal_rejected: Din överklagan har avvisats
   edit_profile:
-    other: Övrigt
     privacy_redesign_body: Valet att visa dina följare och vilka du följer görs nu direkt från din profil.
     redesign_body: Profilredigering kan nu nås direkt från profilsidan.
     redesign_button: Gå dit
@@ -2184,6 +2240,8 @@ sv:
           trillion: T
   otp_authentication:
     code_hint: Ange koden som genererats av din autentiseringsapp för att bekräfta
+    delete: Radera
+    delete_confirmation: Är du säker på att du vill ta bort din autentiseringsapp från dina tvåfaktorsautentiseringsmetoder?
     description_html: Om du aktiverar <strong>tvåfaktorsautentisering</strong> med en autentiseringsapp kommer du behöva din mobiltelefon för att logga in, som kommer generera koder för dig att ange.
     enable: Aktivera
     instructions_html: "<strong>Skanna den här QR-koden i Google Authenticator eller en liknande TOTP-app i din telefon</strong>. Från och med nu så kommer den appen att generera symboler som du måste skriva in när du ska logga in."
@@ -2226,6 +2284,7 @@ sv:
     search: Sök
     search_hint_html: Styr hur du vill bli funnen. Vill du att folk ska hitta dig efter vad du publicerat om? Vill du att personer utanför Mastodon ska hitta din profil när du söker på webben? Observera att total uteslutning från alla sökmotorer inte kan garanteras för offentlig information.
     title: Integritet och räckvidd
+    view_relays: Hantera dina reläer
   privacy_policy:
     title: Integritetspolicy
   reactions:
@@ -2256,6 +2315,9 @@ sv:
     remove_selected_followers: Ta bort valda följare
     remove_selected_follows: Sluta följ valda användare
     status: Kontostatus
+  relay_preferences:
+    relay: Relä
+    title: Relä inställningar
   remote_follow:
     missing_resource: Det gick inte att hitta den begärda omdirigeringsadressen för ditt konto
   reports:
@@ -2664,7 +2726,6 @@ sv:
     nickname_hint: Ange smeknamnet på din nya säkerhetsnyckel
     not_enabled: Du har inte aktiverat WebAuthn än
     not_supported: Denna webbläsare stöder inte säkerhetsnycklar
-    otp_required: För att använda säkerhetsnycklar måste du först aktivera tvåfaktorsautentisering.
     registered_on: Registrerad den %{date}
   wrapstodon:
     description: Se hur %{name} använde Mastodon i år!

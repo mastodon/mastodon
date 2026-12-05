@@ -37,10 +37,19 @@ de:
     self_follow_error: Es ist nicht erlaubt, deinem eigenen Konto zu folgen
   admin:
     account_actions:
-      action: Aktion ausführen
       already_silenced: Dieses Konto wurde bereits eingeschränkt.
       already_suspended: Dieses Konto wurde bereits gesperrt.
-      title: "@%{acct} moderieren"
+      notification_title: Benachrichtigungen und Nachrichten
+      text_box_title: Auswirkungen dieser Aktion
+      title: 'Moderationsmaßnahme für @%{acct}:'
+      types:
+        delete: Beiträge löschen
+        disable: Konto einfrieren
+        mark_as_sensitive: Beiträge mit einer Inhaltswarnung versehen
+        none: Verwarnen
+        sensitive: Profil mit einer Inhaltswarnung versehen
+        silence: Konto einschränken
+        suspend: Konto sperren
     account_moderation_notes:
       create: Notiz abspeichern
       created_msg: Moderationshinweis erfolgreich abgespeichert!
@@ -231,6 +240,7 @@ de:
         destroy_account: Kontodaten löschen
         destroy_announcement: Ankündigung löschen
         destroy_canonical_email_block: E-Mail-Sperre entfernen
+        destroy_collection: Sammlung löschen
         destroy_custom_emoji: Eigenes Emojis löschen
         destroy_domain_allow: Erlaube das Löschen von Domains
         destroy_domain_block: Domain-Sperre entfernen
@@ -245,11 +255,11 @@ de:
         disable_2fa_user: 2FA deaktivieren
         disable_custom_emoji: Eigenes Emoji deaktivieren
         disable_relay: Relais deaktivieren
-        disable_sign_in_token_auth_user: E-Mail-Token-Authentisierung für dieses Konto deaktivieren
+        disable_sign_in_token_user: E-Mail-Token-Authentisierung deaktivieren
         disable_user: Profil deaktivieren
         enable_custom_emoji: Eigenes Emoji aktivieren
         enable_relay: Relais aktivieren
-        enable_sign_in_token_auth_user: E-Mail-Token-Authentisierung für dieses Konto aktivieren
+        enable_sign_in_token_user: E-Mail-Token-Authentisierung aktivieren
         enable_user: Benutzer*in aktivieren
         memorialize_account: Gedenkkonto
         promote_user: Benutzer*in hochstufen
@@ -257,6 +267,7 @@ de:
         reject_appeal: Einspruch ablehnen
         reject_user: Profil ablehnen
         remove_avatar_user: Profilbild entfernen
+        remove_header_user: Titelbild entfernen
         reopen_report: Meldung wieder eröffnen
         resend_user: Bestätigungs-E-Mail erneut zuschicken
         reset_password_user: Passwort zurücksetzen
@@ -270,11 +281,13 @@ de:
         unsilence_account: Konto nicht mehr stummschalten
         unsuspend_account: Kontosperre aufheben
         update_announcement: Ankündigung aktualisieren
+        update_collection: Sammlung aktualisieren
         update_custom_emoji: Eigenes Emoji aktualisieren
         update_domain_block: Domain-Sperre aktualisieren
         update_ip_block: IP-Regel aktualisieren
         update_report: Meldung aktualisieren
         update_status: Beitrag aktualisieren
+        update_tag: Hashtag aktualisieren
         update_user_role: Rolle bearbeiten
         update_username_block: Regel für Profilnamen aktualisieren
       actions:
@@ -292,6 +305,7 @@ de:
         create_domain_block_html: "%{name} sperrte die Domain %{target}"
         create_email_domain_block_html: "%{name} sperrte die E-Mail-Domain %{target}"
         create_ip_block_html: "%{name} erstellte eine IP-Regel für %{target}"
+        create_moderation_subscription_html: "%{name} erstellte die abonnierbare Liste %{target}"
         create_relay_html: "%{name} erstellte ein Relais %{target}"
         create_unavailable_domain_html: "%{name} beendete die Zustellung an die Domain %{target}"
         create_user_role_html: "%{name} erstellte die Rolle %{target}"
@@ -307,6 +321,7 @@ de:
         destroy_email_domain_block_html: "%{name} entsperrte die E-Mail-Domain %{target}"
         destroy_instance_html: "%{name} entfernte die Daten der Domain %{target} von diesem Server"
         destroy_ip_block_html: "%{name} entfernte eine IP-Regel für %{target}"
+        destroy_moderation_subscription_html: "%{name} löschte die abonnierbare Liste %{target}"
         destroy_relay_html: "%{name} löschte das Relais %{target}"
         destroy_status_html: "%{name} entfernte einen Beitrag von %{target}"
         destroy_unavailable_domain_html: "%{name} nahm die Zustellung an die Domain %{target} wieder auf"
@@ -315,11 +330,11 @@ de:
         disable_2fa_user_html: "%{name} deaktivierte die Zwei-Faktor-Authentisierung für %{target}"
         disable_custom_emoji_html: "%{name} deaktivierte das Emoji %{target}"
         disable_relay_html: "%{name} deaktivierte das Relais %{target}"
-        disable_sign_in_token_auth_user_html: "%{name} deaktivierte die E-Mail-Token-Authentisierung für %{target}"
+        disable_sign_in_token_user_html: "%{name} deaktivierte die E-Mail-Token-Authentisierung für %{target}"
         disable_user_html: "%{name} deaktivierte den Zugang für %{target}"
         enable_custom_emoji_html: "%{name} aktivierte das Emoji %{target}"
         enable_relay_html: "%{name} aktivierte das Relais %{target}"
-        enable_sign_in_token_auth_user_html: "%{name} aktivierte die E-Mail-Token-Authentisierung für %{target}"
+        enable_sign_in_token_user_html: "%{name} aktivierte die E-Mail-Token-Authentisierung für %{target}"
         enable_user_html: "%{name} aktivierte den Zugang für %{target}"
         listable_tag_html: darf vorgeschlagen werden
         memorialize_account_html: "%{name} wandelte das Konto von %{target} in eine Gedenkseite um"
@@ -331,6 +346,7 @@ de:
         reject_appeal_html: "%{name} lehnte den Einspruch gegen eine Moderationsmaßnahme von %{target} ab"
         reject_user_html: "%{name} hat die Registrierung von %{target} abgelehnt"
         remove_avatar_user_html: "%{name} entfernte das Profilbild von %{target}"
+        remove_header_user_html: "%{name} entfernte das Titelbild von %{target}"
         reopen_report_html: "%{name} öffnete die Meldung %{target} wieder"
         resend_user_html: "%{name} verschickte erneut die E-Mail-Bestätigung für %{target}"
         reset_password_user_html: "%{name} setzte das Passwort von %{target} zurück"
@@ -355,10 +371,18 @@ de:
         update_user_role_html: "%{name} änderte die Rolle von %{target}"
         update_username_block_html: "%{name} aktualisierte eine Regel für Profilnamen mit %{target}"
         usable_tag_html: darf verwendet werden;
+      automated_actions:
+        create_domain_allow_html: Föderation mit der Domain %{target} wurde automatisch erlaubt
+        create_domain_block_html: Domain %{target} wurde automatisch gesperrt
+        destroy_domain_allow_html: Föderation mit der Domain %{target} wurde automatisch verwehrt
+        destroy_domain_block_html: Domain %{target} ist nicht mehr gesperrt
+        update_domain_block_html: Domain-Sperre für %{target} wurde automatisch aktualisiert
       deleted_account: gelöschtes Konto
+      deleted_suggestion: einer gelöschten abonnierbaren Liste
       empty: Protokolle nicht gefunden.
       filter_by_action: Nach Aktion filtern
       filter_by_user: Nach Benutzer*in filtern
+      suggested_by_html: Vorgeschlagene Aktion von %{subscription}
       title: Protokoll
       unavailable_instance: "(Server nicht verfügbar)"
     announcements:
@@ -447,6 +471,9 @@ de:
       pending_reports_html:
         one: "<strong>%{count}</strong> offene Meldung"
         other: "<strong>%{count}</strong> offene Meldungen"
+      pending_server_checks_html:
+        one: <strong>%{count}</strong> ausstehendes Problem mit diesem Server. Weitere Informationen sind im <a href="%{url}">Serverstatus</a> einsehbar.
+        other: <strong>%{count}</strong> ausstehende Probleme mit diesem Server. Weitere Informationen sind im <a href="%{url}">Serverstatus</a> einsehbar.
       pending_tags_html:
         one: "<strong>%{count}</strong> ungeprüfter Hashtag"
         other: "<strong>%{count}</strong> ungeprüfte Hashtags"
@@ -476,6 +503,7 @@ de:
       add_new: Neue Domain einschränken
       confirm_downgrade:
         cancel: Abbrechen
+        confirm: Herabstufen
       confirm_suspension:
         cancel: Abbrechen
         confirm: Sperren
@@ -775,6 +803,7 @@ de:
         '31556952': 1 Jahr
         '86400': 1 Tag
         '94670856': 3 Jahre
+      format_error: Verwende eine vollständige IP-Adresse oder einen CIDR-Block.
       new:
         title: Neue IP-Regel erstellen
       no_ip_block_selected: Keine IP-Regeln wurden geändert, weil keine ausgewählt wurde(n)
@@ -792,18 +821,30 @@ de:
         always: Immer
         never: Nie
       delete: Entfernen
+      destroyed_msg: Abonnierbare Liste erfolgreich gelöscht
+      empty: Keine abonnierten Listen vorhanden.
       last_synced_at: Zuletzt synchronisiert am
+      list_action: Art des Abonnements
       list_actions:
         accept: Ausnahmeliste
+        default: Gemischt (Ausnahmen und Sperren)
         reject: Sperrliste
+      list_actions_hint:
+        accept: Elemente ohne festgelegte Aktion werden als Ausnahme betrachtet. Sperren werden ignoriert.
+        default: Elemente ohne festgelegte Aktion werden als Sperre betrachtet. Sperren und Ausnahmen werden beide als solche behandelt.
+        reject: Elemente ohne festgelegte Aktion werden als Sperre betrachtet. Ausnahmen werden ignoriert.
       list_actions_short:
         accept: Ausnahmeliste
+        default: Gemischt
         reject: Sperrliste
       name: Titel
       new:
         create: Abonnieren
+        title: Neue abonnierbare Liste
       priority: Priorität
+      priority_hint: Abonnierbare Listen werden in der Reihenfolge ihrer Priorität ausgewertet. Abonnements mit einem niedrigeren Wert überschreiben höhere Werte.
       show:
+        delete_confirm: Möchtest du die abonnierte Liste wirklich löschen?
         edit: Abonnement bearbeiten
         empty: Dieses Abonnement hat noch keine Bemerkungen.
         title: 'Abonnierbare Liste: %{name}'
@@ -832,6 +873,7 @@ de:
         accept: derzeit zugelassen
         limit: derzeit eingeschränkt
         reject: derzeit gesperrt
+      description: Nachfolgend stehen einige Vorschläge aus deinen abonnierten Listen, gewichtet nach Priorität, zur Verfügung.
       dismiss: Vorschläge verwerfen
       empty: Zurzeit gibt es keinen Moderationsvorschlag.
       suggested_from_html: Vorgeschlagen von %{link}
@@ -840,14 +882,15 @@ de:
       title: Beziehungen von %{acct}
     relays:
       add_new: Neues Relais hinzufügen
+      bidirectional: Bidirektional
       delete: Entfernen
       description_html: Ein <strong>Föderierungsrelay</strong> ist ein vermittelnder Server, der eine große Anzahl öffentlicher Beiträge zwischen Servern, die das Relais abonnieren und zu ihm veröffentlichen, austauscht.<strong> Es kann kleinen und mittleren Servern dabei helfen, Inhalte des Fediverse zu entdecken</strong>, was andernfalls das manuelle Folgen anderer Leute auf externen Servern durch lokale Nutzer*innen erfordern würde.
       disable: Ausschalten
       disabled: Ausgeschaltet
       enable: Einschalten
-      enable_hint: Sobald aktiviert, wird dein Server alle öffentlichen Beiträge dieses Relais abonnieren und alle öffentlichen Beiträge dieses Servers an dieses senden.
       enabled: Eingeschaltet
-      inbox_url: Relay-URL
+      opt_in: Opt-in
+      opt_out: Opt-out
       pending: Warte auf Zustimmung des Relays
       save_and_enable: Speichern und aktivieren
       setup: Neues Relais verbinden
@@ -866,12 +909,14 @@ de:
       action_taken_by: Maßnahme ergriffen von
       actions:
         delete_description_html: Die gemeldeten Beiträge/Sammlungen werden gelöscht und die ergriffene Maßnahme wird aufgezeichnet, um dir bei zukünftigen Verstößen des gleichen Kontos zu helfen.
+        disable_description_html: Das Konto kann zukünftig nicht mehr verwendet werden, aber dessen Inhalte bleiben erhalten. Alle Meldungen zu diesem Konto werden geschlossen. Die Entscheidung kann jederzeit rückgängig gemacht werden.
+        force_sensitive_descption_html: Alle Medienanhänge dieses Kontos als sensibel markieren. Alle Meldungen zu diesem Konto werden geschlossen. Die Entscheidung kann jederzeit rückgängig gemacht werden.
         mark_as_sensitive_description_html: Die Medien in den gemeldeten Beiträgen werden mit einer Inhaltswarnung versehen und der Vorfall wird vermerkt, um bei zukünftigen Verstößen desselben Kontos besser reagieren zu können.
-        other_description_html: Weitere Optionen zur Steuerung des Kontoverhaltens und zur Anpassung der Kommunikation mit dem gemeldeten Konto.
         resolve_description_html: Es wird keine Maßnahme gegen das gemeldete Konto ergriffen und der Vorgang wird nicht aufgezeichnet – die Meldung wird hiermit geschlossen.
-        silence_description_html: Das Konto wird nur für diejenigen sichtbar sein, die dem Konto bereits folgen oder es manuell suchen, was die Reichweite stark einschränkt. Kann jederzeit rückgängig gemacht werden. Alle Meldungen zu diesem Konto werden geschlossen.
-        suspend_description_html: Das Konto und alle Inhalte werden unzugänglich und ggf. gelöscht. Eine Interaktion mit dem Konto wird unmöglich. Dies kann innerhalb von 30 Tagen rückgängig gemacht werden. Alle Meldungen zu diesem Konto werden geschlossen.
-      actions_description_html: Entscheide, welche Maßnahmen du zum Klären dieser Meldung ergreifen möchtest. Wenn du eine Strafmaßnahme gegen das gemeldete Konto ergreifst, erhält es eine E-Mail-Benachrichtigung, sofern nicht die <strong>Spam</strong>-Kategorie ausgewählt ist.
+        silence_description_html: Das Konto wird nur für diejenigen sichtbar sein, die dem Konto bereits folgen oder es manuell aufrufen. Die Reichweite wird dadurch stark eingeschränkt und alle Meldungen zu diesem Konto werden geschlossen. Die Entscheidung kann jederzeit rückgängig gemacht werden.
+        suspend_description_html: Das Konto und dessen Inhalte werden nicht mehr aufrufbar sein und ggf. gelöscht. Eine Interaktion mit dem Konto wird unmöglich und alle Meldungen zu diesem Konto werden geschlossen. Die Entscheidung kann innerhalb von 30 Tagen rückgängig gemacht werden.
+        warn_description_html: Dem Konto eine Warnung zusenden, ohne dabei eine andere Aktion vorzunehmen.
+      actions_description_html: Entscheide, welche Maßnahmen du zum Klären dieser Meldung ergreifen möchtest. Wenn du eine Strafmaßnahme gegen das gemeldete Konto ergreifst, erhält es eine E-Mail-Benachrichtigung, die du anpassen kannst, sofern nicht die <strong>Spam</strong>-Kategorie ausgewählt ist.
       actions_description_remote_html: Entscheide, welche Maßnahmen du zum Klären dieser Meldung ergreifen möchtest. Dies wirkt sich lediglich darauf aus, wie <strong>dein</strong> Server mit diesem externen Konto kommuniziert und dessen Inhalt handhabt.
       actions_no_posts: Diese Meldung enthält keine zu löschenden Beiträge
       add_to_report: Meldung ergänzen
@@ -924,15 +969,25 @@ de:
       statuses: Beiträge (%{count})
       statuses_description_html: Beanstandete Inhalte werden in der Kommunikation mit dem gemeldeten Konto erwähnt
       summary:
+        account_action_preamble_html:
+          one: Aus Meldung <a href="%{report_path}">Nr. %{report}</a> mit %{count} ausgewählten Beitrag
+          other: Aus Meldung <a href="%{report_path}">Nr. %{report}</a> mit %{count} ausgewählten Beiträgen
+          zero: Aus Meldung <a href="%{report_path}">Nr. %{report}</a> ohne ausgewählte Beiträge
         action_preambles:
           delete_html: 'Du bist dabei, einige Beiträge von <strong>@%{acct}</strong> zu <strong>entfernen</strong>. Dies wird:'
+          disable_html: 'Du bist dabei, das Konto von <strong>@%{acct}</strong> <strong>einzufrieren</strong>. Dies wird:'
           mark_as_sensitive_html: 'Du bist dabei, einige Beiträge von <strong>@%{acct}</strong> mit einer <strong>Inhaltswarnung</strong> zu <strong>versehen</strong>. Dies wird:'
+          none_html: 'Du bist dabei, das Konto von <strong>@%{acct}</strong> zu <strong>verwarnen</strong>. Dies wird:'
+          sensitive_html: 'Du bist dabei, das Konto von <strong>@%{acct}</strong> mit einer <strong>Inhaltswarnung</strong> zu <strong>versehen</strong>. Dies wird:'
           silence_html: 'Du bist dabei, das Konto von <strong>@%{acct}</strong> <strong>einzuschränken</strong>. Dies wird:'
           suspend_html: 'Du bist dabei, das Konto von <strong>@%{acct}</strong> zu <strong>sperren</strong>. Dies wird:'
         actions:
           delete_html: Die beanstandeten Beiträge entfernen
+          disable_html: Nutzer*in daran hindern, das Konto verwenden zu können, aber die Inhalte nicht löschen oder ausblenden
           mark_as_sensitive_html: Medien der beanstandeten Beiträge mit einer Inhaltswarnung versehen
-          silence_html: Schränkt die Reichweite von <strong>@%{acct}</strong> stark ein, indem das Profil und dessen Inhalte nur für Personen sichtbar sind, die dem Profil bereits folgen oder es manuell aufrufen
+          none_html: Eine Warnung zusenden, ohne dabei eine andere Aktion vorzunehmen
+          sensitive_html: Alle Medien dieses Kontos mit einer Inhaltswarnung versehen
+          silence_html: Die Reichweite von <strong>@%{acct}</strong> stark einschränken, indem das Profil und dessen Inhalte nur für Personen sichtbar sind, die dem Profil bereits folgen oder es manuell aufrufen
           suspend_html: "<strong>@%{acct}</strong> sperren, sodass das Profil und dessen Inhalte nicht mehr zugänglich sind und keine Interaktion mehr möglich ist"
         close_report: Meldung Nr. %{id} als erledigt markieren
         close_reports_html: "<strong>Alle</strong> Meldungen gegen <strong>@%{acct}</strong> als geklärt markieren"
@@ -1058,7 +1113,7 @@ de:
           running:
             title: Datenbankschema wird überprüft
           unprocessed:
-            title: Der Server das Datenbankschema noch nicht geprüft
+            title: Der Server hat das Datenbankschema noch nicht geprüft
         elastic_search:
           error:
             title: Fehler beim Überprüfen der Elasticsearch-Konfiguration
@@ -1066,19 +1121,61 @@ de:
             title: Elasticsearch ist fehlerfrei konfiguriert
           pending:
             lead:
+              analysis_index_mismatch_html: 'Die Einstellungen für die Indexanalyse von Elasticsearch sind veraltet. Bitte führe Folendes aus: <code>tootctl search deploy --only-mapping --only=%{mismatched_specifications_indexes_str}</code>'
+              cluster_health_red_html: Elasticsearch-Cluster ist fehlerhaft (roter Status) – Suchfunktionen sind nicht verfügbar
+              cluster_health_yellow_html: Elasticsearch-Cluster ist fehlerhaft (gelber Status) – du solltest den Grund dafür untersuchen
+              index_mismatch_html: 'Elasticsearch-Index-Mappings sind veraltet. Bitte führe Folgendes aus: <code>tootctl search deploy --only=%{mismatched_indexes_str}</code>'
+              preset_html: Elasticsearch-Cluster besitzt mehr als einen Knoten, aber Mastodon ist nicht für die Verwendung dieser Knoten konfiguriert
+              preset_single_node_html: Elasticsearch-Cluster besitzt nur einen Knoten. <code>ES_PRESET</code> sollte auf <code>single_node_cluster</code> gesetzt werden
+              reset_chewy_html: 'Elasticsearch-Systemindex ist aufgrund einer Einstellungsänderung veraltet. Bitte führe Folgendes zum Aktualisieren aus: <code>tootctl search deploy --reset-chewy</code>'
+              running_check_html: Verbindung mit Elasticsearch konnte nicht hergestellt werden. Bitte prüfe, ob Elasticsearch läuft, oder deaktiviere die Volltextsuche
               version_check_html: Elasticsearch %{running_version} wird verwendet, obwohl %{required_version} benötigt wird
             title: Probleme mit Elasticsearch erkannt
+          running:
+            title: Elasticsearch-Konfiguration wird überprüft
+          unprocessed:
+            title: Der Server hat die Elasticsearch-Konfiguration noch nicht geprüft
+        media_privacy:
+          pending:
+            lead:
+              upload_check_privacy_error_html: Dein Webserver ist fehlerhaft konfiguriert
+              upload_check_privacy_error_object_storage_html: Dein Objektspeicher ist fehlerhaft konfiguriert
+            title: Die Privatsphäre deiner Nutzer*innen ist gefährdet
+          running:
+            title: Privatsphärenstatus wird überprüft
+          unprocessed:
+            title: Der Server hat den Privatsphärenstatus noch nicht geprüft
         rules:
+          error:
+            title: Fehler beim Überprüfen der Serverregeln
           ok:
             title: Serverregeln festgelegt
           pending:
             lead_html: Dein Server hat keine Regeln festgelegt. Durch klare Regeln werden Rahmenbedingungen für die Moderation geschaffen und Erwartungen kommuniziert
             title: Serverregeln festlegen
+          running:
+            title: Deine Regeln werden überprüft
+          unprocessed:
+            title: Der Server hat deine Regeln noch nicht geprüft
+        sidekiq_process:
+          error:
+            title: Fehler beim Überprüfen der Sidekiq-Konfiguration
+          ok:
+            title: Sidekiq ist ohne Fehler konfiguriert
+          pending:
+            title: Bitte überprüfe deine Sidekiq-Konfiguration
+          running:
+            title: Sidekiq-Konfiguration wird überprüft
+          unprocessed:
+            title: Der Server hat die Sidekiq-Konfiguration noch nicht geprüft
         software_version:
+          error:
+            title: Fehler beim Prüfen auf Updates
           ok:
             title: Mastodon ist auf dem neuesten Stand
           pending:
             lead:
+              patch_html: Ein Mastodon-Update mit Fehlerbehebungen ist verfügbar
               regular_html: Eine neue Mastodon-Version ist verfügbar
               urgent_html: Ein wichtiges Sicherheitsupdate ist verfügbar – bitte aktualisiere Mastodon so schnell wie möglich
             title: Mastodon aktualisieren
@@ -1249,50 +1346,6 @@ de:
       appeal_approved: Einspruch angenommen
       appeal_pending: Einspruch ausstehend
       appeal_rejected: Einspruch abgelehnt
-    system_checks:
-      database_schema_check:
-        message_html: Es gibt ausstehende Datenbankmigrationen. Bitte führe sie aus, um sicherzustellen, dass sich die Anwendung wie erwartet verhält
-      elasticsearch_analysis_index_mismatch:
-        message_html: 'Die Einstellungen für die Indexanalyse von Elasticsearch sind veraltet. Bitte führe diesen Code aus: <code>tootctl search deploy --only-mapping --only=%{value}</code>'
-      elasticsearch_health_red:
-        message_html: Elasticsearch-Cluster ist fehlerhaft (roter Status) – Suchfunktionen sind nicht verfügbar
-      elasticsearch_health_yellow:
-        message_html: Elasticsearch-Cluster ist fehlerhaft (gelber Status) – du solltest den Grund dafür untersuchen
-      elasticsearch_index_mismatch:
-        message_html: 'Elasticsearch-Index-Mappings sind veraltet. Bitte führe Folgendes aus: <code>tootctl search deploy --only=%{value}</code>'
-      elasticsearch_preset:
-        action: Dokumentation ansehen
-        message_html: Elasticsearch-Cluster besitzt mehr als einen Knoten, aber Mastodon ist nicht für die Verwendung dieser Knoten konfiguriert.
-      elasticsearch_preset_single_node:
-        action: Dokumentation ansehen
-        message_html: Elasticsearch-Cluster besitzt nur einen Knoten. <code>ES_PRESET</code> sollte auf <code>single_node_cluster</code> gesetzt werden.
-      elasticsearch_reset_chewy:
-        message_html: 'Elasticsearch-Systemindex ist aufgrund einer Einstellungsänderung veraltet. Bitte führe Folgendes zum Aktualisieren aus: <code>tootctl search deploy --reset-chewy</code>'
-      elasticsearch_running_check:
-        message_html: Verbindung mit Elasticsearch konnte nicht hergestellt werden. Bitte prüfe, ob Elasticsearch läuft, oder deaktiviere die Volltextsuche
-      elasticsearch_version_check:
-        message_html: 'Inkompatible Elasticsearch-Version: %{value}'
-        version_comparison: Elasticsearch %{running_version} läuft, aber %{required_version} wird benötigt
-      rules_check:
-        action: Serverregeln verwalten
-        message_html: Du hast keine Serverregeln festgelegt.
-      sidekiq_process_check:
-        message_html: Kein Sidekiq-Prozess läuft für die %{value} Warteschlange(n). Bitte überprüfe deine Sidekiq-Konfiguration
-      software_version_check:
-        action: Verfügbare Updates ansehen
-        message_html: Ein Mastodon-Update ist verfügbar.
-      software_version_critical_check:
-        action: Verfügbare Updates ansehen
-        message_html: Ein wichtiges Sicherheitsupdate ist verfügbar – bitte aktualisiere Mastodon so schnell wie möglich.
-      software_version_patch_check:
-        action: Verfügbare Updates ansehen
-        message_html: Ein Mastodon-Update mit Bugfixes ist verfügbar.
-      upload_check_privacy_error:
-        action: Für weitere Informationen hier klicken
-        message_html: "<strong>Die Konfiguration deines Servers ist fehlerhaft. Die Privatsphäre deiner Benutzer*innen ist gefährdet.</strong>"
-      upload_check_privacy_error_object_storage:
-        action: Für weitere Informationen hier klicken
-        message_html: "<strong>Die Konfiguration deines Objektspeichers ist fehlerhaft. Die Privatsphäre deiner Benutzer*innen ist gefährdet.</strong>"
     tags:
       moderation:
         not_trendable: Nicht trendfähig
@@ -1441,7 +1494,9 @@ de:
       delete: Löschen
       dropdown:
         all_actions: Alle Maßnahmen
+        delete: Entfernen
         disable: Einfrieren
+        mark_as_sensitive: Mit Inhaltswarnung versehen
         none: Verwarnung
         sensitive: Inhaltswarnung
         silence: Stummschalten
@@ -1499,6 +1554,7 @@ de:
       body: ein neues Sicherheitsupdate wurde veröffentlicht. Du solltest Mastodon so schnell wie möglich aktualisieren!
       subject: Kritische Mastodon-Updates sind für %{instance} verfügbar!
     new_moderation_suggestions:
+      body: Es gibt neue Vorschläge aus deinen abonnierten Listen.
       subject: Neue Moderationsvorschläge auf %{instance} verfügbar!
     new_pending_account:
       body: Die Details von diesem neuem Konto sind unten. Du kannst die Anfrage akzeptieren oder ablehnen.
@@ -1740,7 +1796,6 @@ de:
       your_appeal_pending: Du hast Einspruch erhoben
       your_appeal_rejected: Dein Einspruch wurde abgelehnt
   edit_profile:
-    other: Andere
     privacy_redesign_body: Die Option, deine Follower und „Folge ich“ allen anzuzeigen oder sie vor allen zu verbergen, findest du jetzt auch direkt in deinen Profileinstellungen.
     redesign_body: Dein Profil kannst du jetzt direkt auf deiner Profilseite bearbeiten.
     redesign_button: Loslegen
@@ -2156,6 +2211,8 @@ de:
           unit: ''
   otp_authentication:
     code_hint: Gib den Code ein, den deine 2FA- bzw. TOTP-App generiert hat, um den Vorgang zu bestätigen
+    delete: Entfernen
+    delete_confirmation: Möchtest du die Authentisierungs-App wirklich von deinen Methoden der Zwei-Faktor-Authentisierung entfernen?
     description_html: Wenn du die <strong>Zwei-Faktor-Authentisierung</strong> (2FA) mit einer Authentifizierungs-App deines Smartphones aktivierst, benötigst du neben dem regulären Passwort zusätzlich auch den zeitbasierten Code der 2FA-App, um dich anmelden zu können.
     enable: Aktivieren
     instructions_html: "<strong>Scanne diesen QR-Code mit einer beliebigen Authentisierungs-App (TOTP)</strong> ein. Die App generiert dann zeitbasierte Codes, die du beim Anmelden zusätzlich zum regulären Passwort eingeben musst."
@@ -2636,7 +2693,6 @@ de:
     nickname_hint: Gib den Spitznamen deines neuen Sicherheitsschlüssels ein
     not_enabled: Du hast WebAuthn noch nicht aktiviert
     not_supported: Dieser Browser unterstützt keine Sicherheitsschlüssel
-    otp_required: Um Sicherheitsschlüssel zu verwenden, aktiviere zunächst die Zwei-Faktor-Authentisierung.
     registered_on: Registriert am %{date}
   wrapstodon:
     description: Sieh dir an, wie %{name} dieses Jahr Mastodon verwendet hat!

@@ -37,10 +37,19 @@ nl:
     self_follow_error: Het volgen van je eigen account is niet toegestaan
   admin:
     account_actions:
-      action: Actie uitvoeren
       already_silenced: Dit account is al beperkt.
       already_suspended: Dit account is al geschorst.
-      title: Moderatiemaatregel tegen %{acct} nemen
+      notification_title: Gebruikersmelding & Bericht
+      text_box_title: Gevolgen van deze actie
+      title: 'Moderatiemaatregel uitvoeren op @%{acct}:'
+      types:
+        delete: Berichten verwijderen
+        disable: Account bevriezen
+        mark_as_sensitive: Berichten als gevoelig markeren
+        none: Waarschuwing sturen
+        sensitive: Account als gevoelig markeren
+        silence: Account beperken
+        suspend: Account opschorten
     account_moderation_notes:
       create: Laat een opmerking achter
       created_msg: Aanmaken van opmerking voor moderatoren geslaagd!
@@ -231,6 +240,7 @@ nl:
         destroy_account: Accountgegevens Verwijderen
         destroy_announcement: Mededeling verwijderen
         destroy_canonical_email_block: E-mailblokkade verwijderen
+        destroy_collection: Verzameling verwijderen
         destroy_custom_emoji: Lokale emoji verwijderen
         destroy_domain_allow: Domeingoedkeuring verwijderen
         destroy_domain_block: Domeinblokkade verwijderen
@@ -245,11 +255,11 @@ nl:
         disable_2fa_user: Tweestapsverificatie uitschakelen
         disable_custom_emoji: Lokale emojij uitschakelen
         disable_relay: Relay uitschakelen
-        disable_sign_in_token_auth_user: Verificatie met een toegangscode via e-mail voor de gebruiker uitschakelen
+        disable_sign_in_token_user: Verificatie met een toegangscode via e-mail uitschakelen
         disable_user: Gebruiker uitschakelen
         enable_custom_emoji: Lokale emoji inschakelen
         enable_relay: Relay inschakelen
-        enable_sign_in_token_auth_user: Verificatie met een toegangscode via e-mail voor de gebruiker inschakelen
+        enable_sign_in_token_user: Verificatie met een toegangscode via e-mail inschakelen
         enable_user: Gebruiker inschakelen
         memorialize_account: Het account in een gedenkplaats veranderen
         promote_user: Gebruiker promoveren
@@ -257,6 +267,7 @@ nl:
         reject_appeal: Bezwaar afwijzen
         reject_user: Gebruiker afwijzen
         remove_avatar_user: Profielfoto verwijderen
+        remove_header_user: Omslagfoto verwijderen
         reopen_report: Rapportage heropenen
         resend_user: Bevestigingsmail opnieuw verzenden
         reset_password_user: Wachtwoord opnieuw instellen
@@ -270,11 +281,13 @@ nl:
         unsilence_account: Account niet langer beperken
         unsuspend_account: Account niet langer opschorten
         update_announcement: Mededeling bijwerken
+        update_collection: Verzameling bijwerken
         update_custom_emoji: Lokale emoji bijwerken
         update_domain_block: Domeinblokkade bijwerken
         update_ip_block: IP-regel bijwerken
         update_report: Rapportage bijwerken
         update_status: Bericht bijwerken
+        update_tag: Hashtag bijwerken
         update_user_role: Rol bijwerken
         update_username_block: Gebruikersnaam-regel bijwerken
       actions:
@@ -317,11 +330,11 @@ nl:
         disable_2fa_user_html: De vereiste tweestapsverificatie voor %{target} is door %{name} uitgeschakeld
         disable_custom_emoji_html: Emoji %{target} is door %{name} uitgeschakeld
         disable_relay_html: "%{name} heeft de relay %{target} uitgeschakeld"
-        disable_sign_in_token_auth_user_html: "%{name} heeft verificatie met een toegangscode via e-mail uitgeschakeld voor %{target}"
+        disable_sign_in_token_user_html: "%{name} heeft verificatie met een toegangscode via e-mail uitgeschakeld voor %{target}"
         disable_user_html: Inloggen voor %{target} is door %{name} uitgeschakeld
         enable_custom_emoji_html: Emoji %{target} is door %{name} ingeschakeld
         enable_relay_html: "%{name} heeft de relay %{target} ingeschakeld"
-        enable_sign_in_token_auth_user_html: "%{name} heeft verificatie met een toegangscode via e-mail ingeschakeld voor %{target}"
+        enable_sign_in_token_user_html: "%{name} heeft verificatie met een toegangscode via e-mail ingeschakeld voor %{target}"
         enable_user_html: Inloggen voor %{target} is door %{name} ingeschakeld
         listable_tag_html: kan worden aanbevolen
         memorialize_account_html: Het account %{target} is door %{name} in een gedenkplaats veranderd
@@ -333,6 +346,7 @@ nl:
         reject_appeal_html: "%{name} heeft het bezwaar tegen de moderatiemaatregel van %{target} afgewezen"
         reject_user_html: "%{name} heeft de registratie van %{target} afgewezen"
         remove_avatar_user_html: "%{name} verwijderde de profielfoto van %{target}"
+        remove_header_user_html: "%{name} heeft de omslagfoto van %{target} verwijderd"
         reopen_report_html: "%{name} heeft rapportage %{target} heropend"
         resend_user_html: "%{name} heeft de bevestigingsmail voor %{target} opnieuw verzonden"
         reset_password_user_html: Wachtwoord van gebruiker %{target} is door %{name} opnieuw ingesteld
@@ -457,6 +471,9 @@ nl:
       pending_reports_html:
         one: "<strong>%{count}</strong> openstaande rapportage"
         other: "<strong>%{count}</strong> openstaande rapportages"
+      pending_server_checks_html:
+        one: Er is <strong>%{count}</strong> openstaand probleem met de server. Ga naar de <a href="%{url}">Serverstatuspagina</a> om meer details te bekijken.
+        other: Er zijn <strong>%{count}</strong> openstaande problemen met de server. Ga naar de <a href="%{url}">Serverstatuspagina</a> om meer details te bekijken.
       pending_tags_html:
         one: "<strong>%{count}</strong> hashtag te beoordelen"
         other: "<strong>%{count}</strong> hashtags te beoordelen"
@@ -788,6 +805,7 @@ nl:
         '31556952': 1 jaar
         '86400': 1 dag
         '94670856': 3 jaar
+      format_error: Gebruik een volledig IP-adres of CIDR-blok.
       new:
         title: Nieuwe IP-regel aanmaken
       no_ip_block_selected: Er zijn geen IP-regels veranderd, omdat er geen een was geselecteerd
@@ -884,14 +902,16 @@ nl:
       title: Volgrelaties van %{acct}
     relays:
       add_new: Nieuwe relayserver toevoegen
+      bidirectional: Bidirectioneel
+      broadcast: Broadcast
       delete: Verwijderen
       description_html: Een <strong>federatierelay</strong> is een tussenliggende server die grote hoeveelheden openbare berichten uitwisselt tussen servers die zich hierop hebben geabonneerd. <strong>Het kan kleine en middelgrote servers helpen om content van de fediverse te ontdekken</strong>, waarvoor anders lokale gebruikers handmatig mensen van externe servers moeten volgen.
       disable: Uitschakelen
       disabled: Uitgeschakeld
       enable: Inschakelen
-      enable_hint: Eenmaal ingeschakeld gaat jouw server zich op alle openbare berichten van deze relayserver abonneren en stuurt het de openbare berichten van jouw server naar de relayserver.
       enabled: Ingeschakeld
-      inbox_url: Relay-URL
+      opt_in: Opt-in
+      opt_out: Opt-out
       pending: Aan het wachten op goedkeuring van de relayserver
       save_and_enable: Opslaan en inschakelen
       setup: Een verbinding met een relayserver maken
@@ -910,12 +930,14 @@ nl:
       action_taken_by: Maatregel genomen door
       actions:
         delete_description_html: De gerapporteerde berichten en/of verzamelingen worden verwijderd en er wordt een overtreding geregistreerd om toekomstige overtredingen door hetzelfde account sneller af te kunnen handelen.
+        disable_description_html: Voorkom dat de gebruiker diens account gebruikt, maar verwijder of verberg diens inhoud niet. Deze actie kan ongedaan gemaakt worden. Dit sluit alle rapporten tegen dit account af.
+        force_sensitive_descption_html: Alle mediabijlagen van deze gebruiker altijd als gevoelig markeren. Dit kan ongedaan worden gemaakt. Dit sluit alle rapporten tegen dit account af.
         mark_as_sensitive_description_html: De media in de gerapporteerde berichten worden gemarkeerd als gevoelig en er wordt een overtreding geregistreerd om toekomstige overtredingen van hetzelfde account sneller af te kunnen handelen.
-        other_description_html: Bekijk meer opties voor het controleren van het gedrag van en de communicatie met het gerapporteerde account.
         resolve_description_html: Er wordt tegen het gerapporteerde account geen maatregel genomen, geen overtreding geregistreerd en de rapportage wordt gemarkeerd als opgelost.
         silence_description_html: Het account is alleen zichtbaar voor degenen die het al volgen of handmatig opzoeken, waardoor het bereik ernstig wordt beperkt. Dit kan altijd ongedaan worden gemaakt. Dit sluit alle rapporten tegen dit account af.
         suspend_description_html: Het account en de inhoud hiervan is niet meer toegankelijk, en het is ook niet meer mogelijk om ermee interactie te hebben. Uiteindelijk wordt het account volledig verwijderd. Dit is omkeerbaar binnen 30 dagen. Dit sluit alle rapporten tegen dit account af.
-      actions_description_html: Beslis welke maatregel moet worden genomen om deze rapportage op te lossen. Wanneer je een (straf)maatregel tegen het gerapporteerde account neemt, krijgt het account een e-mailmelding, behalve wanneer de <strong>spam</strong>-categorie is gekozen.
+        warn_description_html: Gebruik dit om een waarschuwing naar de gebruiker te sturen, zonder dat nog een andere maatregel wordt genomen.
+      actions_description_html: Beslis welke actie je wilt ondernemen om deze rapportage op te lossen. Als je een bestraffende maatregel neemt tegen het gerapporteerde account, kun je kiezen wat er in de e-mailmelding verschijnt die naar hen wordt gestuurd. Behalve wanneer de categorie <strong>Spam</strong> is geselecteerd.
       actions_description_remote_html: Beslis welke actie moet worden ondernomen om deze rapportage op te lossen. Dit is alleen van invloed op hoe <strong>jouw</strong> server met dit externe account communiceert en de inhoud ervan beheert.
       actions_no_posts: Dit rapport heeft geen bijbehorende berichten om te verwijderen
       add_to_report: Meer aan de rapportage toevoegen
@@ -968,14 +990,24 @@ nl:
       statuses: Berichten (%{count})
       statuses_description_html: De problematische inhoud wordt aan het gerapporteerde account medegedeeld
       summary:
+        account_action_preamble_html:
+          one: Van rapportage <a href="%{report_path}">#%{report}</a> met %{count} geselecteerd bericht
+          other: Van rapportage <a href="%{report_path}">#%{report}</a> met %{count} geselecteerde berichten
+          zero: Van rapport <a href="%{report_path}">#%{report}</a> zonder geselecteerde berichten
         action_preambles:
           delete_html: 'Je staat op het punt om enkele berichten van <strong>@%{acct}</strong> te <strong>verwijderen</strong>. Dit zal:'
+          disable_html: 'Je staat op het punt om account <strong>@%{acct}</strong> <strong>te bevriezen</strong>. Dit kan:'
           mark_as_sensitive_html: 'Je staat op het punt om enkele berichten van <strong>@%{acct}</strong> als <strong>gevoelig te markeren</strong>. Dit zal:'
+          none_html: 'Je staat op het punt om account <strong>@%{acct}</strong> <strong>te waarschuwen</strong>. Dit kan:'
+          sensitive_html: 'Je staat op het punt om account <strong>@%{acct}</strong> als <strong>gevoelig</strong> <strong>aan te merken</strong>. Dit kan:'
           silence_html: 'Je staat op het punt om het account van <strong>@%{acct}</strong> te <strong>beperken</strong>. Dit zal:'
           suspend_html: 'Je staat op het punt om het account van <strong>@%{acct}</strong> <strong>op te schorten</strong>. Dit zal:'
         actions:
           delete_html: De aanstootgevende berichten verwijderen
+          disable_html: Voorkom dat de gebruiker diens account gebruikt, maar verwijder of verberg de inhoud niet
           mark_as_sensitive_html: De media in de aanstootgevende berichten als gevoelig markeren
+          none_html: Stuur een waarschuwing naar de gebruiker, zonder een andere actie uit te voeren
+          sensitive_html: Forceer dat alle mediabijlagen van deze gebruiker als gevoelig worden gemarkeerd
           silence_html: Het account van <strong>@%{acct}</strong> ernstig beperken, door diens profiel en inhoud alleen zichtbaar te maken aan mensen die dit account al volgen of aan mensen die het account handmatig opzoeken
           suspend_html: Het account van <strong>@%{acct}</strong> opschorten, waarmee diens profiel en inhoud niet toegankelijk zijn en het onmogelijk is om interactie te hebben
         close_report: 'Rapportage #%{id} als opgelost markeren'
@@ -1186,7 +1218,7 @@ nl:
         label: Herstellen
       setup:
         label: Instellen
-      title: Server-gezondheid
+      title: Serverstatus
     settings:
       about:
         manage_rules: Serverregels beheren
@@ -1344,50 +1376,6 @@ nl:
       appeal_approved: Bezwaar ingediend
       appeal_pending: Bezwaar in behandeling
       appeal_rejected: Bezwaar afgewezen
-    system_checks:
-      database_schema_check:
-        message_html: Niet alle databasemigraties zijn voltooid. Je moet deze uitvoeren om er voor te zorgen dat de applicatie blijft werken zoals het hoort
-      elasticsearch_analysis_index_mismatch:
-        message_html: Elasticsearch index analyser-instellingen zijn verouderd. Voer <code>tootctl search deploy --only-mapping --only=%{value}</code> uit
-      elasticsearch_health_red:
-        message_html: Elasticsearch-cluster is ongezond (rode status), zoekfuncties zijn niet beschikbaar
-      elasticsearch_health_yellow:
-        message_html: Elasticsearch-cluster is ongezond (gele status), misschien wil je de reden onderzoeken
-      elasticsearch_index_mismatch:
-        message_html: Elasticsearch-indextoewijzingen zijn verouderd. Voer <code>tootctl search deploy --only=%{value}</code> uit
-      elasticsearch_preset:
-        action: Zie documentatie
-        message_html: Jouw Elasticsearch-cluster heeft meer dan één node, maar Mastodon is niet geconfigureerd om ze te gebruiken.
-      elasticsearch_preset_single_node:
-        action: Zie documentatie
-        message_html: Jouw Elasticsearch-cluster heeft slechts één node, <code>ES_PRESET</code> moet worden ingesteld op <code>single_node_cluster</code>.
-      elasticsearch_reset_chewy:
-        message_html: Jouw Elasticsearch-systeemindex is verouderd vanwege een instellingswijziging. Voer <code>tootctl search deploy --reset-chewy</code> uit om het bij te werken.
-      elasticsearch_running_check:
-        message_html: Kon geen verbinding maken met Elasticsearch. Controleer dat Elasticsearch wordt uitgevoerd of schakel full-text-zoeken uit
-      elasticsearch_version_check:
-        message_html: 'Incompatibele Elasticsearch-versie: %{value}'
-        version_comparison: Je gebruikt Elasticsearch %{running_version}, maar %{required_version} is vereist
-      rules_check:
-        action: Serverregels beheren
-        message_html: Je hebt voor deze server geen regels opgesteld.
-      sidekiq_process_check:
-        message_html: Er draait geen Sidekiqproces voor de wachtrij(en) %{value}. Controleer je Sidekiqconfiguratie
-      software_version_check:
-        action: Beschikbare updates bekijken
-        message_html: Er is een Mastodon-update beschikbaar.
-      software_version_critical_check:
-        action: Bekijk de beschikbare updates
-        message_html: Er is een kritieke update voor Mastodon beschikbaar. Update zo snel mogelijk.
-      software_version_patch_check:
-        action: Beschikbare updates bekijken
-        message_html: Er is een Mastodon-update voor een bugfix beschikbaar.
-      upload_check_privacy_error:
-        action: Klik hier voor meer informatie
-        message_html: "<strong>Jouw webserver is verkeerd geconfigureerd. De privacy van je gebruikers is in gevaar.</strong>"
-      upload_check_privacy_error_object_storage:
-        action: Klik hier voor meer informatie
-        message_html: "<strong>Jouw objectopslag is verkeerd geconfigureerd. De privacy van je gebruikers is in gevaar.</strong>"
     tags:
       moderation:
         not_trendable: Niet trendbaar
@@ -1542,7 +1530,9 @@ nl:
       delete: Verwijderen
       dropdown:
         all_actions: Alle acties
+        delete: Verwijderen
         disable: Bevriezen
+        mark_as_sensitive: Als gevoelig markeren
         none: Waarschuwing
         sensitive: Gevoelig
         silence: Beperken
@@ -1842,7 +1832,6 @@ nl:
       your_appeal_pending: Je hebt een bezwaar ingediend
       your_appeal_rejected: Jouw bezwaar is afgewezen
   edit_profile:
-    other: Overige
     privacy_redesign_body: Je kunt nu direct op je profiel de keuze maken om jouw volgers en wie jij volgt wel of niet te tonen.
     redesign_body: Het bewerken van je profiel is nu toegankelijk vanaf de profielpagina.
     redesign_button: Ga erheen
@@ -2112,7 +2101,7 @@ nl:
     potentially_sensitive_content:
       action: Klik om te tonen
       confirm_visit: Ben je zeker dat je deze link wilt openen?
-      hide_button: Verberg
+      hide_button: Verbergen
       label: Mogelijk gevoelige inhoud
   lists:
     errors:
@@ -2257,6 +2246,8 @@ nl:
           trillion: bln.
   otp_authentication:
     code_hint: Voer de code in die door de authenticatie-app werd gegenereerd
+    delete: Verwijderen
+    delete_confirmation: Weet je zeker dat je jouw authenticatie-app uit je methoden voor tweestapsverificatie wilt verwijderen?
     description_html: Na het instellen van <strong>tweestapsverificatie</strong> met een authenticatie-app, kun je alleen inloggen als je jouw mobiele telefoon bij je hebt. Hiermee genereer je namelijk de in te voeren toegangscode.
     enable: Inschakelen
     instructions_html: "<strong>Scan deze QR-code in Google Authenticator of een soortgelijke app op jouw mobiele telefoon</strong>. Vanaf nu genereert deze app toegangscodes die je bij het inloggen moet invoeren."
@@ -2296,9 +2287,11 @@ nl:
     privacy_hint_html: Hoeveel informatie wil je aan andere gebruikers kwijt? Mensen ontdekken interessante accounts en coole apps door te bekijken welke accounts jij volgt en door te bekijken welke app jij gebruikt voor het plaatsen van berichten. Het kan achter zo zijn dat je dit liever verborgen houdt.
     reach: Bereik
     reach_hint_html: Wil je door nieuwe mensen worden ontdekt en gevolgd? Wil je dat jouw berichten op de pagina Verkennen worden getoond? Wil je aan andere mensen worden aanbevolen en in de gebruikersgids staan? Wil je nieuwe volgers automatisch accepteren of wil je die handmatig kunnen goedkeuren?
+    relays_hint_html: Je kunt daarnaast ook kiezen voor vooraf ingestelde relays die jouw openbare berichten onder een nog groter publiek in de fediverse verdelen.
     search: Zoeken
     search_hint_html: Hoe wil je worden gevonden? Wil je dat mensen jou kunnen vinden via jouw openbare berichten? Wil je dat mensen buiten Mastodon jouw profiel kunnen vinden wanneer ze op het web zoeken? Vergeet echter niet dat jouw openbare berichten en profiel nooit volledig beschermd kunnen worden tegen zoekmachines.
     title: Privacy en bereik
+    view_relays: Jouw relays beheren
   privacy_policy:
     title: Privacybeleid
   reactions:
@@ -2329,6 +2322,11 @@ nl:
     remove_selected_followers: Geselecteerde volgers verwijderen
     remove_selected_follows: Geselecteerde gebruikers ontvolgen
     status: Accountstatus
+  relay_preferences:
+    explanation_html: Dit zijn relays waarmee %{domain} verbinding kan maken. <strong>Fediverse-relays kunnen je openbare berichten een groter publiek helpen te bereiken.</strong> Als je voor een relay kiest worden jouw <strong>openbare</strong> berichten met deze relay gedeeld, die ze dan verder deelt. Andere soorten berichten worden nooit naar relays gestuurd.
+    opt_in: Toestemming geven voor het delen
+    relay: Relay
+    title: Relay-instellingen
   remote_follow:
     missing_resource: Kon vereiste doorverwijzings-URL voor jouw account niet vinden
   reports:
@@ -2737,7 +2735,6 @@ nl:
     nickname_hint: Voer de bijnaam in van jouw nieuwe beveiligingssleutel
     not_enabled: Je hebt WebAuthn nog niet ingeschakeld
     not_supported: Deze browser ondersteunt geen beveiligingssleutels
-    otp_required: Om beveiligingssleutels te kunnen gebruiken, moet je eerst tweestapsverificatie inschakelen.
     registered_on: Geregistreerd op %{date}
   wrapstodon:
     description: Bekijk hoe %{name} dit jaar Mastodon heeft gebruikt!

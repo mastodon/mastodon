@@ -15,7 +15,9 @@ html {
   --avatar-border-radius: var(--radius-round);
   --max-media-height-small: 460px;
   --max-media-height-large: 566px;
-  --mobile-bottom-nav-height: calc(58px + var(--space-2));
+  --mobile-bottom-nav-height: 65px;
+  --main-navigation-width: 288px;
+  --main-navigation-width-collapsed: 64px;
 
   // Compensate for column header height when scrolling elements into view
   --current-column-header-height: 52px;
@@ -27,15 +29,17 @@ html {
     --text-x-direction: -1;
   }
 
-  --scroll-fade-height: var(--space-8);
-
-  scroll-padding-top: calc(
-    var(--current-column-header-height) + var(--scroll-fade-height)
-  );
+  scroll-padding-top: calc(var(--current-column-header-height));
   scrollbar-gutter: stable;
 
-  &:has(.layout-multi-column) {
+  &:has(input:focus, textarea:focus) {
+    scroll-padding-top: 0;
+  }
+
+  &:has(.layout-multiple-columns) {
     --current-column-header-height: 0;
+
+    scrollbar-gutter: auto;
   }
 
   &.system-font {
@@ -150,7 +154,7 @@ body {
 
   &.admin {
     padding: 0;
-    background: var(--color-bg-primary);
+    background: var(--color-bg-desktop);
   }
 
   &.error {
@@ -307,18 +311,8 @@ button {
   }
 }
 
-.logo-resources {
-  // Not using display: none because of https://bugs.chromium.org/p/chromium/issues/detail?id=258029
-  visibility: hidden;
-  user-select: none;
-  pointer-events: none;
-  width: 0;
-  height: 0;
-  overflow: hidden;
-  position: absolute;
-  top: 0;
-  inset-inline-start: 0;
-  z-index: -1000;
+.rtl-flip {
+  scale: var(--text-x-direction) 1;
 }
 
 // NoScript adds a __ns__pop2top class to the full ancestry of blocked elements,

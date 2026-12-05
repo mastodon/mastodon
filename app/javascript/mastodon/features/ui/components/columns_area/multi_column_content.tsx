@@ -7,7 +7,6 @@ import type { List, Record } from 'immutable';
 import { ColumnIndexContext } from '@/mastodon/components/column/context';
 import MultiColumnPlaceholderColumn from '@/mastodon/features/multi_column_placeholder';
 import { useAppSelector } from '@/mastodon/store';
-import { isRedesignEnabled } from '@/mastodon/utils/environment';
 
 import {
   Compose,
@@ -60,7 +59,7 @@ const ErrorComponent = (props: { onRetry: () => void }) => (
 
 const renderLoading = (columnId: string) => {
   const LoadingComponent =
-    columnId === 'COMPOSE' ? <DrawerLoading /> : <ColumnLoading multiColumn />;
+    columnId === 'COMPOSE' ? <DrawerLoading /> : <ColumnLoading />;
   return () => LoadingComponent;
 };
 
@@ -70,13 +69,19 @@ export const MultiColumnContent: React.FC<{
   const columns = useAppSelector(
     (state) => state.settings.get('columns') as List<Record<Column>>,
   );
+  const isHomepagePinned = columns.some(
+    (column) => column.get('id') === 'HOME',
+  );
+  const isBaseRoute = !!useRouteMatch({
+    path: '/deck',
+    exact: true,
+  });
   const isHomeRoute = !!useRouteMatch({
     path: ['/deck/home', '/deck'],
     exact: true,
   });
-  const isHomepagePinned = columns.some(
-    (column) => column.get('id') === 'HOME',
-  );
+  const shouldShowPlaceholder =
+    isBaseRoute || (isHomepagePinned && isHomeRoute);
 
   return (
     <>
@@ -88,7 +93,7 @@ export const MultiColumnContent: React.FC<{
         const uuid = column.get('uuid');
         const id = column.get('id');
 
-        if (isRedesignEnabled() && id === 'COMPOSE') {
+        if (id === 'COMPOSE') {
           return null;
         }
 
@@ -115,7 +120,7 @@ export const MultiColumnContent: React.FC<{
 
       <ColumnIndexContext.Provider value={columns.size}>
         {Children.map(children, (child) => {
-          if (isHomeRoute && isHomepagePinned) {
+          if (shouldShowPlaceholder) {
             return <MultiColumnPlaceholderColumn />;
           }
           if (isValidElement<{ multiColumn?: boolean }>(child)) {

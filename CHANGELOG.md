@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## [5.0.0] - UNRELEASED
+## [5.0.0] - 2026-12-02
 
 ### New web interface
 
@@ -14,14 +14,28 @@ This is only the start of the journey and this version is laying out the basis f
 
 You can read all about it in our [dedicated blog post](https://blog.joinmastodon.org/2026/10/5.0-a-closer-look/).
 
+### Security
+
+- Fix LD-Signature verification bypass ([GHSA-5j82-r5fw-73xp](https://github.com/mastodon/mastodon/security/advisories/GHSA-5j82-r5fw-73xp))
+
 ### Added
 
+- **Add creator controls for relays** (#41636 by @Gargron)
+  - When your admin has configured opt-in relays on your server, you can decide whether to share your public posts with them using the controls in the "Privacy and reach" area of the settings. You can change your choice at any time. If you stop sharing, the relay is notified via a block activity so it can clean up data if needed.
+  - For setup steps and a list of suggested relays, see additional guidance [in new Relays documentation page](https://docs.joinmastodon.org/admin/relays/)
+- Add `ES_API_KEY` environment variable for authenticating to Elasticsearch with an API key (#41836 by @e-nomem)
+- Add forwarding of activities with FEP-8b32 Object Integrity Proofs (#41856 by @ClearlyClaire)
+- Add ability to opt out of interaction stats in feeds (#41561 by @ClearlyClaire)
+- Add admin setting for customizing robots.txt, and add more AI user agents to the default one (#41496 by @Gargron)
+- Add [schema.org](http://schema.org/) markup to SEO-enabled profiles and replies (#41505 and #41656 by @Gargron)
+- Add collection limits to `/api/v2/instance` (#41680 by @oneiros)
 - Add a setting to pick a color theme for the web interface (#41088, #41094, #41153 by @diondiondion and @ClearlyClaire)
 - Add a user setting to have the Content Warning field on by default (#40824 by @ClearlyClaire)
 - Add a user setting to hide your own posts and boosts (#40813 and #40867 by @arte7)
   - Your own boosts are now hidden by default.
 - Add ability to follow hashtag from the menu (#40640 by @ChaosExAnima)
-- **Add new Server Health admin page** (#41101 and #41282 by @jhbabon)
+- **Add new Server Health admin page** (#41101, #41282, #41792, #41750 and #41943 by @jhbabon and @mjankowski)
+  - Includes a new API endpoint: `/api/v2/admin/server_checks`
 - **Add bloom filters to limit which servers account deletion notices are sent to** (#40283 by @ClearlyClaire)
   - This heavily reduces the number of deletion notices sent to other servers by storing the list of servers which fetched an account in a bloom filter. This is strongly recommended on large servers which regularly delete many accounts as it heavily decreases the number of federation Delete activities. This feature introduces a new setting to require signed requests for accounts in order to know where the request comes from.
 - Add server setting to postpone confirmation emails after accounts are approved (#40690, #40702, #41099 by @ClearlyClaire)
@@ -44,6 +58,16 @@ You can read all about it in our [dedicated blog post](https://blog.joinmastodon
 
 ### Fixed
 
+- Fix search not resolving URLs with an uppercase scheme (#42017 by @lazerg)
+- Fix filter combination logic on admin emojis listing (#41925 by @mjankowski)
+- Fix handling of missing admin name and email on about page (#41830 by @mjankowski)
+- Fix styling of landing page setting in branding admin settings (#41887 by @mjankowski)
+- Fix REST API serving suspended user’s collections (#41869 by @oneiros)
+- Fix trend FASPs being notified of non-public posts (#41867 by @oneiros)
+- Fix JS error on Terms of Service admin index page date formatting (#41857 by @mjankowski)
+- Fix media privacy server check ignoring `S3_ENDPOINT` (#41834 by @lazerg)
+- Fix error when “redirect” pages are requested with JSON format (#41761 by @mjankowski)
+- Fix image thumbnail URLs in RSS feed items (#40964 by @cweiske)
 - Fix terms of service and privacy policy API failing on percent signs (#41343 by @dualfroz)
 - Fix size of date-of-birth input fields (#41021 by @ClearlyClaire)
 - Fix invisible links in server announcements (#40949 by @diondiondion)
@@ -58,6 +82,14 @@ You can read all about it in our [dedicated blog post](https://blog.joinmastodon
 
 ### Changed
 
+- **Change relay setup** (#41636 by @Gargron)
+  - Instead of enabling a relay by pasting its "inbox URL" you can now enable it by using the relay's fediverse handle. You also gain additional options, such as controlling whether the relay can send you posts (bidirectional) or only accept them from you (broadcast-only), and whether all users' public posts are sent to the relay by default or they must opt-in to it first.
+- **Change the moderation account and report actions** to unify them and add new quick actions (#41558, #41666, and #41902 by @arte7)
+- Change Terms of Service interstitial to format `time` (#41860 by @mjankowski)
+- Change `standard_locale_name` helper to support regional locales (#41767 by @mjankowski)
+- Change accounts moderation actions page, use new layout and dynamic inputs (#41409 by @arte7)
+- Change 2FA to allow Webauthn without requiring TOTP (#41608 by @nicolastemciuc, @santiagorodriguez96 and @ClearlyClaire)
+- Change moderation report quick actions (#41346 by @arte7)
 - Change authentication errors to return HTTP 422 instead of HTTP 200 (#41503 by @ClearlyClaire)
 - Change account confirmation e-mail to not redirect to app (#41066 and #41181 by @ClearlyClaire and @oneiros)
 - Change empty search requests to return a HTTP 400 error (#40196 and #40214 by @Gargron)
@@ -67,11 +99,31 @@ You can read all about it in our [dedicated blog post](https://blog.joinmastodon
 
 ### Removed
 
+- Remove deprecated collection alpha routes (#41870 by @oneiros)
+- Remove redundant database index on `fasp_capabilities` (#41788 by @mjankowski)
+- Remove `vapid_key` from `Application` REST API entity (#41859 by @e-nomem)
+- Remove system checks from admin dashboard (#41854 by @jhbabon)
+- Remove old routes for profile updates settings/featured_tags create/destroy actions (#41814 and #41815 by @mjankowski)
+  - This may cause an error for people in the middle of updating their profiles when a server is updated from pre-4.6 Mastodon to Mastodon 5.0
+- Remove reference to deprecated TOR setup in docker compose (#41559 by @mjankowski)
+- Remove vagrant support (#41519 by @mjankowski)
 - Remove discovery area in settings (#41258 by @ChaosExAnima)
 - Remove deprecated `tootctl accounts fix-duplicate` command (#40232 by @ClearlyClaire)
 - Remove support for node version 22 (#41152 by @mjankowski)
 - Remove support for ruby 3.3 and 3.4, only support a single version (#40603 by @mjankowski)
 - Remove support for pre-4.7 zero-downtime migrations (#40235 by @ClearlyClaire)
+
+## [4.7.6] - 2026-11-19
+
+### Security
+
+- Updated dependencies `ruby`, `puma`, `rails`, `sanitize`, `msgpack` and `omniauth`
+
+### Fixed
+
+- Fix missing `featuredCollections` definition to JSON-LD context (#41728 by @oneiros)
+- Fix improper use of translation strings in email notification unsubscription page (#41555 by @ClearlyClaire)
+- Fix missing dropdown label in admin audit log (#41301 by @e-nomem)
 
 ## [4.7.5] - 2026-11-03
 

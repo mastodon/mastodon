@@ -37,10 +37,19 @@ da:
     self_follow_error: Det er ikke tilladt at følge ens egen konto
   admin:
     account_actions:
-      action: Udfør handling
       already_silenced: Denne konto er allerede blevet begrænset.
       already_suspended: Denne konto er allerede suspenderet.
-      title: Udfør moderatorhandling på %{acct}
+      notification_title: Brugernotifikation og besked
+      text_box_title: Konsekvenser af denne handling
+      title: 'Udfør moderatorhandling på @%{acct}:'
+      types:
+        delete: Slet indlæg
+        disable: Fastfrys konto
+        mark_as_sensitive: Markér indlæg som følsomme
+        none: Send en advarsel
+        sensitive: Markér konto som følsom
+        silence: Begræns konto
+        suspend: Suspendér konto
     account_moderation_notes:
       create: Skriv notat
       created_msg: Moderatornotat oprettet!
@@ -231,6 +240,7 @@ da:
         destroy_account: Slet kontodata
         destroy_announcement: Slet bekendtgørelse
         destroy_canonical_email_block: Slet e-mailblokering
+        destroy_collection: Slet samling
         destroy_custom_emoji: Slet tilpasset emoji
         destroy_domain_allow: Slet domænetilladelse
         destroy_domain_block: Slet domæneblokering
@@ -245,11 +255,11 @@ da:
         disable_2fa_user: Deaktivér 2FA
         disable_custom_emoji: Deaktivér tilpasset emoji
         disable_relay: Deaktivér Videresendelse
-        disable_sign_in_token_auth_user: Deaktivér e-mailtoken godkendelse for bruger
+        disable_sign_in_token_user: Deaktivér e-mail-tokengodkendelse
         disable_user: Deaktivér bruger
         enable_custom_emoji: Aktivér tilpasset emoji
         enable_relay: Aktivér Relay
-        enable_sign_in_token_auth_user: Aktivér e-mailtoken godkendelse for bruger
+        enable_sign_in_token_user: Aktivér e-mail-tokengodkendelse
         enable_user: Aktivér bruger
         memorialize_account: Memoralisér konto
         promote_user: Forfrem bruger
@@ -257,6 +267,7 @@ da:
         reject_appeal: Afvis appel
         reject_user: Afvis bruger
         remove_avatar_user: Fjern profilbillede
+        remove_header_user: Fjern bannerbillede
         reopen_report: Genåbn anmeldelse
         resend_user: Gensend bekræftelses-e-mail
         reset_password_user: Nulstil adgangskode
@@ -270,11 +281,13 @@ da:
         unsilence_account: Fjern kontobegrænselse
         unsuspend_account: Afsuspendér konto
         update_announcement: Opdatér bekendtgørelse
+        update_collection: Opdater samling
         update_custom_emoji: Opdatér tilpasset emoji
         update_domain_block: Opdatér domæneblokering
         update_ip_block: Opdatér IP-regel
         update_report: Opdatér anmeldelse
         update_status: Opdatér indlæg
+        update_tag: Opdater hashtag
         update_user_role: Opdatér rolle
         update_username_block: Opdatér brugernavn-regel
       actions:
@@ -317,11 +330,11 @@ da:
         disable_2fa_user_html: "%{name} deaktiverede tofaktorkravet for brugeren %{target}"
         disable_custom_emoji_html: "%{name} deaktiverede emojien %{target}"
         disable_relay_html: "%{name} deaktiverede videresendelsen %{target}"
-        disable_sign_in_token_auth_user_html: "%{name} deaktiverede e-mailtoken godkendelsen for %{target}"
+        disable_sign_in_token_user_html: "%{name} deaktiverede e-mail-tokengodkendelse for %{target}"
         disable_user_html: "%{name} deaktiverede indlogning for brugeren %{target}"
         enable_custom_emoji_html: "%{name} aktiverede emojien %{target}"
         enable_relay_html: "%{name} aktiverede videresendelsen %{target}"
-        enable_sign_in_token_auth_user_html: "%{name} aktiverede e-mailtoken godkendelse for %{target}"
+        enable_sign_in_token_user_html: "%{name} aktiverede e-mail-tokengodkendelse for %{target}"
         enable_user_html: "%{name} aktiverede indlogning for brugeren %{target}"
         listable_tag_html: kan foreslås
         memorialize_account_html: "%{name} gjorde %{target}s konto til en mindeside"
@@ -333,6 +346,7 @@ da:
         reject_appeal_html: "%{name} afviste moderationsafgørelsesappellen fra %{target}"
         reject_user_html: "%{name} afviste tilmelding fra %{target}"
         remove_avatar_user_html: "%{name} fjernede %{target}s profilbillede"
+        remove_header_user_html: "%{name} fjernede %{target}'s bannerbillede"
         reopen_report_html: "%{name} genåbnede anmeldelsen %{target}"
         resend_user_html: "%{name} gensendte bekræftelses-e-mail for %{target}"
         reset_password_user_html: "%{name} nulstillede adgangskoden for brugeren %{target}"
@@ -457,6 +471,9 @@ da:
       pending_reports_html:
         one: "<strong>%{count}</strong> verserende anmeldelse"
         other: "<strong>%{count}</strong> verserende anmeldelser"
+      pending_server_checks_html:
+        one: Der er <strong>%{count}</strong> udestående problem med serveren. Gå til siden <a href="%{url}">Serverens sundhedstilstand</a> for at se flere detaljer.
+        other: Der er <strong>%{count}</strong> udestående problemer med serveren. Gå til siden <a href="%{url}">Serverens sundhedstilstand</a> for at se flere detaljer.
       pending_tags_html:
         one: "<strong>%{count}</strong> afventende hashtag"
         other: "<strong>%{count}</strong> afventende etiketter"
@@ -788,6 +805,7 @@ da:
         '31556952': 1 år
         '86400': 1 dag
         '94670856': 3 år
+      format_error: Brug en fuld IP-adresse eller CIDR-blok.
       new:
         title: Opret ny IP-regel
       no_ip_block_selected: Ingen IP-regler blev ændret (ingen var valgt)
@@ -884,14 +902,16 @@ da:
       title: "%{acct}-relationer"
     relays:
       add_new: Tilføj ny videreformidler
+      bidirectional: Dobbeltrettet
+      broadcast: Udsend
       delete: Slet
       description_html: En <strong>federationsvidereformidler</strong> er en mellemliggende server, der udveksler store mængder offentlige indlæg mellem servere, som abonnerer på og publicerer til den. <strong>Det kan hjælpe små og mellemstore servere med at opdage indhold fra fediverset</strong>, der ellers ville kræve at lokale brugere manuelt følger andre personer på fjernservere.
       disable: Deaktivér
       disabled: Deaktiveret
       enable: Aktivér
-      enable_hint: Når aktiveret, vil din server abonnere på alle offentlige indlæg fra denne videreformidler og vil begynde at sende denne servers offentlige indlæg til den.
       enabled: Aktiveret
-      inbox_url: Videreformidler-URL
+      opt_in: Tilvælg
+      opt_out: Fravælg
       pending: Afventer videreformidlers godkendelse
       save_and_enable: Gem og aktivér
       setup: Opsæt en videreformidlerforbindelse
@@ -910,12 +930,14 @@ da:
       action_taken_by: Handling foretaget af
       actions:
         delete_description_html: De anmeldte indlæg og/eller samlinger vil blive slettet, og der vil blive registreret en advarsel, som kan hjælpe dig med at eskalere fremtidige overtrædelser fra den samme konto.
+        disable_description_html: Forhindr brugeren i at bruge deres konto, men slet eller skjul ikke deres indhold. Denne handling kan omgøres. Dette lukker alle anmeldelser vedrørende denne konto.
+        force_sensitive_descption_html: Tving alle denne brugers medie-vedhæftninger til at blive markeret som følsomme. Dette kan omgøres. Dette lukker alle anmeldelser vedrørende denne konto.
         mark_as_sensitive_description_html: Medierne i det anmeldte indlæg markeres som sensitive, og en advarsel (strike) registreres mhp. eskalering ved evt. fremtidige overtrædelser fra samme konto.
-        other_description_html: Se flere muligheder for at kontrollere kontoens adfærd og tilpasse kommunikationen til den anmeldte konto.
         resolve_description_html: Ingen foranstaltninger træffes mod den anmeldte konto, ingen advarsel (strike) registreres og anmeldelsen lukkes.
-        silence_description_html: Kontoen vil kun være synlig for dem, der allerede følger den eller manuelt slår den op, hvilket alvorligt begrænser dens rækkevidde. Kan altid omgøres. Lukker alle indrapporteringer af denne konto.
-        suspend_description_html: Kontoen inkl. alt indhold utilgængeliggøres og interaktion umuliggøres, og den slettes på et tidspunkt. Kan omgøres inden for 30 dage. Lukker alle indrapporteringer af kontoen.
-      actions_description_html: Afgør, hvilke foranstaltning, der skal træffes for at løse denne anmeldelse. Ved en straffende foranstaltning mod den anmeldte konto, fremsendes en e-mailnotifikation, undtagen når kategorien <strong>Spam</strong> er valgt.
+        silence_description_html: Kontoen vil kun være synlig for dem, der allerede følger den eller manuelt søger efter den, hvilket i høj grad begrænser dens rækkevidde. Dette kan altid omgøres. Dette lukker alle anmeldelser vedrørende denne konto.
+        suspend_description_html: Kontoen og alt dens indhold vil blive utilgængeligt og til sidst slettet, og det vil ikke længere være muligt at interagere med den. Dette kan omgøres inden for 30 dage. Dette lukker alle anmeldelser vedrørende denne konto.
+        warn_description_html: Brug dette til at sende en advarsel til brugeren uden at udløse nogen anden handling.
+      actions_description_html: Vælg, hvilken handling der skal iværksættes for at behandle denne anmeldelse. Hvis du iværksætter en sanktion mod den anmeldte konto, kan du vælge, hvad der skal stå i den e-mail-besked, der sendes til brugeren, medmindre kategorien <strong>Spam</strong> er valgt.
       actions_description_remote_html: Fastslå en nødvendig handling mhp. at løse denne anmeldelse. Dette vil kun påvirke <strong>din</strong> servers kommunikation med, og indholdshåndtering for, fjernkontoen.
       actions_no_posts: Denne anmeldelse har ingen tilknyttede indlæg at slette
       add_to_report: Føj mere til anmeldelse
@@ -968,14 +990,24 @@ da:
       statuses: Indlæg (%{count})
       statuses_description_html: Krænkende indhold citeres i kommunikationen med den anmeldte konto
       summary:
+        account_action_preamble_html:
+          one: Fra anmeldelsen <a href="%{report_path}">#%{report}</a> med %{count} udvalgt indlæg
+          other: Fra anmeldelsen <a href="%{report_path}">#%{report}</a> med %{count} udvalgte indlæg
+          zero: Fra anmeldelsen <a href="%{report_path}">#%{report}</a> med ingen udvalgte indlæg
         action_preambles:
           delete_html: 'Du er ved at <strong>fjerne</strong> nogle indlæg fra <strong>@%{acct}</strong>. Dette vil:'
+          disable_html: 'Du er ved at <strong>fryse</strong> <strong>@%{acct}</strong>s konto. Dette vil:'
           mark_as_sensitive_html: 'Du er ved at <strong>markere</strong> nogle indlæg fra <strong>@%{acct}</strong> som <strong>sensitive</strong>. Dette vil:'
+          none_html: 'Du er ved at <strong>advare</strong> <strong>@%{acct}</strong>. Dette vil:'
+          sensitive_html: 'Du er ved at <strong>markere</strong> <strong>@%{acct}</strong>''s konto som <strong>følsom</strong>. Dette vil:'
           silence_html: 'Du er ved at <strong>begrænse</strong> nogle indlæg fra kontoen <strong>@%{acct}</strong>. Dette vil:'
           suspend_html: 'Du er ved at <strong>suspendere</strong> kontoen <strong>@%{acct}</strong>. Dette vil:'
         actions:
           delete_html: Fjern de overtrædende indlæg
+          disable_html: Forhindrer brugeren i at benytte sin konto, men sletter eller skjuler ikke indholdet
           mark_as_sensitive_html: Markér medier i overtrædende indlæg som sensitive
+          none_html: Send en advarsel til brugeren uden at udløse nogen anden handling
+          sensitive_html: Tving alle denne brugers mediefiler til at blive markeret som følsomme
           silence_html: Begræns kraftigt rækkeviden for <strong>@%{acct}</strong> ved at gøre vedkommendes profil og indhold synligt alene for personer, som allerede er følgere eller manuelt slår profilen op
           suspend_html: Suspendér <strong>@%{acct}</strong>, hvilket gør vedkommendes profil og indhold utilgængeligt og umuligt at interagere med
         close_report: 'Markér anmeldelsen #%{id} som løst'
@@ -1344,50 +1376,6 @@ da:
       appeal_approved: Appelleret
       appeal_pending: Appel afventer
       appeal_rejected: Appel afvist
-    system_checks:
-      database_schema_check:
-        message_html: Der er afventende databasemigreringer. Kør dem venligst for at sikre, at applikationen opfører sig som forventet
-      elasticsearch_analysis_index_mismatch:
-        message_html: Elasticsearch-indeksanalyseringsindstillinger er forældede. Kør <code>tootctl search deploy --only=%{value}</code>
-      elasticsearch_health_red:
-        message_html: Elasticsearch-klynge er syg (rød status), søgefunktioner er utilgængelige
-      elasticsearch_health_yellow:
-        message_html: Elasticsearch klynge er syg (gul status), man ønsker måske at tjekke årsagen
-      elasticsearch_index_mismatch:
-        message_html: Elasticsearch-indekseringer er forældede. Kør <code>tootctl search deploy --only=%{value}</code>
-      elasticsearch_preset:
-        action: Se dokumentation
-        message_html: Dit Elasticsearch-cluster har mere end én node, men Mastodon er ikke konfigureret til at bruge dem.
-      elasticsearch_preset_single_node:
-        action: Se dokumentation
-        message_html: Dit Elasticsearch-cluster har kun én node, <code>ES_PRESET</code> skal sættes til <code>single_node_cluster</code>.
-      elasticsearch_reset_chewy:
-        message_html: Elasticsearch-systemindekset er forældet grundet en indstillingsændring. Kør <code>tootctl search deploy --reset-chewy</code> for at opdatere det.
-      elasticsearch_running_check:
-        message_html: Kunne ikke oprette forbindelse til Elasticsearch. Tjek, at den kører, eller deaktivér fuldtekstsøgning
-      elasticsearch_version_check:
-        message_html: 'Inkompatibel Elasticsearch-version: %{value}'
-        version_comparison: Elasticsearch %{running_version} kører, men %{required_version} kræves
-      rules_check:
-        action: Håndtér serverregler
-        message_html: Ingen serverregler defineret.
-      sidekiq_process_check:
-        message_html: Ingen Sidekiq-proces kører for %{value}-kø(er). Gennemgå Sidekiq-opsætningen
-      software_version_check:
-        action: Se tilgængelige opdateringer
-        message_html: En Mastodon-opdatering er tilgængelig.
-      software_version_critical_check:
-        action: Se tilgængelige opdateringer
-        message_html: En kritisk Mastodon-opdatering er tilgængelig. Opdatér hurtigst muligt.
-      software_version_patch_check:
-        action: Se tilgængelige opdateringer
-        message_html: En Mastodon-fejlrettelsesopdatering er tilgængelig.
-      upload_check_privacy_error:
-        action: Tjek her for flere oplysninger
-        message_html: "<strong>Webserveren er fejlopsat. Brugernes fortrolighed er i fare.</strong>"
-      upload_check_privacy_error_object_storage:
-        action: Tjek her for flere oplysninger
-        message_html: "<strong>Objektlageret er fejlopsat. Brugernes fortrolighed er i fare.</strong>"
     tags:
       moderation:
         not_trendable: Ikke trendegnet
@@ -1542,7 +1530,9 @@ da:
       delete: Slet
       dropdown:
         all_actions: Alle handlinger
+        delete: Slet
         disable: Frys
+        mark_as_sensitive: Markér som følsomt
         none: Advarsel
         sensitive: Følsomt
         silence: Begræns
@@ -1842,7 +1832,6 @@ da:
       your_appeal_pending: Du har indgivet en appel
       your_appeal_rejected: Din appel er afvist
   edit_profile:
-    other: Andre
     privacy_redesign_body: Beslutningen om at vise dine følgere og dem, du følger, træffes nu direkte fra din profil.
     redesign_body: Profilredigering kan nu tilgås direkte fra profilsiden.
     redesign_button: Gå dertil
@@ -2257,6 +2246,8 @@ da:
           trillion: tri.
   otp_authentication:
     code_hint: Angiv koden genereret af godkendelses-appen for at bekræfte
+    delete: Slet
+    delete_confirmation: Er du sikker på, at du vil slette din autentificeringsapp fra dine to-faktor godkendelsesmetoder?
     description_html: Aktiveres <strong>tofaktorgodkendelse</strong> vha. af en godkendelses-app, vil man skulle benytte sin mobil, der genererer det token, der skal angives ved indlogning.
     enable: Aktivér
     instructions_html: "<strong>Skan denne QR-kode i Google Authenticator eller en lign. TOTP-app på mobilen</strong>. Fremadrettet vil appen generere de tokens, som vil skulle angives ifm. indlogning."
@@ -2296,9 +2287,11 @@ da:
     privacy_hint_html: Styr, hvor meget du vil afsløre til gavn for andre. Folk opdager interessante profiler og apps ved at gennemse andres følgere og se, hvilke apps de sender fra, men du foretrækker måske at holde det skjult.
     reach: Rækkevidde
     reach_hint_html: Indstil, om du vil opdages og følges af nye personer. Vil du have, at dine indlæg skal vises på Udforsk-siden? Vil du have, at andre skal kunne se dig i deres følg-anbefalinger? Vil du acceptere alle nye følgere automatisk eller have detaljeret kontrol over hver enkelt?
+    relays_hint_html: Du kan desuden tilvælge forudkonfigurerede relæer, som distribuerer dine offentlige indlæg til et endnu bredere publikum i fediverset.
     search: Søgning
     search_hint_html: Indstil hvordan du vil findes. Ønsker du, at folk skal finde dig gennem hvad du har skrevet offentligt? Vil du have folk udenfor Mastodon til at finde din profil, når de søger på nettet? Vær opmærksom på, at det ikke kan garanteres at dine offentlige indlæg er udelukket fra alle søgemaskiner.
     title: Fortrolighed og rækkevidde
+    view_relays: Administrer dine relæer
   privacy_policy:
     title: Privatlivspolitik
   reactions:
@@ -2329,6 +2322,11 @@ da:
     remove_selected_followers: Fjern valgte følgere
     remove_selected_follows: Følg ikke længere valgte brugere
     status: Kontostatus
+  relay_preferences:
+    explanation_html: Dette er relæer, som %{domain} kan forbinde til. <strong>Fediverse-relæer kan hjælpe dine offentlige indlæg med at nå et bredere publikum.</strong> Hvis du tilvælger et relæ, deles dine <strong>offentlige</strong> indlæg med relæet, som kan dele dem videre. Andre typer indlæg sendes aldrig til relæer.
+    opt_in: Tilvælg deling
+    relay: Relæ
+    title: Relæpræferencer
   remote_follow:
     missing_resource: Nødvendige omdirigerings-URL til kontoen ikke fundet
   reports:
@@ -2487,7 +2485,7 @@ da:
     ignore_favs: Ignorér favoritter
     ignore_reblogs: Ignorér fremhævelser
     interaction_exceptions: Undtagelser baseret på interaktioner
-    interaction_exceptions_explanation: Indlæg, der midlertidigt overskrider favorit- eller fremhævelsestærsklen, kan blive bevaret, selvom de senere reduceres.
+    interaction_exceptions_explanation: Indlæg, der midlertidigt overskrider tærsklen for favoritter eller fremhævelser, bliver muligvis bevaret, selvom antallet senere falder.
     keep_direct: Behold direkte beskeder
     keep_direct_hint: Sletter ingen af dine direkte beskeder
     keep_media: Behold indlæg med medievedhæftninger
@@ -2737,7 +2735,6 @@ da:
     nickname_hint: Angiv kaldenavnet på din nye sikkerhedsnøgle
     not_enabled: Du har endnu ikke aktiveret WebAuthn
     not_supported: Denne browser understøtter ikke sikkerhedsnøgler
-    otp_required: For at bruge sikkerhedsnøgler skal tofaktorgodkendelse først aktiveres.
     registered_on: Registreret d. %{date}
   wrapstodon:
     description: Se hvordan %{name} brugte Mastodon i år!

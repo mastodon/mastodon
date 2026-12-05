@@ -6,8 +6,6 @@ az:
     contact_unavailable: Mövcud deyil
     title: Haqqında
   admin:
-    account_actions:
-      title: "%{acct} üzərində moderasiya əməliyyatını icra et"
     account_moderation_notes:
       created_msg: Moderasiya notu uğurla yaradıldı!
       destroyed_msg: Moderasiya notu uğurla məhv edildi!
@@ -44,12 +42,29 @@ az:
         update_ip_block: IP qaydasını güncəllə
         update_report: Hesabatı güncəllə
         update_status: Göndərişi güncəllə
+        update_tag: Mövzu etiketini güncəllə
+        update_user_role: Rolu güncəllə
+        update_username_block: İstifadəçi adı qaydasını güncəllə
       actions:
         approve_appeal_html: "%{name}, moderasiya qərarına %{target} tərəfindən verilən etirazı təsdiqlədi"
         destroy_account_html: "%{name} %{target} verilərini sildi"
+        publish_terms_of_service_html: "%{name} xidmət şərtlərində güncəlləmələr dərc etdi"
         reject_appeal_html: "%{name}, moderasiya qərarına %{target} tərəfindən verilən etirazı rədd etdi"
         reset_password_user_html: "%{name}, %{target} istifadəçisinin parolunu sıfırladı"
+        update_announcement_html: "%{name}, %{target} elanını güncəllədi"
+        update_collection_html: "%{name}, %{target} təqdim edən kolleksiyanı güncəllədi"
+        update_custom_emoji_html: "%{name}, %{target} ifadəsini güncəllədi"
+        update_report_html: "%{name}, %{target} hesabatını güncəllədi"
+        update_status_html: "%{name}, %{target} təqdim edən göndərişi güncəllədi"
+        update_username_block_html: "%{name}, %{target} ehtiva edən istifadəçi adları üçün qaydanı güncəllədi"
       deleted_account: silinmiş hesab
+    announcements:
+      updated_msg: Elan uğurla güncəlləndi!
+    critical_update_pending: Kritik güncəlləmə gözlənilir
+    custom_emojis:
+      unlisted: Sadalanmayıb
+      update_failed_msg: Bu ifadə güncəllənə bilmədi
+      updated_msg: İfadə uğurla güncəlləndi!
     dashboard:
       media_storage: Media deposu
       software: Yazılım
@@ -57,6 +72,9 @@ az:
       export: Xaricə köçür
     domain_blocks:
       export: Xaricə köçür
+      private_comment: Məxfi şərh
+      private_comment_hint: Bu domen məhdudiyyəti barədə şərh, moderatorlar tərəfindən daxili istifadə üçündür.
+      public_comment: Hər kəsə açıq şərh
     email_subscriptions:
       additional_footer_texts:
         show:
@@ -97,17 +115,17 @@ az:
         description_html: Notlara baxın, gələcəkdə özünüz və digər moderatorlar üçün notlar buraxın
         placeholder: Bu instansiya barədə bilgi, görülən tədbirlər və ya gələcəkdə bu instansiyanı moderasiya etməyə kömək edəcək hər hansı digər bilgilər.
         title: Moderasiya notları
+      private_comment: Məxfi şərh
+      public_comment: Hər kəsə açıq şərh
       purge_description_html: Əgər bu domenin tamamilə oflayn olduğuna inanırsınızsa, deponuzdan bu domenə aid olan bütün hesab qeydlərini və əlaqəli veriləri silə bilərsiniz. Bu bir az vaxt aparacaq.
       totals_time_period_hint_html: Aşağıdakı cəmlərə bütün vaxtlardakı verilər daxildir.
     reports:
-      actions:
-        other_description_html: Hesabın davranışına nəzarət etmək və bildirilən hesabın ünsiyyətini özəlləşdirmək üçün daha çox seçənəyə baxın.
-        suspend_description_html: Hesab və onun bütün məzmunları əlçatmaz olacaq və nəticədə silinəcək və onunla əlaqə qurmaq mümkün olmayacaq. 30 gün ərzində geri qaytarıla bilər. Bu hesaba aid bütün hesabatları bağlayır.
       assigned: Təyin edilmiş moderator
       comment_description_html: 'Daha çox bilgi təqdim etmək üçün %{name} bunu yazıb:'
       confirm_action: "@%{acct} üzərindəki moderasiya əməliyyatını təsdiqlə"
       notes_description_html: Notlara baxın, gələcəkdə özünüz və digər moderatorlar üçün notlar buraxın
       quick_actions_description_html: 'Cəld bir əməliyyat edin və ya bildirilən məzmuna baxmaq üçün aşağı diyirlərin:'
+      updated_at: Güncəlləndi
     roles:
       categories:
         moderation: Moderasiya
@@ -142,6 +160,24 @@ az:
             title: Serveriniz veri bazası sxemini yoxlayır
           unprocessed:
             title: Serveriniz hələ veri bazası sxemini yoxlamayıb
+        media_privacy:
+          ok:
+            title: Serverinizin media məxfiliyi təhlükəsizdir
+          pending:
+            lead:
+              upload_check_privacy_error_object_storage_html: Obyekt deponuz yanlış konfiqurasiya edilib
+            title: İstifadəçilərinizin məxfiliyi risk altındadır
+          running:
+            title: Server məxfilik statusunu yoxlayır
+          unprocessed:
+            title: Server məxfilik statusunu hələ yoxlamayıb
+        software_version:
+          error:
+            title: Yazılım güncəlləmələrini yoxlayarkən bir xəta baş verdi
+          running:
+            title: Server, gözləyən hər hansısa bir yazılım güncəlləməsi olub-olmadığını yoxlayır
+          unprocessed:
+            title: Server, yazılım güncəlləmələrini hələ yoxlamayıb
     settings:
       about:
         preamble: Serverin necə idarə olunduğu, moderasiya edildiyi və maliyyələşdirildiyi barədə ətraflı bilgi verin.
@@ -154,6 +190,7 @@ az:
         title: Kəşf et
       external:
         preamble: Serveriniz haqqında nə qədər bilginin digər xidmətlərlə paylaşılacağına və serverinizin nə dərəcədə aşkar edilə bilən olacağına nəzarət edin.
+        privacy: Məxfilik
       landing_page:
         hints:
           about_html: Bu serverlə bağlı açıqlamanı, əlaqə bilgilərini, qaydaları və digər bilgiləri özündə əks etdirən səhifə.
@@ -161,33 +198,30 @@ az:
         moderation_recommandation: Hər kəs üçün qeydiyyatı açmazdan əvvəl lütfən əmin olun ki, adekvat və reaktiv moderasiya komandanız var!
       registrations_mode:
         warning_hint: Moderasiya komandanızın spam və zərərli qeydiyyatları vaxtında idarə edə biləcəyinə əmin deyilsinizsə, “Qeydiyyat üçün təsdiq tələb olunur”dan istifadə etməyi tövsiyə edirik.
+      security:
+        authorized_fetch_overridden_hint: Bir ortam dəyişəni tərəfindən yararsız edildiyi üçün hazırda bu ayarı dəyişdirə bilməzsiniz.
       title: Server ayarları
+    software_updates:
+      critical_update: Kritik — lütfən cəld şəkildə güncəlləyin
+      title: Mövcud güncəlləmələr
     statuses:
       application: Tətbiq
       metadata: Meta veri
-    system_checks:
-      database_schema_check:
-        message_html: Gözləmədə olan veri bazası miqrasiyaları var. Tətbiqin gözlənildiyi kimi işləməsi üçün lütfən onları çalışdırın
-      elasticsearch_running_check:
-        message_html: Elasticsearch-a bağlana bilmədi. Lütfən çalışdığına əmin olun və ya tam mətn axtarışını sıradan çıxardın
-      elasticsearch_version_check:
-        message_html: 'Uyumlu olmayan Elasticsearch versiyası: %{value}'
-      upload_check_privacy_error:
-        action: Daha çox bilgi üçün buranı yoxlayın
-      upload_check_privacy_error_object_storage:
-        action: Daha çox bilgi üçün buranı yoxlayın
-        message_html: "<strong>Obyekt deponuz yanlış konfiqurasiya olunub. İstifadəçilərinizin məxfiliyi risk altındadır.</strong>"
     tags:
       updated_msg: Mövzu etiketi ayarları uğurla güncəlləndi
     terms_of_service:
       generates:
         chance_to_review_html: "<strong>Tərtib olunmuş xidmət şərtləri avtomatik olaraq dərc olunmayacaq.</strong> Nəticələri incələmə şansınız olacaq. Davam etmək üçün lütfən gərəkli ayrıntıları qeyd edin."
         explanation_html: Təqdim olunan xidmət şərtləri nümunəsi yalnız bilgi məqsədi daşıyır və heç bir məsələ ilə bağlı hüquqi məsləhət kimi qəbul edilməməlidir. Lütfən, öz vəziyyətiniz və konkret hüquqi suallarınızla bağlı şəxsi hüquq məsləhətçinizə müraciət edin.
+        title: Xidmət Şərtləri Qurulumu
     trends:
       tags:
         used_by_over_week:
           one: Keçən həftə bir nəfər istifadə etdi
           other: Keçən həftə %{count} nəfər istifadə etdi
+    update_available: Güncəlləmə mövcuddur
+    username_blocks:
+      updated_msg: İstifadəçi adı qaydası uğurla güncəlləndi
   admin_mailer:
     auto_close_registrations:
       body: Son vaxtlarda moderator fəaliyyətinin olmamasına görə, %{instance} üzərindəki qeydiyyatlar avtomatik olaraq manual yoxlanış tələb edəcək şəkildə dəyişdirilib, beləliklə %{instance} potensial zərərli aktyorlar tərəfindən istifadə edilən platforma çevrilməyəcək. İstənilən vaxt açıq qeydiyyat rejiminə qaytara bilərsiniz.
@@ -197,6 +231,12 @@ az:
       subject: "%{username}, %{instance} üzərindəki bir moderasiya qərarına etiraz edir"
     new_pending_account:
       body: Yeni hesabın ayrıntıları aşağıdadır. Bu müraciəti təsdiqləyə və ya rədd edə bilərsiniz.
+  aliases:
+    add_new: Təxəllüs yarat
+    created_msg: Yeni təxəllüs uğurla yaradıldı. Artıq köhnə hesabdan daşınma prosesini başlada bilərsiniz.
+    deleted_msg: Təxəllüs uğurla çıxarıldı. Həmin hesabdan bu hesaba daşıma prosesi artıq mümkün deyil.
+    empty: Təxəllüsünüz yoxdur.
+    remove: Təxəllüs əlaqələndirməsini yığışdır
   appearance:
     advanced_settings: Qabaqcıl ayarlar
     animations_and_accessibility: Animasiyalar və erişiləbilənlik
@@ -225,7 +265,7 @@ az:
     migrate_account: Fərqli bir hesaba daşı
     migrate_account_html: Bu hesabı başqa bir hesaba yönləndirmək istəyirsinizsə, <a href="%{path}">burada konfiqurasiya edə</a> bilərsiniz.
     progress:
-      details: Məlumatlarınız
+      details: Ayrıntılarınız
     resend_confirmation: Təsdiq keçidini təkrar göndər
     reset_password: Parolu sıfırla
     rules:
@@ -246,7 +286,7 @@ az:
       functional: Hesabınız tamamilə işləkdir.
       self_destruct: "%{domain} bağlandığı üçün, hesabınıza yalnız məhdud erişiminiz olacaq."
   author_attribution:
-    example_title: Nümunə mətn
+    example_title: Örnək mətn
   challenge:
     hint_html: "<strong>İpucu:</strong> Sonrakı bir saat ərzində sizdən parolu soruşmayacağıq."
     invalid_password: Yararsız parol
@@ -257,10 +297,13 @@ az:
     proceed: Hesabı sil
     success_msg: Hesabınız uğurla silindi
     warning:
+      caches: Digər serverlər tərəfindən keşlənən məzmun qalıcı ola bilər
       data_removal: Göndərişləriniz və digər veriləriniz həmişəlik silinəcək
       irreversible: Hesabınızı bərpa edə və ya təkrar aktivləşdirə bilməyəcəksiniz
       more_details_html: Daha çox ayrıntı üçün <a href="%{terms_path}">məxfilik siyasətinə</a> baxın.
   email_subscription_mailer:
+    confirmation:
+      title: "%{name} göndərən e-poçt güncəlləmələri alınsın?"
     notification:
       footer:
         privacy_html: E-poçtlar, Mastodon tərəfindən dəstəklənən %{domain} serverindən göndərilir. Bu serverin fərdi verilərinizi necə emal etdiyini anlamaq üçün <a href="%{privacy_policy_path}">Məxfilik Siyasətinə</a> baxın.
@@ -310,8 +353,10 @@ az:
       password: parol
     description_html: Əgər tanımadığınız bir fəaliyyəti görsəniz, parolunuzu dəyişdirməyi və iki faktorlu kimlik doğrulamanı fəallaşdırmağı düşünə bilərsiniz
   migrations:
+    errors:
+      missing_also_known_as: bu hesabın təxəllüsü deyil
     incoming_migrations: Fərqli bir hesabdan daşı
-    incoming_migrations_html: Başqa bir hesabdan bu hesaba daşımaq üçün əvvəlcə <a href="%{path}">bir hesab alias-ı yaratmalısınız</a>.
+    incoming_migrations_html: Başqa bir hesabdan bu hesaba daşımaq üçün əvvəlcə <a href="%{path}">bir hesab təxəllüsü yaratmalısınız</a>.
     proceed_with_move: İzləyiciləri daşı
     warning:
       disabled_account: Hazırkı hesabınız daha sonra istifadəyə yararsız olacaq. Ancaq, verilərin xaricə köçürülməsinə, həmçinin təkrar aktivləşdirmə prosesinə erişə biləcəksiniz.
@@ -338,6 +383,8 @@ az:
     title: Məxfilik və əlçatanlıq
   privacy_policy:
     title: Məxfilik Siyasəti
+  redirects:
+    prompt: Bu keçidə güvənirsinizsə, davam etmək üçün klikləyin.
   relationships:
     activity: Hesab fəaliyyəti
     confirm_follow_selected_followers: Seçilmiş izləyicləri izləmək istədiyinizə əminsiniz?
@@ -359,11 +406,14 @@ az:
   sessions:
     browsers:
       edge: Microsoft Edge
+    current_session: Hazırkı oturum
     explanation: Bunlar, hazırda Mastodon hesabınıza giriş etmiş veb brauzerlərdir.
-    title: Seanslar
+    revoke_success: Oturum uğurla ləğv edildi
+    title: Oturumlar
     view_authentication_history: Hesabınızın kimlik doğrulama tarixçəsinə baxın
   settings:
     account_settings: Hesab ayarları
+    aliases: Hesab təxəllüsləri
     appearance: Görünüş
     development: Gəlişdirmə
     export: Xaricə köçür
@@ -426,6 +476,8 @@ az:
       title: Etiraz təsdiqlənib
     failed_2fa:
       details: 'Daxil olma cəhdi üçün ayrıntılar:'
+    sign_in_token:
+      details: 'Cəhdin ayrıntıları bunlardır:'
     suspicious_sign_in:
       change_password: parolu dəyişdir
       details: 'Daxil olmaq üçün ayrıntılar:'

@@ -51,7 +51,7 @@ import {
   useStatusContext,
   useStatusHandlers,
 } from './hooks';
-import { StatusGalleryImage, StatusImage } from './image';
+import { StatusImage, StatusImageGrid } from './image';
 import classes from './quote.module.scss';
 import { accountStatusLinkProps, statusLink } from './utils';
 
@@ -231,6 +231,8 @@ const QuotedStatusBody: React.FC<{
     selectPlainAccount(state, status.in_reply_to_account_id),
   );
 
+  const { contextType } = useStatusContext();
+
   if (status.spoilerHtml) {
     return (
       <div className={classes.spoiler}>
@@ -252,14 +254,17 @@ const QuotedStatusBody: React.FC<{
 
   // Show reply or thread text.
   let reply: React.ReactNode = null;
-  if (status.in_reply_to_account_id === status.account.id) {
+  if (
+    status.in_reply_to_account_id === status.account.id &&
+    contextType !== 'notifications'
+  ) {
     reply = (
       <FormattedMessage
         id='status.continued_thread'
         defaultMessage='Continued thread'
       />
     );
-  } else if (inReplyToAccount) {
+  } else if (inReplyToAccount && contextType !== 'notifications') {
     reply = (
       <FormattedMessage
         id='status.replied_to'
@@ -272,7 +277,6 @@ const QuotedStatusBody: React.FC<{
   }
 
   const text = (status.translation?.contentHtml ?? status.contentHtml).trim();
-  const ImageComp = linkStatus ? StatusGalleryImage : StatusImage;
 
   return (
     <>
@@ -317,10 +321,9 @@ const QuotedStatusBody: React.FC<{
       )}
 
       {mainAttachment?.type === 'video' && (
-        <div className={classNames(classes.media, classes.mediaSingle)}>
-          <ImageComp
-            statusId={status.id}
-            className={classes.image}
+        <div className={classes.media}>
+          <StatusImage
+            statusId={linkStatus ? status.id : undefined}
             attachment={mainAttachment}
             sensitive={sensitive}
             aria-label={mainAttachment.description}
@@ -330,31 +333,27 @@ const QuotedStatusBody: React.FC<{
 
               {duration}
             </div>
-          </ImageComp>
+          </StatusImage>
         </div>
       )}
 
       {imageAttachments.length > 0 && (
-        <div
-          className={classNames(
-            classes.media,
-            imageAttachments.length === 1 && classes.mediaSingle,
-            imageAttachments.length > 1 && classes.mediaGrid,
-          )}
-          data-number={imageAttachments.length}
+        <StatusImageGrid
+          className={classes.media}
+          count={imageAttachments.length}
         >
-          {imageAttachments.map((attachment) => (
-            <ImageComp
+          {imageAttachments.map((attachment, index) => (
+            <StatusImage
               showAlt
-              statusId={status.id}
-              className={classes.image}
+              statusId={linkStatus ? status.id : undefined}
               attachment={attachment}
               sensitive={sensitive}
               key={attachment.id}
               aria-label={attachment.description}
+              index={index}
             />
           ))}
-        </div>
+        </StatusImageGrid>
       )}
     </>
   );

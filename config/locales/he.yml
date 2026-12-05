@@ -40,10 +40,19 @@ he:
     self_follow_error: בלתי אפשרי לך לעקוב אחרי חשבונך
   admin:
     account_actions:
-      action: בצע/י פעולה
       already_silenced: חשבון זה הוגבל זה מכבר.
       already_suspended: חשבון זה הושעה.
-      title: ביצוע פעולות הנהלה על %{acct}
+      notification_title: הודעות למשתמש.ת
+      text_box_title: השלכות פעולה זו
+      title: 'ביצוע פעולות ניהול דיון על @%{acct}:'
+      types:
+        delete: מחיקת פרסומים
+        disable: הקפאת חשבון
+        mark_as_sensitive: סימון תכני הפרסומים כרגישים
+        none: שליחת אזהרה
+        sensitive: סימון חשבון כרגיש
+        silence: הגבלת חשבון
+        suspend: השעיית חשבון
     account_moderation_notes:
       create: ליצור
       created_msg: הודעת מנחה נוצרה בהצלחה!
@@ -235,6 +244,7 @@ he:
         destroy_account: מחק נתוני חשבון
         destroy_announcement: מחיקת הכרזה
         destroy_canonical_email_block: מחיקת חסימת דואל
+        destroy_collection: מחק אוסף
         destroy_custom_emoji: מחיקת אמוג'י יחודי
         destroy_domain_allow: מחיקת דומיין מותר
         destroy_domain_block: מחיקת דומיין חסום
@@ -249,11 +259,11 @@ he:
         disable_2fa_user: השעיית זיהוי דו-גורמי
         disable_custom_emoji: השעיית אמוג'י מיוחד
         disable_relay: השבתת ממסר
-        disable_sign_in_token_auth_user: השעיית אסימון הזדהות בדוא"ל של משתמש
+        disable_sign_in_token_user: כיבוי אסימון אימות בדואל
         disable_user: השעיית משתמש
         enable_custom_emoji: הפעלת אמוג'י מיוחד
         enable_relay: החייאת ממסר
-        enable_sign_in_token_auth_user: הפעלת אסימון הזדהות בדוא"ל של משתמש
+        enable_sign_in_token_user: אפשור אסימון אימות בדואל
         enable_user: אפשור משתמש
         memorialize_account: הנצחת חשבון
         promote_user: קידום משתמש
@@ -261,6 +271,7 @@ he:
         reject_appeal: דחיית ערעור
         reject_user: דחיית משתמש
         remove_avatar_user: הסרת תמונת פרופיל
+        remove_header_user: הסרת כותרת
         reopen_report: פתיחת דו"ח מחדש
         resend_user: שליחת דואל אישור שוב
         reset_password_user: איפוס סיסמה
@@ -274,11 +285,13 @@ he:
         unsilence_account: ביטול השתקת חשבון
         unsuspend_account: ביטול השעיית חשבון
         update_announcement: עדכון הכרזה
+        update_collection: עדכן אוסף
         update_custom_emoji: עדכון סמלון מותאם אישית
         update_domain_block: עדכון חסימת שם מתחם
         update_ip_block: עדכון כלל IP
         update_report: עדכון דו"ח עבירה
         update_status: סטטוס עדכון
+        update_tag: עדכן תגית
         update_user_role: עדכון תפקיד
         update_username_block: עדכון חוק שמות משתמש
       actions:
@@ -321,11 +334,11 @@ he:
         disable_2fa_user_html: "%{name} ביטל/ה את הדרישה לאימות דו-גורמי למשתמש %{target}"
         disable_custom_emoji_html: "%{name} השבית/ה את האמוג'י %{target}"
         disable_relay_html: "%{name} השביתו את הממסר %{target}"
-        disable_sign_in_token_auth_user_html: '%{name} השבית/ה את האימות בעזרת אסימון דוא"ל עבור %{target}'
+        disable_sign_in_token_user_html: '%{name} השבית/ה את האימות בעזרת אסימון דוא"ל עבור %{target}'
         disable_user_html: "%{name} חסם/ה כניסה מהמשתמש/ת %{target}"
         enable_custom_emoji_html: "%{name} אפשר/ה את האמוג'י %{target}"
         enable_relay_html: "%{name} החיו את הממסר %{target}"
-        enable_sign_in_token_auth_user_html: '%{name} אפשר/ה אימות בעזרת אסימון דוא"ל עבור %{target}'
+        enable_sign_in_token_user_html: '%{name} אפשר/ה אימות בעזרת אסימון דוא"ל עבור %{target}'
         enable_user_html: "%{name} אפשר/ה כניסה עבור המשתמש %{target}"
         listable_tag_html: ניתנות להצעה
         memorialize_account_html: "%{name} הפך/ה את חשבונו של %{target} לדף הנצחה"
@@ -337,6 +350,7 @@ he:
         reject_appeal_html: "%{name} דחו ערעור על החלטת הנהלת הקהילה מ-%{target}"
         reject_user_html: "%{name} דחו הרשמה מ-%{target}"
         remove_avatar_user_html: "%{name} הסירו את תמונת הפרופיל של %{target}"
+        remove_header_user_html: "%{name} הסירו הכותרת של %{target}"
         reopen_report_html: '%{name} פתח מחדש דו"ח %{target}'
         resend_user_html: "%{name} הפעיל.ה שליחה מחדש של דואל אימות עבור %{target}"
         reset_password_user_html: הסיסמה עבור המשתמש %{target} התאפסה על־ידי %{name}
@@ -464,6 +478,10 @@ he:
         one: דו"ח <strong>%{count}</strong> ממתין
         other: "<strong>%{count}</strong> דוחות ממתינים"
         two: "<strong>%{count}</strong> דוחות ממתינים"
+      pending_server_checks_html:
+        one: יש בעיה אחת מחכה לטיפול בשרת. יש לגשת אל <a href="%{url}">עמוד בריאות השרת</a> כדי לראות פרטים נוספים.
+        other: יש <strong>%{count}</strong> בעיות מחכות לטיפול בשרת. יש לגשת אל <a href="%{url}">עמוד בריאות השרת</a> כדי לראות פרטים נוספים.
+        two: יש בעיותיים מחכות לטיפול בשרת. יש לגשת אל <a href="%{url}">עמוד בריאות השרת</a> כדי לראות פרטים נוספים.
       pending_tags_html:
         one: תגית <strong>%{count}</strong> ממתינה
         other: "<strong>%{count}</strong> תגיות ממתינות"
@@ -801,6 +819,7 @@ he:
         '31556952': שנה אחת
         '86400': יום אחד
         '94670856': 3 שנים
+      format_error: השתמשו בכתובת IP מלאה או בטווח CIDR.
       new:
         title: יצירת כלל IP
       no_ip_block_selected: שום כלל IP לא שונה כי שום כלל IP לא נבחר
@@ -897,14 +916,16 @@ he:
       title: היחסים של %{acct}
     relays:
       add_new: הוספת ממסר חדש
+      bidirectional: דו כיווני
+      broadcast: הפצה
       delete: מחיקה
       description_html: "<strong>ממסר פדרטיבי</strong> הוא שרת מתווך שמחליף כמויות גדולות של הודעות פומביות בין שרתים שרשומים ומפרסמים אליו. <strong>הוא יכול לעזור לשרתים קטנים ובינוניים לגלות תוכן מהפדרציה</strong>, מה שאחרת היה דורש ממשתמשים מקומיים לעקוב ידנית אחרי אנשים בשרתים מרוחקים."
       disable: השבתה
       disabled: מושבת
       enable: לאפשר
-      enable_hint: מרגע שאופשר, השרת שלך יירשם לכל ההודעות הפומביות מהממסר הזה, ויתחיל לשלוח את הודעותיו הפומביות לממסר.
       enabled: מאופשר
-      inbox_url: קישורית ממסר
+      opt_in: הצטרפות יזומה
+      opt_out: התנתקות יזומה
       pending: ממתין לאישור הממסר
       save_and_enable: שמור והפעל
       setup: הגדר חיבור לממסר
@@ -924,12 +945,14 @@ he:
       action_taken_by: פעולה בוצעה ע"י
       actions:
         delete_description_html: ההודעות המדווחות ו/או אוספים יימחקו ותרשם עבירה על מנת להקל בהעלאה של דיווחים עתידיים על אותו החשבון.
+        disable_description_html: למנוע מהשתמש גישה לחשבונו, אך ללא מחיקת או הסתרת תוכנו. פעולה הזו הפיכה, וסוגרת את כל הדיווחים נגד חשבון זה.
+        force_sensitive_descption_html: אלץ את כל תכני המשתמש.ת להיות מסומנים כרגישים. פעולה הזו הפיכה, וסוגרת את כל הדיווחים נגד חשבון זה.
         mark_as_sensitive_description_html: המדיה בהודעות מדווחות תסומן כרגישה ועבירה תרשם כדי לעזור לך להסלים באינטראקציות עתידיות עם אותו החשבון.
-        other_description_html: ראו אפשרויות נוספות לשליטה בהתנהגות החשבון וכדי לבצע התאמות בתקשורת עם החשבון המדווח.
         resolve_description_html: אף פעולה לא תבוצע נגד החשבון עליו דווח, לא תירשם עבירה, והדיווח ייסגר.
-        silence_description_html: הפרופיל יהיה גלוי אך ורק לאלה שכבר עוקבים אחריו או לאלה שיחפשו אותו ידנית, מה שיגביל מאד את תפוצתו. ניתן תמיד להחזיר את המצב לקדמותו. פעולה זו תסגור את כל הדיווחים נגד הפרופיל.
+        silence_description_html: הפרופיל יהיה גלוי אך ורק לאלה שכבר עוקבים אחריו או לאלה שיחפשו אותו ידנית, מה שיגביל מאד את תפוצתו. פעולה הזו הפיכה, וסוגרת את כל הדיווחים נגד חשבון זה.
         suspend_description_html: חשבון זה על כל תכניו יחסמו וברבות הימים ימחקו, כל פעילות מולו לא תתאפשר. הפעולה ניתנת לביטול תוך 30 ימים, והיא תסגור כל דיווח התלוי ועומד נגד החשבון.
-      actions_description_html: בחר/י איזו פעולה לבצע על מנת לפתור את הדו"ח. אם תופעל פעולת ענישה כנגד החשבון המדווח, הודעת דוא"ל תשלח אליהם, אלא אם נבחרה קטגוריית ה<strong>ספאם</strong>.
+        warn_description_html: השתמש.י בזה כדי לשלוח למשתמש אזהרה, מבלי לגרור פעולות נוספות.
+      actions_description_html: בחר.י איזו פעולה לבצע על מנת לפתור את הדו"ח. אם תופעל פעולת ענישה כנגד החשבון המדווח, תוכל.י לבחור את תוכן הודעת דוא"ל שתשלח אליהם, אלא אם נבחרה קטגוריית ה<strong>ספאם</strong>.
       actions_description_remote_html: בחרו איזו פעולה לבצע כדי לפתור את הדיווח שהוגש. פעולה זו תשפיע רק על התקשורת מול השרת <strong>שלך</strong> עם החשבון המרוחק ותוכנו.
       actions_no_posts: דווח זה לא כולל הודעות למחיקה
       add_to_report: הוספת פרטים לדיווח
@@ -982,14 +1005,24 @@ he:
       statuses: הודעות (%{count})
       statuses_description_html: התוכן הפוגע יצוטט בתקשורת עם החשבון המדווח
       summary:
+        account_action_preamble_html:
+          one: מדו"ח <a href="%{report_path}">#%{report}</a> עם פרסום אחד שנבחר
+          other: מדו"ח <a href="%{report_path}">#%{report}</a> עם %{count} פרסומים שנבחרו
+          zero: מדו"ח <a href="%{report_path}">#%{report}</a> ללא פרסומים שנבחרו
         action_preambles:
           delete_html: 'הפעולה <strong>תמחק</strong> כמה הודעות של חשבון <strong>@%{acct}</strong>. תוצאות הפעולה יהיו:'
+          disable_html: 'הפעולה הבאה <strong>תקפיא</strong> את החשבון <strong>@%{acct}</strong>. השלכות הפעולה יהיו:'
           mark_as_sensitive_html: 'הפעולה הבאה <strong>תסמן</strong> כמה הודעות של חשבון <strong>@%{acct}</strong> כ<strong>רגישות</strong>. תוצאות הפעולה יהיו:'
+          none_html: 'הפעולה הבאה <strong>תזהיר</strong> את החשבון <strong>@%{acct}</strong>. השלכות הפעולה יהיו:'
+          sensitive_html: 'הפעולה הבאה <strong>תסמן</strong> החשבון <strong>@%{acct}</strong> כ<strong>רגיש</strong>. השלכות הפעולה יהיו:'
           silence_html: 'הפעולה הבאה <strong>תגביל</strong> את החשבון <strong>@%{acct}</strong>. תוצאות הפעולה יהיו:'
           suspend_html: 'הפעולה הבאה <strong>תקפיא</strong> את החשבון <strong>@%{acct}</strong>. תוצאות הפעולה יהיו:'
         actions:
           delete_html: הסרת ההודעות החורגות
+          disable_html: מנעי מהמשתמש להשתמש בחשבונם, מבלי למחוק או להסתיר את תוכנו
           mark_as_sensitive_html: סימון המדיה בהודעות החורגות כרגיש לצפיה
+          none_html: שליחת אזהרה למשתמש.ת, מבלי לגרור פעולות נוספות
+          sensitive_html: אלצי את כל קבצי המדיה המצורפים על ידי המשתמש להיות מסומנים כרגישים
           silence_html: הגבלה חמורה של תפוצת <strong>@%{acct}</strong> על ידי הפיכת החשבון ותכניו לזמינים רק למי שכבר עוקב אחריו או מי שיחפשו את עמוד הפרופיל שלו ישירות
           suspend_html: הקפאת החשבון <strong>@%{acct}</strong>, הפיכת הפרופיל והתוכן לנסתרים ולא ניתנים לתקשורת
         close_report: 'סימון דיווח #%{id} בתור פתור'
@@ -1360,50 +1393,6 @@ he:
       appeal_approved: עורער
       appeal_pending: בהמתנה לערעור
       appeal_rejected: הערעור נדחה
-    system_checks:
-      database_schema_check:
-        message_html: נדרשות הגירות מבני נתונים. אנא הריצו אותן כדי להבטיח שהיישום מתנהג כצפוי
-      elasticsearch_analysis_index_mismatch:
-        message_html: מאפייני בוחן האינדקס של Elasticsearch אינם עדכניים. יש להריץ <code>tootctl search deploy --only-mapping --only=%{value}</code>
-      elasticsearch_health_red:
-        message_html: אשכול שירותי חיפוש Elasticsearch אינו זמין כעת (מצב אדום), אפשרויות חיפוש אינן זמינות כרגע
-      elasticsearch_health_yellow:
-        message_html: אשכול שירותי חיפוש Elasticsearch אינו כשיר כעת (מצב צהוב), מומלץ לבדוק מה סיבת הבעיה
-      elasticsearch_index_mismatch:
-        message_html: מיפוי האינדקסים של Elasticsearch אינו עדכני. יש להריץ <code>tootctl search deploy --only=%{value}</code>
-      elasticsearch_preset:
-        action: יש לבדוק בתיעוד
-        message_html: אשכול שירותי חיפוש Elasticsearch שלך מכיל יותר משרת אחד, אך מסטודון אינו מכוון לשימוש בכולם.
-      elasticsearch_preset_single_node:
-        action: יש לבדוק בתיעוד
-        message_html: אשכול שירותי חיפוש Elasticsearch שלך מכיל רק שרת אחד, <code>ES_PRESET</code> צריך להכיל את הערך <code>single_node_cluster</code>.
-      elasticsearch_reset_chewy:
-        message_html: מיפוי האינדקסים של Elasticsearch אינו עדכני עקב שינוי תצורה. יש להריץ <code>tootctl search deploy --reset-chewy</code> כדי לעדכנו.
-      elasticsearch_running_check:
-        message_html: לא ניתן להתחבר לחיפוש אלסטיק. בדקו בבקשה הוא רץ, או בטלו את חיפוש הטקסט המלא
-      elasticsearch_version_check:
-        message_html: 'גרסת חיפוש אלסטיק לא מתאימה: %{value}'
-        version_comparison: גרסת חיפוש אלסטיק %{running_version} רצה בעוד גרסא %{required_version} נדרשת
-      rules_check:
-        action: ניהול כללי שרת
-        message_html: לא הוגדרו שום כללי שרת.
-      sidekiq_process_check:
-        message_html: שום הליכי Sidekiq לא רצים עבור %{value} תור(ות). בחנו בבקשה את הגדרות Sidekiq
-      software_version_check:
-        action: ראו עדכונים זמינים
-        message_html: עדכון מסטודון זמין כעת.
-      software_version_critical_check:
-        action: ראו עדכונים זמינים
-        message_html: יצא עדכון קריטי למסטודון, נא לעדכן את תוכנת מסטודון בהקדם האפשרי.
-      software_version_patch_check:
-        action: ראו עדכונים זמינים
-        message_html: יצא עדכון מסטודון המכיל תיקוני שקצים.
-      upload_check_privacy_error:
-        action: למידע נוסף
-        message_html: "<strong>שרת הווב שלך אינו מכוון כראוי. פרטיות המשתמשות והמשתמשים שלך בסכנה.</strong>"
-      upload_check_privacy_error_object_storage:
-        action: למידע נוסף
-        message_html: "<strong>שרות אחסון הענן שלך אינו מוגדר כראוי. פרטיות המשתמשות והמשתמשים שלך בסכנה.</strong>"
     tags:
       moderation:
         not_trendable: לא מזוהה כאופנתי
@@ -1564,7 +1553,9 @@ he:
       delete: למחוק
       dropdown:
         all_actions: כל הפעולות
+        delete: מחיקה
         disable: הקפאה
+        mark_as_sensitive: סימון כרגיש
         none: אזהרה
         sensitive: סימון כרגיש
         silence: הגבלה
@@ -1865,7 +1856,6 @@ he:
       your_appeal_pending: הגשת ערעור
       your_appeal_rejected: ערעורך נדחה
   edit_profile:
-    other: אחר
     privacy_redesign_body: הבחירה אם להראות את העוקבים והנעקבים שלך עברה להפעלה ישירה מהפרופיל שלך.
     redesign_body: ניתן להגיע לעריכת הפרופיל ישירות מעמוד הפרופיל.
     redesign_button: לך לשם
@@ -2306,6 +2296,8 @@ he:
           trillion: טריליון
   otp_authentication:
     code_hint: על מנת לאשר, נא להכניס את הקוד שיוצר על ידי יישום האימות שלך
+    delete: מחק
+    delete_confirmation: האם את.ה בטוח.ה שברצונך למחוק את אפליקציית המאמת שלך משיטות האימות הדו-גורמי שלך?
     description_html: אם אופשר <strong>אימות דו-גורמי</strong> בעזרת אפליקציית אימות, כניסה לאתר תדרוש שימוש בטלפון ליצירת אסימוני כניסה עבורך.
     enable: לאפשר
     instructions_html: "<strong>נא לסרוק את קוד ה-QR בעזרת Google Authenticator או יישום TOTP דומה בטלפונך</strong>. מעתה ואילך, יישום זה ייצר אסימונים שיש להזין בזמן הכניסה לאתר."
@@ -2345,9 +2337,11 @@ he:
     privacy_hint_html: הגדירו כמה תרצו לחשוף עצמכם לאחרים. משתמשים מגלים משתמשים מעניינים ואפליקציות מגניבות על ידי דפדוף ב-"מעקבים" של משתמשים אחרים ורואים מאילו אפליקציות הם מפרסמים, אבל אולי תעדיפו להסתיר את המידע הזה מפני אחרים.
     reach: מידת חשיפה
     reach_hint_html: הגדר כמה אנשים חדשים אתה רוצה שיגלו עליך ויעקבו אחריך. האם אתה רוצה שהפוסטים שלך יופיעו בדף הבית של האתר? האם אתה רוצה שאנשים אחרים יראו את המשתמש שלך בהמלצות המעקב שלהם? האם אתה רוצה לאשר את כל העוקבים החדשים שלך באופן אוטומטי, או שאתה רוצה לאשר אותם באופן ידני?
+    relays_hint_html: ניתן להצטרף בנוסף לממסרים באופן יזום, אשר יפיצו את הפרסומים הציבוריים שלך לקהל יותר רחב בפדיוורס.
     search: חיפוש
     search_hint_html: הגדירו כיצד תרצו שימצאו אתכם. האם תרצו שאנשים ימצאו אתכם דרך הפוסטים שהועלו? האם תרצו שאנשים מחוץ למסטודון ימצאו את הפרופיל על ידי חיפוש באינטרנט? אנא זכרו שלא ניתן להבטיח החרגה מוחלטת מכל מנועי החיפוש עבור מידע ציבורי.
     title: פרטיות ומידת חשיפה
+    view_relays: ניהול הממסרים שלך
   privacy_policy:
     title: מדיניות פרטיות
   reactions:
@@ -2378,6 +2372,11 @@ he:
     remove_selected_followers: הסר את העוקבים שסומנו
     remove_selected_follows: בטל מעקב אחר המשתמשים שסומנו
     status: מצב חשבון
+  relay_preferences:
+    explanation_html: אלו הממסרים אשר %{domain} יכול להתחבר איתם. <strong>ממסרי פדיוורס יכולים לעזור לפרסומים הציבוריים שלך להגיע לתפוצה לקהל יותר רחב. </strong> אם תיזמו הצטרפות לממסר, הפרסומים <strong>הציבוריים</strong> שלך ישותפו עם הממסר, שישתף אותם הלאה. הודעות ופרסומים מסוגים אחרים לא יופצו דרך ממסרים.
+    opt_in: הצטרפות לשיתוף
+    relay: ממסר
+    title: העדפות ממסר
   remote_follow:
     missing_resource: לא ניתן למצוא קישורית להפניה לחשבונך
   reports:
@@ -2797,7 +2796,6 @@ he:
     nickname_hint: הכנס.י כינוי למפתח האבטחה החדש שלך
     not_enabled: לא אפשרת את WebAuthn עדיין
     not_supported: דפדפן זה לא תומך במפתחות אבטחה
-    otp_required: על מנת להשתמש במפתחות אבטחה אנא אפשר.י אימות דו-שלבי קודם.
     registered_on: נרשם ב %{date}
   wrapstodon:
     description: ראו איך %{name} השתמשו במסטודון השנה!

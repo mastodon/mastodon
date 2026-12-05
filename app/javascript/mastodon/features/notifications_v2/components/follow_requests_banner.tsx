@@ -2,8 +2,10 @@ import { FormattedMessage } from 'react-intl';
 
 import { UserPlusIcon } from '@phosphor-icons/react';
 
-import { useFollowRequestsCount } from '../../navigation_panel/redesign';
-import { LinkBanner } from '../../notifications/components/filtered_notifications_banner';
+import { useFollowRequestsCount } from '@/mastodon/features/navigation_panel/hooks';
+import { LinkBanner } from '@/mastodon/features/notifications/components/filtered_notifications_banner';
+
+import classes from './follow_requests_banner.module.scss';
 
 /**
  * This banner is only shown to users whose notification policy filters
@@ -11,7 +13,7 @@ import { LinkBanner } from '../../notifications/components/filtered_notification
  * so that they have a way of finding out about pending requests.
  */
 export const FollowRequestsBanner: React.FC = () => {
-  const followRequestsCount = useFollowRequestsCount({ fetch: false });
+  const followRequestsCount = useFollowRequestsCount();
 
   if (followRequestsCount === 0) {
     return null;
@@ -22,10 +24,12 @@ export const FollowRequestsBanner: React.FC = () => {
       to='/follow_requests'
       icon={<UserPlusIcon size={24} />}
       title={
-        <FormattedMessage
-          id='column.follow_requests'
-          defaultMessage='Follow requests'
-        />
+        <span className={classes.titleWithDot}>
+          <FormattedMessage
+            id='column.follow_requests'
+            defaultMessage='Follow requests'
+          />
+        </span>
       }
       subtitle={
         <FormattedMessage

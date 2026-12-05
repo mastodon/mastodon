@@ -97,7 +97,7 @@
       width: 24px;
       height: 20px;
       mask-image: url('@/images/quote.svg');
-      background-color: var(--color-bg-brand-soft);
+      background-color: var(--color-bg-brand-base);
       position: absolute;
       inset-inline-start: 0;
       top: 0;
@@ -170,24 +170,4 @@
   &:focus-visible {
     outline-offset: -2px;
   }
-}
-
-.image {
-  position: relative;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  overflow: hidden;
-}
-
-.imageAltBadge {
-  position: absolute;
-  inset-block-end: var(--space-1);
-  inset-inline-end: var(--space-1);
-}
-
-.blurHash {
-  width: 100%;
-  height: 100%;
-  background-color: var(--color-bg-overlay);
 }

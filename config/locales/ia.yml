@@ -23,10 +23,8 @@ ia:
     self_follow_error: Sequer tu proprie conto non es permittite
   admin:
     account_actions:
-      action: Exequer action
       already_silenced: Iste conto jam ha essite limitate.
       already_suspended: Iste conto jam ha essite suspendite.
-      title: Exequer action de moderation sur %{acct}
     account_moderation_notes:
       create: Lassar un nota
       created_msg: Nota de moderation create con successo!
@@ -207,11 +205,9 @@ ia:
         disable_2fa_user: Disactivar A2F
         disable_custom_emoji: Disactivar emoji personalisate
         disable_relay: Disactivar repetitor
-        disable_sign_in_token_auth_user: Disactivar le authentication per token de e-mail pro le usator
         disable_user: Disactivar le usator
         enable_custom_emoji: Activar emoji personalisate
         enable_relay: Activar repetitor
-        enable_sign_in_token_auth_user: Activar le authentication per token de e-mail pro le usator
         enable_user: Activar le usator
         memorialize_account: Converter conto in memorial
         promote_user: Promover usator
@@ -275,11 +271,9 @@ ia:
         disable_2fa_user_html: "%{name} disactivava le authentication a duo factores pro le usator %{target}"
         disable_custom_emoji_html: "%{name} disactivava le emoji %{target}"
         disable_relay_html: "%{name} ha disactivate le repetitor %{target}"
-        disable_sign_in_token_auth_user_html: "%{name} disactivava le authentication per token de e-mail pro %{target}"
         disable_user_html: "%{name} disactivava le apertura de session pro le usator %{target}"
         enable_custom_emoji_html: "%{name} activava le emoji %{target}"
         enable_relay_html: "%{name} ha activate le repetitor %{target}"
-        enable_sign_in_token_auth_user_html: "%{name} activava le authentication per token de e-mail pro %{target}"
         enable_user_html: "%{name} activava le apertura de session pro le usator %{target}"
         memorialize_account_html: "%{name} converteva le conto de %{target} in un pagina commemorative"
         promote_user_html: "%{name} promoveva le usator %{target}"
@@ -632,9 +626,7 @@ ia:
       disable: Disactivar
       disabled: Disactivate
       enable: Activar
-      enable_hint: Un vice activate, tu servitor se inscribera a tote le messages public de iste repetitor, e comenciara a inviar le messages public de iste servitor a illo.
       enabled: Activate
-      inbox_url: URL del repetitor
       pending: Attende le approbation del repetitor
       save_and_enable: Salvar e activar
       setup: Crear un connexion con un repetitor
@@ -653,11 +645,7 @@ ia:
       action_taken_by: Mesura prendite per
       actions:
         mark_as_sensitive_description_html: Le files multimedial in le messages reportate essera marcate como sensibile e un sanction essera registrate pro adjutar te a prender mesuras adequate in caso de futur infractiones committite desde le mesme conto.
-        other_description_html: Vider plus optiones pro controlar le comportamento del conto e personalisar le communication al conto signalate.
         resolve_description_html: Necun mesura essera prendite contra le conto denunciate, necun sanction registrate, e le reporto essera claudite.
-        silence_description_html: Iste conto essera visibile solmente a qui ja lo seque o manualmente lo cerca, limitante gravemente su portata. Pote sempre esser revertite. Claude tote le reportos contra iste conto.
-        suspend_description_html: Le conto e tote su contento essera inaccessibile e finalmente delite, e interager con illo essera impossibile. Reversibile intra 30 dies. Claude tote le reportos contra iste conto.
-      actions_description_html: Decider que mesuras prender pro resolver iste reporto. Si tu prende un mesura punitive contra le conto reportate, un aviso email les sera inviate, salvo quando le categoria <strong>Spam</strong> es seligite.
       actions_description_remote_html: Decide qual mesura prender pro resolver iste reporto. Isto affectara solmente le maniera in que <strong>tu</strong> servitor communica con iste conto remote e gere su contento.
       actions_no_posts: Iste reporto non ha alcun message associate a deler
       add_to_report: Adder plus al reporto
@@ -922,50 +910,6 @@ ia:
       appeal_approved: Appello facite
       appeal_pending: Appello pendente
       appeal_rejected: Appello rejectate
-    system_checks:
-      database_schema_check:
-        message_html: Il ha migrationes de base de datos pendente. Per favor exeque los pro assecurar que le application se comporta como expectate
-      elasticsearch_analysis_index_mismatch:
-        message_html: Le parametros del analysator del indice de Elasticsearch es obsolete. Executa <code>tootctl search deploy --only-mapping --only=%{value}</code>
-      elasticsearch_health_red:
-        message_html: Le aggregation Elasticsearch es malsan (stato rubie), le functiones de recerca es indisponibile
-      elasticsearch_health_yellow:
-        message_html: Le aggregation Elasticsearch es malsan (stato jalne), tu poterea voler investigar le ration
-      elasticsearch_index_mismatch:
-        message_html: Le mappas de indice Elasticsearch es obsolete. Per favor exeque <code>tootctl search deploy --only=%{value}</code>
-      elasticsearch_preset:
-        action: Vide documentation
-        message_html: Tu aggregation Elasticsearch ha plus que un nodo, ma Mastodon non es configurate a usar los.
-      elasticsearch_preset_single_node:
-        action: Vide documentation
-        message_html: Tu aggregation Elasticsearch ha un sol nodo, <code>ES_PRESET</code> deberea esser mittite a <code>single_node_cluster</code>.
-      elasticsearch_reset_chewy:
-        message_html: Le indexation de tu systema Elasticsearch es obsolete a causa de un cambio de parametro. Per favor exeque <code>tootctl search deploy --reset-chewy</code> pro actualisar lo.
-      elasticsearch_running_check:
-        message_html: Impossibile connecter se a Elasticsearch. Verifica que illo es active, o disactiva le recerca a plen texto
-      elasticsearch_version_check:
-        message_html: 'Version de Elasticsearch incompatibile: %{value}'
-        version_comparison: Elasticsearch %{running_version} es active, ma %{required_version} es requirite
-      rules_check:
-        action: Gerer le regulas del servitor
-        message_html: Tu non ha definite alcun regula de servitor.
-      sidekiq_process_check:
-        message_html: Necun processo Sidekiq es active pro le cauda(s) %{value}. Per favor verifica tu configuration de Sidekiq
-      software_version_check:
-        action: Vider le actualisationes disponibile
-        message_html: Un actualisation de Mastodon es disponibile.
-      software_version_critical_check:
-        action: Vider le actualisationes disponibile
-        message_html: Un actualisation critic de Mastodon es disponibile. Per favor actualisa lo le plus tosto possibile.
-      software_version_patch_check:
-        action: Vider le actualisationes disponibile
-        message_html: Un actualisation de remedio de bug pro Mastodon es disponibile.
-      upload_check_privacy_error:
-        action: Consulta hic pro plus information
-        message_html: "<strong>Tu servitor web es mal configurate. Le confidentialitate de tu usatores es in risco.</strong>"
-      upload_check_privacy_error_object_storage:
-        action: Consulta hic pro plus information
-        message_html: "<strong>Tu immagazinage de objectos es mal configurate. Le confidentialitate de tu usatores es in risco.</strong>"
     tags:
       moderation:
         not_trendable: Non pro tendentia
@@ -1362,8 +1306,6 @@ ia:
       your_appeal_approved: Tu appello ha essite approbate
       your_appeal_pending: Tu ha submittite un appello
       your_appeal_rejected: Tu appello ha essite rejectate
-  edit_profile:
-    other: Alteres
   emoji_styles:
     auto: Automatic
     native: Native
@@ -2121,5 +2063,4 @@ ia:
     nickname_hint: Insere le pseudonymo de tu nove clave de securitate
     not_enabled: Tu ancora non ha activate WebAuthn
     not_supported: Iste navigator non supporta claves de securitate
-    otp_required: Pro usar le claves de securitate activa prime le authentication de duo factores.
     registered_on: Inscribite le %{date}

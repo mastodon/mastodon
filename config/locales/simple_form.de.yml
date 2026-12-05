@@ -20,6 +20,7 @@ de:
         text: Du kannst die Syntax wie für Beiträge verwenden – z. B. URLs, Hashtags und Erwähnungen
         title: "(Optional) Für Empfänger*in nicht sichtbar"
       admin_account_action:
+        include_rule_violations: Die E-Mail informiert über die Serverregeln, die verletzt wurden und die zu der Strafe geführt haben
         include_statuses: Die Person wird sehen, welche Inhalte dich zu dieser Maßnahme veranlasst haben
         send_email_notification: Benutzer*in wird eine Erklärung erhalten, was mit dem Konto geschehen ist
         text: "(Optional) Du kannst die reguläre Syntax wie für Beiträge verwenden, also auch Profile erwähnen und Hashtags nutzen. Sie wird unter der vorgefertigten Antwort erscheinen."
@@ -30,7 +31,8 @@ de:
           sensitive: Erzwingen, dass alle Medienanhänge dieses Profils mit einer Inhaltswarnung versehen werden.
           silence: Verhindert, dass dieses Profil öffentlich sichtbare Beiträge verfassen kann, und verbirgt alle Beiträge und Benachrichtigungen vor Personen, die diesem Profil nicht folgen. Alle Meldungen zu diesem Konto werden geschlossen.
           suspend: Verhindert jegliche Interaktion von oder zu diesem Konto und löscht dessen Inhalt. Dies kann innerhalb von 30 Tagen rückgängig gemacht werden. Alle Meldungen zu diesem Konto werden geschlossen.
-        warning_preset_html: (Optional) Vorgefertigte Antworten <a href="%{path}">können hier verwaltet werden</a>
+        warning_preset: "(Optional) Ein individueller Text kann am Ende der Vorlage hinzugefügt werden"
+        warning_preset_explanation: Du hast noch keine vorgefertigten Antworten gespeichert. Du kannst vorgefertigte Antworten bei deinen Meldungen wiederverwenden.
       announcement:
         all_day: Falls aktiviert, werden nur der Tag bzw. die Tage innerhalb des Zeitraums angezeigt
         ends_at: "(Optional) Die Ankündigung wird zu diesem Zeitpunkt automatisch zurückgezogen"
@@ -55,14 +57,13 @@ de:
         password: Verwende mindestens 8 Zeichen
         phrase: Wird unabhängig von der Groß- und Kleinschreibung im Text oder der Inhaltswarnung eines Beitrags abgeglichen
         scopes: Welche Schnittstellen der Applikation erlaubt sind. Wenn du einen Top-Level-Scope auswählst, dann musst du nicht jeden einzelnen darunter auswählen.
-        setting_advanced_layout: Dadurch wird Mastodon in mehrere Spalten aufgeteilt, womit du deine Timeline, Benachrichtigungen und eine dritte Spalte deiner Wahl nebeneinander siehst. Nicht bei einem kleinen Bildschirm empfohlen.
+        setting_advanced_layout: Dadurch wird Mastodon in mehrere Spalten aufgeteilt, womit du deine Timeline, Benachrichtigungen und weitere individuelle Spalten nebeneinander siehst. Nicht bei einem kleinen Bildschirm empfohlen.
         setting_aggregate_reblogs: Beiträge, die erst kürzlich geteilt wurden, werden nicht noch einmal angezeigt (betrifft nur zukünftig geteilte Beiträge)
         setting_always_send_emails: Normalerweise werden Benachrichtigungen nicht per E-Mail verschickt, wenn du gerade auf Mastodon aktiv bist
         setting_boost_modal: Dadurch wird beim Teilen ein Bestätigungsdialog angezeigt, um die Sichtbarkeit anzupassen.
         setting_default_quote_policy_private: Beiträge, die nur für deine Follower bestimmt sind und auf Mastodon verfasst wurden, können nicht von anderen zitiert werden.
         setting_default_quote_policy_unlisted: Sollten dich andere zitieren, werden ihre zitierten Beiträge ebenfalls nicht in den Trends und öffentlichen Timelines angezeigt.
         setting_default_sensitive: Medien, die mit einer Inhaltswarnung versehen worden sind, werden – je nach Einstellung – erst nach einem zusätzlichen Klick angezeigt
-        setting_default_spoiler_field: Dadurch wird die Inhaltswarnung beim Verfassen von Beiträgen immer aktiviert. Der Warnhinweis kann bei jedem Beitrag individuell angepasst werden.
         setting_display_media_default: Vor der Anzeige von Medien, die eine Inhaltswarnung enthalten, hinweisen
         setting_display_media_hide_all: Vor der Anzeige von allen Medien hinweisen
         setting_display_media_show_all: Alle Medien anzeigen – auch Medien, die eine Inhaltswarnung enthalten
@@ -200,6 +201,8 @@ de:
         text: Antworttext
         title: Titel
       admin_account_action:
+        canned_response_back_link: Vorgefertigte Antworten verwalten
+        include_rule_violatins: Verletzte Serverregel(n) der E-Mail hinzufügen
         include_statuses: Gemeldete Beiträge der E-Mail beifügen
         send_email_notification: Benachrichtigung per E-Mail
         text: Angepasste Antwort
@@ -257,7 +260,6 @@ de:
         setting_default_privacy: Beitragssichtbarkeit
         setting_default_quote_policy: Wer darf mich zitieren?
         setting_default_sensitive: Medien immer mit einer Inhaltswarnung versehen
-        setting_default_spoiler_field: Inhaltswarnung standardmäßig aktivieren
         setting_delete_modal: Löschen von Beiträgen gesondert bestätigen
         setting_disable_hover_cards: Profilvorschau deaktivieren, wenn die Maus über das Profil bewegt wird
         setting_disable_swiping: Wischgesten deaktivieren
@@ -273,6 +275,7 @@ de:
         setting_missing_alt_text_modal: An die Bildbeschreibung erinnern, falls sie fehlen sollte
         setting_quick_boosting: Schnelles Teilen aktivieren
         setting_reduce_motion: Bewegung in Animationen verringern
+        setting_show_stats_in_feed: Interaktionsstatistiken in Feeds anzeigen
         setting_split_default_privacy_discoverable: Meine Beiträge dürfen in öffentlichen Feeds und Suchergebnissen sichtbar sein
         setting_system_font_ui: Standardschriftart des Browsers verwenden
         setting_system_scrollbars_ui: Bildlaufleiste des Betriebssystems verwenden
@@ -365,6 +368,7 @@ de:
         follow: Ein neues Profil folgt mir
         follow_request: Jemand möchte mir folgen
         mention: Jemand erwähnte mich
+        moderation_suggestions: Automatisierte Moderationsvorschläge verfügbar
         pending_account: Ein neues Konto muss überprüft werden
         quote: Jemand zitierte meinen Beitrag
         reblog: Jemand teilte meinen Beitrag
@@ -376,6 +380,9 @@ de:
           none: Nie über Updates informieren (nicht empfohlen)
           patch: Über kleinere Fehlerkorrekturen informieren
         trending_tag: Neuer Trend erfordert eine Überprüfung
+      relay:
+        directions:
+          bidirectional: Bidirektional
       rule:
         hint: Zusätzliche Informationen
         text: Regel

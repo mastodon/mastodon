@@ -4,7 +4,6 @@ import { useLayoutEffect, useRef } from 'react';
 import classNames from 'classnames';
 
 import { useBodyScrollLock } from '@/mastodon/hooks/useBodyScrollLock';
-import { useCloseOnHistoryBack } from '@/mastodon/hooks/useCloseOnHistoryBack';
 import { useMergedRefs } from '@/mastodon/hooks/useMergedRefs';
 import { useOnClickOutside } from '@/mastodon/hooks/useOnClickOutside';
 import { useScrollSensor } from '@/mastodon/hooks/useScrollSensor';
@@ -28,8 +27,6 @@ export const BottomSheet: React.FC<BottomSheetProps> = ({
   const contentRef = useRef<HTMLDivElement>(null);
 
   useBodyScrollLock();
-
-  useCloseOnHistoryBack(onClose, { ignoreFocus: true });
 
   useLayoutEffect(() => {
     const dialog = dialogRef.current;

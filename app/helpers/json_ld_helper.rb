@@ -118,7 +118,7 @@ module JsonLdHelper
   end
 
   def canonicalize(json)
-    graph = RDF::Graph.new << JSON::LD::API.toRdf(json, documentLoader: method(:load_jsonld_context))
+    graph = RDF::Graph.new << JSON::LD::API.toRdf(json, documentLoader: method(:load_jsonld_context), safe: true)
     graph.dump(:normalize)
   end
 
@@ -152,6 +152,30 @@ module JsonLdHelper
     budget
   end
 
+  # Tests whether a compacted JSON-LD document can be read differently from
+  # another document standing for the very same RDF dataset, by code that
+  # reads the JSON tree rather than the dataset.
+  #
+  # @param json [Hash] A document compacted against our context
+  # @return [Boolean]
+  def ambiguous_jsonld_structure?(json, described_ids = Set.new, known_term: false)
+    case json
+    when Array
+      json.any? { |value| ambiguous_jsonld_structure?(value, described_ids, known_term: known_term) }
+    when Hash
+      return known_term && (json.keys - %w(@value @language)).any? if json.key?('@value')
+
+      id      = json['id'] || json['@id']
+      members = json.except('id', '@id', '@context')
+      return true if id.is_a?(String) && members.present? && !described_ids.add?(id)
+
+      # Keys of a document compacted against our context are either our terms, or contain a colon
+      members.any? { |key, value| ambiguous_jsonld_structure?(value, described_ids, known_term: !key.start_with?('@') && key.exclude?(':')) }
+    else
+      false
+    end
+  end
+
   def unsupported_jsonld_features?(json)
     if json.is_a?(Hash)
       json.any? { |key, value| UNSUPPORTED_JSONLD_KEYWORDS.include?(key) || unsupported_jsonld_features?(value) }
@@ -159,78 +183,6 @@ module JsonLdHelper
       json.any? { |value| unsupported_jsonld_features?(value) }
     else
       false
-    end
-  end
-
-  # Patches a JSON-LD document to avoid compatibility issues on redistribution
-  #
-  # Since compacting a JSON-LD document against Mastodon's built-in vocabulary
-  # means other extension namespaces will be expanded, malformed JSON-LD
-  # attributes lost, and some values “unexpectedly” compacted this method
-  # patches the following likely sources of incompatibility:
-  # - 'https://www.w3.org/ns/activitystreams#Public' being compacted to
-  #   'as:Public' (for instance, pre-3.4.0 Mastodon does not understand
-  #   'as:Public')
-  # - single-item arrays being compacted to the item itself (`[foo]` being
-  #   compacted to `foo`)
-  #
-  # It is not always possible for `patch_for_forwarding!` to produce a document
-  # deemed safe for forwarding. Use `safe_for_forwarding?` to check the status
-  # of the output document.
-  #
-  # @param original [Hash] The original JSON-LD document used as reference
-  # @param compacted [Hash] The compacted JSON-LD document to be patched
-  # @return [void]
-  def patch_for_forwarding!(original, compacted)
-    original.without('@context', 'signature').each do |key, value|
-      next if value.nil? || !compacted.key?(key)
-
-      compacted_value = compacted[key]
-      if value.is_a?(Hash) && compacted_value.is_a?(Hash)
-        patch_for_forwarding!(value, compacted_value)
-      elsif value.is_a?(Array)
-        compacted_value = [compacted_value] unless compacted_value.is_a?(Array)
-        return nil if value.size != compacted_value.size
-
-        compacted[key] = value.zip(compacted_value).map do |v, vc|
-          if v.is_a?(Hash) && vc.is_a?(Hash)
-            patch_for_forwarding!(v, vc)
-            vc
-          elsif v == 'https://www.w3.org/ns/activitystreams#Public' && vc == 'as:Public'
-            v
-          else
-            vc
-          end
-        end
-      elsif value == 'https://www.w3.org/ns/activitystreams#Public' && compacted_value == 'as:Public'
-        compacted[key] = value
-      end
-    end
-  end
-
-  # Tests whether a JSON-LD compaction is deemed safe for redistribution,
-  # that is, if it doesn't change its meaning to consumers that do not actually
-  # handle JSON-LD, but rely on values being serialized in a certain way.
-  #
-  # See `patch_for_forwarding!` for details.
-  #
-  # @param original [Hash] The original JSON-LD document used as reference
-  # @param compacted [Hash] The compacted JSON-LD document to be patched
-  # @return [Boolean] Whether the patched document is deemed safe
-  def safe_for_forwarding?(original, compacted)
-    original.without('@context', 'signature').all? do |key, value|
-      compacted_value = compacted[key]
-      return false unless value.instance_of?(compacted_value.class)
-
-      if value.is_a?(Hash)
-        safe_for_forwarding?(value, compacted_value)
-      elsif value.is_a?(Array)
-        value.zip(compacted_value).all? do |v, vc|
-          v.is_a?(Hash) ? (vc.is_a?(Hash) && safe_for_forwarding?(v, vc)) : v == vc
-        end
-      else
-        value == compacted_value
-      end
     end
   end
 

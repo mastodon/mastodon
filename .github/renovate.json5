@@ -21,6 +21,7 @@
   postUpdateOptions: ['yarnDedupeHighest'],
   // The types are now included in recent versions,we ignore them here until we upgrade and remove the dependency
   ignoreDeps: ['@types/emoji-mart'],
+  ignorePresets: ['group:eslintMonorepo'],
   packageRules: [
     {
       // Disable lock file maintenance for bundler for now, as we do not yet pin gems to their exact versions
@@ -85,10 +86,18 @@
       groupName: 'eslint (non-major)',
     },
     {
+      // Group all vitest-related packages with `vitest` in the same PR
+      matchManagers: ['npm'],
+      matchPackageNames: ['vitest', '@vitest/*'],
+      matchUpdateTypes: ['patch', 'minor'],
+      groupName: 'vitest (non-major)',
+    },
+    {
       // Group all Storybook-related packages in the same PR
       matchManagers: ['npm'],
       matchPackageNames: [
         'chromatic',
+        'eslint-plugin-storybook',
         'storybook',
         '@storybook/*',
         'msw',
@@ -110,7 +119,7 @@
     {
       // Update @types/* packages every week, with one grouped PR
       matchManagers: ['npm'],
-      matchPackageNames: '@types/*',
+      matchPackageNames: ['@types/*'],
       matchUpdateTypes: ['patch', 'minor'],
       groupName: 'DefinitelyTyped types (non-major)',
       extends: ['schedule:weekly'],
@@ -153,11 +162,29 @@
       groupName: 'Playwright',
     },
     {
-      // Update devDependencies every week, with one grouped PR
-      // Needs to stay at the bottom of the rule list, before match managers
+      // Update devDependencies with one grouped PR
       matchManagers: ['npm'],
       matchDepTypes: ['devDependencies'],
       matchUpdateTypes: ['patch', 'minor'],
+      // Keep these exclusions synchronized with the dedicated groups above
+      matchPackageNames: [
+        '!@eslint/*',
+        '!@vitest/*',
+        '!@storybook/*',
+        '!@types/*',
+        '!@typescript/typescript6',
+        '!chromatic',
+        '!eslint-*',
+        '!eslint',
+        '!vitest',
+        '!globals',
+        '!msw-storybook-addon',
+        '!msw',
+        '!playwright',
+        '!storybook',
+        '!typescript-eslint',
+        '!typescript',
+      ],
       groupName: 'devDependencies (non-major)',
     },
 

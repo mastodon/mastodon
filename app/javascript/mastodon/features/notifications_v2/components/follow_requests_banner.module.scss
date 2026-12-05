@@ -1,0 +1,10 @@
+.titleWithDot::after {
+  content: '';
+  display: inline-block;
+  width: var(--space-2);
+  height: var(--space-2);
+  margin-inline-start: var(--space-half);
+  border-radius: var(--radius-round);
+  background-color: var(--color-bg-brand-base);
+  border: 1px solid var(--color-bg-primary);
+}

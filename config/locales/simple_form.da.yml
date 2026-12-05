@@ -20,6 +20,7 @@ da:
         text: Du kan bruge indlægssyntaks, såsom URL'er, hashtags og omtaler
         title: Valgfri. Ikke synlig for modtageren
       admin_account_action:
+        include_rule_violations: I e-mailen vil det fremgå, hvilke regelbrud der har ført til moderationshandlingen
         include_statuses: Brugeren vil se, hvilke indlæg, som har forårsaget modereringen/advarslen
         send_email_notification: Brugeren modtager en forklaring på, hvad der skete med deres konto
         text: Valgfri. Du kan bruge indlægssyntaks. Det vises under forudindstillede svar
@@ -30,7 +31,8 @@ da:
           sensitive: Gennemtving sensitivmarkering af alle denne brugers medievedhæftninger.
           silence: Forhindr brugeren i at udgive offentligt synlige indlæg, skjul vedkommendes indlæg samt notifikationer fra ikke-følgere. Lukker alle indrapporteringer af kontoen.
           suspend: Forhindr alle interaktion fra/til kontoen og slet dens indhold. Kan omgøres inden for 30 dage. Lukker alle indrapporteringer af kontoen.
-        warning_preset_html: Valgfri. Du kan <a href="%{path}">administrere dem her</a>
+        warning_preset: Valgfri. Du kan stadig tilføje tilpasset tekst til slutningen af forvalgene
+        warning_preset_explanation: Du har endnu ingen gemte standardsvar. Standardsvar er beskeder, som du kan gemme og genbruge i dine anmeldelser.
       announcement:
         all_day: Hvis markeret, vil kun datoerne for tidsintervallet blive vist
         ends_at: Valgfri. En bekendtgørelse vil automatisk blive afpubliceret på dette tidspunkt
@@ -62,7 +64,6 @@ da:
         setting_default_quote_policy_private: Kun-følgere indlæg forfattet på Mastodon kan ikke citeres af andre.
         setting_default_quote_policy_unlisted: Når folk citerer dig, vil deres indlæg også blive skjult fra trendtidslinjer.
         setting_default_sensitive: Sensitive medier er som standard skjult og kan vises med et klik
-        setting_default_spoiler_field: Holder indholdsadvarselsfeltet åbent inde i skrivevinduet. Du kan tilpasse teksten på hvert indlæg.
         setting_display_media_default: Advar før visning af medie markeret som følsomt
         setting_display_media_hide_all: Advar før visning af alle medier
         setting_display_media_show_all: Vis alle medier uden advarsel, inklusive medier markeret som følsomme
@@ -133,6 +134,13 @@ da:
           sign_up_block: Nye tilmeldinger vil ikke være mulige
           sign_up_requires_approval: Nye tilmeldinger kræver din godkendelse
         severity: Afgør, hvordan forespørgsler fra denne IP behandles
+      relay:
+        acct: I formatet brugernavn@domæne.
+        direction: Hvordan vil du gerne deltage i relæet
+        directions:
+          bidirectional: Udsend til relæet og modtag indhold fra andre medlemmer af relæet
+          broadcast: Udsend kun til relæet
+        requires_opt_in: Send kun indhold til relæet for brugere, der udtrykkeligt har tilvalgt dette relæ
       rule:
         hint: Valgfrit. Oplys yderligere detaljer om reglen
         text: Beskriv på en kort og enkel form en regel/krav for brugere på denne server
@@ -200,6 +208,8 @@ da:
         text: Svartekst
         title: Titel
       admin_account_action:
+        canned_response_back_link: administrer standardsvar
+        include_rule_violatins: Inkludér rapporterede regelovertrædelser
         include_statuses: Medtag anmeldte indlæg i e-mailen
         send_email_notification: Underret brugeren pr. e-mail
         text: Tilpasset svar
@@ -257,7 +267,6 @@ da:
         setting_default_privacy: Indlægssynlighed
         setting_default_quote_policy: Hvem kan citere
         setting_default_sensitive: Markér altid medier som sensitive
-        setting_default_spoiler_field: Brug indholdsadvarsler som standard
         setting_delete_modal: Advar mig før sletning af et indlæg
         setting_disable_hover_cards: Deaktivér profilforhåndsvisning ved svæv (hover)
         setting_disable_swiping: Deaktivér strygebevægelser
@@ -273,6 +282,7 @@ da:
         setting_missing_alt_text_modal: Advar mig, før medier uden alternativ tekst lægges op
         setting_quick_boosting: Aktivér hurtig fremhævelse
         setting_reduce_motion: Reducér animationsbevægelse
+        setting_show_stats_in_feed: Vis interaktionsstatistik i feeds
         setting_split_default_privacy_discoverable: Gør mine indlæg tilgængelige i offentligt feed og i søgeresultater
         setting_system_font_ui: Brug systemets standardskrifttype
         setting_system_scrollbars_ui: Brug standard systemrullebjælke
@@ -377,6 +387,13 @@ da:
           none: Notificér ikke om opdateringer (anbefales ikke)
           patch: Notificér om fejlrettelsesopdateringer
         trending_tag: Ny tendens kræver revidering
+      relay:
+        acct: Relæets handle
+        direction: Deltagelsesniveau
+        directions:
+          bidirectional: Dobbeltrettet
+          broadcast: Kun udsendelse
+        requires_opt_in: Kræv brugertilvalg
       rule:
         hint: Yderligere oplysninger
         text: Regel

@@ -23,19 +23,17 @@ import { PictureInPicture } from 'mastodon/features/picture_in_picture';
 import { identityContextPropShape, withIdentity } from 'mastodon/identity_context';
 import { layoutFromWindow, transientSingleColumn } from 'mastodon/is_mobile';
 import { WithRouterPropTypes } from 'mastodon/utils/react_router';
-import { isRedesignEnabled } from '@/mastodon/utils/environment';
 import { checkAnnualReport } from '@/mastodon/reducers/slices/annual_report';
 
-import { uploadCompose, resetCompose } from '../../actions/compose';
+import { uploadCompose } from '../../actions/compose';
 import { clearHeight } from '../../actions/height_cache';
 import { fetchServer, fetchServerTranslationLanguages } from '../../actions/server';
 import { expandHomeTimeline } from '../../actions/timelines';
 import { initialState, forceSingleColumn, me, owner, singleUserMode, trendsEnabled, landingPage, localLiveFeedAccess, disableHoverCards, domain } from '../../initial_state';
 
-import { openNewComposer, toggleContentWarning } from '@/mastodon/reducers/slices/composer';
+import { minimizeComposerToggle, openNewComposer } from '@/mastodon/reducers/slices/composer';
 
 import { BundleColumnError } from './components/bundle_column_error';
-import { NavigationBar } from './components/navigation_bar';
 import { UploadArea } from './components/upload_area';
 import { HashtagMenuController } from './components/hashtag_menu_controller';
 import { ColumnsArea } from './components/columns_area';
@@ -95,6 +93,7 @@ import { CustomHomepage } from 'mastodon/features/custom_homepage';
 import '../../components/status';
 import { getNavigationSkipLinkId, SkipLinks } from './components/skip_links';
 import { FOCUS_TARGET } from '@/mastodon/components/navigation_focus_target';
+import { openInlineSearch } from '@/mastodon/reducers/slices/navigation';
 
 const messages = defineMessages({
   beforeUnload: { id: 'ui.beforeunload', defaultMessage: 'Your draft will be lost if you leave Mastodon.' },
@@ -148,8 +147,9 @@ class SwitchingColumnsArea extends PureComponent {
       const isRtlLayout = document.getElementsByTagName('body')[0]
         ?.classList.contains('rtl');
   	  const modifier = isRtlLayout ? -1 : 1;
+      const scroller = this.node.querySelector('main');
 
-  	  scrollRight(this.node, (this.node.scrollWidth - window.innerWidth) * modifier);
+  	  scrollRight(scroller, (scroller.scrollWidth - scroller.clientWidth) * modifier);
   	}
   }
 
@@ -164,9 +164,7 @@ class SwitchingColumnsArea extends PureComponent {
     const { signedIn } = this.props.identity;
     const pathName = this.props.location.pathname;
 
-    const defaultHomepage = (singleColumn || isRedesignEnabled())
-      ? '/home'
-      : '/deck/getting-started';
+    const defaultHomepage = singleColumn ? '/home' : '/';
 
     let rootRedirect;
     if (signedIn) {
@@ -207,10 +205,7 @@ class SwitchingColumnsArea extends PureComponent {
             {(forceSingleColumn || transientSingleColumn) && pathName.startsWith('/deck/') ? <Redirect from={pathName} to={{...this.props.location, pathname: pathName.slice(5)}} /> : null}
             {/* Redirect old bookmarks (without /deck) with home-like routes to the advanced interface */}
             {!singleColumn && pathName === '/home' ? <Redirect from='/home' to={redirectWithoutFocusing(defaultHomepage)} exact /> : null}
-            {(pathName === '/getting-started' || isRedesignEnabled())
-              ? <Redirect from='/getting-started' to={redirectWithoutFocusing(defaultHomepage)} exact />
-              : null
-            }
+            <Redirect from='/getting-started' to={redirectWithoutFocusing(defaultHomepage)} exact />
 
             <WrappedRoute path='/keyboard-shortcuts' component={KeyboardShortcuts} content={children} />
             <WrappedRoute path='/about' component={About} content={children} />
@@ -475,26 +470,17 @@ class UI extends PureComponent {
     this.node = c;
   };
 
-  handleHotkeyNew = e => {
+  handleHotkeyToggleCompose = e => {
     e.preventDefault();
+    this.props.dispatch(minimizeComposerToggle());
+  };
 
-    if (isRedesignEnabled()) {
-      this.props.dispatch(openNewComposer());
-      return;
-    }
-
-    const element = this.node.querySelector('.autosuggest-textarea__textarea');
-
-    if (element) {
-      element.focus();
-    }
+  handleHotkeyStartNewPost = e => {
+    e.preventDefault();
+    this.props.dispatch(openNewComposer());
   };
 
   handleHotkeyNewMessage = (e) => {
-    if (!isRedesignEnabled()) {
-      return;
-    }
-
     e.preventDefault();
     this.props.dispatch(openNewComposer({ type: 'message' }));
   }
@@ -503,26 +489,15 @@ class UI extends PureComponent {
     e.preventDefault();
 
     const searchField = this.node.querySelector('[data-main-search="true"]');
+    const isMiniNavVisible = this.node.querySelector('[data-mini-nav]')?.checkVisibility();
 
-    if (searchField.checkVisibility()) {
+    if (searchField?.checkVisibility()) {
       searchField.focus();
+    } else if (isMiniNavVisible) {
+      this.props.dispatch(openInlineSearch());
     } else {
       this.props.history.push('/search', { focusTarget: FOCUS_TARGET.SEARCH });
     }
-  };
-
-  handleHotkeyForceNew = e => {
-    if (isRedesignEnabled()) {
-      this.props.dispatch(openNewComposer({ force: true }));
-      return;
-    }
-    this.handleHotkeyNew(e);
-    this.props.dispatch(resetCompose());
-  };
-
-  handleHotkeyToggleComposeSpoilers = e => {
-    e.preventDefault();
-    this.props.dispatch(toggleContentWarning());
   };
 
   handleHotkeyFocusColumn = e => {
@@ -637,11 +612,10 @@ class UI extends PureComponent {
 
     const handlers = {
       help: this.handleHotkeyToggleHelp,
-      new: this.handleHotkeyNew,
+      new: this.handleHotkeyToggleCompose,
       search: this.handleHotkeySearch,
-      forceNew: this.handleHotkeyForceNew,
+      forceNew: this.handleHotkeyStartNewPost,
       newMessage: this.handleHotkeyNewMessage,
-      toggleComposeSpoilers: this.handleHotkeyToggleComposeSpoilers,
       focusColumn: this.handleHotkeyFocusColumn,
       focusLoadMore: this.handleHotkeyLoadMore,
       moveDown: this.handleMoveDown,
@@ -681,7 +655,6 @@ class UI extends PureComponent {
             {children}
           </SwitchingColumnsArea>
 
-          {!minimalShell && !isRedesignEnabled() && <NavigationBar />}
           {layout !== 'mobile' && <PictureInPicture />}
           <AlertsController />
           {!disableHoverCards && <HoverCardController />}

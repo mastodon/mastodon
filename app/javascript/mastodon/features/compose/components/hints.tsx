@@ -5,6 +5,8 @@ import { FormattedMessage } from 'react-intl';
 import { WarningIcon } from '@phosphor-icons/react';
 
 import { changeComposeLanguage } from '@/mastodon/actions/compose';
+import { saveSettings } from '@/mastodon/actions/settings';
+import { Button } from '@/mastodon/components/button';
 import { Callout } from '@/mastodon/components/callout/redesign';
 import { Icon } from '@/mastodon/components/icon';
 import { useToggle } from '@/mastodon/hooks/useToggle';
@@ -170,6 +172,7 @@ const LanguageHint: React.FC<{ guess: string; onDismiss: () => void }> = ({
   const dispatch = useAppDispatch();
   const handleChange = useCallback(() => {
     dispatch(changeComposeLanguage(guess));
+    dispatch(saveSettings());
     // Trigger the dismiss since if the language is changed we assume the user doesn't want to be prompted again.
     onDismiss();
   }, [dispatch, guess, onDismiss]);
@@ -181,21 +184,23 @@ const LanguageHint: React.FC<{ guess: string; onDismiss: () => void }> = ({
   return (
     <Callout
       icon={WarningIcon}
-      actionClick={handleChange}
-      actionText={
-        <FormattedMessage
-          id='compose.hints.language.change'
-          defaultMessage='Change'
-          description='Label on button to accept language change prompt'
-        />
-      }
-      secondaryActionClick={onDismiss}
-      secondaryActionText={
-        <FormattedMessage
-          id='compose.hints.language.dismiss'
-          defaultMessage='Dismiss'
-          description='Label on button to dismiss language change prompt'
-        />
+      actions={
+        <>
+          <Button size='sm' onClick={handleChange}>
+            <FormattedMessage
+              id='compose.hints.language.change'
+              defaultMessage='Change'
+              description='Label on button to accept language change prompt'
+            />
+          </Button>
+          <Button size='sm' variant='ghost' onClick={onDismiss}>
+            <FormattedMessage
+              id='compose.hints.language.dismiss'
+              defaultMessage='Dismiss'
+              description='Label on button to dismiss language change prompt'
+            />
+          </Button>
+        </>
       }
     >
       <FormattedMessage

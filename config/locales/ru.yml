@@ -37,10 +37,8 @@ ru:
     self_follow_error: Нельзя подписаться на самого себя
   admin:
     account_actions:
-      action: Выполнить действие
       already_silenced: Учётная запись уже ограничена.
       already_suspended: Учётная запись уже заблокирована.
-      title: Произвести модерацию учётной записи %{acct}
     account_moderation_notes:
       create: Создать заметку
       created_msg: Заметка для модераторов добавлена
@@ -224,11 +222,9 @@ ru:
         disable_2fa_user: Отключение 2FA
         disable_custom_emoji: Отключение эмодзи
         disable_relay: Отключение ретрансляторов
-        disable_sign_in_token_auth_user: Отключение аутентификации с помощью одноразового пароля по эл. почте
         disable_user: Отключение учётных записей пользователей
         enable_custom_emoji: Включение эмодзи
         enable_relay: Включение ретрансляторов
-        enable_sign_in_token_auth_user: Включение аутентификации с помощью одноразового пароля по эл. почте
         enable_user: Включение учётных записей пользователей
         memorialize_account: Превращение учётных записей в мемориальные
         promote_user: Повышение пользователей
@@ -296,11 +292,9 @@ ru:
         disable_2fa_user_html: "%{name} отключил(а) требование второго фактора аутентификации для пользователя %{target}"
         disable_custom_emoji_html: "%{name} отключил(а) эмодзи %{target}"
         disable_relay_html: "%{name} отключил(а) ретранслятор %{target}"
-        disable_sign_in_token_auth_user_html: "%{name} отключил(а) аутентификацию с помощью одноразового пароля по электронной почте для %{target}"
         disable_user_html: "%{name} отключил(а) учётную запись пользователя %{target}"
         enable_custom_emoji_html: "%{name} включил(а) эмодзи %{target}"
         enable_relay_html: "%{name} включил(а) ретранслятор %{target}"
-        enable_sign_in_token_auth_user_html: "%{name} включил(а) аутентификацию с помощью одноразового пароля по электронной почте для %{target}"
         enable_user_html: "%{name} включил(а) учётную запись пользователя %{target}"
         listable_tag_html: может появляться в рекомендациях
         memorialize_account_html: "%{name} превратил(а) учётную запись пользователя %{target} в мемориальную"
@@ -882,9 +876,7 @@ ru:
       disable: Отключить
       disabled: Отключено
       enable: Включить
-      enable_hint: Если включено, ваш сервер будет подписан на все публичные посты с этого ретранслятора и начнёт туда отправлять публичные посты со своего узла.
       enabled: Включено
-      inbox_url: URL ретранслятора
       pending: Ожидание подтверждения ретранслятора
       save_and_enable: Сохранить и включить
       setup: Настроить соединение с ретранслятором
@@ -906,11 +898,7 @@ ru:
       actions:
         delete_description_html: Прикреплённые к жалобе посты и/или подборки будут удалены, а данное нарушение будет зафиксировано, чтобы помочь вам принять решение в случае повторных нарушений правил тем же пользователем.
         mark_as_sensitive_description_html: Вложения в прикреплённых к жалобе постах будут отмечены как медиа деликатного характера, а данное нарушение будет зафиксировано, чтобы помочь вам принять решение в случае повторных нарушений правил тем же пользователем.
-        other_description_html: Вы можете выбрать другой способ повлиять на поведение пользователя, на которого пожаловались, а также изменить параметры информирования.
         resolve_description_html: В отношении пользователя не будет принято никаких действий, нарушение не будет зафиксировано, а жалоба будет закрыта.
-        silence_description_html: Учётная запись будет скрыта для всех, кроме подписчиков и явно запросивших её пользователей, что серьёзно ограничит её охват. Это действие можно отменить в любой момент. Все жалобы на эту учётную запись будут закрыты.
-        suspend_description_html: Учётная запись со всем её содержимым станет недоступна и в конечном счёте будет удалена, любое взаимодействие с ней перестанет быть возможным. Это действие можно отменить в течение 30 дней. Все жалобы на эту учётную запись будут закрыты.
-      actions_description_html: Выберите действие, чтобы разрешить данную жалобу. Если вы осуществите модерацию учётной записи, её владелец получит уведомление по электронной почте, кроме тех случаев, когда выбрана категория <strong>Спам</strong>.
       actions_description_remote_html: Решите вопрос о том, какие меры необходимо принять для урегулирования этой жалобы. Это повлияет только на то, как <strong>ваш</strong> сервер взаимодействует с этим удаленным аккаунтом и обрабатывает его содержимое.
       actions_no_posts: В жалобе нет прикреплённых постов, которые можно было бы удалить
       add_to_report: Прикрепить ещё
@@ -1185,48 +1173,6 @@ ru:
       appeal_approved: Обжаловано
       appeal_pending: Обжалование в обработке
       appeal_rejected: Апелляция отклонена
-    system_checks:
-      database_schema_check:
-        message_html: Есть отложенные миграции базы данных. Запустите их, чтобы убедиться, что приложение работает должным образом
-      elasticsearch_health_red:
-        message_html: Кластер Elasticsearch неисправен (красный статус), функции поиска недоступны
-      elasticsearch_health_yellow:
-        message_html: Кластер Elasticsearch неисправен (желтый статус), возможно, вам потребуется выяснить причину
-      elasticsearch_index_mismatch:
-        message_html: Сопоставление индексов Elasticsearch устарело. Пожалуйста, выполните <code>tootctl search deploy --only=%{value}</code>
-      elasticsearch_preset:
-        action: Посмотреть документацию
-        message_html: Ваш кластер Elasticsearch имеет более одного узла, но Mastodon не настроен на их использование.
-      elasticsearch_preset_single_node:
-        action: Посмотреть документацию
-        message_html: Ваш кластер Elasticsearch имеет только один узел, <code>ES_PRESET</code> следует установить значение <code>single_node_cluster</code>.
-      elasticsearch_reset_chewy:
-        message_html: Ваш системный индекс Elasticsearch устарел из-за изменения настроек. Пожалуйста, выполните <code>tootctl search deploy --reset-chewy</code> для его обновления.
-      elasticsearch_running_check:
-        message_html: Не удалось подключиться к Elasticsearch. Пожалуйста, проверьте, что он запущен, или отключите полнотекстовый поиск
-      elasticsearch_version_check:
-        message_html: 'Несовместимая версия Elasticsearch: %{value}'
-        version_comparison: Запущен Elasticsearch %{running_version}, а необходим %{required_version}
-      rules_check:
-        action: Управление правилами сервера
-        message_html: Вы не определили правила сервера.
-      sidekiq_process_check:
-        message_html: Ни один Sidekiq не запущен для %{value} очереди(-ей). Пожалуйста, просмотрите настройки Sidekiq
-      software_version_check:
-        action: Посмотреть доступные обновления
-        message_html: Доступно обновление для Mastodon.
-      software_version_critical_check:
-        action: Посмотреть доступные обновления
-        message_html: Доступно критическое обновление Mastodon, пожалуйста, обновитесь как можно скорее.
-      software_version_patch_check:
-        action: Посмотреть доступные обновления
-        message_html: Доступно обновление Mastodon, исправляющее ошибки.
-      upload_check_privacy_error:
-        action: Нажмите сюда, чтобы узнать подробности
-        message_html: "<strong>Ваш веб-сервер неправильно настроен. Конфиденциальность ваших пользователей находится под угрозой.</strong>"
-      upload_check_privacy_error_object_storage:
-        action: Нажмите сюда, чтобы узнать подробности
-        message_html: "<strong>Ваше хранилище объектов неправильно настроено. Безопасность ваших пользователей находится под угрозой</strong>"
     tags:
       moderation:
         not_trendable: Не в тренде
@@ -1642,7 +1588,6 @@ ru:
       your_appeal_pending: Вы подали апелляцию
       your_appeal_rejected: Ваша апелляция отклонена
   edit_profile:
-    other: Разное
     redesign_body: Теперь редактирование профиля доступно прямо на странице профиля.
     redesign_button: Перейти
     redesign_title: Редактируйте профиль по-новому
@@ -2500,5 +2445,4 @@ ru:
     nickname_hint: Введите название для нового электронного ключа
     not_enabled: Вы еще не включили WebAuthn
     not_supported: В этом браузере отсутствует поддержка электронных ключей
-    otp_required: Чтобы использовать электронные ключи, сначала включите двухфакторную аутентификацию.
     registered_on: Зарегистрирован %{date}
