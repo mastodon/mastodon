@@ -1149,6 +1149,8 @@ sv:
               preset_html: Din Elasticsearch-kluster har mer än en nod, men Mastodon är inte konfigurerad att använda dem
               preset_single_node_html: Ditt Elasticsearch-kluster har bara en nod, <code>ES_PRESET</code> borde vara satt till <code>single_node_cluster</code>
               reset_chewy_html: Ditt systemindex för Elasticsearch är föråldrat på grund av en inställningsändring. Vänligen kör <code>tootctl search deploy --reset-chewy</code> för att uppdatera det
+              running_check_html: Det går inte att ansluta till Elasticsearch. Kontrollera att tjänsten körs eller inaktivera fulltextsökning.
+              version_check_html: Elasticsearch %{running_version} körs, men version %{required_version} krävs.
             title: Det finns problem med Elasticsearch
           running:
             title: Servern kontrollerar Elasticsearch-konfigurationen
@@ -1209,6 +1211,7 @@ sv:
             title: Servern har inte kontrollerat programuppdateringar ännu
       ignore:
         label: Ignorera
+      lead: Rekommendationer för att hålla din server säker, välkomnande och effektiv.
       recommendations:
         title: Rekommendationer
       restore:
@@ -1238,6 +1241,9 @@ sv:
         danger_zone: Farozon
         preamble: Kontrollera hur användargenererat innehåll lagras i Mastodon.
         title: Bibehållande av innehåll
+      crawlers:
+        preamble: Styr hur skötsamma robotar, till exempel sökmotorers sökrobotar, kan interagera med din Mastodon-server. Skadliga robotar kan ignorera dessa inställningar och måste blockeras på nätverksnivå.
+        title: Inställningar för sökrobotar
       default_noindex:
         desc_html: Påverkar alla användare som inte själva ändrat denna inställning
         title: Undantag användare från sökmotorindexering som standard
@@ -2281,6 +2287,7 @@ sv:
     privacy_hint_html: Kontrollera hur mycket du vill avslöja till förmån för andra. Andra upptäcker intressanta profiler och coola appar genom att bläddra bland vad andra följer och se vilka appar de lägger upp från, men du kanske föredrar att hålla det dolt.
     reach: Räckvidd
     reach_hint_html: Kontrollera om du vill bli upptäckt och följd av nya människor. Vill du att dina inlägg ska visas på Utforska-skärmen? Vill du att andra människor ska se dig i sina rekommendationer av andra att följa? Vill du acceptera alla nya följare automatiskt, eller ha detaljerad kontroll över varenda en?
+    relays_hint_html: Du kan också välja att ansluta till förkonfigurerade reläer som distribuerar dina offentliga inlägg till en ännu bredare publik i fediversumet.
     search: Sök
     search_hint_html: Styr hur du vill bli funnen. Vill du att folk ska hitta dig efter vad du publicerat om? Vill du att personer utanför Mastodon ska hitta din profil när du söker på webben? Observera att total uteslutning från alla sökmotorer inte kan garanteras för offentlig information.
     title: Integritet och räckvidd
@@ -2316,6 +2323,8 @@ sv:
     remove_selected_follows: Sluta följ valda användare
     status: Kontostatus
   relay_preferences:
+    explanation_html: Det här är reläer som %{domain} kan ansluta till. <strong>Reläer i fediversumet kan hjälpa dina offentliga inlägg att nå en bredare publik.</strong> Om du väljer att ansluta till ett relä delas dina <strong>offentliga</strong> inlägg med reläet, som kan sprida dem vidare. Andra typer av inlägg skickas aldrig till reläer.
+    opt_in: Välj att dela
     relay: Relä
     title: Relä inställningar
   remote_follow:
