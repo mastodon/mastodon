@@ -267,7 +267,7 @@ export const CollapsedNavigationPanel: React.FC<{
               {followedHashtags.length > MAX_MENU_ITEM_COUNT && (
                 <MenuItemLink
                   key='view-all'
-                  to='/lists'
+                  to='/followed_tags'
                   icon={ArrowUpRightIcon}
                 >
                   <FormattedMessage
