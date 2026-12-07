@@ -60,11 +60,13 @@ export const VerifiedModal: FC<DialogModalProps> = ({ onClose }) => {
               />
             }
           >
-            <FormattedMessage
-              id='account_edit.verified_modal.invisible_link.details'
-              defaultMessage='Add the link to your header. The important part is rel="me" which prevents impersonation on websites with user-generated content. You can even use a link tag in the header of the page instead of {tag}, but the HTML must be accessible without executing JavaScript.'
-              values={{ tag: <code>&lt;a&gt;</code> }}
-            />
+            <div className='prose'>
+              <FormattedMessage
+                id='account_edit.verified_modal.invisible_link.details'
+                defaultMessage='Add the link to your header. The important part is rel="me" which prevents impersonation on websites with user-generated content. You can even use a link tag in the header of the page instead of {tag}, but the HTML must be accessible without executing JavaScript.'
+                values={{ tag: <code>&lt;a&gt;</code> }}
+              />
+            </div>
           </Details>
         </li>
         <li>

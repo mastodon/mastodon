@@ -1,3 +1,5 @@
+@use '@/styles/mastodon/mixins';
+
 .wrapper {
   display: flex;
   gap: 16px;
@@ -137,15 +139,10 @@
 }
 
 .altHint:global(.prose) {
-  font-size: 12px;
+  @include mixins.type-meta;
 
   ul {
     margin-top: 0.25em;
-  }
-
-  li {
-    margin-top: 0.25em;
-    margin-bottom: 0.25em;
   }
 }
 
