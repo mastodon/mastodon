@@ -405,6 +405,7 @@ RSpec.describe ActivityPub::ProcessAccountService do
             type: 'Multikey',
             controller: 'https://foo.test/actor',
             publicKeyMultibase: 'z2MGw4gk84USotaWf4AkJ83DcnrfgGaceF86KQXRYMfQ7xqnUG81FVWa2N5inzNigXsDkm2LxpuyYSajqZr1CwHqnJbVEw1rhN25tbJSFyej6TejRh3k67CK9nTVHdXFoVKgAFxLwgiqJwCyyYWesaQKXAQfwXYqCBxPyaDjFfWkya6xeLaNuKFYGLcVzZZQjL99dnzUpNiENFPkVmJokE1wKPpHttGpLgm9sizHNDFuwHaz2ZZRnnZ6CT95FzdrMmaDXofn1ikbKBTdumuiRWSVwwZXffcXRN6Ti1a8NfhxQDdqhT7CAmM9NjQhnrqs1vss6YdcrHP5GmQN2Mz8GenQZFnyhJZK2iPxETnxq7YJRqTduN8KC8SMfjLVB8LD7rBM5d6s8dopdgJCVBpy2p', # rubocop:disable Layout/LineLength
+            expires: '2225-12-01T00:00:00Z',
           },
         ],
       }.deep_stringify_keys
@@ -423,7 +424,8 @@ RSpec.describe ActivityPub::ProcessAccountService do
         ),
         have_attributes(
           uri: 'https://foo.test/actor#key2',
-          type: 'rsa'
+          type: 'rsa',
+          expires_at: '2225-12-01T00:00:00Z'.to_datetime.utc
         )
       )
     end
@@ -440,6 +442,65 @@ RSpec.describe ActivityPub::ProcessAccountService do
               have_attributes({ uri: 'https://foo.test/actor#key2', type: 'rsa' })
             )
           )
+      end
+    end
+
+    context 'with multiple keypairs using both the old format and FEP-521a' do
+      let(:payload) do
+        {
+          id: 'https://foo.test/actor',
+          type: 'Actor',
+          inbox: 'https://foo.test/inbox',
+          preferredUsername: 'alice',
+          publicKey: {
+            id: 'https://foo.test/actor#key1',
+            owner: 'https://foo.test/actor',
+            publicKeyPem: 'foo',
+          },
+          assertionMethod: [
+            {
+              id: 'https://foo.test/actor#key2',
+              type: 'Multikey',
+              controller: 'https://foo.test/actor',
+              publicKeyMultibase: 'z2MGw4gk84USotaWf4AkJ83DcnrfgGaceF86KQXRYMfQ7xqnUG81FVWa2N5inzNigXsDkm2LxpuyYSajqZr1CwHqnJbVEw1rhN25tbJSFyej6TejRh3k67CK9nTVHdXFoVKgAFxLwgiqJwCyyYWesaQKXAQfwXYqCBxPyaDjFfWkya6xeLaNuKFYGLcVzZZQjL99dnzUpNiENFPkVmJokE1wKPpHttGpLgm9sizHNDFuwHaz2ZZRnnZ6CT95FzdrMmaDXofn1ikbKBTdumuiRWSVwwZXffcXRN6Ti1a8NfhxQDdqhT7CAmM9NjQhnrqs1vss6YdcrHP5GmQN2Mz8GenQZFnyhJZK2iPxETnxq7YJRqTduN8KC8SMfjLVB8LD7rBM5d6s8dopdgJCVBpy2p', # rubocop:disable Layout/LineLength
+              expires: '2225-12-01T00:00:00Z',
+            },
+          ],
+        }.deep_stringify_keys
+      end
+
+      before { stub_webfinger! }
+
+      it 'stores the keys' do
+        account = subject.call(payload)
+
+        expect(account.public_key).to eq ''
+        expect(account.keypairs).to contain_exactly(
+          have_attributes(
+            uri: 'https://foo.test/actor#key1',
+            type: 'rsa'
+          ),
+          have_attributes(
+            uri: 'https://foo.test/actor#key2',
+            type: 'rsa',
+            expires_at: '2225-12-01T00:00:00Z'.to_datetime.utc
+          )
+        )
+      end
+
+      context 'when the account was known with a legacy key' do
+        let!(:alice) { Fabricate(:account, uri: 'https://foo.test/actor', domain: 'foo.test', username: 'alice', legacy_keypair: true) }
+
+        it 'invalidates the legacy key and stores the new keys' do
+          expect { subject.call(payload) }
+            .to change { alice.reload.public_key }.to('')
+            .and change { alice.keypairs.to_a }.from([]).to(
+              contain_exactly(
+                have_attributes({ uri: 'https://foo.test/actor#key1', type: 'rsa' }),
+                have_attributes({ uri: 'https://foo.test/actor#key2', type: 'rsa' })
+              )
+            )
+        end
       end
     end
   end

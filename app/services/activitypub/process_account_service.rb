@@ -393,7 +393,7 @@ class ActivityPub::ProcessAccountService < BaseService
         value = value['id']
 
         # Key is contained within the actor document, no need to fetch anything else
-        next { type: :rsa, public_key: key, uri: value } if value.split('#').first == @account.uri
+        next { type: :rsa, public_key: key, uri: value, expires_at: nil, revoked: false } if value.split('#').first == @account.uri
       end
 
       key_id = value
@@ -411,7 +411,7 @@ class ActivityPub::ProcessAccountService < BaseService
       key = value['publicKeyPem']
       next if key.nil?
 
-      { type: :rsa, public_key: key, uri: key_id }
+      { type: :rsa, public_key: key, uri: key_id, expires_at: nil, revoked: false }
     end
   end
 
@@ -425,10 +425,13 @@ class ActivityPub::ProcessAccountService < BaseService
         key_type, key = key_from_multikey(value['publicKeyMultibase'])
         next if key_type.nil?
 
+        expires_at = value['expires'].presence
+        revoked = value['revoked'].present?
+
         value = value['id']
 
         # Key is contained within the actor document, no need to fetch anything else
-        next { type: key_type, public_key: key, uri: value } if value.split('#').first == @account.uri
+        next { type: key_type, public_key: key, uri: value, expires_at:, revoked: } if value.split('#').first == @account.uri
       end
 
       key_id = value
@@ -441,7 +444,10 @@ class ActivityPub::ProcessAccountService < BaseService
       key_type, key = key_from_multikey(value['publicKeyMultibase'])
       next if key_type.nil? || key.nil?
 
-      { type: key_type, public_key: key, uri: key_id }
+      expires_at = value['expires'].presence
+      revoked = value['revoked'].present?
+
+      { type: key_type, public_key: key, uri: key_id, expires_at:, revoked: }
     end
   end
 
