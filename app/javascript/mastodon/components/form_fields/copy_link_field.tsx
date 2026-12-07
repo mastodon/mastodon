@@ -75,6 +75,7 @@ export const CopyLinkField = forwardRef<HTMLInputElement, CopyLinkFieldProps>(
             <CopyIconButton
               variant='ghost'
               color='accent'
+              size='sm'
               value={value}
               className={classes.copyButton}
               aria-describedby={inputProps.id}
