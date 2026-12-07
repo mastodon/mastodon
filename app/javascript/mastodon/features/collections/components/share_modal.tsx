@@ -106,7 +106,7 @@ export const CollectionShareModal: React.FC<{
               defaultMessage='Post on Mastodon'
             />
           </Button>
-          <ShareButton value={collectionLink} />
+          <ShareButton value={collectionLink} noCopy />
         </div>
 
         <Button

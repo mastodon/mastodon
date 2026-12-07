@@ -19,11 +19,15 @@ export const ShareButton: React.FC<
   DistributedOmit<ButtonProps, 'onClick' | 'children'> & {
     value: string;
     children?: React.ReactNode | ((wasShared: boolean) => React.ReactNode);
+    noCopy?: boolean;
   }
-> = ({ value, children, ...props }) => {
+> = ({ value, children, noCopy, ...props }) => {
   const { onShare, hasShared } = useNativeShare(value);
 
   if (!supportsNativeShare) {
+    if (noCopy) {
+      return null;
+    }
     return (
       <CopyButton value={value} {...props}>
         {children ?? (
@@ -52,11 +56,16 @@ export const ShareIconButton: React.FC<
     value: string;
     icon?: IconProp;
     children?: React.ReactNode;
+    noCopy?: boolean;
   }
-> = ({ value, children, icon, ...props }) => {
+> = ({ value, children, icon, noCopy, ...props }) => {
   const { onShare, hasShared } = useNativeShare(value);
 
   if (!supportsNativeShare) {
+    if (noCopy) {
+      return null;
+    }
+
     return (
       <CopyIconButton value={value} icon={icon} {...props}>
         {children ?? (
