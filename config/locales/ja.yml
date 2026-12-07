@@ -483,6 +483,9 @@ ja:
       compliance_settings:
         privacy_policy:
           title: プライバシーポリシー
+      index:
+        lead: このサーバー上の指定されたアカウントの投稿を、訪問者がメールで受け取れるようにします。
+        title: メールニュースレター
     export_domain_allows:
       new:
         title: ドメイン許可をインポート
@@ -758,6 +761,8 @@ ja:
         administrator_description: この権限を持つユーザーはすべての権限をバイパスします
         delete_user_data: ユーザーデータの削除
         delete_user_data_description: ユーザーは、遅滞なく他のユーザーのデータを削除することができます
+        invite_bypass_approval: 招待したユーザーの登録承認を省略する
+        invite_bypass_approval_description: この権限を持つユーザーに招待された人は、モデレーターの承認を待たずに登録できます
         invite_users: ユーザーを招待
         invite_users_description: ユーザーが新しい人を招待できるようにします
         manage_announcements: お知らせの管理
@@ -808,6 +813,18 @@ ja:
       translation: 翻訳
       translations: 翻訳
       translations_explanation: オプションとしてルールに翻訳を追加できます。翻訳されたバージョンがない場合、デフォルトの値が表示されます。表示される翻訳がデフォルトの値と対応していることを常に確認しておいてください。
+    server_checks:
+      checks:
+        elastic_search:
+          ok:
+            title: Elasticsearchは問題なく設定されています
+        rules:
+          pending:
+            lead_html: サーバーのルールが設定されていません。分かりやすいルールを設定することで、モデレーションの助けとなり、ユーザーとして期待されることを明確にすることができます
+        sidekiq_process:
+          ok:
+            title: Sidekiqは問題なく設定されています
+      title: サーバー診断
     settings:
       about:
         manage_rules: サーバーのルールを管理
@@ -830,6 +847,8 @@ ja:
         danger_zone: 危険な操作
         preamble: ユーザーが生成したコンテンツがどのように Mastodon に保存されるかを管理します。
         title: コンテンツの保持
+      crawlers:
+        title: クローラー設定
       default_noindex:
         desc_html: この設定を自分で変更していない全ユーザーに影響します
         title: デフォルトで検索エンジンによるインデックスを拒否する
@@ -845,7 +864,14 @@ ja:
         disabled: 誰にも許可しない
         users: ログイン済みローカルユーザーのみ許可
       external:
+        directory: サーバーディレクトリ
+        opt_in_server_directory:
+          title: サーバーディレクトリへの掲載を許可する
+        opt_in_server_recommendation:
+          title: おすすめサーバーの候補に含める
         privacy: プライバシー
+        publish_statistics: 統計情報の公開
+        title: 外部公開
       feed_access:
         modes:
           authenticated: ログイン済みユーザーのみ
@@ -863,6 +889,11 @@ ja:
         warning_hint: モデレーションチームがスパムや悪意のある登録を迅速に処理できる自信がない限り、サインアップを承認制にすることをお勧めします。
       security:
         authorized_fetch: 連合サーバーによる署名なしでの情報取得を拒否する
+        authorized_fetch_hint: 外部サーバーがこのサーバーからコンテンツを取得する際に、どの条件で認証を求めるかを設定します。
+        authorized_fetch_modes:
+          actors: プロフィールと非公開コンテンツの取得時
+          all: すべてのリクエストで
+          none: 非公開コンテンツの取得時のみ
         authorized_fetch_overridden_hint: この設定は環境変数で指定されているため、ここでは変更できません。
         federation_authentication: 連合に署名を必須にする
       title: サーバー設定
@@ -1608,6 +1639,7 @@ ja:
     administration_emails: 管理にかかわるメール通知
     email_events: メールによる通知
     email_events_hint: '受信する通知を選択:'
+    moderation_emails: モデレーションにかかわるメール通知
   number:
     human:
       decimal_units:

@@ -13,6 +13,9 @@ nan-TW:
       account_deleted: Lí ê口座已經hőngthâi掉
       account_suspended: Lí ê口座ê權限已經停止ah
       login_disabled: Lí ê口座tann停止使用ah。
+      memorial: Lí ê口座已經予lâng轉做siàu念ê口座
+      pending_approval: Lí ê口座teh等管理員允准
+      pending_confirmation: Lí ê口座欠確認ê電子phue地址
     errors:
       cannot_be_added_to_collections: Tsit ê口座袂當加入kàu集合。
     followers:
@@ -33,6 +36,17 @@ nan-TW:
     account_actions:
       already_silenced: Tsit ê口座有受著限制。
       already_suspended: Tsit ê口座ê權限已經hōo lâng停止。
+      notification_title: 用者通知kap訊息
+      text_box_title: Án-ne行ê結果
+      title: 對 @%{acct} 行管理ê行動：
+      types:
+        delete: Thâi掉PO文
+        disable: 冷凍口座
+        mark_as_sensitive: Kā PO文標做敏感ê
+        none: 寄警告
+        sensitive: Kā 口座標做敏感ê
+        silence: 限制口座
+        suspend: 停止口座ê權限
     account_moderation_notes:
       create: 留記錄
       created_msg: 管理記錄成功建立！
@@ -69,18 +83,31 @@ nan-TW:
       demote: 降級
       destroyed_msg: Teh-beh thâi掉 %{username} ê資料
       disable: 冷凍
+      disable_sign_in_token: 暫時停止安全碼ê挑戰
       disable_sign_in_token_auth: 停止用電子phue ê token認證
       disable_two_factor_authentication: 停止用雙因素認證
       disabled: 冷凍起來ah
+      discoverable:
+        disabled: 作者iáu bē揀通hōo lâng發現
+        enabled: 作者有揀通hōo lâng發現
+        title: 通發現ê
       display_name: 顯示ê名
       domain: 域名
       edit: 編輯
       email: 電子phue箱
       email_status: 電子phue ê狀態
       enable: 取消冷凍
+      enable_sign_in_token: 啟用安全碼ê挑戰
       enable_sign_in_token_auth: 啟用電子phue ê token認證
+      enable_unconfirmed: 允准確認phue
       enabled: 啟用ah
       enabled_msg: 成功kā %{username} ê口座退冰
+      follow_recommendations:
+        allowed: 允准ê
+        suppress: Teh掉所有跟tuè ê建議
+        suppressed: Teh掉ah
+        title: 跟tuè建議
+        unsuppress: 恢復任何跟tuè建議
       followers: 跟tuè ê
       follows: 伊跟tuè ê
       header: 封面ê圖
@@ -125,6 +152,7 @@ nan-TW:
       push_subscription_expires: 訂PuSH ê期間過ah
       redownload: 重頭整理個人檔案
       redownloaded_msg: Tuì來源站kā %{username} ê個人資料成功重頭整理
+      registration_app: 註冊app
       reject: 拒絕
       rejected_msg: 成功拒絕 %{username} ê註冊申請ah
       remote_suspension_irreversible: Tsit ê口座ê資料已經hōo lâng thâi掉，bē當復原。
@@ -164,6 +192,12 @@ nan-TW:
       suspension_irreversible: Tsit ê口座ê資料已經thâi掉，bē當回復。Lí ē當取消停止tsit ê口座ê權限，予伊ē當使用，但是bē當回復任何khah早ê資料。
       suspension_reversible_hint_html: Tsit ê口座ê權限hōo lâng停止ah，資料ē佇 %{date} lóng總thâi掉。佇hit日前，tsit ê口座ē當復原，無任何pháinn作用。Nā lí想beh liâm-mī thâi掉tsit ê口座ê任何資料，ē當佇下跤操作。
       title: 口座
+      trends:
+        allow: 允准
+        allowed: 允准ah
+        disallow: 無愛允准
+        disallowed: 無允准ah
+        title: 趨勢ê PO文
       unblock_email: 取消封鎖電子phue ê地址
       unblocked_email_msg: 成功取消封鎖 %{username} ê電子phue地址
       unconfirmed_email: 無驗證ê電子phue
@@ -199,8 +233,10 @@ nan-TW:
         create_user_role: 建立角色
         create_username_block: 新造使用者號名規則
         demote_user: Kā用者降級
+        destroy_account: Thâi掉口座ê資料
         destroy_announcement: Thâi掉公告
         destroy_canonical_email_block: Thâi掉電子phue ê封鎖
+        destroy_collection: Thâi掉收藏
         destroy_custom_emoji: Thâi掉自訂ê Emoji
         destroy_domain_allow: Thâi掉允准ê域名
         destroy_domain_block: Thâi掉封鎖ê域名
@@ -215,9 +251,11 @@ nan-TW:
         disable_2fa_user: 停止用雙因素認證
         disable_custom_emoji: 停止用自訂ê Emoji
         disable_relay: 停止用中繼
+        disable_sign_in_token_user: 停止電子phue token ê認證
         disable_user: 停止用口座
         enable_custom_emoji: 啟用自訂ê Emoji
         enable_relay: 啟用中繼
+        enable_sign_in_token_user: 啟用電子phue token ê認證
         enable_user: 啟用口座
         memorialize_account: 設做故人ê口座
         promote_user: Kā用者升級
@@ -225,6 +263,7 @@ nan-TW:
         reject_appeal: 拒絕申訴
         reject_user: 拒絕用者
         remove_avatar_user: Thâi掉標頭
+        remove_header_user: Thâi掉封面ê圖
         reopen_report: 重頭kā檢舉phah開
         resend_user: 重送確認ê phue
         reset_password_user: Kā密碼重頭設
@@ -238,11 +277,13 @@ nan-TW:
         unsilence_account: 取消kā口座靜音
         unsuspend_account: 取消停止口座ê權限
         update_announcement: 更新公告
+        update_collection: 更新收藏
         update_custom_emoji: 更新自訂ê Emoji
         update_domain_block: 更新封鎖ê域名
         update_ip_block: 更新IP規則
         update_report: 更新檢舉
         update_status: 更新PO文
+        update_tag: 更新hashtag
         update_user_role: 更新角色
         update_username_block: 更新使用者號名規則
       actions:
@@ -260,11 +301,13 @@ nan-TW:
         create_domain_block_html: "%{name} 封鎖域名 %{target}"
         create_email_domain_block_html: "%{name} kā 電子phue域名 %{target} 封鎖ah"
         create_ip_block_html: "%{name} 建立 IP %{target} ê規則"
+        create_moderation_subscription_html: "%{name} 有訂予管理員ê內容：%{target}"
         create_relay_html: "%{name} 建立中繼 %{target}"
         create_unavailable_domain_html: "%{name} 停止送kàu域名 %{target}"
         create_user_role_html: "%{name} 建立 %{target} 角色"
         create_username_block_html: "%{name} 加添用者ê名包含 %{target} ê規則ah"
         demote_user_html: "%{name} kā用者 %{target} 降級"
+        destroy_account_html: "%{name} 有thâi掉 %{target} ê口座資料"
         destroy_announcement_html: "%{name} kā公告 %{target} thâi掉ah"
         destroy_canonical_email_block_html: "%{name} kā hash是 %{target} ê電子phue取消封鎖ah"
         destroy_collection_html: "%{name} kā %{target} ê收藏thâi掉"
@@ -274,6 +317,7 @@ nan-TW:
         destroy_email_domain_block_html: "%{name} kā 電子phue域名 %{target} 取消封鎖ah"
         destroy_instance_html: "%{name} 清除域名 %{target}"
         destroy_ip_block_html: "%{name} thâi掉 IP %{target} ê規則"
+        destroy_moderation_subscription_html: "%{name} 有thâi掉予管理員ê內容：%{target}"
         destroy_relay_html: "%{name} thâi掉中繼 %{target}"
         destroy_status_html: "%{name} kā %{target} ê PO文thâi掉"
         destroy_unavailable_domain_html: "%{name} 恢復送kàu域名 %{target}"
@@ -282,9 +326,11 @@ nan-TW:
         disable_2fa_user_html: "%{name} 停止使用者 %{target} 用雙因素驗證"
         disable_custom_emoji_html: "%{name} kā 新ê emoji %{target} 停止使用ah"
         disable_relay_html: "%{name} 停止使用中繼 %{target}"
+        disable_sign_in_token_user_html: "%{name} 停止 %{target} ê電子phue ê token驗證"
         disable_user_html: "%{name} kā 用者 %{target} 設做bē當登入"
         enable_custom_emoji_html: "%{name} kā 新ê emoji %{target} 啟用ah"
         enable_relay_html: "%{name} 啟用中繼 %{target}"
+        enable_sign_in_token_user_html: "%{name} 啟用 %{target} ê電子phue ê token驗證"
         enable_user_html: "%{name} kā 用者 %{target} 設做允准登入"
         listable_tag_html: 通受建議
         memorialize_account_html: "%{name} kā %{target} 設做故人口座"
@@ -296,6 +342,7 @@ nan-TW:
         reject_appeal_html: "%{name} 拒絕 %{target} 所寫ê tuì管理決定ê投訴"
         reject_user_html: "%{name} 拒絕 %{target} ê 註冊"
         remove_avatar_user_html: "%{name} thâi掉 %{target} ê標頭"
+        remove_header_user_html: "%{name} suá走 %{target} 封面ê圖"
         reopen_report_html: "%{name} 重開 %{target} ê檢舉"
         resend_user_html: "%{name} 重頭送確認phue hōo %{target}"
         reset_password_user_html: "%{name} kā 用者 %{target} 重頭設密碼ah"
@@ -320,6 +367,12 @@ nan-TW:
         update_user_role_html: "%{name} 更改 %{target} 角色"
         update_username_block_html: "%{name} 更新用者ê名包含 %{target} ê規則ah"
         usable_tag_html: ē當用;
+      automated_actions:
+        create_domain_allow_html: 有自動允准 %{target} 域名加入聯邦
+        create_domain_block_html: 有自動封鎖域名 %{target}
+        destroy_domain_allow_html: 有自動停止允准 %{target} 域名加入聯邦
+        destroy_domain_block_html: 有自動取消封鎖域名 %{target}
+        update_domain_block_html: 自動kā %{target} ê域名封鎖更新ah
       deleted_account: thâi掉ê口座
       empty: Tshuē無log。
       filter_by_action: 照動作過濾
@@ -731,6 +784,28 @@ nan-TW:
       apply_conditions:
         always: 一直
         never: 永永無愛
+      show:
+        delete_confirm: Lí kám確定beh thâi掉tsit篇為管理所訂ê？
+        edit: 編所訂ê
+        empty: Tsit篇所訂ê iáu無通知警告。
+        title: 為管理所訂ê：%{name}
+      tabs:
+        logs: 日誌
+        subscriptions: 所訂ê
+        suggestions: 建議
+      title: 為管理所訂ê
+      type: 類型
+      types:
+        csv_list: CVS列單
+      url: URL
+    moderation_subscriptions_logs:
+      title: 為管理所訂ê ê日誌
+    moderation_suggestions:
+      actions:
+        accept: 允准
+        limit: 限制
+        reject: 中止權限
+        retract: Kā目前ê政策收倒轉
     relationships:
       title: "%{acct} ê關係"
     relays:
@@ -1455,7 +1530,7 @@ nan-TW:
         disable: 冷凍口座
         mark_statuses_as_sensitive: Kā PO文標做敏感ê
         none: 警告
-        sensitive: Kā 口座文標做敏感ê
+        sensitive: Kā口座標做敏感ê
         silence: 口座制限
         suspend: 停止口座權限
       your_appeal_approved: Lí ê投訴受允准
