@@ -1,6 +1,6 @@
 import { forwardRef, useCallback, useRef } from 'react';
 
-import { useIntl } from 'react-intl';
+import { FormattedMessage } from 'react-intl';
 
 import classNames from 'classnames';
 
@@ -35,7 +35,6 @@ export const CopyLinkField = forwardRef<HTMLInputElement, CopyLinkFieldProps>(
     },
     ref,
   ) => {
-    const intl = useIntl();
     const inputRef = useRef<HTMLInputElement>(null);
     const handleFocus = useCallback(() => {
       inputRef.current?.select();
@@ -77,13 +76,14 @@ export const CopyLinkField = forwardRef<HTMLInputElement, CopyLinkFieldProps>(
               variant='ghost'
               color='accent'
               value={value}
-              title={intl.formatMessage({
-                id: 'copy_icon_button.copy_this_text',
-                defaultMessage: 'Copy link to clipboard',
-              })}
               className={classes.copyButton}
               aria-describedby={inputProps.id}
-            />
+            >
+              <FormattedMessage
+                id='copy_icon_button.copy_this_text'
+                defaultMessage='Copy link to clipboard'
+              />
+            </CopyIconButton>
           </div>
         )}
       </FormFieldWrapper>
