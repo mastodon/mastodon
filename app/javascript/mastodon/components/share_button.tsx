@@ -2,7 +2,7 @@ import { useCallback, useMemo, useState } from 'react';
 
 import { defineMessages, FormattedMessage } from 'react-intl';
 
-import { LinkSimpleIcon, ShareNetworkIcon } from '@phosphor-icons/react';
+import { ShareNetworkIcon } from '@phosphor-icons/react';
 import type { DistributedOmit } from 'type-fest';
 
 import { showAlert } from '../actions/alerts';
@@ -58,7 +58,7 @@ export const ShareIconButton: React.FC<
 
   if (!supportsNativeShare) {
     return (
-      <CopyIconButton value={value} icon={icon ?? LinkSimpleIcon} {...props}>
+      <CopyIconButton value={value} icon={icon} {...props}>
         {children ?? (
           <FormattedMessage id='share_button.copy' defaultMessage='Copy URL' />
         )}

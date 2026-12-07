@@ -2,7 +2,7 @@ import { useState, useCallback } from 'react';
 
 import { defineMessages } from 'react-intl';
 
-import { CopyIcon } from '@phosphor-icons/react';
+import { LinkSimpleIcon } from '@phosphor-icons/react';
 import type { DistributedOmit } from 'type-fest';
 
 import { showAlert } from '@/mastodon/actions/alerts';
@@ -67,7 +67,7 @@ export const CopyIconButton: React.FC<
     <IconButton
       {...otherProps}
       onClick={copyText}
-      icon={icon ?? CopyIcon}
+      icon={icon ?? LinkSimpleIcon}
       variant={wasCopied ? 'solid' : otherProps.variant}
     >
       {children}
