@@ -4,9 +4,8 @@ import { FormattedMessage, useIntl } from 'react-intl';
 
 import classNames from 'classnames';
 
-import { DotsThreeIcon, ShareNetworkIcon } from '@phosphor-icons/react';
+import { DotsThreeIcon } from '@phosphor-icons/react';
 
-import { statusInteraction } from '@/mastodon/actions/interactions';
 import { fetchStatus } from '@/mastodon/actions/statuses';
 import { useCurrentAccountId } from '@/mastodon/hooks/useAccountId';
 import { useDismissible } from '@/mastodon/hooks/useDismissible';
@@ -29,6 +28,7 @@ import {
   LegacyDropdownMenuItems,
 } from '../menu';
 import { Popover } from '../popover';
+import { ShareIconButton } from '../share_button';
 
 import {
   useStatusContext,
@@ -56,27 +56,6 @@ export const StatusActionBar: React.FC<StatusActionBarProps> = ({
 }) => {
   const status = useAccountStatus(statusId);
   const reblogStatus = useAccountStatus(reblogId);
-  const { contextType } = useStatusContext();
-  const statusUrl = status?.url ?? status?.uri;
-
-  // Actions
-  const dispatch = useAppDispatch();
-  const handleShareClick = useCallback(() => {
-    if (!statusUrl) {
-      return;
-    }
-
-    // We need to make this partial as by default share always is set, despite not being supported in FF.
-    const nav = navigator as Partial<Pick<Navigator, 'share'>> &
-      Pick<Navigator, 'clipboard'>;
-    if (nav.share) {
-      void nav.share({
-        url: statusUrl,
-      });
-    } else {
-      dispatch(statusInteraction({ statusId, intent: 'copy', contextType }));
-    }
-  }, [contextType, dispatch, statusId, statusUrl]);
 
   const { reply, like, bookmark } = useStatusIcons(statusId);
 
@@ -145,14 +124,11 @@ export const StatusActionBar: React.FC<StatusActionBarProps> = ({
       </ToggleButton>
 
       {isPublic && (
-        <IconButton
+        <ShareIconButton
           size='sm'
           variant='ghost'
-          icon={ShareNetworkIcon}
-          onClick={handleShareClick}
-        >
-          <FormattedMessage id='status.share' defaultMessage='Share' />
-        </IconButton>
+          value={status.url ?? status.uri}
+        />
       )}
 
       <ToggleIconButton

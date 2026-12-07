@@ -2,7 +2,7 @@ import { useState, useCallback } from 'react';
 
 import { defineMessages } from 'react-intl';
 
-import { CopyIcon } from '@phosphor-icons/react';
+import { LinkSimpleIcon } from '@phosphor-icons/react';
 import type { DistributedOmit } from 'type-fest';
 
 import { showAlert } from '@/mastodon/actions/alerts';
@@ -12,6 +12,8 @@ import type {
 } from '@/mastodon/components/button';
 import { Button, IconButton } from '@/mastodon/components/button';
 import { useAppDispatch } from '@/mastodon/store';
+
+import type { IconProp } from './icon';
 
 const messages = defineMessages({
   copied: {
@@ -31,7 +33,7 @@ export function useCopyToClipboard({ text }: { text: string }) {
     setTimeout(() => {
       setWasCopied(false);
     }, 700);
-  }, [setWasCopied, text, dispatch]);
+  }, [text, dispatch]);
 
   return { copyText, wasCopied };
 }
@@ -55,20 +57,20 @@ export const CopyButton: React.FC<
 
 export const CopyIconButton: React.FC<
   {
-    title: string;
     value: string;
-  } & DistributedOmit<IconButtonProps, 'icon' | 'children'>
-> = ({ title, value, ...otherProps }) => {
+    icon?: IconProp;
+  } & DistributedOmit<IconButtonProps, 'icon'>
+> = ({ children, value, icon, ...otherProps }) => {
   const { copyText, wasCopied } = useCopyToClipboard({ text: value });
 
   return (
     <IconButton
       {...otherProps}
       onClick={copyText}
-      icon={CopyIcon}
+      icon={icon ?? LinkSimpleIcon}
       variant={wasCopied ? 'solid' : otherProps.variant}
     >
-      {title}
+      {children}
     </IconButton>
   );
 };
