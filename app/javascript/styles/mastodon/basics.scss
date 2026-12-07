@@ -73,6 +73,14 @@ html.has-modal {
   body {
     overflow: hidden !important;
   }
+
+  [data-content-root] {
+    position: fixed;
+    width: 100%;
+    height: 100dvh !important;
+    overflow: hidden !important;
+    top: 0;
+  }
 }
 
 body {
