@@ -139,9 +139,11 @@ jobs:
           additional-system-dependencies: ffmpeg libpam-dev
 
       - name: Load database schema
+        env:
+          RSPEC_CONDUCTOR_FIRST_IS_1: 1
         run: |
           bin/rails db:setup
-          bin/flatware fan bin/rails db:test:prepare
+          bin/rails rspec_conductor:setup
 
       - name: Cache RSpec persistence file
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
@@ -155,7 +157,7 @@ jobs:
             rspec-persistence-main
             rspec-persistence
 
-      - run: bin/flatware rspec
+      - run: bin/rspec-conductor
 
       - name: Upload coverage reports to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7
