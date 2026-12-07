@@ -2,9 +2,11 @@
   = t('settings.migrate')
 
 = simple_form_for @redirect, url: settings_migration_redirect_path do |f|
-  .flash-message.warning
-    %p.warning-hint= t('migrations.warning.before')
-    %ul.hint
+  .flash-message.warning.left-align
+    %h6.lower-padding= safe_join([material_symbol('warning'), t('admin.account_actions.text_box_title')])
+    %p.warning-hint.indent= t('migrations.warning.before')
+    %ul
+    .hint.indent
       %li= t('migrations.warning.redirect')
       %li= t('migrations.warning.other_data')
       %li= t('migrations.warning.disabled_account')

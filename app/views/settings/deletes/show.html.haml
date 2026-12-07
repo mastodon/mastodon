@@ -2,10 +2,11 @@
   = t('deletes.title', acct: current_account.local_username_and_domain)
 
 = simple_form_for @confirmation, url: settings_delete_path, method: :delete do |f|
-  .flash-message.warning
-    %p.warning-hint= t('deletes.warning.before')
-
-    %ul.hint
+  .flash-message.warning.left-align
+    %h6.lower-padding= safe_join([material_symbol('warning'), t('admin.account_actions.text_box_title')])
+    %p.warning-hint.indent= t('deletes.warning.before')
+    %ul
+    .hint.indent
       - if current_user.confirmed? && current_user.approved?
         %li= t('deletes.warning.irreversible')
         %li= t('deletes.warning.username_unavailable')

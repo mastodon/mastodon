@@ -26,9 +26,11 @@
     .flash-message
       %p.hint= t('migrations.on_cooldown', count: @cooldown.remaining_cooldown_days)
   - else
-    .flash-message.warning
-      %p.warning-hint= t('migrations.warning.before')
-      %ul.hint
+    .flash-message.warning.left-align
+      %h6.lower-padding= safe_join([material_symbol('warning'), t('admin.account_actions.text_box_title')])
+      %p.warning-hint.indent= t('migrations.warning.before')
+      %ul
+      .hint.indent
         %li= t('migrations.warning.followers')
         %li= t('migrations.warning.other_data')
         %li= t('migrations.warning.redirect')
