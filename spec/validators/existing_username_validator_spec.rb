@@ -38,9 +38,10 @@ RSpec.describe ExistingUsernameValidator do
     end
 
     context 'when the value does match' do
-      it { is_expected.to allow_value('user@example.com').for(:contact) }
-
-      it { is_expected.to allow_value('user@example.com').for(:friends) }
+      it 'allows an existing username for contact and friends' do
+        expect(subject).to allow_value('user@example.com').for(:contact)
+        expect(subject).to allow_value('user@example.com').for(:friends)
+      end
     end
   end
 end
