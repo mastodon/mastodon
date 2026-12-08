@@ -56,9 +56,9 @@ RSpec.describe Admin::ServerCheck::ElasticSearchRunner do
             allow(Chewy.client).to receive(:info).and_return({})
           end
 
-          it { is_expected.to be_pending }
+          it 'is pending and sets the reason to running_check' do
+            expect(result).to be_pending
 
-          it 'sets the reason to running_check' do
             expect(result.data).to include(reason: :running_check, running_version: :missing)
           end
         end
@@ -68,9 +68,9 @@ RSpec.describe Admin::ServerCheck::ElasticSearchRunner do
             stub_elasticsearch_error
           end
 
-          it { is_expected.to be_pending }
+          it 'is pending and sets the reason to running_check' do
+            expect(result).to be_pending
 
-          it 'sets the reason to running_check' do
             expect(result.data).to include(reason: :running_check, running_version: :missing)
           end
         end
@@ -82,9 +82,9 @@ RSpec.describe Admin::ServerCheck::ElasticSearchRunner do
             .and_return({ 'version' => { 'number' => '1.2.3', 'minimum_wire_compatibility_version' => '1.0' } })
         end
 
-        it { is_expected.to be_pending }
+        it 'is pending and sets the reason to version_check' do
+          expect(result).to be_pending
 
-        it 'sets the reason to version_check' do
           expect(result.data).to include(reason: :version_check, running_version: '1.2.3', required_version: '7.x')
         end
       end
@@ -94,9 +94,9 @@ RSpec.describe Admin::ServerCheck::ElasticSearchRunner do
           allow(Chewy.client.cluster).to receive(:health).and_return({ 'status' => 'red', 'number_of_nodes' => 1 })
         end
 
-        it { is_expected.to be_pending }
+        it 'is pending and sets the reason to cluster_health_red' do
+          expect(result).to be_pending
 
-        it 'sets the reason to cluster_health_red' do
           expect(result.data).to include(reason: :cluster_health_red)
         end
       end
@@ -112,9 +112,9 @@ RSpec.describe Admin::ServerCheck::ElasticSearchRunner do
           })
         end
 
-        it { is_expected.to be_pending }
+        it 'is pending and sets the reason to index_mismatch' do
+          expect(result).to be_pending
 
-        it 'sets the reason to index_mismatch' do
           expect(result.data).to include(reason: :index_mismatch, mismatched_indexes: %w(accounts statuses))
         end
       end
@@ -124,9 +124,9 @@ RSpec.describe Admin::ServerCheck::ElasticSearchRunner do
           allow(AccountsIndex.specification).to receive(:changed?).and_return(true)
         end
 
-        it { is_expected.to be_pending }
+        it 'is pending and sets the reason to analysis_index_mismatch' do
+          expect(result).to be_pending
 
-        it 'sets the reason to analysis_index_mismatch' do
           expect(result.data).to include(reason: :analysis_index_mismatch, mismatched_specifications_indexes: %w(accounts))
         end
       end
@@ -140,9 +140,9 @@ RSpec.describe Admin::ServerCheck::ElasticSearchRunner do
           ENV['ES_PRESET'] = original if original.present?
         end
 
-        it { is_expected.to be_pending }
+        it 'is pending and sets the reason to preset_single_node' do
+          expect(result).to be_pending
 
-        it 'sets the reason to preset_single_node' do
           expect(result.data).to include(reason: :preset_single_node)
         end
       end
@@ -160,9 +160,9 @@ RSpec.describe Admin::ServerCheck::ElasticSearchRunner do
           })
         end
 
-        it { is_expected.to be_pending }
+        it 'is pending and sets the reason to reset_chewy' do
+          expect(result).to be_pending
 
-        it 'sets the reason to reset_chewy' do
           expect(result.data).to include(reason: :reset_chewy)
         end
       end
@@ -172,9 +172,9 @@ RSpec.describe Admin::ServerCheck::ElasticSearchRunner do
           allow(Chewy.client.cluster).to receive(:health).and_return({ 'status' => 'yellow', 'number_of_nodes' => 1 })
         end
 
-        it { is_expected.to be_pending }
+        it 'is pending and sets the reason to cluster_health_yellow' do
+          expect(result).to be_pending
 
-        it 'sets the reason to cluster_health_red' do
           expect(result.data).to include(reason: :cluster_health_yellow)
         end
       end
@@ -184,9 +184,9 @@ RSpec.describe Admin::ServerCheck::ElasticSearchRunner do
           allow(Chewy.client.cluster).to receive(:health).and_return({ 'status' => 'green', 'number_of_nodes' => 2 })
         end
 
-        it { is_expected.to be_pending }
+        it 'is pending and sets the reason to preset' do
+          expect(result).to be_pending
 
-        it 'sets the reason to preset' do
           expect(result.data).to include(reason: :preset)
         end
       end
