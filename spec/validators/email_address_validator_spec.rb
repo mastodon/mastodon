@@ -18,8 +18,9 @@ RSpec.describe EmailAddressValidator do
       end
     end
 
-    it { is_expected.to allow_value('foo@example.com').for(:email) }
-    it { is_expected.to_not allow_value('foo @ example.com').for(:email) }
-    it { is_expected.to_not allow_value('foo@example.com%foo.example.com').for(:email) }
+    it 'allows valid email addresses and rejects invalid addresses' do
+      expect(subject).to allow_value('foo@example.com').for(:email)
+      expect(subject).to_not allow_values('foo @ example.com', 'foo@example.com%foo.example.com').for(:email)
+    end
   end
 end
