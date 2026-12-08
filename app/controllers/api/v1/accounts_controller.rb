@@ -4,27 +4,20 @@ class Api::V1::AccountsController < Api::BaseController
   include DeprecationConcern
   include RegistrationHelper
 
-  before_action -> { authorize_if_got_token! :read, :'read:accounts' }, except: [:create, :follow, :unfollow, :remove_from_followers, :block, :unblock, :mute, :unmute]
+  before_action -> { authorize_if_got_token! :read, :'read:accounts' }, except: [:follow, :unfollow, :remove_from_followers, :block, :unblock, :mute, :unmute]
   before_action -> { doorkeeper_authorize! :follow, :write, :'write:follows' }, only: [:follow, :unfollow, :remove_from_followers]
   before_action -> { doorkeeper_authorize! :follow, :write, :'write:mutes' }, only: [:mute, :unmute]
   before_action -> { doorkeeper_authorize! :follow, :write, :'write:blocks' }, only: [:block, :unblock]
-  before_action -> { doorkeeper_authorize! :write, :'write:accounts' }, only: [:create]
 
-  before_action :require_user!, except: [:index, :show, :create]
-  before_action :require_client_credentials!, only: [:create]
-  before_action :set_account, except: [:index, :create]
+  before_action :require_user!, except: [:index, :show]
+  before_action :set_account, except: [:index]
   before_action :set_accounts, only: [:index]
-  before_action :check_account_approval, except: [:index, :create]
-  before_action :check_account_confirmation, except: [:index, :create]
-  before_action :check_enabled_registrations, only: [:create]
+  before_action :check_account_approval, except: [:index]
+  before_action :check_account_confirmation, except: [:index]
   before_action :check_accounts_limit, only: [:index]
   before_action :check_following_self, only: [:follow]
 
-  skip_before_action :require_authenticated_user!, only: :create
-
   override_rate_limit_headers :follow, family: :follows
-
-  deprecate_api '2026-10-01', only: :create
 
   def index
     render json: @accounts, each_serializer: REST::AccountSerializer
@@ -33,18 +26,6 @@ class Api::V1::AccountsController < Api::BaseController
   def show
     cache_if_unauthenticated!
     render json: @account, serializer: REST::AccountSerializer
-  end
-
-  def create
-    token    = AppSignUpService.new.call(doorkeeper_token.application, request.remote_ip, account_params)
-    response = Doorkeeper::OAuth::TokenResponse.new(token)
-
-    headers.merge!(response.headers)
-
-    self.response_body = response.body.to_json
-    self.status        = response.status
-  rescue ActiveRecord::RecordInvalid => e
-    render json: ValidationErrorFormatter.new(e, 'account.username': :username, 'invite_request.text': :reason).as_json, status: 422
   end
 
   def follow
@@ -128,9 +109,5 @@ class Api::V1::AccountsController < Api::BaseController
 
   def invite
     Invite.find_by(code: params[:invite_code]) if params[:invite_code].present?
-  end
-
-  def check_enabled_registrations
-    forbidden if ENV['SSO_ACCOUNT_SIGN_UP'].present? || !allowed_registration?(request.remote_ip, invite)
   end
 end
