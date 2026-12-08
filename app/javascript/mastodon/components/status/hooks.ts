@@ -25,7 +25,6 @@ import { initMuteModal } from '@/mastodon/actions/mutes';
 import { toggleStatusSpoilers } from '@/mastodon/actions/statuses';
 import { useRelationship } from '@/mastodon/hooks/useRelationship';
 import { useExpandedStatus, useStatus } from '@/mastodon/hooks/useStatus';
-import { useToggle } from '@/mastodon/hooks/useToggle';
 import { useIdentity } from '@/mastodon/identity_context';
 import { quickBoosting } from '@/mastodon/initial_state';
 import type { MenuItem as DropdownItem } from '@/mastodon/models/dropdown_menu';
@@ -53,7 +52,6 @@ import { useAppSelector, useAppDispatch } from '@/mastodon/store';
 import type { AppDispatch } from '@/mastodon/store';
 import type { OnElementHandler } from '@/mastodon/utils/html';
 
-import type { HotkeyHandlerFunction, HotkeyName } from '../hotkeys';
 import { FOCUS_TARGET } from '../navigation_focus_target';
 
 import { boostItemState, quoteItemState } from './boost_button_utils';
@@ -74,14 +72,25 @@ export const StatusContext = createContext<{
   id?: string | null;
   contextType?: StatusContextType;
   variant?: StatusVariant;
-  registerHotkeyCallback?: (
-    hotkey: HotkeyName,
-    handler: HotkeyHandlerFunction,
-  ) => void;
+  filterDisabled?: boolean;
+  onFilterToggle?: () => void;
+  filterMediaDisabled?: boolean;
+  onFilterMediaToggle?: () => void;
 }>({});
 
 export function useStatusContext() {
-  return use(StatusContext);
+  const context = use(StatusContext);
+  return {
+    filterDisabled: false,
+    onFilterToggle: () => {
+      /* empty */
+    },
+    filterMediaDisabled: false,
+    onFilterMediaToggle: () => {
+      /* empty */
+    },
+    ...context,
+  };
 }
 
 interface EventShiftKey {
@@ -116,15 +125,18 @@ export function useStatusHandlers({
   status,
   contextType,
   onOpen,
+  filterDisabled = false,
+  onFilterToggle,
 }: {
   status?: ExpandedStatusShape | AccountStatusShape | null;
   contextType?: StatusContextType;
   onOpen?: () => void;
+  filterDisabled?: boolean;
+  onFilterToggle?: () => void;
 }) {
   const { filterAction } = useAppSelector((state) =>
     selectStatusFilters(state, { contextType, statusId: status?.id }),
   );
-  const [showDespiteFilter, { onToggle: onFilterToggle }] = useToggle(false);
 
   const dispatch = useAppDispatch();
   const statusId = status?.id;
@@ -134,14 +146,14 @@ export function useStatusHandlers({
     if (!status) {
       return;
     }
-    if (!filterAction || showDespiteFilter) {
+    if (!filterAction || filterDisabled) {
       dispatch(toggleStatusSpoilers(status.id));
     }
 
     if (!status.hidden || !status.spoiler_text) {
-      onFilterToggle();
+      onFilterToggle?.();
     }
-  }, [dispatch, filterAction, onFilterToggle, showDespiteFilter, status]);
+  }, [dispatch, filterAction, onFilterToggle, filterDisabled, status]);
 
   // Interaction handlers
   const handlerFactory = useStatusInteractionFactory(statusId, contextType);
@@ -265,7 +277,6 @@ export function useStatusHandlers({
   return useMemo(
     () => ({
       isFiltered: !!filterAction,
-      showDespiteFilter,
       onOpenClick,
       onFilterToggle,
       onMention,
@@ -291,7 +302,6 @@ export function useStatusHandlers({
       onOpenMedia,
       onOpenProfile,
       onToggleHidden,
-      showDespiteFilter,
     ],
   );
 }
