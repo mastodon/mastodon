@@ -125,7 +125,7 @@ const EmojiFieldWrapper: FC<
     inputRef: RefObject<HTMLTextAreaElement | HTMLInputElement | null>;
   }
 > = ({
-  value,
+  value = '',
   onChange,
   children,
   disabled,
@@ -138,10 +138,6 @@ const EmojiFieldWrapper: FC<
 
   const handlePickEmoji: OnEmojiPick = useCallback(
     (emoji) => {
-      if (!value) {
-        onChange?.('');
-        return;
-      }
       const position = inputRef.current?.selectionStart ?? value.length;
       const newValue = insertEmojiAtPosition(
         value,
@@ -177,7 +173,7 @@ const EmojiFieldWrapper: FC<
           />
           {counterMax && (
             <CharacterCounter
-              currentString={value ?? ''}
+              currentString={value}
               maxLength={counterMax}
               recommended={recommended}
               id={counterId}
