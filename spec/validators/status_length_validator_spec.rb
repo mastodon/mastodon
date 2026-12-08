@@ -12,15 +12,19 @@ RSpec.describe StatusLengthValidator do
   context 'when status is remote' do
     before { subject.update! account: Fabricate(:account, domain: 'host.example') }
 
-    it { is_expected.to allow_value(over_limit_text).for(:text) }
-    it { is_expected.to allow_value(over_limit_text).for(:spoiler_text).against(:text) }
+    it 'allows text and content warnings over the character limit' do
+      expect(subject).to allow_value(over_limit_text).for(:text)
+      expect(subject).to allow_value(over_limit_text).for(:spoiler_text).against(:text)
+    end
   end
 
   context 'when status is a local reblog' do
     before { subject.update! reblog: Fabricate(:status) }
 
-    it { is_expected.to allow_value(over_limit_text).for(:text) }
-    it { is_expected.to allow_value(over_limit_text).for(:spoiler_text).against(:text) }
+    it 'allows text and content warnings over the character limit' do
+      expect(subject).to allow_value(over_limit_text).for(:text)
+      expect(subject).to allow_value(over_limit_text).for(:spoiler_text).against(:text)
+    end
   end
 
   context 'when text is over character limit' do
