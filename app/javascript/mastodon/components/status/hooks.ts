@@ -141,21 +141,29 @@ export function useStatusHandlers({
   const dispatch = useAppDispatch();
   const statusId = status?.id;
 
-  // Display handlers
+  // Interaction handlers
   const onToggleHidden = useCallback(() => {
     if (!status) {
       return;
     }
-    if (!filterAction || filterDisabled) {
-      dispatch(toggleStatusSpoilers(status.id));
-    }
 
-    if (!status.hidden || !status.spoiler_text) {
-      onFilterToggle?.();
+    if (filterAction && !filterDisabled && onFilterToggle) {
+      // Disable the filter first, as it's displayed first.
+      onFilterToggle();
+    } else if (status.hidden && status.spoiler_text) {
+      // Next disable the CW.
+      dispatch(toggleStatusSpoilers(status.id));
+    } else {
+      // Otherwise re-enable both again.
+      if (!status.hidden && status.spoiler_text) {
+        dispatch(toggleStatusSpoilers(status.id));
+      }
+      if (filterAction && filterDisabled && onFilterToggle) {
+        onFilterToggle();
+      }
     }
   }, [dispatch, filterAction, onFilterToggle, filterDisabled, status]);
 
-  // Interaction handlers
   const handlerFactory = useStatusInteractionFactory(statusId, contextType);
 
   const accountId = status?.account.id;
