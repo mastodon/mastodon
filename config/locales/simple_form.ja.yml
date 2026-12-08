@@ -89,6 +89,7 @@ ja:
         mascot: 上級者向けWebインターフェースのイラストを上書きします。
         media_cache_retention_period: リモートユーザーが投稿したメディアファイルは、あなたのサーバーにキャッシュされます。正の値を設定すると、メディアは指定した日数後に削除されます。削除後にメディアデータが要求された場合、ソースコンテンツがまだ利用可能であれば、再ダウンロードされます。リンクプレビューカードがサードパーティのサイトを更新する頻度に制限があるため、この値を少なくとも14日に設定することをお勧めします。
         min_age: ユーザーはサインアップ中に生年月日を確認するよう求められます
+        override_robots: ルールに従うボットのアクセス条件を指定できます
         peers_api_enabled: このサーバーが Fediverse で遭遇したドメイン名のリストです。このサーバーが知っているだけで、特定のサーバーと連合しているかのデータは含まれません。これは一般的に Fediverse に関する統計情報を収集するサービスによって使用されます。
         profile_directory: ディレクトリには、掲載する設定をしたすべてのユーザーが一覧表示されます。
         require_invite_text: アカウント登録が承認制の場合、登録の際の申請事由の入力を必須にします
@@ -148,11 +149,13 @@ ja:
         chosen_languages: いずれかを選択すると、選択した言語の投稿のみが公開タイムラインに表示されます。この設定はホームタイムラインとリストには影響しません。
         role: そのロールは、ユーザーが持つ権限を制御します。
       user_role:
+        collection_limit: このロールのユーザーが作成できるコレクションの数を制限します。上限を引き下げても、すでに作成されたコレクションは削除されません。上限に達しているユーザーは、新しいコレクションを作成できなくなります。
         color: UI 全体でロールの表示に使用される色（16進数RGB形式）
         highlighted: これによりロールが公開されます。
         name: ロールのバッジを表示する際の表示名
         permissions_as_keys: このロールを持つユーザーは次の機能にアクセスできます
         position: 場合により、より高いロールのユーザーが紛争の解決を決定します。特定のアクションは優先度が低いロールでのみ実行できます。
+        require_2fa: このロールのユーザーが Mastodon を利用するには、二要素認証を設定する必要があります
       webhook:
         events: 送信するイベントを選択
         template: 変数補完を使用して、独自のJSONペイロードを構成できます。デフォルトのJSONを使用する場合は空白のままにします。
@@ -233,12 +236,15 @@ ja:
         setting_display_media_default: 標準
         setting_display_media_hide_all: 非表示
         setting_display_media_show_all: 表示
+        setting_display_own_boosts: 自分のブーストをメインフィードに表示する
+        setting_display_own_posts: 自分の投稿をメインフィードに表示する
         setting_emoji_style: 絵文字スタイル
         setting_expand_spoilers: 閲覧注意としてマークされた投稿を常に展開する
         setting_hide_network: 繋がりを隠す
         setting_missing_alt_text_modal: 代替テキストなしでメディアを投稿する前に警告する
         setting_quick_boosting: クイックブーストの有効化
         setting_reduce_motion: アニメーションの動きを減らす
+        setting_split_default_privacy_discoverable: 公開フィードと検索結果で自分の投稿を見つけられるようにする
         setting_system_font_ui: システムのデフォルトフォントを使う
         setting_system_scrollbars_ui: システムのデフォルトのスクロールバーを使う
         setting_theme: サイトテーマ
@@ -273,6 +279,7 @@ ja:
         mascot: カスタムマスコット（レガシー）
         media_cache_retention_period: メディアキャッシュの保持期間
         min_age: 最低年齢の要件
+        override_robots: 既定の robots.txt を上書きする
         peers_api_enabled: 発見したサーバーのリストをAPIで公開する
         profile_directory: プロフィール一覧を有効にする
         registrations_mode: 新規登録が可能な人
@@ -357,11 +364,13 @@ ja:
         role: ロール
         time_zone: タイムゾーン
       user_role:
+        collection_limit: ユーザーごとのコレクション作成上限
         color: バッジの色
         highlighted: プロフィールにロールのバッジを表示する
         name: 名前
         permissions_as_keys: 権限
         position: 優先度
+        require_2fa: 二要素認証を必須にする
       username_block:
         allow_with_approval: 承認制での新規登録を可能にする
         comparison: 比較方法

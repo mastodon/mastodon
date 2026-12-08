@@ -1,15 +1,9 @@
-import { useEffect } from 'react';
-
 import { FormattedMessage } from 'react-intl';
-
-import type { Map as ImmutableMap } from 'immutable';
 
 import { UserPlusIcon } from '@phosphor-icons/react';
 
-import { fetchFollowRequests } from '@/mastodon/actions/accounts';
-import { useAppDispatch, useAppSelector } from '@/mastodon/store';
-
-import { LinkBanner } from '../../notifications/components/filtered_notifications_banner';
+import { useFollowRequestsCount } from '@/mastodon/features/navigation_panel/hooks';
+import { LinkBanner } from '@/mastodon/features/notifications/components/filtered_notifications_banner';
 
 import classes from './follow_requests_banner.module.scss';
 
@@ -47,25 +41,3 @@ export const FollowRequestsBanner: React.FC = () => {
     />
   );
 };
-
-export function useFollowRequestsCount({
-  fetch = true,
-}: { fetch?: boolean } = {}) {
-  const followRequestsCount = useAppSelector(
-    (state) =>
-      (
-        state.user_lists.getIn(['follow_requests', 'items']) as
-          | ImmutableMap<string, unknown>
-          | undefined
-      )?.size ?? 0,
-  );
-  const dispatch = useAppDispatch();
-
-  useEffect(() => {
-    if (fetch) {
-      dispatch(fetchFollowRequests());
-    }
-  }, [dispatch, fetch]);
-
-  return followRequestsCount;
-}

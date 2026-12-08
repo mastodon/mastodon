@@ -93,6 +93,7 @@ import { CustomHomepage } from 'mastodon/features/custom_homepage';
 import '../../components/status';
 import { getNavigationSkipLinkId, SkipLinks } from './components/skip_links';
 import { FOCUS_TARGET } from '@/mastodon/components/navigation_focus_target';
+import { openInlineSearch } from '@/mastodon/reducers/slices/navigation';
 
 const messages = defineMessages({
   beforeUnload: { id: 'ui.beforeunload', defaultMessage: 'Your draft will be lost if you leave Mastodon.' },
@@ -146,8 +147,9 @@ class SwitchingColumnsArea extends PureComponent {
       const isRtlLayout = document.getElementsByTagName('body')[0]
         ?.classList.contains('rtl');
   	  const modifier = isRtlLayout ? -1 : 1;
+      const scroller = this.node.querySelector('main');
 
-  	  scrollRight(this.node, (this.node.scrollWidth - this.node.clientWidth) * modifier);
+  	  scrollRight(scroller, (scroller.scrollWidth - scroller.clientWidth) * modifier);
   	}
   }
 
@@ -487,9 +489,12 @@ class UI extends PureComponent {
     e.preventDefault();
 
     const searchField = this.node.querySelector('[data-main-search="true"]');
+    const isMiniNavVisible = this.node.querySelector('[data-mini-nav]')?.checkVisibility();
 
     if (searchField?.checkVisibility()) {
       searchField.focus();
+    } else if (isMiniNavVisible) {
+      this.props.dispatch(openInlineSearch());
     } else {
       this.props.history.push('/search', { focusTarget: FOCUS_TARGET.SEARCH });
     }

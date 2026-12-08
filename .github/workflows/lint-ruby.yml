@@ -6,13 +6,17 @@ on:
       - 'main'
       - 'stable-*'
     paths: &paths
-      - 'Gemfile*'
+      - '.github/workflows/lint-ruby.yml'
+      - '.haml-lint*.yml'
       - '.rubocop*.yml'
       - '.ruby-version'
-      - 'bin/rubocop'
-      - '**/*.rb'
+      - '**/*.haml'
       - '**/*.rake'
-      - '.github/workflows/lint-ruby.yml'
+      - '**/*.rb'
+      - 'bin/brakeman'
+      - 'bin/haml-lint'
+      - 'bin/rubocop'
+      - 'Gemfile*'
 
   pull_request:
     paths: *paths
@@ -30,7 +34,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Set up Ruby
-        uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f # v1.345.0
+        uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
         with:
           bundler-cache: true
 
@@ -40,3 +44,6 @@ jobs:
 
           - name: Run brakeman
             run: bin/brakeman
+
+          - name: Run haml-lint
+            run: bin/haml-lint --reporter github

@@ -9,6 +9,7 @@ import {
   ShieldStarIcon,
   CompassIcon,
   MagnifyingGlassIcon,
+  UserPlusIcon,
 } from '@phosphor-icons/react';
 
 import { Callout } from '@/mastodon/components/callout/redesign';
@@ -29,6 +30,7 @@ import { NavigationHeader } from './header';
 import {
   useCustomFeeds,
   useFollowedHashtags,
+  useFollowRequestsCount,
   usePublicFeedsLink,
 } from './hooks';
 import { ListSection } from './list_section';
@@ -94,6 +96,7 @@ const ExpandedNavigationPanel: React.FC<NavigationPanelProps> = ({
 
   const isManager = canManageReports(permissions);
   const isAdmin = canViewAdminDashboard(permissions);
+  const followRequestsCount = useFollowRequestsCount({ fetch: signedIn });
 
   const { customFeeds } = useCustomFeeds();
   const { followedHashtags } = useFollowedHashtags();
@@ -152,6 +155,18 @@ const ExpandedNavigationPanel: React.FC<NavigationPanelProps> = ({
                 defaultMessage='Saved Posts'
               />
             </NavigationLink>
+            {followRequestsCount > 0 && (
+              <NavigationLink
+                to='/follow_requests'
+                icon={UserPlusIcon}
+                badgeCount={followRequestsCount}
+              >
+                <FormattedMessage
+                  id='navigation_bar.follow_requests'
+                  defaultMessage='Follow Requests'
+                />
+              </NavigationLink>
+            )}
 
             <ListSection
               id='custom-feeds'
@@ -205,23 +220,9 @@ const ExpandedNavigationPanel: React.FC<NavigationPanelProps> = ({
               </ListSection>
             )}
 
-            {isAdmin && (
-              <NavigationLink
-                withDivider
-                as='a'
-                href='/admin/dashboard'
-                icon={GavelIcon}
-              >
-                <FormattedMessage
-                  id='navigation_bar.administration'
-                  defaultMessage='Administration'
-                />
-              </NavigationLink>
-            )}
-
             {isManager && (
               <NavigationLink
-                withDivider={!isAdmin}
+                withDivider
                 as='a'
                 href='/admin/reports'
                 icon={ShieldStarIcon}
@@ -229,6 +230,20 @@ const ExpandedNavigationPanel: React.FC<NavigationPanelProps> = ({
                 <FormattedMessage
                   id='navigation_bar.moderation'
                   defaultMessage='Moderation'
+                />
+              </NavigationLink>
+            )}
+
+            {isAdmin && (
+              <NavigationLink
+                withDivider={!isManager}
+                as='a'
+                href='/admin/dashboard'
+                icon={GavelIcon}
+              >
+                <FormattedMessage
+                  id='navigation_bar.administration'
+                  defaultMessage='Administration'
                 />
               </NavigationLink>
             )}
