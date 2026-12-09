@@ -7,7 +7,7 @@ class Api::V1::AnnouncementsController < Api::BaseController
   before_action :set_announcement, except: :index
 
   def index
-    render json: @announcements, each_serializer: REST::AnnouncementSerializer
+    render json: @announcements, each_serializer: REST::AnnouncementSerializer, announcement_relationships:
   end
 
   def dismiss
@@ -23,5 +23,9 @@ class Api::V1::AnnouncementsController < Api::BaseController
 
   def set_announcement
     @announcement = Announcement.published.find(params[:id])
+  end
+
+  def announcement_relationships
+    AnnouncementRelationshipsPresenter.new(@announcements, current_user.account_id)
   end
 end
