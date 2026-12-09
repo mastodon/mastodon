@@ -40,7 +40,7 @@ module WebAppControllerConcern
       end
 
       format.json do
-        redirect_to(permalink_redirector.redirect_uri, allow_other_host: true)
+        redirect_to(permalink_redirector.redirect_uri, allow_other_host: permalink_redirector.object.present?)
       end
     end
   end
