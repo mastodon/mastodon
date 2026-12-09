@@ -6,6 +6,7 @@ class Api::V1::Statuses::QuotesController < Api::V1::Statuses::BaseController
 
   before_action :set_statuses, only: :index
 
+  before_action :require_user!, only: :revoke
   before_action :set_quote, only: :revoke
   after_action :insert_pagination_headers, only: :index
 
