@@ -116,6 +116,8 @@ RSpec.describe 'Interaction policies' do
           .to have_http_status(422)
         expect(response.media_type)
           .to eq('application/json')
+        expect(response.parsed_body)
+          .to include(error: /Invalid quote approval/i)
       end
     end
 

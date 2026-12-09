@@ -12,8 +12,7 @@ module Api::InteractionPoliciesConcern
     when 'nobody'
       0
     else
-      # TODO: raise more useful message
-      raise ActiveRecord::RecordInvalid
+      raise Mastodon::ValidationError, 'Invalid quote approval policy value'
     end
   end
 end
