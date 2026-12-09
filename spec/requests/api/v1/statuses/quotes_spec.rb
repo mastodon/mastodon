@@ -119,6 +119,19 @@ RSpec.describe 'API V1 Statuses Quotes' do
         end
       end
 
+      context 'with a disabled user' do
+        let(:user) { Fabricate(:user, disabled: true) }
+
+        it 'returns http forbidden' do
+          expect { subject }
+            .to_not(change { quote.reload.state })
+
+          expect(response).to have_http_status(403)
+          expect(response.content_type)
+            .to start_with('application/json')
+        end
+      end
+
       it 'revokes the quote and returns HTTP success' do
         expect { subject }
           .to change { quote.reload.state }.from('accepted').to('revoked')
