@@ -472,6 +472,7 @@ export const AltTextModal = forwardRef<ModalRef, Props & Partial<RestoreProps>>(
                   )}
                   minRows={3}
                   disabled={isDetecting}
+                  autoFocus
                 />
 
                 {isDetecting && (
