@@ -8,6 +8,14 @@ Rails.application.config.middleware.use OmniAuth::Builder do
   # Vanilla omniauth strategies
 end
 
+def saml_target_params
+  JSON.parse(ENV.fetch('SAML_IDP_SSO_TARGET_PARAMS', nil)).tap do |params|
+    raise ArgumentError, 'SAML_IDP_SSO_TARGET_PARAMS must be a JSON object mapping parameter names to strings' unless params.is_a?(Hash) && params.values.all?(String)
+  end
+rescue JSON::ParserError
+  raise ArgumentError, 'SAML_IDP_SSO_TARGET_PARAMS must be a JSON object mapping parameter names to strings'
+end
+
 Devise.setup do |config|
   # CAS strategy
   if Rails.configuration.x.omniauth.cas_enabled?
@@ -44,11 +52,10 @@ Devise.setup do |config|
     saml_options[:display_name] = ENV.fetch('SAML_DISPLAY_NAME', nil)
     saml_options[:assertion_consumer_service_url] = ENV['SAML_ACS_URL'] if ENV['SAML_ACS_URL']
     saml_options[:issuer] = ENV['SAML_ISSUER'] if ENV['SAML_ISSUER']
-    saml_options[:idp_sso_target_url] = ENV['SAML_IDP_SSO_TARGET_URL'] if ENV['SAML_IDP_SSO_TARGET_URL']
-    saml_options[:idp_sso_target_url_runtime_params] = ENV['SAML_IDP_SSO_TARGET_PARAMS'] if ENV['SAML_IDP_SSO_TARGET_PARAMS'] # FIXME: Should be parsable Hash
+    saml_options[:idp_sso_service_url] = ENV['SAML_IDP_SSO_TARGET_URL'] if ENV['SAML_IDP_SSO_TARGET_URL']
+    saml_options[:idp_sso_service_url_runtime_params] = saml_target_params if ENV['SAML_IDP_SSO_TARGET_PARAMS']
     saml_options[:idp_cert] = ENV['SAML_IDP_CERT'] if ENV['SAML_IDP_CERT']
     saml_options[:idp_cert_fingerprint] = ENV['SAML_IDP_CERT_FINGERPRINT'] if ENV['SAML_IDP_CERT_FINGERPRINT']
-    saml_options[:idp_cert_fingerprint_validator] = ENV['SAML_IDP_CERT_FINGERPRINT_VALIDATOR'] if ENV['SAML_IDP_CERT_FINGERPRINT_VALIDATOR'] # FIXME: Should be Lambda { |fingerprint| }
     saml_options[:name_identifier_format] = ENV['SAML_NAME_IDENTIFIER_FORMAT'] if ENV['SAML_NAME_IDENTIFIER_FORMAT']
     saml_options[:request_attributes] = {}
     saml_options[:certificate] = ENV['SAML_CERT'] if ENV['SAML_CERT']
