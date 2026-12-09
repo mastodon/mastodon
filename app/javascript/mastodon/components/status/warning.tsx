@@ -25,11 +25,9 @@ import classes from './styles.module.scss';
 
 export const StatusWarning: React.FC<{
   statusId: string;
-  dismissedFilter: boolean;
-  onFilterToggle: () => void;
   wrapperId?: string;
-}> = ({ statusId, dismissedFilter, onFilterToggle, wrapperId }) => {
-  const { contextType } = useStatusContext();
+}> = ({ statusId, wrapperId }) => {
+  const { contextType, filterDisabled, onFilterToggle } = useStatusContext();
   const { filters, filterAction } = useAppSelector((state) =>
     selectStatusFilters(state, { contextType, statusId }),
   );
@@ -59,7 +57,7 @@ export const StatusWarning: React.FC<{
     <>
       {!!filterAction && (
         <StatusWarningDisplay
-          hidden={dismissedFilter}
+          hidden={filterDisabled}
           onToggle={onFilterToggle}
           wrapperId={wrapperId}
         >
@@ -73,7 +71,7 @@ export const StatusWarning: React.FC<{
           />
         </StatusWarningDisplay>
       )}
-      {!!spoilerText && (!filterAction || dismissedFilter) && (
+      {!!spoilerText && (!filterAction || filterDisabled) && (
         <StatusWarningDisplay
           hidden={!status.hidden}
           onToggle={onToggleCW}

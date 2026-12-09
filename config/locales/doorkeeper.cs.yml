@@ -63,6 +63,10 @@ cs:
         prompt_html: "%{client_name} by chtěl oprávnění k přístupu k vašemu účtu. <strong>Schvalte tuto žádost pouze pokud rozpoznáte a důvěřujete tomuto zdroji.</strong>"
         review_permissions: Zkontrolujte oprávnění
         title: Je vyžadována autorizace
+      require_reauth:
+        log_out_and_continue: Odhlásit se a pokračovat
+        prompt_html: Nyní jste přihlášen/a jako <strong>%{handle}</strong>, ale pro pokračování je třeba se odhlásit.
+        title: Vyžadováno opětovné ověření
       show:
         title: Zkopírujte tento autorizační kód a vložte ho do aplikace.
     authorized_applications:

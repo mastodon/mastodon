@@ -22,14 +22,16 @@ RSpec.describe LanguageValidator do
   end
 
   context 'with an array of values' do
-    it { is_expected.to allow_value(%w(en fr)).for(:locale) }
-
-    it { is_expected.to_not allow_value(%w(en fr missing)).for(:locale).with_message(:invalid) }
+    it 'allows known locales and rejects unknown locales' do
+      expect(subject).to allow_value(%w(en fr)).for(:locale)
+      expect(subject).to_not allow_value(%w(en fr missing)).for(:locale).with_message(:invalid)
+    end
   end
 
   context 'with a locale string' do
-    it { is_expected.to allow_value('en').for(:locale) }
-
-    it { is_expected.to_not allow_value('missing').for(:locale).with_message(:invalid) }
+    it 'allows a known locale and rejects an unknown locale' do
+      expect(subject).to allow_value('en').for(:locale)
+      expect(subject).to_not allow_value('missing').for(:locale).with_message(:invalid)
+    end
   end
 end

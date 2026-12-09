@@ -28,16 +28,12 @@ RSpec.describe 'API V2 Admin ServerChecks' do
     it_behaves_like 'forbidden for wrong scope', 'write:statuses'
     it_behaves_like 'forbidden for wrong role', ''
 
-    it 'returns 200 OK' do
+    it 'returns the server checks as JSON with http success' do
       expect(response).to have_http_status(200)
-    end
 
-    it 'returns json response' do
       expect(response.content_type)
         .to start_with('application/json')
-    end
 
-    it 'returns a list of checks' do
       expect(response.parsed_body)
         .to contain_exactly(
           include('key' => 'rules'),
