@@ -438,6 +438,32 @@ RSpec.describe TextFormatter do
       end
     end
 
+    context 'when given a stand-alone webcal: URL' do
+      let(:text) { 'webcal://mobilizon.it/@elifinquartet/feed/ics' }
+
+      it 'matches the full URL' do
+        expect(subject).to include 'href="webcal://mobilizon.it/@elifinquartet/feed/ics"'
+      end
+    end
+
+    context 'when given a stand-alone webcals: URL' do
+      let(:text) { 'webcals://example.com/calendar.ics' }
+
+      it 'matches the full URL' do
+        expect(subject).to include 'href="webcals://example.com/calendar.ics"'
+      end
+    end
+
+    context 'when given a webcal: URL wrapped in parentheses' do
+      let(:text) { 'Subscribe (webcal://example.com/cal.ics) now' }
+
+      it 'matches the URL without trailing punctuation' do
+        expect(subject).to include 'href="webcal://example.com/cal.ics"'
+        expect(subject).to_not include 'href="webcal://example.com/cal.ics)"'
+      end
+    end
+
+
     context 'when given an xmpp: URI whose authority contains an @' do
       # The mention extractor would otherwise grab "@instance.com" out
       # of the middle; overlap resolution must keep the xmpp URI whole.

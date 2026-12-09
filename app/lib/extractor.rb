@@ -49,7 +49,8 @@ module Extractor
       extract_hashtags_with_indices(text, check_url_overlap: false) +
       extract_mentions_or_lists_with_indices(text) +
       extract_xmpp_uris_with_indices(text) +
-      extract_magnet_uris_with_indices(text)
+      extract_magnet_uris_with_indices(text) +
+      extract_webcal_uris_with_indices(text)
 
     # Reject any URL-bearing entity whose match contains a '<'. The
     # character is reserved by RFC 3986 and has been used for XSS (see
@@ -156,6 +157,20 @@ module Extractor
       match = ::Regexp.last_match
       url   = match[0].sub(TRAILING_URI_PUNCT, '')
       next unless url.match?(/[?&]xt=/)
+
+      { url: url, indices: [match.begin(0), match.begin(0) + url.length] }
+    end
+  end
+
+  # Matches webcal: and webcals: URIs (calendar subscription links).
+  # These use the same //authority/path shape as http(s) URLs but are
+  # not extracted by UTS58, so handle them like other non-http schemes.
+  def extract_webcal_uris_with_indices(text)
+    return [] unless text&.match?(/webcals?:/i)
+
+    text.to_enum(:scan, /(?<![\p{L}\p{N}_])webcals?:\/\/\S+/i).filter_map do
+      match = ::Regexp.last_match
+      url   = match[0].sub(TRAILING_URI_PUNCT, '')
 
       { url: url, indices: [match.begin(0), match.begin(0) + url.length] }
     end

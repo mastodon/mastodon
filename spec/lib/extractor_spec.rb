@@ -344,4 +344,49 @@ RSpec.describe Extractor do
       expect(described_class.extract_magnet_uris_with_indices(nil)).to eq []
     end
   end
+
+  describe 'extract_webcal_uris_with_indices' do
+    it 'returns an empty array when the text contains no webcal: scheme' do
+      expect(described_class.extract_webcal_uris_with_indices('no webcal here')).to eq []
+    end
+
+    it 'extracts a webcal URI' do
+      expect(described_class.extract_webcal_uris_with_indices('webcal://example.com/calendar.ics')).to eq [
+        { url: 'webcal://example.com/calendar.ics', indices: [0, 33] },
+      ]
+    end
+
+    it 'extracts a webcals URI' do
+      expect(described_class.extract_webcal_uris_with_indices('webcals://example.com/calendar.ics')).to eq [
+        { url: 'webcals://example.com/calendar.ics', indices: [0, 34] },
+      ]
+    end
+
+    it 'extracts a webcal URI with a path and query' do
+      text = 'subscribe webcal://mobilizon.it/@elifinquartet/feed/ics please'
+      expect(described_class.extract_webcal_uris_with_indices(text)).to eq [
+        { url: 'webcal://mobilizon.it/@elifinquartet/feed/ics', indices: [10, 55] },
+      ]
+    end
+
+    it 'trims a trailing period' do
+      expect(described_class.extract_webcal_uris_with_indices('see webcal://example.com/calendar.ics.')).to eq [
+        { url: 'webcal://example.com/calendar.ics', indices: [4, 37] },
+      ]
+    end
+
+    it 'trims trailing parentheses' do
+      expect(described_class.extract_webcal_uris_with_indices('(webcal://example.com/calendar.ics)')).to eq [
+        { url: 'webcal://example.com/calendar.ics', indices: [1, 34] },
+      ]
+    end
+
+    it 'does not match webcal: in the middle of a word' do
+      expect(described_class.extract_webcal_uris_with_indices('foowebcal://example.com/calendar.ics')).to eq []
+    end
+
+    it 'returns an empty array for nil input' do
+      expect(described_class.extract_webcal_uris_with_indices(nil)).to eq []
+    end
+  end
 end
