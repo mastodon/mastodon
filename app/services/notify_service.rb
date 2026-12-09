@@ -3,7 +3,6 @@
 class NotifyService < BaseService
   include Redisable
 
-  # TODO: the severed_relationships and annual_report types probably warrants email notifications
   NON_EMAIL_TYPES = %i(
     admin.report
     admin.sign_up
