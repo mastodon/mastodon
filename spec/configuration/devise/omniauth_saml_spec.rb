@@ -43,7 +43,13 @@ RSpec.describe 'Devise OmniAuth SAML configuration', type: :feature do
   context 'when SAML_IDP_SSO_TARGET_URL is set' do
     let(:environment) { { SAML_IDP_SSO_TARGET_URL: 'https://saml.example/sso' } }
 
-    it_behaves_like 'a SAML setting', :idp_sso_target_url, 'https://saml.example/sso'
+    it_behaves_like 'a SAML setting', :idp_sso_service_url, 'https://saml.example/sso'
+  end
+
+  context 'when SAML_IDP_SSO_SERVICE_URL is set' do
+    let(:environment) { { SAML_IDP_SSO_SERVICE_URL: 'https://saml.example/sso' } }
+
+    it_behaves_like 'a SAML setting', :idp_sso_service_url, 'https://saml.example/sso'
   end
 
   context 'when SAML_IDP_SSO_TARGET_PARAMS is set' do
