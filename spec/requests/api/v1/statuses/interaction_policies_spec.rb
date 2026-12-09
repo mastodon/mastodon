@@ -43,6 +43,19 @@ RSpec.describe 'Interaction policies' do
       end
     end
 
+    context 'with a disabled user' do
+      let(:user) { Fabricate(:user, disabled: true) }
+
+      it 'returns http forbidden' do
+        expect { subject }
+          .to_not(change { status.reload.quote_approval_policy })
+
+        expect(response).to have_http_status(403)
+        expect(response.content_type)
+          .to start_with('application/json')
+      end
+    end
+
     context 'when changing the interaction policy' do
       it 'changes the interaction policy, returns the updated status, and schedules distribution jobs' do
         expect { subject }
