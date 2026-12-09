@@ -1,5 +1,6 @@
 @use 'sass:color';
 @use 'variables' as *;
+@use 'mixins';
 
 .card {
   & > a {
@@ -201,9 +202,7 @@
   line-height: 12px;
   font-weight: bold;
   color: var(--color-text-primary);
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  overflow: hidden;
+  @include mixins.text-ellipsis;
 
   .icon {
     width: 12px !important;

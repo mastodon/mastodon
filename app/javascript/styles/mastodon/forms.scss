@@ -797,9 +797,7 @@ code {
       pointer-events: none;
       cursor: default;
       max-width: 50%;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      @include mixins.text-ellipsis;
 
       &::after {
         content: '';

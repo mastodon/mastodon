@@ -47,7 +47,8 @@
 
 .button {
   box-sizing: border-box;
-  overflow: hidden;
+  @include text-ellipsis;
+
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -61,12 +62,10 @@
 
   text-align: center;
   text-decoration: none;
-  text-overflow: ellipsis;
   color: var(--color-text-on-brand-base);
   background: var(--color-bg-brand-base);
   border: 0;
   border-radius: var(--radius-round);
-  white-space: nowrap;
   cursor: pointer;
   transition:
     background-color 200ms,
@@ -304,9 +303,7 @@ body > [data-popover-placement] {
   font-size: 13px;
   line-height: normal;
   font-weight: 400;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  @include text-ellipsis;
 
   &:focus-visible {
     outline: var(--outline-focus-default);
@@ -326,9 +323,8 @@ body > [data-popover-placement] {
   }
 
   &__label {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    @include text-ellipsis;
+
     flex: 1 1 auto;
   }
 
@@ -573,10 +569,9 @@ body > [data-popover-placement] {
     }
 
     &__account {
-      white-space: nowrap;
+      @include text-ellipsis;
+
       display: block;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
   }
 }
@@ -1242,9 +1237,7 @@ a.account__display-name {
 .display-name {
   display: block;
   max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  @include text-ellipsis;
 
   &__account {
     text-overflow: ellipsis;
@@ -2181,9 +2174,7 @@ a.status-card {
   font-size: 15px;
   line-height: 22px;
   color: var(--color-text-primary);
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  @include text-ellipsis;
 }
 
 .status-card.expanded .status-card__title {
@@ -2204,9 +2195,7 @@ a.status-card {
   font-size: 13px;
   line-height: 18px;
   margin-bottom: 8px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  @include text-ellipsis;
 }
 
 .status-card__author {
@@ -2214,9 +2203,7 @@ a.status-card {
   margin-top: 8px;
   font-size: 14px;
   color: var(--color-text-primary);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  @include text-ellipsis;
 
   strong {
     font-weight: bold;
@@ -2228,9 +2215,7 @@ a.status-card {
   margin-top: 8px;
   font-size: 13px;
   line-height: 18px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  @include text-ellipsis;
 }
 
 .status-card__image {
@@ -3144,9 +3129,7 @@ a.status-card {
         font-weight: bold;
         padding: 8px 12px;
         border-radius: 4px;
-        overflow: hidden;
-        white-space: nowrap;
-        text-overflow: ellipsis;
+        @include text-ellipsis;
 
         &__common-name {
           color: var(--color-text-secondary);
@@ -3234,9 +3217,7 @@ a.status-card {
         cursor: pointer;
         border-radius: 4px;
         text-align: start;
-        text-overflow: ellipsis;
-        overflow: hidden;
-        white-space: nowrap;
+        @include text-ellipsis;
 
         &--flex {
           display: flex;
@@ -4917,9 +4898,8 @@ a.status-card {
     flex: 0 1 auto;
     min-width: 30px;
     align-items: center;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    @include text-ellipsis;
+
     gap: 5px;
 
     .player-button {
@@ -5281,9 +5261,8 @@ a.status-card {
   display: inline-flex;
   align-items: center;
   line-height: 18px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  @include text-ellipsis;
+
   cursor: pointer;
   gap: 10px;
   color: var(--color-text-primary);
@@ -5459,9 +5438,7 @@ noscript {
     &__name {
       flex: 1 1 auto;
       color: var(--color-text-secondary);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+      @include text-ellipsis;
 
       strong {
         font-weight: bold;
@@ -5473,9 +5450,7 @@ noscript {
         font-size: 14px;
         font-weight: bold;
         display: block;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
+        @include text-ellipsis;
 
         &:hover,
         &:focus,
@@ -6850,15 +6825,11 @@ noscript {
       h6 {
         color: var(--color-text-primary);
         font-size: inherit;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
+        @include text-ellipsis;
       }
 
       p {
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
+        @include text-ellipsis;
       }
     }
   }
@@ -7219,9 +7190,7 @@ noscript {
       color: var(--color-text-primary);
 
       bdi {
-        overflow: hidden;
-        white-space: nowrap;
-        text-overflow: ellipsis;
+        @include text-ellipsis;
       }
     }
   }
@@ -7686,18 +7655,15 @@ noscript {
         flex: 0 1 auto;
         color: var(--color-text-tertiary);
         min-width: 0;
-        overflow: hidden;
-        white-space: nowrap;
-        text-overflow: ellipsis;
+        @include text-ellipsis;
       }
 
       dd {
         flex: 1 1 auto;
         font-weight: bold;
         min-width: 0;
-        overflow: hidden;
-        white-space: nowrap;
-        text-overflow: ellipsis;
+        @include text-ellipsis;
+
         text-align: end;
       }
 
