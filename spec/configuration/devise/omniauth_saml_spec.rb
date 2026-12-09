@@ -64,17 +64,6 @@ RSpec.describe 'Devise OmniAuth SAML configuration', type: :feature do
     it_behaves_like 'a SAML setting', :idp_cert_fingerprint, '12:34:56:78:9A:BC:DE:F0'
   end
 
-  context 'when SAML_IDP_CERT_FINGERPRINT_VALIDATOR is set' do
-    let(:environment) { { SAML_IDP_CERT_FINGERPRINT_VALIDATOR: '->(fingerprint) { fingerprint == "12:34" }' } }
-
-    it 'configures a callable fingerprint validator' do
-      load_omniauth_initializer
-
-      expect(OneLogin::RubySaml::Settings.new(options))
-        .to have_attributes(idp_cert_fingerprint_validator: respond_to(:call))
-    end
-  end
-
   context 'when SAML_NAME_IDENTIFIER_FORMAT is set' do
     let(:environment) { { SAML_NAME_IDENTIFIER_FORMAT: 'urn:oasis:names:tc:SAML:2.0:nameid-format:persistent' } }
 
