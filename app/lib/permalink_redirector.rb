@@ -31,13 +31,13 @@ class PermalinkRedirector
   def redirect_path
     return ActivityPub::TagManager.instance.url_for(object) || ActivityPub::TagManager.instance.uri_for(object) if object.present?
 
-    @path.delete_prefix('/deck') if @path.start_with?('/deck')
+    @path.gsub(%r{\A/deck/+}, '/') if @path.start_with?('/deck')
   end
 
   def redirect_uri
     return ActivityPub::TagManager.instance.uri_for(object) if object.present?
 
-    @path.delete_prefix('/deck') if @path.start_with?('/deck')
+    @path.gsub(%r{\A/deck/+}, '/') if @path.start_with?('/deck')
   end
 
   def redirect_confirmation_path
