@@ -49,11 +49,13 @@
 
   &[data-fullscreen='true'] {
     inset: 0;
+    overflow: hidden;
 
     .composeForm {
       // Set from the visualViewport API.
       height: var(--viewport-height, 100vh);
-      max-height: 100vh;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
     }
   }
 }
