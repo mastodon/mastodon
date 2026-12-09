@@ -28,6 +28,8 @@ class Form::AdminSettings
     trendable_by_default
     trends_statuses_threshold
     trends_statuses_score_halflife_hours
+    trends_tags_threshold
+    trends_links_threshold
     show_domain_blocks
     show_domain_blocks_rationale
     allow_referrer_origin
@@ -64,6 +66,8 @@ class Form::AdminSettings
     min_age
     trends_statuses_threshold
     trends_statuses_score_halflife_hours
+    trends_tags_threshold
+    trends_links_threshold
   ).freeze
 
   BOOLEAN_KEYS = %i(
@@ -126,6 +130,12 @@ class Form::AdminSettings
   validates :trends_statuses_score_halflife_hours,
             numericality: { only_integer: true, greater_than_or_equal_to: 1, less_than_or_equal_to: 168 },
             if: -> { defined?(@trends_statuses_score_halflife_hours) }
+  validates :trends_tags_threshold,
+            numericality: { only_integer: true, greater_than_or_equal_to: 1, less_than_or_equal_to: 100 },
+            if: -> { defined?(@trends_tags_threshold) }
+  validates :trends_links_threshold,
+            numericality: { only_integer: true, greater_than_or_equal_to: 1, less_than_or_equal_to: 100 },
+            if: -> { defined?(@trends_links_threshold) }
   validates :site_short_description, length: { maximum: DESCRIPTION_LIMIT }, if: -> { defined?(@site_short_description) }
   validates :thumbnail_description, length: { maximum: DESCRIPTION_LIMIT }, if: -> { defined?(@thumbnail_description) }
   validates :status_page_url, url: true, allow_blank: true

@@ -39,4 +39,49 @@ RSpec.describe 'Configurable trend settings' do
     end
   end
 
+  describe Trends::Tags do
+    subject(:trends) { described_class.new }
+
+    it 'reads the current threshold setting' do
+      allow(Setting).to receive(:trends_tags_threshold).and_return(2)
+
+      expect(trends.send(:effective_threshold)).to eq(2)
+    end
+
+    it 'preserves an explicitly supplied threshold' do
+      trends = described_class.new(threshold: 7)
+      allow(Setting).to receive(:trends_tags_threshold).and_return(2)
+
+      expect(trends.send(:effective_threshold)).to eq(7)
+    end
+
+    it 'falls back to the upstream threshold for an invalid setting' do
+      allow(Setting).to receive(:trends_tags_threshold).and_return('invalid')
+
+      expect(trends.send(:effective_threshold)).to eq(5)
+    end
+  end
+
+  describe Trends::Links do
+    subject(:trends) { described_class.new }
+
+    it 'reads the current threshold setting' do
+      allow(Setting).to receive(:trends_links_threshold).and_return(2)
+
+      expect(trends.send(:effective_threshold)).to eq(2)
+    end
+
+    it 'preserves an explicitly supplied threshold' do
+      trends = described_class.new(threshold: 7)
+      allow(Setting).to receive(:trends_links_threshold).and_return(2)
+
+      expect(trends.send(:effective_threshold)).to eq(7)
+    end
+
+    it 'falls back to the upstream threshold for an invalid setting' do
+      allow(Setting).to receive(:trends_links_threshold).and_return(nil)
+
+      expect(trends.send(:effective_threshold)).to eq(5)
+    end
+  end
 end

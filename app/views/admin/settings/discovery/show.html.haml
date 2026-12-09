@@ -36,6 +36,18 @@
                 input_html: { inputmode: 'numeric', pattern: '[0-9]*', min: 1, max: 168 },
                 wrapper: :with_block_label
 
+    .fields-row__column.fields-row__column-6.fields-group
+      = f.input :trends_tags_threshold,
+                as: :string,
+                input_html: { inputmode: 'numeric', pattern: '[0-9]*', min: 1, max: 100 },
+                wrapper: :with_block_label
+
+    .fields-row__column.fields-row__column-6.fields-group
+      = f.input :trends_links_threshold,
+                as: :string,
+                input_html: { inputmode: 'numeric', pattern: '[0-9]*', min: 1, max: 100 },
+                wrapper: :with_block_label
+
   %h2= t('admin.settings.discovery.public_timelines')
 
   .fields-row

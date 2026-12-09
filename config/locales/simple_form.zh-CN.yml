@@ -120,6 +120,8 @@ zh-CN:
         trends: 热门页中会显示正在你服务器上受到关注的嘟文、标签和新闻故事。
         trends_statuses_score_halflife_hours: 热门嘟文分数衰减一半所需的小时数。可设置为 1–168，数值越大，嘟文保持热门的时间越长。
         trends_statuses_threshold: 嘟文成为热门前所需的喜欢与转嘟总数。可设置为 1–100，官方默认值为 5。
+        trends_tags_threshold: 话题标签成为热门前所需的不同使用账号数。可设置为 1–100，官方默认值为 5。
+        trends_links_threshold: 链接成为热门前所需的不同分享账号数。可设置为 1–100，官方默认值为 5。
         wrapstodon: 为本站用户提供生成他们过去一年使用 Mastodon 情况的趣味总结的功能。此功能在每年12月10日至12月31日提供给这一年发布过至少1条公开嘟文（无论是否设置为在时间线上显示）及至少使用过1个话题标签的用户。
       form_challenge:
         current_password: 你正在进入安全区域
@@ -350,6 +352,8 @@ zh-CN:
         trends: 启用热门
         trends_statuses_score_halflife_hours: 热门嘟文分数半衰期（小时）
         trends_statuses_threshold: 热门嘟文阈值
+        trends_tags_threshold: 热门话题标签阈值
+        trends_links_threshold: 热门链接阈值
         wrapstodon: 启用 Wrapstodon 年度回顾
       form_email_subscriptions_confirmation:
         agreement_email_volume: 我已充分理解，启用此功能可能会显著增加服务器发送的电子邮件数量，且对所有因此产生的任何费用全权负责。

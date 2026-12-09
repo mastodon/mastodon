@@ -92,6 +92,8 @@ class Trends::Tags < Trends::Base
   private
 
   def calculate_scores(tags, at_time)
+    threshold = effective_threshold
+
     items = tags.map do |tag|
       expected  = tag.history.get(at_time - 1.day).accounts.to_f
       expected  = 1.0 if expected.zero?
@@ -100,7 +102,7 @@ class Trends::Tags < Trends::Base
       max_score = tag.max_score
       max_score = 0 if max_time.nil? || max_time < (at_time - options[:max_score_cooldown])
 
-      score = if expected > observed || observed < options[:threshold]
+      score = if expected > observed || observed < threshold
                 0
               else
                 ((observed - expected)**2) / expected
@@ -124,5 +126,11 @@ class Trends::Tags < Trends::Base
 
     TagTrend.upsert_all(to_insert.map { |(score, tag)| { tag_id: tag.id, score: score, language: '', allowed: tag.trendable? || false } }, unique_by: %w(tag_id language)) if to_insert.any?
     TagTrend.where(tag_id: to_delete.map { |(_, tag)| tag.id }).delete_all if to_delete.any?
+  end
+
+  def effective_threshold
+    return options[:threshold] if option_explicitly_configured?(:threshold)
+
+    configured_integer(:trends_tags_threshold, options[:threshold], min: 1, max: 100)
   end
 end
