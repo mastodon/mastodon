@@ -375,7 +375,6 @@ const meta = {
     controls: {
       disableSaveFromUI: true,
     },
-    redesign: true,
   },
   decorators: [
     (Story) => (

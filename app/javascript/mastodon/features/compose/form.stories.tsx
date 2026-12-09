@@ -13,7 +13,6 @@ const meta = {
     );
   },
   parameters: {
-    redesign: true,
     state: {
       compose: {
         language: 'en',
