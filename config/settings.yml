@@ -25,6 +25,8 @@ defaults: &defaults
   thumbnail_description: ''
   trends: true
   trendable_by_default: false
+  trends_statuses_threshold: 5
+  trends_statuses_score_halflife_hours: 1
   disallowed_hashtags: # space separated string or list of hashtags without the hash
   bootstrap_timeline_accounts: ''
   activity_api_enabled: true

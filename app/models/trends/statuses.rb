@@ -115,11 +115,14 @@ class Trends::Statuses < Trends::Base
   end
 
   def calculate_scores(statuses, at_time)
+    threshold = effective_threshold
+    score_halflife = effective_score_halflife
+
     items = statuses.map do |status|
       expected  = 1.0
       observed  = (status.reblogs_count + status.favourites_count).to_f
 
-      score = if expected > observed || observed < options[:threshold]
+      score = if expected > observed || observed < threshold
                 0
               else
                 ((observed - expected)**2) / expected
@@ -128,7 +131,7 @@ class Trends::Statuses < Trends::Base
       decaying_score = if score.zero? || !eligible?(status)
                          0
                        else
-                         score * (0.5**((at_time.to_f - status.created_at.to_f) / options[:score_halflife].to_f))
+                         score * (0.5**((at_time.to_f - status.created_at.to_f) / score_halflife.to_f))
                        end
 
       [decaying_score, status]
@@ -139,5 +142,17 @@ class Trends::Statuses < Trends::Base
 
     StatusTrend.upsert_all(to_insert.map { |(score, status)| { status_id: status.id, account_id: status.account_id, score: score, language: status.language, allowed: status.trendable? || false } }, unique_by: :status_id) if to_insert.any?
     StatusTrend.where(status_id: to_delete.map { |(_, status)| status.id }).delete_all if to_delete.any?
+  end
+
+  def effective_threshold
+    return options[:threshold] if option_explicitly_configured?(:threshold)
+
+    configured_integer(:trends_statuses_threshold, options[:threshold], min: 1, max: 100)
+  end
+
+  def effective_score_halflife
+    return options[:score_halflife] if option_explicitly_configured?(:score_halflife)
+
+    configured_integer(:trends_statuses_score_halflife_hours, options[:score_halflife].in_hours.to_i, min: 1, max: 168).hours
   end
 end
