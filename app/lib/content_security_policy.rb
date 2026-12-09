@@ -27,7 +27,7 @@ class ContentSecurityPolicy
       when :cas
         provider.cas_url
       when :saml
-        provider.options[:idp_sso_target_url]
+        provider.options[:idp_sso_service_url]
       when :openid_connect
         provider.options.dig(:client_options, :authorization_endpoint) || OpenIDConnect::Discovery::Provider::Config.discover!(provider.options[:issuer]).authorization_endpoint
       end
