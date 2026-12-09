@@ -7,6 +7,7 @@ import { Helmet } from '@unhead/react/helmet';
 import { Column } from '@/mastodon/components/column';
 import { ColumnHeader } from '@/mastodon/components/column_header';
 import { Search } from '@/mastodon/components/search';
+import { useTabNavigation } from 'mastodon/hooks/useTabNavigation';
 import { useIdentity } from 'mastodon/identity_context';
 
 import Links from './links';
@@ -22,6 +23,7 @@ const messages = defineMessages({
 const Explore: React.FC<{ multiColumn: boolean }> = ({ multiColumn }) => {
   const { signedIn } = useIdentity();
   const intl = useIntl();
+  const tabNavigationHandlers = useTabNavigation();
 
   return (
     <Column
@@ -37,7 +39,11 @@ const Explore: React.FC<{ multiColumn: boolean }> = ({ multiColumn }) => {
         <Search singleColumn />
       </div>
 
-      <div className='account__section-headline'>
+      <div
+        className='account__section-headline'
+        role='tablist'
+        {...tabNavigationHandlers}
+      >
         <NavLink exact to='/explore'>
           <FormattedMessage
             tagName='div'
