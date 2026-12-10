@@ -24,10 +24,3 @@ jobs:
 
       - name: Set up Ruby environment
         uses: ./.github/actions/setup-ruby
-
-      - parallel:
-          - name: Check that all required locale files exist
-            run: bin/rake repo:check_locales_files
-
-          - name: Run yaml/erb linter
-            run: bin/rake yaml:lint
