@@ -405,7 +405,6 @@ RSpec.describe 'Using OAuth from an external app' do
         expect(page).to redirect_to_callback_url
       end
     end
-    # TODO: external auth
   end
 
   private
