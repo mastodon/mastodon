@@ -5,20 +5,7 @@ on:
     branches:
       - 'main'
       - 'stable-*'
-    paths: &paths
-      - 'package.json'
-      - 'yarn.lock'
-      - 'tsconfig.json'
-      - '.nvmrc'
-      - 'eslint.config.mjs'
-      - '**/*.js'
-      - '**/*.jsx'
-      - '**/*.ts'
-      - '**/*.tsx'
-      - '.github/workflows/lint-js.yml'
-
   pull_request:
-    paths: *paths
 
 jobs:
   lint:
@@ -38,3 +25,9 @@ jobs:
 
           - name: Typecheck
             run: yarn typecheck
+
+          - name: Stylelint
+            run: yarn lint:css --custom-formatter @csstools/stylelint-formatter-github
+
+          - name: Check formatting
+            run: yarn format:check
