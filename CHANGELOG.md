@@ -19,7 +19,7 @@ All notable changes to this project will be documented in this file.
 - Fix single-column width limit not applying to menu items (#42034 by @mjankowski)
 - Fix account handles appearing reversed in right-to-left languages (#42143 by @ijeffreyboyi-dot)
 - Fix non-functional users being allowed to change quote interaction policies and revoke existing quotes (#42215 and #42231 by @ClearlyClaire and @RealThanhNguyxn)
-- Fix mascot overlaping with controls in standalone composer (#42208 by @ChaosExAnima)
+- Fix mascot overlapping with controls in standalone composer (#42208 by @ChaosExAnima)
 - Fix content warning/filter toggle keyboard shortcut (`x`) (#42213 by @ChaosExAnima)
 - Fix inserting emojis in empty profile fields (#42207 by @ChaosExAnima)
 - Fix profile field values suggested length limit being used as a hard limit (#42199 by @mjankowski)
