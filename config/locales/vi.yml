@@ -976,9 +976,7 @@ vi:
       statuses_description_html: Lý do tài khoản hoặc nội dung này bị báo cáo sẽ được trích dẫn khi giao tiếp với họ
       summary:
         account_action_preamble_html:
-          one: Từ báo cáo <a href="%{report_path}">#%{report}</a> với %{count} tút đã chọn
           other: Từ báo cáo <a href="%{report_path}">#%{report}</a> với %{count} tút đã chọn
-          zero: Từ báo cáo <a href="%{report_path}">#%{report}</a> với không tút nào đã chọn
         action_preambles:
           delete_html: 'Bạn sắp <strong>xóa</strong> vài tút của <strong>@%{acct}</strong>. Việc này sẽ:'
           disable_html: 'Bạn sắp <strong>hạn chế tài khoản</strong> <strong>@%{acct}</strong>. Việc này sẽ:'
@@ -1892,7 +1890,7 @@ vi:
   filters:
     contexts:
       account: Trang hồ sơ
-      home: Trang chủ và danh sách
+      home: Trang chủ và nguồn tút
       notifications: Thông báo
       public: Tút công khai
       thread: Thảo luận

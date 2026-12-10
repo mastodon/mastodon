@@ -8,6 +8,14 @@ cs:
     hosted_on: Mastodon na doméně %{domain}
     title: O službě
   accounts:
+    api_errors:
+      2fa_required: Váš účet nelze používat bez nastavení dvoufaktorového ověření
+      account_deleted: Váš účet byl smazán
+      account_suspended: Váš účet byl pozastaven
+      login_disabled: Váš účet je momentálně deaktivován
+      memorial: Z vašeho účtu se stal památník
+      pending_approval: Váš účet čeká na schválení moderátorem
+      pending_confirmation: Vašemu účtu chybí potvrzená e-mailová adresa
     errors:
       cannot_be_added_to_collections: Tento účet nelze přidat do kolekcí.
     followers:
@@ -37,6 +45,17 @@ cs:
     account_actions:
       already_silenced: Tento účet je již omezený.
       already_suspended: Tento účet již byl pozastaven.
+      notification_title: Notifikace & zpráva uživateli
+      text_box_title: Důsledky této akce
+      title: 'Provést moderační akci na @%{acct}:'
+      types:
+        delete: Smazat příspěvky
+        disable: Zmrazit účet
+        mark_as_sensitive: Označit příspěvky jako citlivé
+        none: Odeslat varování
+        sensitive: Označit účet jako citlivý
+        silence: Omezit účet
+        suspend: Pozastavit účet
     account_moderation_notes:
       create: Zanechat poznámku
       created_msg: Moderátorská poznámka byla úspěšně vytvořena!
@@ -73,18 +92,31 @@ cs:
       demote: Degradovat
       destroyed_msg: Data účtu %{username} jsou nyní ve frontě k okamžitému smazání
       disable: Zmrazit
+      disable_sign_in_token: Dočasně zakázat výzvu bezpečnostního kódu
       disable_sign_in_token_auth: Zrušit ověřování e-mailovým tokenem
       disable_two_factor_authentication: Vypnout 2FA
       disabled: Zmrazen
+      discoverable:
+        disabled: Autor si nezvolil, aby byl objevitelný
+        enabled: Autor si zvolil, že chce být objevitelný
+        title: Objevitelný
       display_name: Zobrazované jméno
       domain: Doména
       edit: Upravit
       email: E-mail
       email_status: Stav e-mailu
       enable: Rozmrazit
+      enable_sign_in_token: Povolit výzvu bezpečnostního kódu
       enable_sign_in_token_auth: Povolit ověřování e-mailovým tokenem
+      enable_unconfirmed: Povolit potvrzovací e-mail
       enabled: Povoleno
       enabled_msg: Účet %{username} byl úspěšně rozmrazen
+      follow_recommendations:
+        allowed: Povoleno
+        suppress: Potlačit doporučování ke sledování
+        suppressed: Potlačeno
+        title: Sledovat doporučení
+        unsuppress: Obnovit doporučování ke sledování
       followers: Sledující
       follows: Sledovaní
       header: Záhlaví
@@ -132,6 +164,7 @@ cs:
       push_subscription_expires: Odebírání PuSH vyprší
       redownload: Obnovit profil
       redownloaded_msg: Profil účtu %{username} byl úspěšně obnoven ze zdroje
+      registration_app: Registrační aplikace
       reject: Zamítnout
       rejected_msg: Žádost o registraci uživatele %{username} úspěšně zamítnuta
       remote_suspension_irreversible: Data tohoto účtu byla nevratně smazána.
@@ -171,6 +204,12 @@ cs:
       suspension_irreversible: Data tohoto účtu byla nevratně smazána. Účet můžete obnovit, aby byl použitelný, ale nebudou obnovena žádná jeho dřívější data.
       suspension_reversible_hint_html: Účet byl pozastaven a jeho data budou kompletně smazána %{date}. Do té doby může být tento účet kompletně obnoven do původního stavu. Chcete-li smazat všechna data účtu ihned, můžete tak učinit níže.
       title: Účty
+      trends:
+        allow: Povolit
+        allowed: Povoleno
+        disallow: Zakázat
+        disallowed: Zakázáno
+        title: Trendující příspěvky
       unblock_email: Odblokovat e-mailovou adresu
       unblocked_email_msg: E-mailová adresa %{username} byla úspěšně odblokována
       unconfirmed_email: Nepotvrzený e-mail
@@ -206,8 +245,10 @@ cs:
         create_user_role: Vytvořit roli
         create_username_block: Vytvořit pravidlo pro uživatelská jména
         demote_user: Snížit roli uživatele
+        destroy_account: Smazat data účtu
         destroy_announcement: Odstranit oznámení
         destroy_canonical_email_block: Odblokovat email
+        destroy_collection: Odstranit kolekci
         destroy_custom_emoji: Odstranit vlastní emoji
         destroy_domain_allow: Odstranit povolení domény
         destroy_domain_block: Odstranit blokaci domény
@@ -222,9 +263,11 @@ cs:
         disable_2fa_user: Vypnout 2FA
         disable_custom_emoji: Zakázat vlastní emoji
         disable_relay: Deaktivovat relay
+        disable_sign_in_token_user: Zakázat autentizaci emailovým tokenem
         disable_user: Deaktivovat uživatele
         enable_custom_emoji: Povolit vlastní emoji
         enable_relay: Aktivovat relay
+        enable_sign_in_token_user: Povolit autentizaci emailovým tokenem
         enable_user: Povolit uživatele
         memorialize_account: Změna na „in memoriam“
         promote_user: Povýšit uživatele
@@ -232,6 +275,7 @@ cs:
         reject_appeal: Zamítnout odvolání
         reject_user: Odmítnout uživatele
         remove_avatar_user: Odstranit avatar
+        remove_header_user: Odebrat záhlaví
         reopen_report: Znovu otevřít hlášení
         resend_user: Znovu odeslat potvrzovací e-mail
         reset_password_user: Obnovit heslo
@@ -245,11 +289,13 @@ cs:
         unsilence_account: Zrušit omezení účtu
         unsuspend_account: Zrušit pozastavení účtu
         update_announcement: Aktualizovat oznámení
+        update_collection: Aktualizovat kolekci
         update_custom_emoji: Aktualizovat vlastní emoji
         update_domain_block: Změnit blokaci domény
         update_ip_block: Aktualizovat pravidlo IP
         update_report: Upravit hlášení
         update_status: Aktualizovat Příspěvek
+        update_tag: Aktualizovat hashtag
         update_user_role: Aktualizovat roli
         update_username_block: Aktualizovat pravidlo pro uživatelská jména
       actions:
@@ -267,11 +313,13 @@ cs:
         create_domain_block_html: Uživatel %{name} zablokoval doménu %{target}
         create_email_domain_block_html: Uživatel %{name} zablokoval e-mailovou doménu %{target}
         create_ip_block_html: Uživatel %{name} vytvořil pravidlo pro IP %{target}
+        create_moderation_subscription_html: "%{name} vytvořil/a moderovaný odběr %{target}"
         create_relay_html: "%{name} vytvořil*a relay %{target}"
         create_unavailable_domain_html: "%{name} zastavil doručování na doménu %{target}"
         create_user_role_html: "%{name} vytvořil %{target} roli"
         create_username_block_html: "%{name} přidali pravidlo pro uživatelská jména obsahující %{target}"
         demote_user_html: Uživatel %{name} degradoval uživatele %{target}
+        destroy_account_html: "%{name} smazal data účtu pro %{target}"
         destroy_announcement_html: Uživatel %{name} odstranil oznámení %{target}
         destroy_canonical_email_block_html: "%{name} odblokoval*a e-mail s hashem %{target}"
         destroy_collection_html: "%{name} odstranil kolekci od %{target}"
@@ -281,6 +329,7 @@ cs:
         destroy_email_domain_block_html: "%{name} odblokoval*a e-mailovou doménu %{target}"
         destroy_instance_html: Uživatel %{name} odmazal doménu %{target}
         destroy_ip_block_html: Uživatel %{name} odstranil pravidlo pro IP %{target}
+        destroy_moderation_subscription_html: "%{name} smazal moderovaný odběr %{target}"
         destroy_relay_html: "%{name} odstranil*a relay %{target}"
         destroy_status_html: Uživatel %{name} odstranil příspěvek uživatele %{target}
         destroy_unavailable_domain_html: "%{name} obnovil doručování na doménu %{target}"
@@ -289,9 +338,11 @@ cs:
         disable_2fa_user_html: Uživatel %{name} vypnul dvoufázové ověřování pro uživatele %{target}
         disable_custom_emoji_html: Uživatel %{name} zakázal emoji %{target}
         disable_relay_html: "%{name} deaktivoval*a relay %{target}"
+        disable_sign_in_token_user_html: "%{name} deaktivoval/a autentizaci emailovým tokenem pro %{target}"
         disable_user_html: Uživatel %{name} zakázal přihlašování pro uživatele %{target}
         enable_custom_emoji_html: Uživatel %{name} povolil emoji %{target}
         enable_relay_html: "%{name} aktivoval*a relay %{target}"
+        enable_sign_in_token_user_html: "%{name} povolil/a autentizaci emailovým tokenem pro %{target}"
         enable_user_html: Uživatel %{name} povolil přihlašování pro uživatele %{target}
         listable_tag_html: může být doporučován
         memorialize_account_html: Uživatel %{name} změnil účet %{target} na „in memoriam“ stránku
@@ -303,6 +354,7 @@ cs:
         reject_appeal_html: Uživatel %{name} zamítl odvolání proti rozhodnutí moderátora %{target}
         reject_user_html: "%{name} odmítl registraci od %{target}"
         remove_avatar_user_html: Uživatel %{name} odstranil avatar uživatele %{target}
+        remove_header_user_html: "%{name} odstranil záhlaví %{target}"
         reopen_report_html: Uživatel %{name} znovu otevřel hlášení %{target}
         resend_user_html: "%{name} znovu odeslal*a potvrzovací e-mail pro %{target}"
         reset_password_user_html: Uživatel %{name} obnovil heslo uživatele %{target}
@@ -327,10 +379,18 @@ cs:
         update_user_role_html: "%{name} změnil %{target} roli"
         update_username_block_html: "%{name} aktualizovali pravidlo pro uživatelská jména obsahující %{target}"
         usable_tag_html: lze použít;
+      automated_actions:
+        create_domain_allow_html: Automaticky povolená federace s doménou %{target}
+        create_domain_block_html: Automaticky blokovaná doména %{target}
+        destroy_domain_allow_html: Automaticky nepovolená federace s doménou %{target}
+        destroy_domain_block_html: Automaticky odblokovaná doména %{target}
+        update_domain_block_html: Automaticky aktualizovaný doménový blok pro %{target}
       deleted_account: smazaný účet
+      deleted_suggestion: smazaný moderační odběr
       empty: Nebyly nalezeny žádné záznamy.
       filter_by_action: Filtrovat podle akce
       filter_by_user: Filtrovat podle uživatele
+      suggested_by_html: Akce doporučená %{subscription}
       title: Protokol auditu
       unavailable_instance: "(doména není k dispozici)"
     announcements:
@@ -456,6 +516,11 @@ cs:
       undo: Zakázat federaci s doménou
     domain_blocks:
       add_new: Přidat novou blokaci domény
+      confirm_downgrade:
+        cancel: Zrušit
+        confirm: Downgrade
+        preamble_html: Chystáte se na downgrade existujícího bloku na <strong>%{domain}</strong> and jeho subdomén.
+        title: Potvrďte downgrade doménového bloku pro %{domain}
       confirm_suspension:
         cancel: Zrušit
         confirm: Pozastavit
@@ -615,6 +680,11 @@ cs:
         title: Importovat blokované domény
       no_file: Nebyl vybrán žádný soubor
     fasp:
+      capabilities:
+        activation_msg: Vlastnost úspěšně povolena.
+        deactivation_msg: Vlastnost úspěšně deaktivována.
+        disable: Deaktivovat
+        enable: Povolit
       debug:
         callbacks:
           created_at: Vytvořeno
@@ -626,6 +696,7 @@ cs:
         active: Aktivní
         base_url: Základní URL
         callback: Callback
+        capabilities: Vlastnosti
         delete: Smazat
         edit: Upravit poskytovatele
         finish_registration: Dokončit registraci
@@ -678,6 +749,7 @@ cs:
         comment: Interní poznámka
         description_html: Můžete definovat politiky obsahu, které budou aplikovány na všechny účty z této domény i jakoukoliv z jejích subdomén.
         limited_federation_mode_description_html: Můžete si vybrat, zda povolit federaci s touto doménou.
+        moderation_subscription: Moderační odběry
         policies:
           reject_media: Odmítat média
           reject_reports: Odmítat hlášení
@@ -754,12 +826,51 @@ cs:
         '31556952': 1 rok
         '86400': 1 den
         '94670856': 3 roky
+      format_error: Použijte úplnou IP adresu nebo blok CIDR.
       new:
         title: Vytvořit nové IP pravidlo
       no_ip_block_selected: Nebyla změněna žádná IP pravidla, protože nebylo žádné zaškrtnuto
       reset: Obnovit
       search: Hledat
       title: IP pravidla
+    moderation_subscriptions:
+      add_new: Přidat odběr
+      advisory_action: 'Akce: %{action}'
+      advisory_actions:
+        accept: povolit
+        limit: ztišit
+        reject: pozastavit
+      apply_conditions:
+        always: Vždy
+        never: Nikdy
+      delete: Smazat
+      empty: Ještě jste se nepřihlásil/a k žádnému moderačnímu seznamu.
+      last_synced_at: Naposledy synchronizováno v
+      list_action: Typ odběru
+      name: Název
+      new:
+        create: Odebírat
+        title: Nový moderační odběr
+      priority: Priorita
+      tabs:
+        logs: Logy
+        subscriptions: Odběry
+        suggestions: Návrhy
+      title: Moderační odběry
+      type: Typ
+      types:
+        csv_list: Seznam CSV
+      url: URL
+    moderation_subscriptions_logs:
+      title: Logy moderačních odběrů
+    moderation_suggestions:
+      actions:
+        accept: Povolit
+        limit: Omezit
+        reject: Pozastavit
+      apply_accept: Povolit
+      apply_limit: Omezit
+      apply_reject: Pozastavit
     relationships:
       title: Vztahy uživatele %{acct}
     relays:
@@ -954,6 +1065,9 @@ cs:
       translation: Překlad
       translations: Překlady
       translations_explanation: Volitelně můžete též přidat překlady pravidel. Výchozí hodnota bude zobrazena, pokud není k dispozici žádná přeložená verze. Vždy se ujistěte, že jakýkoliv překlad je synchronizován s výchozí hodnotou.
+    server_checks:
+      ignore:
+        label: Ignorovat
     settings:
       about:
         manage_rules: Spravovat pravidla serveru
@@ -991,6 +1105,10 @@ cs:
         all: Všem
         disabled: Nikomu
         users: Přihlášeným místním uživatelům
+      external:
+        privacy: Soukromí
+        publish_statistics: Zveřejnit statistiku
+        title: Externí objevování
       feed_access:
         modes:
           authenticated: Pouze autentifikovaní uživatelé
@@ -1241,6 +1359,15 @@ cs:
     warning_presets:
       add_new: Přidat nové
       delete: Smazat
+      dropdown:
+        all_actions: Všechny akce
+        delete: Smazat
+        disable: Zmrazit
+        mark_as_sensitive: Označit jako citlivé
+        none: Varování
+        sensitive: Citlivé
+        silence: Omezit
+        suspend: Pozastavit
     webhooks:
       add_new: Přidat koncový bod
       delete: Smazat
@@ -1427,7 +1554,7 @@ cs:
     user_privacy_agreement_html: Četl jsem a souhlasím se zásadami <a href="%{privacy_policy_path}" target="_blank">ochrany osobních údajů</a>
   author_attribution:
     example_title: Ukázkový text
-    hint_html: Píšete novinové články nebo blog mimo Mastodon? Kontrolujte, jak Vám bude připisováno autorství, když jsou sdíleny na Mastodonu.
+    hint_html: Píšete zprávy nebo články na blogu mimo Mastodon? Určete, jak budete uveden/a jako autor, když budou sdíleny na Mastodonu.
     instructions: 'Ujistěte se, že tento kód je v HTML vašeho článku:'
     more_from_html: Více od %{name}
     s_blog: Blog %{name}
@@ -2320,6 +2447,8 @@ cs:
       further_actions_html: Pokud jste to nebyl, doporučujeme vám okamžitě %{action}, protože váš účet mohl být napaden.
       subject: Druhý omyl při Dvoufázovém ověření
       title: Omyl při Dvoufázovém ověření
+    sign_in_token:
+      change_password: změnit si heslo
     suspicious_sign_in:
       change_password: změnit vaše heslo
       details: 'Tady jsou detaily přihášení:'
@@ -2412,7 +2541,9 @@ cs:
   users:
     follow_limit_reached: Nemůžete sledovat více než %{limit} lidí
     go_to_sso_account_settings: Přejděte do nastavení účtu poskytovatele identity
+    inactive_sign_in_title: Potvrďte, prosím, bezpečnostní kód
     invalid_otp_token: Neplatný kód pro dvoufázové ověřování
+    invalid_sign_in_token: Neplatný bezpečnostní kód
     otp_lost_help_html: Pokud jste ztratili přístup k oběma, spojte se s %{email}
     rate_limited: Příliš mnoho pokusů o ověření, zkuste to znovu později.
     seamless_external_login: Jste přihlášeni přes externí službu, nastavení hesla a e-mailu proto nejsou dostupná.

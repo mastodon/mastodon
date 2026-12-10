@@ -76,6 +76,9 @@ az:
       messages:
         access_denied: Resurs sahibi və ya avtorizasiya serveri istəyə rədd cavabı verdi.
         invalid_client: 'Bu səbəblərdən birinə görə istəkçi kimlik doğrulaması uğursuz oldu: naməlum istəkçi; istəkçi kimlik doğrulaması daxil edilməyib; kimlik doğrulama üsulu dəstəklənmir.'
+        invalid_code_challenge_method:
+          one: code_challenge_method dəyəri %{challenge_methods} olmalıdır.
+          other: code_challenge_method dəyəri %{challenge_methods} üsullarından biri olmalıdır.
         invalid_grant: Təqdim edilən səlahiyyət vermə icazəsi yararsızdır, müddəti bitib, ləğv edilib, səlahiyyət vermə sorğusunda istifadə olunan yönləndirmə URI-si ilə uyuşmur və ya başqa istəkçiyə verilib.
         invalid_token:
           expired: Erişim tokeninin vaxtı bitib

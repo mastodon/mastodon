@@ -90,7 +90,7 @@ he:
         invalid_code_challenge_method:
           one: הערך של code_challenge_method חייב להיות %{challenge_methods}.
           other: 'הערך של code_challenge_method חייב להיות אחד מאלו: %{challenge_methods}.'
-          zero: שרת ההרשאה לא תומך PKCE שכן אין ערכי code_challenge_method נתמכים.
+          two: 'הערך של code_challenge_method חייב להיות אחד מאלו: %{challenge_methods}.'
         invalid_grant: חוזה ההרשאה המצורף אינו חוקי, אינו תקף, מבוטל, או שאינו מתאים לקישורית ההפניה שבשימוש על ידי בקשת ההרשאה, או שהופק על ידי לקוח אחר.
         invalid_redirect_uri: קישורית ההפניה המצורפת אינה חוקית.
         invalid_request:

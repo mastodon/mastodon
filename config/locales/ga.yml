@@ -1036,9 +1036,11 @@ ga:
       statuses_description_html: Luafar ábhar ciontach i gcumarsáid leis an gcuntas tuairiscithe
       summary:
         account_action_preamble_html:
-          one: Ó thuairisc <a href="%{report_path}">#%{report}</a> le %{count} postáil roghnaithe
+          few: Ó thuairisc <a href="%{report_path}">#%{report}</a> le %{count} post roghnaithe
+          many: Ó thuairisc <a href="%{report_path}">#%{report}</a> le %{count} post roghnaithe
+          one: Ó thuairisc <a href="%{report_path}">#%{report}</a> le %{count} post roghnaithe
           other: Ó thuairisc <a href="%{report_path}">#%{report}</a> le %{count} post roghnaithe
-          zero: Ó thuairisc <a href="%{report_path}">#%{report}</a> gan aon phostáil roghnaithe
+          two: Ó thuairisc <a href="%{report_path}">#%{report}</a> le %{count} post roghnaithe
         action_preambles:
           delete_html: 'Tá tú ar tí <strong>cuid de phostálacha </strong>@%{acct}<strong> a bhaint</strong>. Déanfaidh sé seo:'
           disable_html: 'Tá tú ar tí cuntas <strong>@%{acct}</strong> a <strong>reo</strong>. Déanfaidh sé seo an méid seo a leanas:'

@@ -7,6 +7,8 @@ lt:
     hosted_on: "„Mastodon“ talpinamas domene %{domain}"
     title: Apie
   accounts:
+    api_errors:
+      login_disabled: Jūsų paskyra šiuo metu išjungta.
     followers:
       few: Sekėjai
       many: Sekėjo
@@ -62,6 +64,7 @@ lt:
       demote: Pažeminti
       destroyed_msg: "%{username} duomenys dabar laukia eilėje, kad būtų netrukus ištrinti"
       disable: Sustabdyti
+      disable_sign_in_token: Laikinai išjungti saugos kodo iššūkį
       disable_sign_in_token_auth: Išjungti el. pašto prieigos rakto tapatybės nustatymą
       disable_two_factor_authentication: Išjungti 2FA
       disabled: Pristabdyta
@@ -199,6 +202,7 @@ lt:
         demote_user: Pažeminti naudotoją
         destroy_announcement: Ištrinti skelbimą
         destroy_canonical_email_block: Ištrinti el. pašto blokavimą
+        destroy_collection: Ištrinti kolekciją
         destroy_custom_emoji: Ištrinti pasirinktinį jaustuką
         destroy_domain_allow: Ištrinti domeno leidimą
         destroy_domain_block: Ištrinti domeno bloką
@@ -236,6 +240,7 @@ lt:
         unsilence_account: Atšaukti riboti paskyrą
         unsuspend_account: Atšaukti paskyros pristabdymą
         update_announcement: Atnaujinti skelbimą
+        update_collection: Atnaujinti kolekciją
         update_custom_emoji: Atnaujinti pasirinktinį jaustuką
         update_domain_block: Atnaujinti domeno bloką
         update_ip_block: Atnaujinti IP taisyklę
@@ -283,6 +288,7 @@ lt:
         reject_appeal_html: "%{name} atmetė prižiūjimo veiksmo apeliaciją iš %{target}"
         reject_user_html: "%{name} atmetė registraciją iš %{target}"
         remove_avatar_user_html: "%{name} pašalino %{target} avatarą"
+        remove_header_user_html: "%{name} pašalino %{target} antraštę"
         reopen_report_html: "%{name} atidarė ataskaitą %{target}"
         reset_password_user_html: "%{name} iš naujo nustatė naudotojo slaptažodį %{target}"
         resolve_report_html: "%{name} išsprendė ataskaitą %{target}"
@@ -535,12 +541,14 @@ lt:
       title: IP taisyklės
     relays:
       add_new: Pridėti naują pamainą
+      bidirectional: Dvikryptis
       delete: Ištrinti
       description_html: "<strong>Federacijos perdavimas</strong> – tai tarpinis serveris, kuris keičiasi dideliais viešų įrašų kiekiais tarp jį prenumeruojančių ir skelbiančių serverių. <strong>Jis gali padėti mažiems ir vidutiniams serveriams atrasti fediverse esantį turinį</strong>, nes priešingu atveju vietiniams naudotojams reikėtų rankiniu būdu sekti kitus žmones iš nutolusių serverių."
       disable: Išjungti
       disabled: Išjungtas
       enable: Įjungti
       enabled: Įjungtas
+      opt_out: Atsisakyti
       pending: Laukiama perdavimo patvirtinimo
       save_and_enable: Išsaugoti ir įjungti
       setup: Nustatyti perdavimo ryšį
@@ -579,6 +587,12 @@ lt:
       resolved: Išspręsta
       resolved_msg: Skundas sėkmingai įšspręstas!
       status: Statusas
+      summary:
+        account_action_preamble_html:
+          few: Iš ataskaitos <a href="%{report_path}">#%{report}</a> su %{count} pasirinktais įrašais
+          many: Iš ataskaitos <a href="%{report_path}">#%{report}</a> su %{count} pasirinkto įrašo
+          one: Iš ataskaitos <a href="%{report_path}">#%{report}</a> su %{count} pasirinktu įrašu
+          other: Iš ataskaitos <a href="%{report_path}">#%{report}</a> su %{count} pasirinktų įrašų
       title: Skundai
       unassign: Nepriskirti
       unresolved: Neišspręsti
@@ -611,6 +625,12 @@ lt:
         trends: Tendencijos
       domain_blocks:
         all: Visiems
+      external:
+        directory: Serverių katalogai
+        preamble: Valdykite, kiek informacijos apie jūsų serverį bus bendrinama su kitomis paslaugomis ir kaip jūsų serveris turėtų būti atrandamas.
+        privacy: Privatumas
+        publish_statistics: Skelbti statistiką
+        title: Išorinis atradimas
       landing_page:
         hints:
           about_html: Puslapis, kuriame pateikiamas šio serverio aprašymas, kontaktinė informacija, taisyklės ir kita informacija.
@@ -1166,6 +1186,8 @@ lt:
     primary: Pirminis
     relationship: Sąryšis
     status: Paskyros būsena
+  relay_preferences:
+    relay: Perdavimas
   remote_follow:
     missing_resource: Jūsų paskyros nukreipimo URL nerasta
   rss:
