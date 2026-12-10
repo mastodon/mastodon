@@ -25,9 +25,6 @@ jobs:
       - name: Set up Ruby environment
         uses: ./.github/actions/setup-ruby
 
-      - name: Set up Javascript environment
-        uses: ./.github/actions/setup-javascript
-
       - parallel:
           - name: Check that all required locale files exist
             run: bin/rake repo:check_locales_files
