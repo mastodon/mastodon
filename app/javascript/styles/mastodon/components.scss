@@ -1500,19 +1500,6 @@ a.account__display-name {
   }
 }
 
-.tabs-bar__wrapper {
-  background: var(--color-bg-primary);
-  backdrop-filter: $backdrop-blur-filter;
-  position: sticky;
-  top: 0;
-  z-index: 2;
-  border-top: 0;
-
-  @media screen and (min-width: $no-gap-breakpoint) {
-    border-top: 10px solid var(--color-bg-primary);
-  }
-}
-
 .column {
   width: clamp(380px, calc((100% - 350px) / 4), 400px);
   position: relative;
