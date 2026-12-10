@@ -131,6 +131,10 @@ fa:
           sign_up_block: ثبت‌نام جدید ممکن نخواهد بود
           sign_up_requires_approval: ثبت‌نام‌های جدید، نیازمند تأییدتان خواهند بود
         severity: بگزنید با درخواست‌ها از این آی‌پی چه شود
+      relay:
+        directions:
+          broadcast: تنها پخش به رله
+        requires_opt_in: فقط فرستادن محتوا به رله‌ه برای کاربرانی که به صورت خاص به این رله ابراز علاقه کرده‌اند
       rule:
         hint: اختیاری. جزئیات بیشتری در مورد قانون ارائه دهید
         text: قائده یا نیازمندی‌هایی را برای کاربران این کارساز تشریح کنید. سعی کنید آن را ساده و کوتاه نگاه دارید
@@ -198,6 +202,8 @@ fa:
         text: متن پاسخ
         title: عنوان
       admin_account_action:
+        canned_response_back_link: مدیریت پاسخ‌های آماده
+        include_rule_violatins: شامل تخطّی‌ها از قوانین گزارش شده
         include_statuses: قرار دادن فرسته‌های گزارش شده در رایانامه
         send_email_notification: آگاهی کاربر به ازای هر رایانامه
         text: پاسخ سفارشی
@@ -272,8 +278,8 @@ fa:
         setting_reduce_motion: کاستن از حرکت در پویانمایی‌ها
         setting_show_stats_in_feed: نمایش آمار برهم‌کنش‌ها در خوراک‌ها
         setting_split_default_privacy_discoverable: کشف‌پذیر کردن فرسته‌هایم در خواک عمومی و نتیجه‌های جست‌وجو
-        setting_system_font_ui: به‌کاربردن قلم پیش‌فرض سیستم
-        setting_system_scrollbars_ui: از نوار اسکرول پیش فرض سیستم استفاده کنید
+        setting_system_font_ui: استفاده از قلم پیش گزیدهٔ سامانه
+        setting_system_scrollbars_ui: استفاده از نوار لغزش پیش گزیدهٔ سامانه
         setting_theme: تم سایت
         setting_theme_color: رنگ زمینه
         setting_unfollow_modal: نمایش پیغام تأیید پیش از لغو پیگیری دیگران
@@ -375,6 +381,13 @@ fa:
           none: هرگز برای به‌روز رسانی‌ها آگاهی داده نشود (توصیه نمی‌شود)
           patch: آگاهی برای به‌روز رسانی‌های رفع اشکال
         trending_tag: روند جدیدی نیازمند بازبینی است
+      relay:
+        acct: رسیدگی به رله
+        direction: سطح مشارکت
+        directions:
+          bidirectional: دوجهته
+          broadcast: فقط پخش
+        requires_opt_in: نیازمند ابراز علاقهٔ کاربر
       rule:
         hint: اطّلاعات اضافی
         text: قانون
