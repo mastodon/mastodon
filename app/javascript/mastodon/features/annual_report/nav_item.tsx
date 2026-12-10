@@ -3,25 +3,23 @@ import type { FC } from 'react';
 
 import { FormattedMessage } from 'react-intl';
 
-import classNames from 'classnames';
+import { PlanetIcon } from '@phosphor-icons/react';
 
-import IconPlanet from '@/images/icons/icon_planet.svg?react';
 import { openModal } from '@/mastodon/actions/modal';
-import { Icon } from '@/mastodon/components/icon';
+import { Badge } from '@/mastodon/components/badge';
+import { MenuItem } from '@/mastodon/components/menu';
 import {
   createAppSelector,
   useAppDispatch,
   useAppSelector,
 } from '@/mastodon/store';
 
-import classes from './index.module.scss';
-
 const selectReportModalOpen = createAppSelector(
   [(state) => state.modal.getIn(['stack', 0, 'modalType'])],
   (modalType) => modalType === 'ANNUAL_REPORT',
 );
 
-export const AnnualReportNavItem: FC = () => {
+export const AnnualReportMenuItem: FC = () => {
   const { state, year } = useAppSelector((state) => state.annualReport);
   const active = useAppSelector(selectReportModalOpen);
 
@@ -35,19 +33,22 @@ export const AnnualReportNavItem: FC = () => {
   }
 
   return (
-    <button
-      type='button'
-      className={classNames('column-link column-link--transparent', { active })}
+    <MenuItem
+      active={active}
       onClick={handleClick}
-    >
-      <Icon icon={IconPlanet} id='wrapstodon-planet' width='24' height='24' />
-      <span>Wrapstodon {year}</span>
-      <span className={classNames('column-link__badge', classes.navItemBadge)}>
-        <FormattedMessage
-          id='annual_report.nav_item.badge'
-          defaultMessage='New'
+      icon={PlanetIcon}
+      trailingContent={
+        <Badge
+          label={
+            <FormattedMessage
+              id='annual_report.nav_item.badge'
+              defaultMessage='New'
+            />
+          }
         />
-      </span>
-    </button>
+      }
+    >
+      Wrapstodon {year}
+    </MenuItem>
   );
 };
