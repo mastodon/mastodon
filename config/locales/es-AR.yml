@@ -993,7 +993,6 @@ es-AR:
         account_action_preamble_html:
           one: De la denuncia <a href="%{report_path}">#%{report}</a> con %{count} mensaje seleccionado
           other: De la denuncia <a href="%{report_path}">#%{report}</a> con %{count} mensajes seleccionados
-          zero: De la denuncia <a href="%{report_path}">#%{report}</a> sin mensajes seleccionados
         action_preambles:
           delete_html: 'Estás a punto de <strong>eliminar</strong> algunos de los mensajes de <strong>@%{acct}</strong>. Esto hará lo siguiente:'
           disable_html: 'Estás a punto de <strong>suspender</strong> la cuenta de <strong>@%{acct}</strong>. Esto hará lo siguiente:'
@@ -1089,8 +1088,8 @@ es-AR:
         view_dashboard_description: Permite a los usuarios acceder al panel de control y varias métricas
         view_devops: Operadores de desarrollo
         view_devops_description: Permite a los usuarios acceder a los paneles de Sidekiq y pgHero
-        view_feeds: Ver líneas temporales y por temas
-        view_feeds_description: Permite a los usuarios acceder a las líneas temporales en vivo y por temas, sin importar la configuración del servidor
+        view_feeds: Ver cronologías en vivo y por temas
+        view_feeds_description: Permite a los usuarios acceder a las cronologías en vivo y por temas, sin importar la configuración del servidor
       requires_2fa: Requiere autenticación de dos factores
       title: Roles
     rules:
@@ -1251,7 +1250,7 @@ es-AR:
         follow_recommendations: Recom. de cuentas a seguir
         preamble: Exponer contenido interesante a la superficie es fundamental para incorporar nuevos usuarios que pueden no conocer a nadie Mastodon. Controlá cómo funcionan varias opciones de descubrimiento en tu servidor.
         profile_directory: Directorio de perfiles
-        public_timelines: Líneas temporales públicas
+        public_timelines: Cronologías públicas
         title: Descubrí
         trends: Tendencias
         wrapstodon: MastodonAnual
@@ -1279,12 +1278,12 @@ es-AR:
       landing_page:
         hints:
           about_html: Una página con la descripción, información de contacto, reglas y otra información relacionada a este servidor.
-          local_feed_html: Una línea temporal en vivo con los mensajes más recientes de los usuarios en este servidor.
+          local_feed_html: Una cronología en vivo con los mensajes más recientes de los usuarios en este servidor.
           overview_html: Una página que muestra la descripción de tu servidor junto a los mensajes locales más recientes de tus usuarios.
           trends_html: Una página con lo que es popular en este servidor ahora mismo.
         values:
           about: Acerca de la página
-          local_feed: Línea temporal local en vivo
+          local_feed: Cronología local en vivo
           overview: Visión general
           trends: En tendencia
       registrations:
@@ -1917,9 +1916,9 @@ es-AR:
   filters:
     contexts:
       account: Perfiles
-      home: Principal y listas
+      home: Cronología principal y listas
       notifications: Notificaciones
-      public: Líneas temporales públicas
+      public: Cronologías públicas
       thread: Conversaciones
     edit:
       add_keyword: Agregar palabra clave
@@ -2280,7 +2279,7 @@ es-AR:
   preferences:
     other: Otras opciones
     posting_defaults: Configuración predeterminada de mensajes
-    public_timelines: Líneas temporales públicas
+    public_timelines: Cronologías públicas
   privacy:
     email_subscriptions: Enviar mensajes por correo electrónico
     email_subscriptions_hint_html: Agregá un formulario de registro por correo electrónico a tu perfil, que aparece para los usuarios que no iniciaron sesión. Cuando los visitantes ingresen su dirección de correo electrónico y opten por ello, Mastodon enviará actualizaciones por correo electrónico para tus mensajes públicos.
@@ -2478,7 +2477,7 @@ es-AR:
       public: Público
       public_long: Todo el mundo, dentro y fuera de Mastodon
       unlisted: Público pero silencioso
-      unlisted_long: Oculto de los resultados de búsqueda, tendencias y líneas temporales públicas de Mastodon
+      unlisted_long: Oculto de los resultados de búsqueda, tendencias y cronologías públicas de Mastodon
   statuses_cleanup:
     enabled: Eliminar automáticamente mensajes antiguos
     enabled_hint: Elimina automáticamente tus mensajes una vez que alcancen un umbral de edad especificado, a menos que coincidan con una de las excepciones a continuación
@@ -2675,15 +2674,15 @@ es-AR:
       feature_action: Aprendé más
       feature_audience: Mastodon te ofrece la posibilidad única de gestionar tu audiencia sin intermediarios. Mastodon desplegado en tu propia infraestructura te permite seguir a otras cuentas, y que te sigan desde cualquier otro servidor en línea de Mastodon y no estar bajo el control de nadie más, excepto el tuyo.
       feature_audience_title: Construí tu audiencia en confianza
-      feature_control: Vos sabés bien que querés tener en tu línea temporal principal. Nada de algoritmos o publicidades que desperdicien tu tiempo. Seguí cualquier cuenta de cualquier servidor de Mastodon desde la tuya propia y recibí sus mensajes en orden cronológico, haciendo tu espacio de Internet un lugar más personalizado.
-      feature_control_title: Tené el control de tu propia línea temporal
+      feature_control: Vos sabés bien que querés tener en tu cronología principal. Nada de algoritmos o publicidades que desperdicien tu tiempo. Seguí cualquier cuenta de cualquier servidor de Mastodon desde la tuya propia y recibí sus mensajes en orden cronológico, haciendo tu espacio de Internet un lugar más personalizado.
+      feature_control_title: Tené el control de tu propia cronología
       feature_creativity: Mastodon soporta mensajes con audio, videos e imágenes, descripciones de accesibilidad, encuestas, advertencias de contenido, avatares animados, emojis personalizables, control de recorte de miniaturas, y más; todo para ayudarte a expresarte en línea. Ya sea que estés publicando tu arte, tu música o tu podcast, Mastodon está ahí para vos.
       feature_creativity_title: Creatividad sin paralelos
       feature_moderation: Mastodon vuelve a poner el poder de decisión en tus manos. Cada servidor crea sus propias reglas y regulaciones, las cuales se aplican localmente y no de arriba hacia abajo como las redes sociales corporativas, volviendo a Mastodon la red social más flexible en respuesta a las necesidades de diferentes grupos de personas. Unite a un servidor con cuyas reglas estés de acuerdo, o montá tu propio servidor.
       feature_moderation_title: Moderando como debería ser
       follow_action: Seguir
       follow_step: Seguir cuentas interesantes es de lo que se trata Mastodon.
-      follow_title: Personalizá tu línea de tiempo principal
+      follow_title: Personalizá tu cronología principal
       follows_subtitle: Seguí cuentas populares
       follows_title: A quién seguir
       follows_view_more: Encontrá más cuentas para seguir

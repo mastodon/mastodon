@@ -240,6 +240,7 @@ is:
         destroy_account: Eyða aðgangsgögnum
         destroy_announcement: Eyða tilkynningu
         destroy_canonical_email_block: Eyða útilokunarblokk tölvupósts
+        destroy_collection: Eyða safni
         destroy_custom_emoji: Eyða sérsniðnu lyndistákni
         destroy_domain_allow: Eyða léni leyft
         destroy_domain_block: Eyða útilokun léns
@@ -254,9 +255,11 @@ is:
         disable_2fa_user: Gera tveggja-þátta auðkenningu óvirka
         disable_custom_emoji: Gera sérsniðið lyndistákn óvirkt
         disable_relay: Gera endurvarpa óvirkan
+        disable_sign_in_token_user: Gera auðkenningarteikn í tölvupósti óvirkt
         disable_user: Gera notanda óvirkan
         enable_custom_emoji: Virkja sérsniðið lyndistákn
         enable_relay: Virkja endurvarpa
+        enable_sign_in_token_user: Virkja auðkenningarteikn í tölvupósti
         enable_user: Virkja notanda
         memorialize_account: Gera aðgang að minningargrein
         promote_user: Hækka notanda í tign
@@ -264,6 +267,7 @@ is:
         reject_appeal: Hafna áfrýjun
         reject_user: Hafna notanda
         remove_avatar_user: Fjarlægja auðkennismynd
+        remove_header_user: Fjarlægja haus
         reopen_report: Enduropna kæru
         resend_user: Endursenda staðfestingarpóst
         reset_password_user: Endurstilla lykilorð
@@ -277,6 +281,7 @@ is:
         unsilence_account: Hætta að hylja notandaaðgang
         unsuspend_account: Taka notandaaðgang úr frysti
         update_announcement: Uppfæra tilkynningu
+        update_collection: Uppfæra safn
         update_custom_emoji: Uppfæra sérsniðið lyndistákn
         update_domain_block: Uppfæra útilokun léns
         update_ip_block: Uppfæra reglu IP-vistfangs
@@ -325,9 +330,11 @@ is:
         disable_2fa_user_html: "%{name} gerði kröfu um tveggja-þátta innskráningu óvirka fyrir notandann %{target}"
         disable_custom_emoji_html: "%{name} gerði lyndistáknið %{target} óvirkt"
         disable_relay_html: "%{name} gerði endurvarpann %{target} óvirkan"
+        disable_sign_in_token_user_html: "%{name} gerði óvirka auðkenningu með teikni í tölvupósti fyrir %{target}"
         disable_user_html: "%{name} gerði innskráningu óvirka fyrir notandann %{target}"
         enable_custom_emoji_html: "%{name} gerði lyndistáknið %{target} virkt"
         enable_relay_html: "%{name} virkjaði endurvarpann %{target}"
+        enable_sign_in_token_user_html: "%{name} gerði virka auðkenningu með teikni í tölvupósti fyrir %{target}"
         enable_user_html: "%{name} gerði innskráningu virka fyrir notandann %{target}"
         listable_tag_html: má stinga uppá
         memorialize_account_html: "%{name} breytti notandaaðgangnum %{target} í minningargreinarsíðu"
@@ -339,6 +346,7 @@ is:
         reject_appeal_html: "%{name} hafnaði áfrýjun á ákvörðun umsjónarmanns frá %{target}"
         reject_user_html: "%{name} hafnaði nýskráningu frá %{target}"
         remove_avatar_user_html: "%{name} fjarlægði auðkennismynd af %{target}"
+        remove_header_user_html: "%{name} fjarlægði haus á %{target}"
         reopen_report_html: "%{name} enduropnaði kæru %{target}"
         resend_user_html: "%{name} endursendi staðfestingarpóst vegna %{target}"
         reset_password_user_html: "%{name} endurstillti lykilorð fyrir notandann %{target}"
@@ -985,7 +993,6 @@ is:
         account_action_preamble_html:
           one: Úr kæru <a href="%{report_path}">#%{report}</a> með %{count} valinni færslu
           other: Úr kæru <a href="%{report_path}">#%{report}</a> með %{count} völdum færslum
-          zero: Úr kæru <a href="%{report_path}">#%{report}</a> með engum völdum færslum
         action_preambles:
           delete_html: 'Þú er í þann mund að fara að <strong>fjarlægja</strong> sumar af færslunum frá <strong>@%{acct}</strong>. Þetta mun:'
           disable_html: 'Þú er í þann mund að fara að <strong>gera aðganginn óvirkann</strong> <strong>@%{acct}</strong>. Þetta mun:'

@@ -20,6 +20,7 @@ hu:
         text: Használhatod a bejegyzésekben szokásos szintaxist, URL-eket, hashtageket, megemlítéseket
         title: Nem kötelező. A címzett számára nem látható.
       admin_account_action:
+        include_rule_violations: Az e-mail tartalmazni fogja az összes szabálysértést, amely a moderátori műveletet okozta
         include_statuses: A felhasználó látni fogja, melyik bejegyzés okozta a moderációs műveletet vagy figyelmeztetést
         send_email_notification: A felhasználó magyarázatot kap arra, mi történt a fiókjával
         text: Nem kötelező. Használhatod a bejegyzések szintaktikáját. A konzervválasz alatt fog megjelenni.
@@ -30,6 +31,8 @@ hu:
           sensitive: Ennek a felhasználónak minden médiatartalmát jelöljük meg kényesként.
           silence: A felhasználó megakadályozása abban, hogy nyilvános bejegyzéseket tehessen közzé, bejegyzései és tőle származó értesítések elrejtése az őt követők számára. A fiók ellen indított minden bejelentés lezárása.
           suspend: A fiókkal való minden kapcsolat megakadályozása és a tartalmak törlése. 30 napig visszaállítható. A fiók ellen indított minden bejelentés lezárása.
+        warning_preset: Nem kötelező. A figyelmeztetés végére saját szöveget is írhatsz
+        warning_preset_explanation: Még nincsenek mentett konzervválaszaid. A konzervválaszok olyan üzenetek, melyeket elmenthetsz és újból használhatsz a jelentéseidnél.
       announcement:
         all_day: Bejelölve csak a dátumok számítanak majd a megadott intervallumból
         ends_at: Opcionális. A közleményt ekkor automatikusan levesszük
@@ -61,9 +64,9 @@ hu:
         setting_default_quote_policy_private: A Mastodonon írt, csak követőknek szóló bejegyzéseket mások nem idézhetik.
         setting_default_quote_policy_unlisted: Amikor idéznek tőled, a bejegyzésük rejtve lesz a felkapott bejegyzések hírfolyamain is.
         setting_default_sensitive: A kényes médiatartalmat alapesetben elrejtjük, de egyetlen kattintással előhozható
-        setting_display_media_default: Figyelmeztetés megjelenítése a kényesnek jelölt média megjelenítése előtt
+        setting_display_media_default: Figyelmeztetés megjelenítése az érzékenynek jelölt média megjelenítése előtt
         setting_display_media_hide_all: Figyelmeztetés az összes média megjelenítése előtt
-        setting_display_media_show_all: Figyelmeztetés minden média megjelenítése esetén, köztük a kényesnek jelöltek esetén is
+        setting_display_media_show_all: Figyelmeztetés minden média megjelenítése esetén, köztük az érzékenynek jelöltek esetén is
         setting_emoji_style: Az emodzsik megjelenítési módja. Az „Automatikus” megpróbálja a natív emodzsikat használni, de az örökölt böngészők esetén a Twemojira vált vissza.
         setting_quick_boosting_html: Ha engedélyezve van, akkor a %{boost_icon} Megtolás azonnal megtörténik, ahelyett hogy megnyitná a megtolás/idézés legördülő menüjét. Az idézési műveletet áthelyezi a %{options_icon} (Beállítások) menübe.
         setting_use_blurhash: A kihomályosítás az eredeti képből történik, de minden részletet elrejt
@@ -100,6 +103,7 @@ hu:
         min_age: A felhasználók a regisztráció során arra lesznek kérve, hogy erősítsek meg a születési dátumukat
         override_robots: Lehetővé teszi, hogy testreszadb a jól viselkedő botok hozzáférési szabályait
         peers_api_enabled: Azon domainek listája, melyekkel ez a kiszolgáló találkozott a fediverzumban. Nem csatolunk adatot arról, hogy föderált kapcsolatban vagy-e az adott kiszolgálóval, csak arról, hogy a kiszolgálód tud a másikról. Ezt olyan szolgáltatások használják, melyek általában a föderációról készítenek statisztikákat.
+        postpone_confirmation_emails: Ha ez a beállítás engedélyezve van, a jóváhagyásra váró fiókokhoz tartozó megerősítő e-mailek csak akkor lesznek elküldve, ha a fiókokat jóváhagyták. Ez ronthatja a felhasználók regisztrációs élményét, mivel az e-mail kézhezvétele után továbbra is időben meg kell erősíteniük az e-mail-címüket, de már nem ők dönthetik el, hogy mikor kerül elküldésre az e-mail. Ezen felül ez megnövelheti a moderátorok munkaterhelését, mivel a Mastodon nem lesz képes időben kiszűrni az érvénytelen e-mail-címmel rendelkező, jóváhagyásra váró fiókokat.
         profile_directory: A profilok jegyzéke minden olyan felhasználót felsorol, akik engedélyezték a felfedezhetőségüket.
         require_invite_text: Ha a regisztrációhoz manuális jóváhagyásra van szükség, akkor a „Miért akarsz csatlakozni?” válasz kitöltése legyen kötelező, és ne opcionális
         site_contact_email: Hogyan érhetnek el jogi vagy támogatási kérésekkel.
@@ -136,6 +140,7 @@ hu:
         directions:
           bidirectional: Szétküldés a továbbítónak, és a továbbító más tagjai tartalmainak elfogadása
           broadcast: Szétküldés csak a továbbítónak
+        requires_opt_in: Csak azon felhasználók tartalmának elküldése a továbbítók felé, akik kifejezetten feliratkoztak a továbbítóra
       rule:
         hint: Nem kötelező. Adj meg további részleteket a szabályról.
         text: Írd le, mi a szabály vagy elvárás ezen a kiszolgálón a felhasználók felé. Próbálj röviden, egyszerűen fogalmazni.
@@ -204,6 +209,7 @@ hu:
         title: Cím
       admin_account_action:
         canned_response_back_link: konzervválaszok kezelése
+        include_rule_violatins: Jelentett szabálysértések belevétele
         include_statuses: Tedd az e-mailbe a bejelentett bejegyzéseket
         send_email_notification: Figyelmeztessük a felhasználót e-mailben
         text: Egyéni válasz
@@ -387,6 +393,7 @@ hu:
         directions:
           bidirectional: Kétirányú
           broadcast: Csak szétküldés
+        requires_opt_in: Felhasználói feliratkozás megkövetelése
       rule:
         hint: További információk
         text: Szabály

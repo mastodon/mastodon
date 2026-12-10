@@ -95,6 +95,7 @@ cs:
         mascot: Přepíše ilustraci v pokročilém webovém rozhraní.
         media_cache_retention_period: Mediální soubory z příspěvků vzdálených uživatelů se ukládají do mezipaměti na vašem serveru. Pokud je nastaveno na kladnou hodnotu, budou média po zadaném počtu dní odstraněna. Pokud jsou mediální data vyžádána po jejich odstranění, budou znovu stažena, pokud je zdrojový obsah stále k dispozici. Vzhledem k omezením týkajícím se četnosti dotazů karet náhledů odkazů na weby třetích stran se doporučuje nastavit tuto hodnotu alespoň na 14 dní, jinak nebudou karty náhledů odkazů na vyžádání aktualizovány dříve.
         min_age: Uživatelé budou požádáni, aby při registraci potvrdili datum svého narození
+        override_robots: Umožní vám nastavit pravidla přístupu pro dobře se chovající boty
         peers_api_enabled: Seznam názvů domén se kterými se tento server setkal ve fediversu. Neobsahuje žádná data o tom, zda jste federovali s daným serverem, pouze že o něm váš server ví. Toto je využíváno službami, které sbírají o federování statistiku v obecném smyslu.
         profile_directory: Adresář profilu obsahuje seznam všech uživatelů, kteří se přihlásili, aby mohli být nalezeni.
         require_invite_text: Pokud přihlášení vyžaduje ruční schválení, měl by být textový vstup „Proč se chcete připojit?“ povinný spíše než volitelný
@@ -126,6 +127,8 @@ cs:
           sign_up_block: Nové přihlášení nebude možné
           sign_up_requires_approval: Nové registrace budou vyžadovat schválení
         severity: Zvolte, jak naložit s požadavky z dané IP
+      relay:
+        acct: Ve formátu username@domain.
       rule:
         hint: Nepovinné. Uveďte další podrobnosti o pravidle
         text: Popište pravidlo nebo požadavek uživatelům tohoto serveru. Snažte se ho držet krátký a jednoduchý
@@ -191,10 +194,12 @@ cs:
       account_migration:
         acct: Adresa nového účtu
       account_warning_preset:
+        text: Text odpovědi
         title: Nadpis
       admin_account_action:
         include_statuses: Zahrnout v e-mailu nahlášené příspěvky
         send_email_notification: Informovat uživatele e-mailem
+        text: Vlastní odpověď
         type: Akce
         types:
           disable: Zmrazit
@@ -241,6 +246,7 @@ cs:
         setting_always_send_emails: Vždy posílat e-mailová oznámení
         setting_auto_play_gif: Automaticky přehrávat animace GIF
         setting_boost_modal: Ovládání viditelnosti boostování
+        setting_color_scheme: Režim
         setting_contrast: Kontrast
         setting_default_language: Jazyk příspěvků
         setting_default_privacy: Viditelnost příspěvků

@@ -88,9 +88,10 @@ sk:
         credential_flow_not_configured: Protokol poverení vlastníka prostriedkov narazil na chybu z dôvodu nesprávnej konfigurácie Doorkeeper.configure.resource_owner_from_credentials.
         invalid_client: Overenie klienta zlyhalo z dôvodu neznámeho klienta, nebolo zahrnuté overenie klienta alebo nie je podporovaná metóda overovania.
         invalid_code_challenge_method:
-          one: Parameter code_challenge_method musí mať hodnotu %{challenge_methods}.
+          few: Parameter code_challenge_method musí mať jednu z hodnôt %{challenge_methods}.
+          many: Parameter code_challenge_method musí mať jednu z hodnôt %{challenge_methods}.
+          one: Hodnota parametra code_challenge_method musí byť %{challenge_methods}.
           other: Parameter code_challenge_method musí mať jednu z hodnôt %{challenge_methods}.
-          zero: Autorizačný server nepodporuje PKCE, pretože neprijíma žiadnu hodnotu parametra code_challenge_method.
         invalid_grant: Dané povolenie je neplatné, vypršalo, bolo zrušené, nesúhlasí s presmerovacou URI použitou v autorizačnej požiadavke alebo bolo vydané pre iného klienta.
         invalid_redirect_uri: Presmerovacia URI je neplatná.
         invalid_request:
