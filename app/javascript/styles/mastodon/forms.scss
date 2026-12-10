@@ -561,17 +561,8 @@ code {
   input[type='url'],
   input[type='datetime-local'],
   textarea {
-    box-sizing: border-box;
-    display: block;
-    width: 100%;
-    padding: var(--space-2);
-    font-family: inherit;
-    @include mixins.type-body-compact;
+    @include mixins.form-control-base;
 
-    color: var(--color-text-primary);
-    background: var(--color-bg-primary);
-    border: var(--bw-thin) solid var(--color-border-input);
-    border-radius: var(--space-2);
     caret-color: var(--color-text-brand);
     outline: var(--outline-focus-default);
     outline-color: transparent;
@@ -588,10 +579,6 @@ code {
 
     &:required:valid {
       border-color: var(--color-text-success);
-    }
-
-    @media screen and (width <= 600px) {
-      font-size: 16px;
     }
   }
 
@@ -729,20 +716,10 @@ code {
   }
 
   select {
-    appearance: none;
-    box-sizing: border-box;
-    font-size: 14px;
-    display: block;
-    width: 100%;
-    padding: var(--space-2);
-    padding-inline-end: var(--space-7);
-    font-family: inherit;
-    @include mixins.type-body-compact;
+    @include mixins.form-control-base;
 
-    color: var(--color-text-primary);
-    background: var(--color-bg-primary);
-    border: var(--bw-thin) solid var(--color-border-input);
-    border-radius: var(--space-2);
+    appearance: none;
+    padding-inline-end: var(--space-7);
     caret-color: var(--color-text-brand);
     outline: var(--outline-focus-default);
     outline-color: transparent;
@@ -754,10 +731,6 @@ code {
 
     &:focus-visible {
       outline: var(--outline-focus-default);
-    }
-
-    @media screen and (width <= 600px) {
-      font-size: 16px;
     }
   }
 

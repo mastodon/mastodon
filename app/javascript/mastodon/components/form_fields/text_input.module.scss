@@ -1,26 +1,13 @@
 @use '@/styles/mastodon/mixins';
 
 .input {
-  box-sizing: border-box;
-  display: block;
-  width: 100%;
-  padding: var(--space-2);
-  font-family: inherit;
-  @include mixins.type-body-compact;
+  @include mixins.form-control-base;
 
-  color: var(--color-text-primary);
-  background: var(--color-bg-primary);
-  border: var(--bw-thin) solid var(--color-border-input);
-  border-radius: var(--space-2);
   caret-color: var(--color-text-brand);
   outline: var(--outline-focus-default);
   outline-color: transparent;
   outline-offset: -2px;
   transition: all 0.15s ease-out;
-
-  @media screen and (width <= 600px) {
-    font-size: 16px;
-  }
 
   .iconWrapper & {
     // Make space for icon displayed at start of input
