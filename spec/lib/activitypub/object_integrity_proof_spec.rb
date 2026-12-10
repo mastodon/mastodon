@@ -3,7 +3,7 @@
 require 'rails_helper'
 
 RSpec.describe ActivityPub::ObjectIntegrityProof do
-  describe '#verify_actor!' do
+  describe '#verify!' do
     # https://codeberg.org/fediverse/fep/src/branch/main/fep/8b32/fep-8b32.feature#L68
 
     let(:actor) { Fabricate(:account, username: 'alice', domain: 'server.example.org', uri: 'https://server.example/users/alice', public_key: '') }
@@ -53,7 +53,11 @@ RSpec.describe ActivityPub::ObjectIntegrityProof do
       end
 
       it 'returns the actor' do
-        expect(described_class.new(json).verify_actor!).to eq actor
+        expect(described_class.new(json).verify!)
+          .to have_attributes(
+            actor: actor,
+            verified_document: anything
+          )
       end
     end
 
@@ -63,7 +67,7 @@ RSpec.describe ActivityPub::ObjectIntegrityProof do
       end
 
       it 'returns nil' do
-        expect(described_class.new(json).verify_actor!).to be_nil
+        expect(described_class.new(json).verify!).to be_nil
       end
     end
 
@@ -108,7 +112,11 @@ RSpec.describe ActivityPub::ObjectIntegrityProof do
       end
 
       it 'returns the actor' do
-        expect(described_class.new(json).verify_actor!).to eq actor
+        expect(described_class.new(json).verify!)
+          .to have_attributes(
+            actor: actor,
+            verified_document: anything
+          )
       end
     end
 
@@ -153,7 +161,7 @@ RSpec.describe ActivityPub::ObjectIntegrityProof do
       end
 
       it 'returns nil' do
-        expect(described_class.new(json).verify_actor!).to be_nil
+        expect(described_class.new(json).verify!).to be_nil
       end
     end
   end
@@ -205,7 +213,7 @@ RSpec.describe ActivityPub::ObjectIntegrityProof do
 
     context 'with a correct signature' do
       it 'verifies correctly' do
-        expect(described_class.verify_eddsa_jcs_2022(secured_json, keypair)).to be true
+        expect(described_class.verify_eddsa_jcs_2022(secured_json, keypair)).to be_present
       end
     end
 
@@ -213,7 +221,7 @@ RSpec.describe ActivityPub::ObjectIntegrityProof do
       let(:keypair) { OpenSSL::PKey.generate_key('ed25519') }
 
       it 'does not verify document' do
-        expect(described_class.verify_eddsa_jcs_2022(secured_json, keypair)).to be false
+        expect(described_class.verify_eddsa_jcs_2022(secured_json, keypair)).to be_nil
       end
     end
   end
@@ -282,7 +290,7 @@ RSpec.describe ActivityPub::ObjectIntegrityProof do
 
     context 'with a correct signature' do
       it 'verifies correctly' do
-        expect(described_class.verify_mldsa44_jcs_2024(secured_json, keypair)).to be true
+        expect(described_class.verify_mldsa44_jcs_2024(secured_json, keypair)).to be_present
       end
     end
 
@@ -290,7 +298,7 @@ RSpec.describe ActivityPub::ObjectIntegrityProof do
       let(:keypair) { OpenSSL::PKey.generate_key('ml-dsa-44') }
 
       it 'does not verify document' do
-        expect(described_class.verify_mldsa44_jcs_2024(secured_json, keypair)).to be false
+        expect(described_class.verify_mldsa44_jcs_2024(secured_json, keypair)).to be_nil
       end
     end
   end
