@@ -113,9 +113,10 @@ class Api::V1::StatusesController < Api::BaseController
   def set_quoted_status
     @quoted_status = Status.find(status_params[:quoted_status_id])&.proper if status_params[:quoted_status_id].present?
     authorize(@quoted_status, :quote?) if @quoted_status.present?
-  rescue ActiveRecord::RecordNotFound, Mastodon::NotPermittedError
-    # TODO: distinguish between non-existing and non-quotable posts
+  rescue ActiveRecord::RecordNotFound
     render json: { error: I18n.t('statuses.errors.quoted_status_not_found') }, status: 404
+  rescue Mastodon::NotPermittedError
+    render json: { error: I18n.t('statuses.errors.quoted_status_not_allowed') }, status: 404
   end
 
   def check_statuses_limit

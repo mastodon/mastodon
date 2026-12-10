@@ -384,7 +384,7 @@ RSpec.describe '/api/v1/statuses' do
       context 'with a non-existent quoted status' do
         let(:params) { { status: 'Hello, this is a quote', quoted_status_id: 123_456_789 } }
 
-        it 'returns http not found with error message' do
+        it 'returns http not found with not found error message' do
           subject
 
           expect(response)
@@ -393,6 +393,22 @@ RSpec.describe '/api/v1/statuses' do
             .to eq('application/json')
           expect(response.parsed_body)
             .to include(error: I18n.t('statuses.errors.quoted_status_not_found'))
+        end
+      end
+
+      context 'with an unquotable quoted status' do
+        let(:params) { { status: 'Hello, this is a quote', quoted_status_id: status.id } }
+        let(:status) { Fabricate :status, quote_approval_policy: 'nobody' }
+
+        it 'returns http not found with not allowed error message' do
+          subject
+
+          expect(response)
+            .to have_http_status(404)
+          expect(response.media_type)
+            .to eq('application/json')
+          expect(response.parsed_body)
+            .to include(error: I18n.t('statuses.errors.quoted_status_not_allowed'))
         end
       end
 
