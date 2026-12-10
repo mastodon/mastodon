@@ -61,14 +61,24 @@ class ActivityPub::ProcessActivityService < BaseService
         @options[:forwardable_json] = @json
       end
 
-      # Regardless of JSON-LD verification, verify FEP-8b32 Object Integrity Proofs in order
+      # Regardless of Linked-Data verification, verify FEP-8b32 Object Integrity Proofs in order
       # to forward them.
-      actor_from_verified_object_integrity_proof(original_json).tap do |signing_account|
-        @account ||= signing_account
+      verify_object_integrity_proof(original_json).tap do |verification_result|
+        next if verification_result.nil?
 
         # Keep the original JSON around (potentially without `signing_account`) to be forwarded
         # without breaking FEP-8b32 verification
-        @options[:forwardable_json] = original_json if signing_account.present?
+        @options[:forwardable_json] = original_json
+
+        # If the activity was already verified using Linked-Data Signatures, prefer that.
+        if @account.nil?
+          @account = verification_result.actor
+
+          # What we have verified is not necessarily the compacted JSON-LD from earlier,
+          # if things were added on; the underlying verification algorithm may actually
+          # verify a subset of the JSON, so use what it actually verified
+          @json = verification_result.verified_document
+        end
       end
     elsif original_json['signature'] || original_json['proof']
       @options[:forwardable_json] = original_json
@@ -106,11 +116,11 @@ class ActivityPub::ProcessActivityService < BaseService
     nil
   end
 
-  def actor_from_verified_object_integrity_proof(original_json)
+  def verify_object_integrity_proof(original_json)
     return unless original_json['proof'].present? && original_json['actor'] == @json['actor']
-    return if domain_not_allowed?(@json['proof']['verificationMethod'])
+    return if domain_not_allowed?(original_json['proof']['verificationMethod'])
 
     # Verification is done on the original JSON without a signature
-    ActivityPub::ObjectIntegrityProof.new(original_json.without('signature')).verify_actor!
+    ActivityPub::ObjectIntegrityProof.new(original_json.without('signature')).verify!
   end
 end
