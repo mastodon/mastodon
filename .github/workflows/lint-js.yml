@@ -3,8 +3,8 @@ on:
   merge_group:
   push:
     branches:
-      - 'main'
-      - 'stable-*'
+      - "main"
+      - "stable-*"
   pull_request:
 
 jobs:
@@ -28,6 +28,11 @@ jobs:
           key: eslint-${{ runner.os }}-${{ hashFiles('yarn.lock') }}-${{ github.sha }}
           restore-keys: |
             eslint-${{ runner.os }}-${{ hashFiles('yarn.lock') }}-
+
+      - name: Check for missing strings in English JSON
+        run: |
+          yarn i18n:extract --throws
+          git diff --exit-code
 
       - parallel:
           - name: JS Linting
