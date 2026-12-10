@@ -7304,31 +7304,6 @@ noscript {
     padding: 0;
     border: 0;
   }
-
-  &__embedded-status {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    cursor: pointer;
-
-    &__content {
-      @include line-clamp(4);
-
-      font-size: 15px;
-      line-height: 22px;
-      color: var(--color-text-secondary);
-      max-height: none;
-
-      p,
-      a {
-        color: inherit;
-      }
-
-      p {
-        margin-bottom: 8px;
-      }
-    }
-  }
 }
 
 .notification-group__actions {
