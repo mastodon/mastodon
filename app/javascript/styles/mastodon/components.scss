@@ -1367,32 +1367,6 @@ a.account__display-name {
   box-shadow: var(--dropdown-shadow);
   z-index: 9999;
 
-  &__text-button {
-    display: inline-flex;
-    align-items: center;
-    color: inherit;
-    background: transparent;
-    border: 0;
-    margin: 0;
-    padding: 0;
-    font-family: inherit;
-    font-size: inherit;
-    line-height: inherit;
-
-    &:focus-visible {
-      outline: 1px dotted;
-    }
-
-    &:hover {
-      text-decoration: underline;
-    }
-
-    .icon {
-      width: 15px;
-      height: 15px;
-    }
-  }
-
   &__container {
     &__header {
       border-bottom: 1px solid var(--color-border-primary);
