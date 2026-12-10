@@ -15,6 +15,7 @@ RSpec.describe BatchedRemoveStatusService, :inline_jobs do
 
   let(:poll) { Fabricate :poll, status: status_alice_hello }
   let(:mention) { Fabricate :mention, status: status_alice_hello }
+  let(:preview_cards_status) { PreviewCardsStatus.create!(status: status_alice_hello, preview_card: Fabricate(:preview_card)) }
 
   before do
     allow(redis).to receive_messages(publish: nil)
@@ -29,6 +30,7 @@ RSpec.describe BatchedRemoveStatusService, :inline_jobs do
     status_alice_other
     poll
     mention
+    preview_cards_status
   end
 
   it 'removes status records, removes from author and local follower feeds, notifies stream, sends delete' do
@@ -41,6 +43,8 @@ RSpec.describe BatchedRemoveStatusService, :inline_jobs do
     expect { poll.reload }
       .to raise_error(ActiveRecord::RecordNotFound)
     expect { mention.reload }
+      .to raise_error(ActiveRecord::RecordNotFound)
+    expect { preview_cards_status.reload }
       .to raise_error(ActiveRecord::RecordNotFound)
 
     expect(feed_ids_for(alice))
