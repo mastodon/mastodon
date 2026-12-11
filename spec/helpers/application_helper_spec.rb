@@ -279,7 +279,7 @@ RSpec.describe ApplicationHelper do
     context 'with a page_title content_for value' do
       it 'uses the value in the html title' do
         Setting.site_title = 'Site Title'
-        helper.content_for(:page_title, 'Test Value')
+        helper.content_for(:page_title, "Test Value\n")
 
         expect(helper.html_title).to eq 'Test Value - Site Title'
         expect(helper.html_title).to be_html_safe
@@ -287,7 +287,7 @@ RSpec.describe ApplicationHelper do
 
       it 'does not escape twice' do
         Setting.site_title = 'Site Title'
-        helper.content_for(:page_title, '&quot;Test Value&quot;'.html_safe)
+        helper.content_for(:page_title, "&quot;Test Value&quot;\n".html_safe)
 
         expect(helper.html_title).to eq '&quot;Test Value&quot; - Site Title'
         expect(helper.html_title).to be_html_safe
