@@ -40,6 +40,7 @@ class Tag < ApplicationRecord
   HASHTAG_FIRST_SEQUENCE = "(#{HASHTAG_FIRST_SEQUENCE_CHUNK_ONE}#{HASHTAG_FIRST_SEQUENCE_CHUNK_TWO})".freeze
   HASHTAG_LAST_SEQUENCE = '([[:word:]_]*[[:alpha:]][[:word:]_]*)'
   HASHTAG_NAME_PAT = "#{HASHTAG_FIRST_SEQUENCE}|#{HASHTAG_LAST_SEQUENCE}".freeze
+  HASHTAG_LENGTH_LIMIT = 128
 
   HASHTAG_RE = /(?<=^|[[:space:]])[#＃](#{HASHTAG_NAME_PAT})/
   HASHTAG_NAME_RE = /\A(#{HASHTAG_NAME_PAT})\z/i
@@ -48,7 +49,7 @@ class Tag < ApplicationRecord
   RECENT_STATUS_LIMIT = 1000
   RECENT_STATUS_MAX_AGE = 1.year
 
-  validates :name, presence: true, format: { with: HASHTAG_NAME_RE }
+  validates :name, presence: true, format: { with: HASHTAG_NAME_RE }, length: { maximum: HASHTAG_LENGTH_LIMIT }
   validates :display_name, format: { with: HASHTAG_NAME_RE }
   validate :validate_name_change, on: :update, if: :name_changed?
   validate :validate_display_name_change, on: :update, if: :display_name_changed?
@@ -120,11 +121,14 @@ class Tag < ApplicationRecord
     def find_or_create_by_names(name_or_names)
       names = Array(name_or_names).map { |str| [normalize_value_for(:name, str), str] }.uniq(&:first)
 
-      names.map do |name, display_name|
+      names.filter_map do |name, display_name|
         tag = begin
           matching_name(name).first || create!(name:, display_name:)
         rescue ActiveRecord::RecordNotUnique
           find_normalized(name)
+        rescue ActiveRecord::RecordInvalid
+          # Simply skip invalid hashtags
+          next
         end
 
         yield tag if block_given?
