@@ -234,7 +234,7 @@ export const ComposeButton: React.FC<{
 
   return (
     <>
-      {/* eslint-disable jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */}
+      {/* oxlint-disable jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */}
       <ViewTransition
         name='COMPOSER'
         default='none'
@@ -277,7 +277,6 @@ export const ComposeButton: React.FC<{
         )}
         data-no-inert
       />
-      {/* eslint-enable */}
     </>
   );
 };
