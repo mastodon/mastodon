@@ -252,14 +252,6 @@ GEM
     ffi-compiler (1.4.3)
       ffi (>= 1.15.5)
       rake
-    flatware (2.4.0)
-      benchmark
-      drb
-      logger
-      thor (< 2.0)
-    flatware-rspec (2.4.0)
-      flatware (= 2.4.0)
-      rspec (>= 3.8)
     fog-core (2.7.0)
       builder
       excon (~> 1.10)
@@ -743,10 +735,8 @@ GEM
       chunky_png (~> 1.0)
       rqrcode_core (~> 2.0)
     rqrcode_core (2.1.0)
-    rspec (3.13.2)
-      rspec-core (~> 3.13.0)
-      rspec-expectations (~> 3.13.0)
-      rspec-mocks (~> 3.13.0)
+    rspec-conductor (1.1.1)
+      rspec-core (>= 3.8.0)
     rspec-core (3.13.7)
       rspec-support (~> 3.13.0)
     rspec-expectations (3.13.6)
@@ -985,7 +975,6 @@ DEPENDENCIES
   faraday-httpclient
   fast_blank (~> 1.0)
   fastimage
-  flatware-rspec
   fog-core (<= 2.7.0)
   fog-openstack (~> 1.0)
   haml-rails (~> 3.0)
@@ -1065,6 +1054,7 @@ DEPENDENCIES
   redcarpet (~> 3.6)
   redis
   rqrcode (~> 3.0)
+  rspec-conductor
   rspec-github (~> 3.0)
   rspec-rails (~> 8.0)
   rspec-sidekiq (~> 5.0)
