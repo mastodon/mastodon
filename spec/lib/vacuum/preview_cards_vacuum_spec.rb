@@ -32,5 +32,16 @@ RSpec.describe Vacuum::PreviewCardsVacuum do
       expect(orphaned_preview_card.reload) # keep orphaned cards in the retention period
         .to be_persisted
     end
+
+    context 'when an old preview card is also associated with a pinned status' do
+      before do
+        old_preview_card.statuses << Fabricate(:status_pin).status
+      end
+
+      it 'preserves the preview card image' do
+        expect { subject.perform }
+          .to_not change { old_preview_card.reload.image.present? }.from(true)
+      end
+    end
   end
 end
