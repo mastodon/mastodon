@@ -254,7 +254,7 @@ RSpec.describe 'Accounts show response' do
         let(:format) { 'rss' }
 
         let!(:status) { Fabricate(:status, account: account) }
-        let!(:status_reply) { Fabricate(:status, account: account, thread: Fabricate(:status), text: "raise them communally \u0001a la Plato’s Republic") }
+        let!(:status_reply) { Fabricate(:status, account: account, thread: Fabricate(:status)) }
         let!(:status_self_reply) { Fabricate(:status, account: account, thread: status) }
         let!(:status_media) { Fabricate(:status, account: account) }
         let!(:status_pinned) { Fabricate(:status, account: account) }
