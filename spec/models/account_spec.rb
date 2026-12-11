@@ -133,6 +133,30 @@ RSpec.describe Account do
     end
   end
 
+  describe '#display_name_or_username' do
+    subject { account.display_name_or_username }
+
+    let(:account) { Fabricate.build(:account, username: 'alice', display_name:) }
+
+    context 'when the display name is present' do
+      let(:display_name) { 'Alice' }
+
+      it { is_expected.to eq 'Alice' }
+    end
+
+    context 'when the display name is nil' do
+      let(:display_name) { nil }
+
+      it { is_expected.to eq 'alice' }
+    end
+
+    context 'when the display name is empty' do
+      let(:display_name) { '' }
+
+      it { is_expected.to eq 'alice' }
+    end
+  end
+
   describe '#save_with_optional_media!' do
     before do
       stub_request(:get, 'https://remote.test/valid_avatar').to_return(request_fixture('avatar.txt'))
