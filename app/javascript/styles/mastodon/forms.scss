@@ -618,11 +618,6 @@ code {
     margin-top: 30px;
     display: flex;
     gap: 10px;
-
-    &.actions--top {
-      margin-top: 0;
-      margin-bottom: 30px;
-    }
   }
 
   .stacked-actions {
@@ -814,7 +809,6 @@ code {
 }
 
 /* Double-chevron icon for custom select components */
-.select-wrapper,
 .select .label_input__wrapper {
   position: relative;
   width: 100%;
@@ -835,13 +829,6 @@ code {
     mask-size: var(--icon-size);
     mask-repeat: no-repeat;
   }
-}
-
-.block-icon {
-  display: block;
-  margin: 0 auto;
-  margin-bottom: 10px;
-  font-size: 24px;
 }
 
 .flash-message {
