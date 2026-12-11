@@ -20,7 +20,7 @@ const onTranslateFn = fn().mockName('onTranslate');
 const meta = {
   title: 'Components/Status/StatusContent',
   render(args) {
-    const status = statusFactoryState();
+    const status = statusFactoryState({ content: args.text });
     if (args.translatedTo) {
       status.translation = {
         contentHtml: `${args.text}<p><em>(in ${args.translatedTo})</em></p>`,
@@ -51,9 +51,6 @@ const meta = {
     translatable: true,
   },
   argTypes: {
-    text: {
-      reduxPath: 'statuses.1.contentHtml',
-    },
     translatedTo: {
       control: 'select',
       options: ['en', 'de', 'fr'],
