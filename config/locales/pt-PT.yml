@@ -39,6 +39,17 @@ pt-PT:
     account_actions:
       already_silenced: Esta conta já foi limitada.
       already_suspended: Esta conta já foi suspensa.
+      notification_title: Notificação e Mensagem do Utilizador
+      text_box_title: Consequências desta ação
+      title: 'Executar ação de moderação em @%{acct}:'
+      types:
+        delete: Eliminar publicações
+        disable: Congelar conta
+        mark_as_sensitive: Marcar publicações como sensíveis
+        none: Enviar um aviso
+        sensitive: Marcar conta como sensível
+        silence: Limitar conta
+        suspend: Suspender conta
     account_moderation_notes:
       create: Deixar uma nota
       created_msg: Nota de moderação criada com sucesso!
@@ -91,6 +102,7 @@ pt-PT:
       enable: Descongelar
       enable_sign_in_token: Ativar código de segurança
       enable_sign_in_token_auth: Ativar token de autenticação por e-mail
+      enable_unconfirmed: Permitir mensagem eletrónica de confirmação
       enabled: Ativado
       enabled_msg: Descongelou a conta %{username}
       follow_recommendations:
@@ -228,6 +240,7 @@ pt-PT:
         destroy_account: Apagar Dados da Conta
         destroy_announcement: Eliminar mensagem de manutenção
         destroy_canonical_email_block: Eliminar bloqueio de e-mail
+        destroy_collection: Eliminar coleção
         destroy_custom_emoji: Eliminar emoji personalizado
         destroy_domain_allow: Eliminar permissão de domínio
         destroy_domain_block: Eliminar bloqueio de domínio
@@ -242,9 +255,11 @@ pt-PT:
         disable_2fa_user: Desativar 2FA
         disable_custom_emoji: Desativar emoji personalizado
         disable_relay: Desativar retransmissor
+        disable_sign_in_token_user: Desativar autenticação através de token de e-mail
         disable_user: Desativar utilizador
         enable_custom_emoji: Ativar emoji personalizado
         enable_relay: Ativar retransmissor
+        enable_sign_in_token_user: Ativar autenticação através de token de e-mail
         enable_user: Ativar utilizador
         memorialize_account: Transformar conta num memorial
         promote_user: Promover utilizador
@@ -252,6 +267,7 @@ pt-PT:
         reject_appeal: Rejeitar contestação
         reject_user: Rejeitar utilizador
         remove_avatar_user: Remover imagem de perfil
+        remove_header_user: Remover o Cabeçalho
         reopen_report: Reabrir denúncia
         resend_user: Reenviar e-mail de confirmação
         reset_password_user: Repor palavra-passe
@@ -265,11 +281,13 @@ pt-PT:
         unsilence_account: Deixar de limitar a conta
         unsuspend_account: Retirar suspensão da conta
         update_announcement: Atualizar mensagem de manutenção
+        update_collection: Atualizar a Coleção
         update_custom_emoji: Atualizar emoji personalizado
         update_domain_block: Atualizar bloqueio de domínio
         update_ip_block: Atualizar regra de IP
         update_report: Atualizar denúncia
         update_status: Atualizar publicação
+        update_tag: Atualizar Hashtag
         update_user_role: Atualizar função
         update_username_block: Atualizar Regra de Nome de Utilizador
       actions:
@@ -287,6 +305,7 @@ pt-PT:
         create_domain_block_html: "%{name} bloqueou o domínio %{target}"
         create_email_domain_block_html: "%{name} bloqueou o domínio de e-mail %{target}"
         create_ip_block_html: "%{name} criou uma regra para o IP %{target}"
+        create_moderation_subscription_html: "%{name} criou subscrição de moderação %{target}"
         create_relay_html: "%{name} criou o retransmissor %{target}"
         create_unavailable_domain_html: "%{name} parou as entregas ao domínio %{target}"
         create_user_role_html: "%{name} criou a função %{target}"
@@ -302,6 +321,7 @@ pt-PT:
         destroy_email_domain_block_html: "%{name} desbloqueou o domínio de e-mail %{target}"
         destroy_instance_html: "%{name} purgou o domínio %{target}"
         destroy_ip_block_html: "%{name} eliminou a regra para o IP %{target}"
+        destroy_moderation_subscription_html: "%{name} eliminou a subscrição de moderação %{target}"
         destroy_relay_html: "%{name} eliminou o retransmissor %{target}"
         destroy_status_html: "%{name} removeu a publicação de %{target}"
         destroy_unavailable_domain_html: "%{name} retomou as entregas ao domínio %{target}"
@@ -310,9 +330,11 @@ pt-PT:
         disable_2fa_user_html: "%{name} desativou o requerimento de autenticação em dois passos para o utilizador %{target}"
         disable_custom_emoji_html: "%{name} desativou o emoji %{target}"
         disable_relay_html: "%{name} desativou o retransmissor %{target}"
+        disable_sign_in_token_user_html: "%{name} desativou o token de autenticação por e-mail para %{target}"
         disable_user_html: "%{name} desativou o início de sessão para o utilizador %{target}"
         enable_custom_emoji_html: "%{name} ativou o emoji %{target}"
         enable_relay_html: "%{name} ativou o retransmissor %{target}"
+        enable_sign_in_token_user_html: "%{name} ativou token de autenticação por e-mail para %{target}"
         enable_user_html: "%{name} ativou o início de sessão para o utilizador %{target}"
         listable_tag_html: pode ser sugerida
         memorialize_account_html: "%{name} transformou a conta de %{target} num memorial"
@@ -324,6 +346,7 @@ pt-PT:
         reject_appeal_html: "%{name} rejeitou a contestação da decisão de moderação de %{target}"
         reject_user_html: "%{name} rejeitou a inscrição de %{target}"
         remove_avatar_user_html: "%{name} removeu a imagem de perfil de %{target}"
+        remove_header_user_html: "%{name} removeu cabeçalho de %{target}"
         reopen_report_html: "%{name} reabriu a denúncia %{target}"
         resend_user_html: "%{name} reenviou o e-mail de confirmação para %{target}"
         reset_password_user_html: "%{name} restabeleceu a palavra-passe do utilizador %{target}"
@@ -348,10 +371,18 @@ pt-PT:
         update_user_role_html: "%{name} alterou a função %{target}"
         update_username_block_html: "%{name} atualizou regra para nomes de utilizadores que contêm %{target}"
         usable_tag_html: pode ser utilizada;
+      automated_actions:
+        create_domain_allow_html: Permitida federação automaticamente com o domínio %{target}
+        create_domain_block_html: Bloqueado automaticamente o domínio %{target}
+        destroy_domain_allow_html: Automaticamente proibida a federação com o domínio %{target}
+        destroy_domain_block_html: Domínio %{target} desbloqueado automaticamente
+        update_domain_block_html: Automaticamente atualizado o bloco de domínio para %{target}
       deleted_account: conta eliminada
+      deleted_suggestion: uma subscrição de moderação eliminada
       empty: Não foram encontrados registos.
       filter_by_action: Filtrar por ação
       filter_by_user: Filtrar por utilizador
+      suggested_by_html: Ação sugerida por %{subscription}
       title: Registo de auditoria
       unavailable_instance: "(nome de domínio indisponível)"
     announcements:
@@ -440,6 +471,9 @@ pt-PT:
       pending_reports_html:
         one: "<strong>%{count}</strong> denúncia pendente"
         other: "<strong>%{count}</strong> denuncias pendentes"
+      pending_server_checks_html:
+        one: Existe <strong>%{count}</strong> questão pendente no servidor. Consulte a <a href="%{url}">página de Saúde do Servidor</a> para mais detalhes.
+        other: Existem <strong>%{count}</strong> questões pendentes no servidor. Consulte a <a href="%{url}">página de Saúde do Servidor</a> para mais detalhes.
       pending_tags_html:
         one: "<strong>%{count}</strong> etiqueta pendente"
         other: "<strong>%{count}</strong> etiquetas pendentes"
@@ -467,6 +501,11 @@ pt-PT:
       undo: Revogar federação com o domínio
     domain_blocks:
       add_new: Adicionar novo bloqueio de domínio
+      confirm_downgrade:
+        cancel: Cancelar
+        confirm: Despromover
+        preamble_html: Está prestes a despromover o bloco existente em <strong>%{domain}</strong> e os seus subdomínios.
+        title: Confirmar a despromoção do domínio do bloco para %{domain}
       confirm_suspension:
         cancel: Cancelar
         confirm: Suspender
@@ -666,6 +705,8 @@ pt-PT:
       title: Seguir recomendações
       unsuppress: Restaurar recomendações de contas a seguir
     instances:
+      advisories:
+        title: Consultores de assinaturas de moderação
       audit_log:
         title: Registos de auditoria recentes
         view_all: Ver registos de auditoria completos
@@ -689,6 +730,7 @@ pt-PT:
         comment: Nota interna
         description_html: Pode definir políticas de conteúdo que serão aplicadas a todas as contas deste domínio e a qualquer um dos seus subdomínios.
         limited_federation_mode_description_html: Pode escolher se deseja permitir a federação com este domínio.
+        moderation_subscription: Assinatura de moderação
         policies:
           reject_media: Rejeitar media
           reject_reports: Rejeitar denúncias
@@ -763,12 +805,30 @@ pt-PT:
         '31556952': 1 ano
         '86400': 1 dia
         '94670856': 3 anos
+      format_error: Usar um endereço IP completo ou um bloco CIDR
       new:
         title: Criar nova regra de IP
       no_ip_block_selected: Nenhuma regra de IP foi alterada pois nenhuma foi selecionada
       reset: Repor
       search: Pesquisar
       title: Regras de IP
+    moderation_subscriptions:
+      add_new: Adicionar subscrição
+      advisory_action: 'Ação: %{action}'
+      advisory_actions:
+        accept: Permitir
+        limit: Silenciar
+        reject: Suspender
+      apply_automatically: Aplicar consultores automaticamente
+      apply_conditions:
+        always: Sempre
+        never: Nunca
+        safely: Apenas se não quebrar relações
+      apply_conditions_hint:
+        always: Aplicar sempre ações recomendadas automaticamente. Usar esta opção apenas para listas totalmente fiáveis.
+        never: Nunca aplicar ações recomendadas automaticamente. Gerar sempre uma sugestão como alternativa.
+        safely: Aplicar ações recomendadas a menos que estas quebrem as respetivas relações com utilizadores locais. Em tais casos, uma sugestão será gerada em alternativa.
+      delete: Eliminar
     relationships:
       title: Relações de %{acct}
     relays:
