@@ -35,3 +35,7 @@
   /overview
   /overview/about
 ).each { |path| get path, to: 'home#index' }
+
+direct :edit_profile do
+  '/profile/edit'
+end

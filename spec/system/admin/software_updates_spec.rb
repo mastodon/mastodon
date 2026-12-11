@@ -10,7 +10,7 @@ RSpec.describe 'finding software updates through the admin interface' do
   let!(:outdated_release) { Fabricate(:software_update, version: '3.5.0', type: 'major', urgent: true, release_notes: 'https://github.com/mastodon/mastodon/releases/v3.5.0') }
 
   it 'shows a link to the software updates page, which links to release notes' do
-    visit settings_profile_path
+    visit settings_verification_path
     click_on I18n.t('admin.critical_update_pending')
 
     expect(page)

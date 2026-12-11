@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
 class Settings::ProfilesController < Settings::BaseController
-  def show; end
+  def show
+    redirect_to edit_profile_path
+  end
 end
