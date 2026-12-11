@@ -84,7 +84,7 @@ module FormattingHelper
 
   def email_subscription_notification_title(statuses, account)
     if statuses.one?
-      t 'email_subscription_mailer.notification.title.singular', excerpt: truncate(statuses.first.text, length: 17)
+      t 'email_subscription_mailer.notification.title.singular', excerpt: truncate(statuses.first.text, length: EmailSubscriptionMailer::STATUS_EXCERPT_LENGTH)
     else
       t 'email_subscription_mailer.notification.title.plural', name: display_name(account)
     end

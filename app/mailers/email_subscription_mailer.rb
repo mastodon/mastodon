@@ -4,6 +4,8 @@ class EmailSubscriptionMailer < ApplicationMailer
   include BulkMailSettingsConcern
   include Redisable
 
+  STATUS_EXCERPT_LENGTH = 17
+
   layout 'mailer'
 
   helper :accounts
@@ -38,7 +40,7 @@ class EmailSubscriptionMailer < ApplicationMailer
 
   def notification_subject
     if @statuses.one?
-      I18n.t('email_subscription_mailer.notification.subject.singular', excerpt: @statuses.first.text.truncate(17))
+      I18n.t('email_subscription_mailer.notification.subject.singular', excerpt: @statuses.first.text.truncate(STATUS_EXCERPT_LENGTH))
     else
       I18n.t('email_subscription_mailer.notification.subject.plural', name: @subscription.account.display_name)
     end
