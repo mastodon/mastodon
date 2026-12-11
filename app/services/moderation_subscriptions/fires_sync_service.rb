@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 class ModerationSubscriptions::FiresSyncService < BaseService
+  include JsonLdHelper
+
   FIRES_SIZE_LIMIT = 10.megabytes
 
   def call(subscription)
@@ -37,31 +39,18 @@ class ModerationSubscriptions::FiresSyncService < BaseService
   def process_snapshot!
     # TODO: FIRES snapshots can be huge, can we stream the response?
 
-    # TODO: using our `collection_items` helper is tempting but:
-    # - it does not currently allow passing a higher body limit
-    # - it checks for ActivityPub-specific content types, which FIRES does not return
-    Request.new(:get, @metadata['endpoints']['snapshot']).add_headers('Accept' => 'application/json').perform do |res|
-      return false unless res.code == 200
+    advisories = []
 
-      data = JSON.parse(res.body_with_limit(FIRES_SIZE_LIMIT))
-      return false unless data.is_a?(Hash)
+    collection_items(@metadata['endpoints']['snapshot'], max_pages: nil, skip_content_type_check: true, body_limit: FIRES_SIZE_LIMIT).first.each do |item|
+      entry = process_entry(item)
+      next if entry.nil?
 
-      # TODO: sanity checks?
-      # `changes` may lead to next changes? it's not properly documented
-
-      advisories = []
-
-      data['orderedItems'].each do |item|
-        entry = process_entry(item)
-        next if entry.nil?
-
-        # As a snapshot has only one item per entity, a `retraction` does not mean much and can be ignored,
-        # but that is not the case for the `changes` endpoint
-        advisories << entry if entry[:type] != 'retraction' && compatible_action?(entry[:action])
-      end
-
-      synchronize_advisories(@subscription, advisories)
+      # As a snapshot has only one item per entity, a `retraction` does not mean much and can be ignored,
+      # but that is not the case for the `changes` endpoint
+      advisories << entry if entry[:type] != 'retraction' && compatible_action?(entry[:action])
     end
+
+    synchronize_advisories(@subscription, advisories)
 
     true
   rescue *Mastodon::HTTP_CONNECTION_ERRORS => e
