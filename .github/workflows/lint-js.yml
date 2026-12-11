@@ -19,6 +19,11 @@ jobs:
       - name: Set up Javascript environment
         uses: ./.github/actions/setup-javascript
 
+      - name: Check for missing strings in English JSON
+        run: |
+          yarn i18n:extract --throws
+          git diff --exit-code
+
       - parallel:
           - name: JS Linting
             run: yarn workspaces foreach --all --parallel run lint:js --max-warnings 0
