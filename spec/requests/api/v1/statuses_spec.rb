@@ -523,7 +523,7 @@ RSpec.describe '/api/v1/statuses' do
           media_attachments: contain_exactly(
             a_hash_including(
               id: media.id.to_s,
-              url: %r{/system/media_attachments/files/}
+              url: end_with(media.file.url(:original))
             )
           )
         )
