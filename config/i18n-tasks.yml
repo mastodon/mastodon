@@ -29,17 +29,7 @@ search:
     - 'I18n::Tasks::Scanners::AstMatchers::DefaultI18nSubjectMatcher'
 
 ignore_missing:
-  - 'activemodel.errors.*'
-  - 'activerecord.attributes.*'
-  - 'activerecord.errors.*'
-  - '{pagination,doorkeeper}.*'
-  - '{date,datetime,time,number}.*'
-  - 'errors.messages.*'
-  - 'activerecord.errors.models.doorkeeper/*'
-  - 'sessions.{browsers,platforms}.*'
-  - 'application_mailer.salutation'
-  - 'errors.500'
-  - 'auth.providers.*'
+  - 'date.order' # From rails-i18n, used in DOB input
 
 ignore_unused:
   - 'activerecord.attributes.*'
