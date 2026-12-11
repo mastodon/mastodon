@@ -64,6 +64,8 @@
     = link_to admin_disputes_appeals_path(status: 'pending'), class: 'dashboard__quick-access' do
       %span= t('admin.dashboard.pending_appeals_html', count: @pending_appeals_count.value)
       = material_symbol 'chevron_right'
+
+.dashboard.dashboard--three-columns
   .dashboard__item
     = react_admin_component :dimension,
                             dimension: 'sources',
@@ -88,16 +90,7 @@
                             limit: 8,
                             start_at: @time_period.first
 
-  .dashboard__item.dashboard__item--span-double-column
-    = react_admin_component :retention,
-                            end_at: @time_period.last,
-                            frequency: 'month',
-                            start_at: @time_period.last - 6.months
-
-  .dashboard__item.dashboard__item--span-double-row
-    = react_admin_component :trends,
-                            limit: 7
-
+.dashboard.dashboard--two-columns
   .dashboard__item
     = react_admin_component :dimension,
                             dimension: 'software_versions',
@@ -113,3 +106,14 @@
                             label: t('admin.dashboard.space'),
                             limit: 3,
                             start_at: @time_period.first
+
+.dashboard.dashboard--one-column
+  .dashboard__item
+    = react_admin_component :retention,
+                            end_at: @time_period.last,
+                            frequency: 'month',
+                            start_at: @time_period.last - 6.months
+
+  .dashboard__item
+    = react_admin_component :trends,
+                            limit: 7
