@@ -23,7 +23,11 @@ class REST::AnnouncementSerializer < ActiveModel::Serializer
   end
 
   def read
-    object.announcement_mutes.exists?(account: current_user.account)
+    if instance_options[:announcement_relationships]
+      instance_options[:announcement_relationships].read_map[object.id] || false
+    else
+      object.announcement_mutes.exists?(account: current_user.account)
+    end
   end
 
   def content
