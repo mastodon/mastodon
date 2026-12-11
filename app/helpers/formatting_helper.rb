@@ -98,4 +98,8 @@ module FormattingHelper
       tag.br
     )
   end
+
+  def appeal_strike_action_type(strike)
+    t("admin_mailer.new_appeal.actions.#{strike.action}")
+  end
 end
