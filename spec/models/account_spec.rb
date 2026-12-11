@@ -6,9 +6,11 @@ RSpec.describe Account do
   it_behaves_like 'Reviewable'
 
   describe 'Associations' do
-    it { is_expected.to have_many(:account_notes).inverse_of(:account) }
-    it { is_expected.to have_many(:action_logs).class_name('Admin::ActionLog') }
-    it { is_expected.to have_many(:targeted_account_notes).inverse_of(:target_account) }
+    specify(:aggregate_failures) do
+      expect(subject).to have_many(:account_notes).inverse_of(:account)
+      expect(subject).to have_many(:action_logs).class_name('Admin::ActionLog')
+      expect(subject).to have_many(:targeted_account_notes).inverse_of(:target_account)
+    end
   end
 
   context 'with an account record' do
@@ -534,16 +536,19 @@ RSpec.describe Account do
     end
 
     describe 'attribution_domains' do
-      it { is_expected.to normalize(:attribution_domains).from(['example.com', ' example.com ', ' example.net ']).to(['example.com', 'example.net']) }
-      it { is_expected.to normalize(:attribution_domains).from(['https://example.com', 'http://example.net', '*.example.org']).to(['example.com', 'example.net', 'example.org']) }
-      it { is_expected.to normalize(:attribution_domains).from(['', ' ', nil]).to([]) }
+      specify(:aggregate_failures) do
+        expect(subject).to normalize(:attribution_domains).from(['example.com', ' example.com ', ' example.net ']).to(['example.com', 'example.net'])
+        expect(subject).to normalize(:attribution_domains).from(['https://example.com', 'http://example.net', '*.example.org']).to(['example.com', 'example.net', 'example.org'])
+        expect(subject).to normalize(:attribution_domains).from(['', ' ', nil]).to([])
+      end
     end
   end
 
   describe 'Validations' do
-    it { is_expected.to validate_presence_of(:username) }
-
-    it { is_expected.to_not allow_value('').for(:domain) }
+    specify(:aggregate_failures) do
+      expect(subject).to validate_presence_of(:username)
+      expect(subject).to_not allow_value('').for(:domain)
+    end
 
     context 'when account is local' do
       subject { Fabricate.build :account, domain: nil }
@@ -556,7 +561,16 @@ RSpec.describe Account do
         it { is_expected.to_not allow_value('the_Doctor').for(:username) }
       end
 
-      it { is_expected.to_not allow_value('support').for(:username) }
+      specify(:aggregate_failures) do
+        expect(subject).to allow_values([], ['example.com'], (1..domains_limit).to_a).for(:attribution_domains)
+        expect(subject).to_not allow_values(['example com'], ['@'], (1..(domains_limit + 1)).to_a).for(:attribution_domains)
+        expect(subject).to validate_length_of(:username).is_at_most(described_class::USERNAME_LENGTH_LIMIT)
+        expect(subject).to validate_length_of(:display_name).is_at_most(described_class::DISPLAY_NAME_LENGTH_LIMIT)
+        expect(subject).to_not allow_value('support').for(:username)
+        expect(subject).to_not allow_values('the-doctor', 'the.doctor').for(:username)
+        expect(subject).to_not allow_values(account_note_over_limit).for(:note)
+        expect(subject).to validate_absence_of(:inbox_url, :followers_url, :shared_inbox_url, :uri).on(:create)
+      end
 
       it 'is valid when username is reserved but record has already been created' do
         account = Fabricate.build(:account, username: 'support')
@@ -575,18 +589,6 @@ RSpec.describe Account do
         instance_account = Fabricate.build(:account, id: described_class::INSTANCE_ACTOR_ID, actor_type: 'Application', locked: true, username: 'example.com')
         expect(instance_account.valid?).to be true
       end
-
-      it { is_expected.to_not allow_values('the-doctor', 'the.doctor').for(:username) }
-
-      it { is_expected.to validate_length_of(:username).is_at_most(described_class::USERNAME_LENGTH_LIMIT) }
-      it { is_expected.to validate_length_of(:display_name).is_at_most(described_class::DISPLAY_NAME_LENGTH_LIMIT) }
-
-      it { is_expected.to_not allow_values(account_note_over_limit).for(:note) }
-
-      it { is_expected.to validate_absence_of(:inbox_url, :followers_url, :shared_inbox_url, :uri).on(:create) }
-
-      it { is_expected.to allow_values([], ['example.com'], (1..domains_limit).to_a).for(:attribution_domains) }
-      it { is_expected.to_not allow_values(['example com'], ['@'], (1..(domains_limit + 1)).to_a).for(:attribution_domains) }
     end
 
     context 'when account is remote' do
@@ -600,14 +602,13 @@ RSpec.describe Account do
         it { is_expected.to_not allow_values('username', 'Username').for(:username) }
       end
 
-      it { is_expected.to validate_length_of(:username).is_at_most(described_class::USERNAME_LENGTH_HARD_LIMIT) }
-
-      it { is_expected.to allow_values('the-doctor', username_over_limit).for(:username) }
-      it { is_expected.to_not allow_values('the doctor').for(:username) }
-
-      it { is_expected.to allow_values(display_name_over_limit).for(:display_name) }
-
-      it { is_expected.to allow_values(account_note_over_limit).for(:note) }
+      specify(:aggregate_failures) do
+        expect(subject).to validate_length_of(:username).is_at_most(described_class::USERNAME_LENGTH_HARD_LIMIT)
+        expect(subject).to allow_values('the-doctor', username_over_limit).for(:username)
+        expect(subject).to_not allow_values('the doctor').for(:username)
+        expect(subject).to allow_values(display_name_over_limit).for(:display_name)
+        expect(subject).to allow_values(account_note_over_limit).for(:note)
+      end
     end
 
     def username_over_limit
@@ -754,12 +755,10 @@ RSpec.describe Account do
         unconfirmed_unapproved.user.update(approved: false)
       end
 
-      it 'returns every usable non-suspended account' do
+      it 'returns usable non-suspended accounts while preserving previously-applied scopes' do
         expect(described_class.searchable).to contain_exactly(silenced_local, silenced_remote, local_account, remote_account)
         expect(described_class.searchable).to_not include(suspended_local, suspended_remote, unconfirmed, unapproved)
-      end
 
-      it 'does not mess with previously-applied scopes' do
         expect(described_class.where.not(id: remote_account.id).searchable).to contain_exactly(silenced_local, silenced_remote, local_account)
       end
     end

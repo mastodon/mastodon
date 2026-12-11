@@ -6,11 +6,12 @@ RSpec.describe TermsOfService do
   describe 'Validations' do
     subject { Fabricate.build :terms_of_service }
 
-    it { is_expected.to validate_presence_of(:text) }
-    it { is_expected.to validate_uniqueness_of(:effective_date) }
-
-    it { is_expected.to allow_values(2.days.from_now).for(:effective_date) }
-    it { is_expected.to_not allow_values(2.days.ago).for(:effective_date) }
+    specify(:aggregate_failures) do
+      expect(subject).to validate_uniqueness_of(:effective_date)
+      expect(subject).to validate_presence_of(:text)
+      expect(subject).to allow_values(2.days.from_now).for(:effective_date)
+      expect(subject).to_not allow_values(2.days.ago).for(:effective_date)
+    end
 
     context 'with an existing published effective TOS' do
       before do

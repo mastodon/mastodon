@@ -10,12 +10,13 @@ RSpec.describe Doorkeeper::Application do
   describe 'Validations' do
     subject { Fabricate :application }
 
-    it { is_expected.to validate_presence_of(:name) }
-    it { is_expected.to validate_presence_of(:uid) }
-
-    it { is_expected.to validate_length_of(:name).is_at_most(described_class::APP_NAME_LIMIT) }
-    it { is_expected.to validate_length_of(:redirect_uri).is_at_most(described_class::APP_REDIRECT_URI_LIMIT) }
-    it { is_expected.to validate_length_of(:website).is_at_most(described_class::APP_WEBSITE_LIMIT) }
+    specify(:aggregate_failures) do
+      expect(subject).to validate_presence_of(:name)
+      expect(subject).to validate_presence_of(:uid)
+      expect(subject).to validate_length_of(:name).is_at_most(described_class::APP_NAME_LIMIT)
+      expect(subject).to validate_length_of(:redirect_uri).is_at_most(described_class::APP_REDIRECT_URI_LIMIT)
+      expect(subject).to validate_length_of(:website).is_at_most(described_class::APP_WEBSITE_LIMIT)
+    end
   end
 
   describe '#redirect_uris' do

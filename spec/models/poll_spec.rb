@@ -22,8 +22,10 @@ RSpec.describe Poll do
   describe 'Validations' do
     subject { Fabricate.build(:poll) }
 
-    it { is_expected.to validate_presence_of(:expires_at) }
-    it { is_expected.to_not allow_value([]).for(:options) }
+    specify(:aggregate_failures) do
+      expect(subject).to validate_presence_of(:expires_at)
+      expect(subject).to_not allow_value([]).for(:options)
+    end
   end
 
   describe 'Callbacks' do

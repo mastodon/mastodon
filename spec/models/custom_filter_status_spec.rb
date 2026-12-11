@@ -4,8 +4,10 @@ require 'rails_helper'
 
 RSpec.describe CustomFilterStatus do
   describe 'Associations' do
-    it { is_expected.to belong_to(:custom_filter) }
-    it { is_expected.to belong_to(:status) }
+    specify(:aggregate_failures) do
+      expect(subject).to belong_to(:custom_filter)
+      expect(subject).to belong_to(:status)
+    end
   end
 
   describe 'Validations' do

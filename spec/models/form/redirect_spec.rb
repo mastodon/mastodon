@@ -31,9 +31,10 @@ RSpec.describe Form::Redirect do
   end
 
   describe 'Normalizations' do
-    it { is_expected.to normalize(:acct).from(nil).to('') }
-    it { is_expected.to normalize(:acct).from('  @username  ').to('username') }
-
-    it { is_expected.to normalize(:current_username).from('  @username  ').to('username') }
+    specify(:aggregate_failures) do
+      expect(subject).to normalize(:acct).from(nil).to('')
+      expect(subject).to normalize(:acct).from('  @username  ').to('username')
+      expect(subject).to normalize(:current_username).from('  @username  ').to('username')
+    end
   end
 end

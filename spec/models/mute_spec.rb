@@ -6,8 +6,10 @@ RSpec.describe Mute do
   it_behaves_like 'Expireable'
 
   describe 'Associations' do
-    it { is_expected.to belong_to(:account).required }
-    it { is_expected.to belong_to(:target_account).required }
+    specify(:aggregate_failures) do
+      expect(subject).to belong_to(:account).required
+      expect(subject).to belong_to(:target_account).required
+    end
   end
 
   describe 'Validations' do

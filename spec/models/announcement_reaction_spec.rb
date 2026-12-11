@@ -4,17 +4,21 @@ require 'rails_helper'
 
 RSpec.describe AnnouncementReaction do
   describe 'Associations' do
-    it { is_expected.to belong_to(:account) }
-    it { is_expected.to belong_to(:announcement).inverse_of(:announcement_reactions) }
-    it { is_expected.to belong_to(:custom_emoji).optional }
+    specify(:aggregate_failures) do
+      expect(subject).to belong_to(:account)
+      expect(subject).to belong_to(:announcement).inverse_of(:announcement_reactions)
+      expect(subject).to belong_to(:custom_emoji).optional
+    end
   end
 
   describe 'Validations' do
     subject { Fabricate.build :announcement_reaction }
 
-    it { is_expected.to validate_presence_of(:name) }
-    it { is_expected.to allow_values('😀').for(:name) }
-    it { is_expected.to_not allow_values('INVALID').for(:name) }
+    specify(:aggregate_failures) do
+      expect(subject).to validate_presence_of(:name)
+      expect(subject).to allow_values('😀').for(:name)
+      expect(subject).to_not allow_values('INVALID').for(:name)
+    end
 
     context 'when reaction limit is reached' do
       subject { Fabricate.build :announcement_reaction, announcement: announcement_reaction.announcement }
