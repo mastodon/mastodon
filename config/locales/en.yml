@@ -831,6 +831,11 @@ en:
       delete: Delete
       destroyed_msg: Successfully deleted moderation subscription
       empty: No moderation list has been subscribed to yet.
+      errors:
+        incompatible_format: The document at the provided URL could not be recognized by Mastodon.
+        incompatible_json: The JSON document at the provided URL is not compatible with this version of Mastodon.
+        invalid_json: The JSON document at the provided URL is malformed.
+        unable_to_fetch: There was an error trying to fetch the provided URL.
       last_synced_at: Last synced at
       list_action: Subscription type
       list_actions:
@@ -855,6 +860,8 @@ en:
         apply_advisories: Automatically applies advisories
         apply_advisories_safely: Automatically applies advisories that do not break relationships
         apply_retractions: Automatically applies retractions
+      preflight:
+        continue: Continue
       priority: Priority
       priority_hint: Moderation subscriptions are evaluated in order of priority, subscriptions with a lower number override subscriptions with a higher one.
       retract_automatically: Retract advisories automatically
@@ -864,6 +871,11 @@ en:
         edit: Edit subscription
         empty: This subscription has no advisory yet.
         title: 'Moderation subscription: %{name}'
+      subscription_type: Subscription type
+      subscription_type_hint: This defines which format and protocol to use to fetch this subscription. This normally should not change over the lifetime of a subscription. Only change if you know what you are doing.
+      subscription_types:
+        csv_list: CSV
+        json: JSON
       tabs:
         logs: Logs
         subscriptions: Subscriptions
