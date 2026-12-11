@@ -277,11 +277,12 @@ module JsonLdHelper
   end
 
   def collection_page_items(collection)
+    # Fun thing, `orderedItems` and `items` are actually the same identifier in JSON-LD
     case collection['type']
     when 'Collection', 'CollectionPage'
-      collection['items']
+      collection['items'] || collection['orderedItems']
     when 'OrderedCollection', 'OrderedCollectionPage'
-      collection['orderedItems']
+      collection['orderedItems'] || collection['items']
     end
   end
 
