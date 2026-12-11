@@ -167,7 +167,7 @@ export const MaxCollectionsCallout: React.FC<{ className?: string }> = ({
   >
     <FormattedMessage
       id='collections.maximum_collection_count_description'
-      defaultMessage='Your server allows creation of up to {count} collections.'
+      defaultMessage='Your server allows creation of up to {count, plural, one {# collection} other {# collections}}.'
       values={{ count: userCollectionLimit }}
     />
   </Callout>

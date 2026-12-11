@@ -156,7 +156,7 @@ export const PolicyControls: React.FC = () => {
           hint={
             <FormattedMessage
               id='notifications.policy.filter_not_followers_hint'
-              defaultMessage='Including people who have been following you fewer than {days, plural, one {one day} other {# days}}'
+              defaultMessage='Including people who have been following you fewer than {days, plural, =1 {one day} other {# days}}'
               values={{ days: 3 }}
             />
           }
@@ -175,7 +175,7 @@ export const PolicyControls: React.FC = () => {
           hint={
             <FormattedMessage
               id='notifications.policy.filter_new_accounts.hint'
-              defaultMessage='Created within the past {days, plural, one {one day} other {# days}}'
+              defaultMessage='Created within the past {days, plural, =1 {one day} other {# days}}'
               values={{ days: 30 }}
             />
           }

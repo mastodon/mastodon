@@ -60,7 +60,7 @@ export const HighlightedPost: React.FC<{
     label = (
       <FormattedMessage
         id='annual_report.summary.highlighted_post.boost_count'
-        defaultMessage='This post was boosted {count, plural, one {once} other {# times}}.'
+        defaultMessage='This post was boosted {count, plural, =1 {once} other {# times}}.'
         values={{ count: status.get('reblogs_count') }}
       />
     );
@@ -68,7 +68,7 @@ export const HighlightedPost: React.FC<{
     label = (
       <FormattedMessage
         id='annual_report.summary.highlighted_post.like_count'
-        defaultMessage='This post was liked {count, plural, one {once} other {# times}}.'
+        defaultMessage='This post was liked {count, plural, =1 {once} other {# times}}.'
         values={{ count: status.get('favourites_count') }}
       />
     );
@@ -76,7 +76,7 @@ export const HighlightedPost: React.FC<{
     label = (
       <FormattedMessage
         id='annual_report.summary.highlighted_post.reply_count'
-        defaultMessage='This post got {count, plural, one {one reply} other {# replies}}.'
+        defaultMessage='This post got {count, plural, =1 {one reply} other {# replies}}.'
         values={{ count: status.get('replies_count') }}
       />
     );
