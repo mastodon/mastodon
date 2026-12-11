@@ -694,6 +694,18 @@ kbd {
       }
     }
   }
+
+  &--two-columns {
+    @media screen and (max-width: $no-columns-breakpoint) {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: 16px;
+
+      .filter-subset:not(:last-child) {
+        margin-bottom: 0;
+      }
+    }
+  }
 }
 
 .simple_form.new_report_note,
