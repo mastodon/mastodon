@@ -9,12 +9,44 @@ RSpec.describe 'Settings applications page' do
   before { sign_in user }
 
   describe 'Viewing the list of applications' do
-    it 'sees the applications' do
+    let!(:application) { Fabricate :application, owner: user, scopes: scopes }
+    let(:scopes) { 'read write follow' }
+
+    it 'sees the applications with scopes' do
       visit settings_applications_path
 
       expect(page)
         .to have_text(application.name)
         .and have_private_cache_control
+        .and have_css('abbr[title="read, write, follow"]', text: '3 scopes')
+        .and have_no_css('.information-badge')
+    end
+
+    context 'with a single scope' do
+      let(:scopes) { 'read' }
+
+      it 'uses the singular scope label and marks default scopes' do
+        visit settings_applications_path
+
+        expect(page)
+          .to have_css('abbr[title="read"]', text: '1 scope')
+          .and have_css('abbr + .information-badge', text: 'Defaults')
+      end
+    end
+
+    context 'with custom configured default scopes' do
+      before do
+        allow(Doorkeeper.config)
+          .to receive(:default_scopes)
+          .and_return(Doorkeeper::OAuth::Scopes.from_string('read write follow'))
+      end
+
+      it 'marks scopes matching the configured defaults' do
+        visit settings_applications_path
+
+        expect(page)
+          .to have_css('abbr + .information-badge', text: 'Defaults')
+      end
     end
   end
 
@@ -38,9 +70,7 @@ RSpec.describe 'Settings applications page' do
       expect(page)
         .to have_text(I18n.t('doorkeeper.applications.index.title'))
         .and have_text('My new app')
-        .and have_text('read')
-        .and have_text('write')
-        .and have_text('follow')
+        .and have_css('abbr[title="read, profile, write, follow"]', text: '4 scopes')
     end
 
     it 'does not save with invalid form values' do
