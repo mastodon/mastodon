@@ -82,6 +82,14 @@ module FormattingHelper
     ]
   end
 
+  def email_subscription_notification_title(statuses, account)
+    if statuses.one?
+      t 'email_subscription_mailer.notification.title.singular', excerpt: truncate(statuses.first.text, length: 17)
+    else
+      t 'email_subscription_mailer.notification.title.plural', name: display_name(account)
+    end
+  end
+
   def rss_content_postroll(status)
     return unless status.preloadable_poll
 

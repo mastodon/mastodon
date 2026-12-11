@@ -41,6 +41,8 @@ RSpec.describe EmailSubscriptionMailer do
             from: 'notifications@localhost',
             subject: I18n.t('email_subscription_mailer.notification.subject.singular', excerpt: statuses.first.text.truncate(17))
           )
+        expect(mail.text_part.body.decoded)
+          .to include('New post: ')
       end
 
       it_behaves_like 'an absolute privacy policy link'
@@ -56,6 +58,8 @@ RSpec.describe EmailSubscriptionMailer do
             from: 'notifications@localhost',
             subject: I18n.t('email_subscription_mailer.notification.subject.plural', name: email_subscription.account.display_name)
           )
+        expect(mail.text_part.body.decoded)
+          .to include('New posts from')
       end
     end
   end
