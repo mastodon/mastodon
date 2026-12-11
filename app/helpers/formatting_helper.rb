@@ -99,7 +99,15 @@ module FormattingHelper
     )
   end
 
+  def appeal_explanation(appeal)
+    t 'admin_mailer.new_appeal.body',
+      action_taken_by: appeal.strike.account.username,
+      date: l(appeal.strike.created_at, format: :with_time_zone),
+      target: appeal.account.username,
+      type: appeal_strike_action_type(appeal.strike)
+  end
+
   def appeal_strike_action_type(strike)
-    t("admin_mailer.new_appeal.actions.#{strike.action}")
+    t "admin_mailer.new_appeal.actions.#{strike.action}"
   end
 end
