@@ -49,7 +49,6 @@ ignore_unused:
   - 'simple_form.{hints,labels}.*'
   - 'simple_form.{required}.:'
   - 'errors.messages.*'
-  - 'admin_mailer.new_appeal.actions.*'
   - 'email_subscription_mailer.notification.*' # View uses ternary key selection
   - 'notification_mailer.admin.*' # Used in Notification::PROPERTIES
   - 'preferences.other' # some locales are missing other keys, therefore leading i18n-tasks to detect `preferences` as plural and not finding use
