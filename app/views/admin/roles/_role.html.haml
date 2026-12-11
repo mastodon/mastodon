@@ -4,18 +4,12 @@
       %span
         = material_symbol 'group'
 
-        - if role.everyone?
-          = t('admin.roles.everyone')
-        - else
-          = role.name
+        = role.display_name
   - else
     %span.announcements-list__item__title
       = material_symbol 'group'
 
-      - if role.everyone?
-        = t('admin.roles.everyone')
-      - else
-        = role.name
+      = role.display_name
 
   .announcements-list__item__action-bar
     .announcements-list__item__meta
