@@ -9,6 +9,22 @@ RSpec.describe StatusesIndex do
         expect { Fabricate :status }
           .to change(described_class, :count).by(1)
       end
+
+      it 'indexes records with tags too long to index' do
+        expect { Fabricate :status, tags: [Fabricate(:tag, name: 'a' * 32_767)] }
+          .to change(described_class, :count).by(1)
+      end
+    end
+  end
+
+  describe 'Composing documents' do
+    let(:status) { Fabricate(:status, tags: [short_tag, long_tag]) }
+    let(:short_tag) { Fabricate(:tag, name: 'short') }
+    let(:long_tag) { Fabricate(:tag, name: 'a' * (Tag::MAX_INDEXABLE_LENGTH + 1)) }
+
+    it 'leaves out tags too long to index' do
+      expect(described_class.compose(status))
+        .to include('tags' => ['short'])
     end
   end
 

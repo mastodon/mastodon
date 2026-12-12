@@ -9,6 +9,11 @@ RSpec.describe TagsIndex do
         expect { Fabricate :tag, listable: true }
           .to change(described_class, :count).by(1)
       end
+
+      it 'does not index records with names too long to index' do
+        expect { Fabricate :tag, listable: true, name: 'a' * 32_767 }
+          .to_not change(described_class, :count)
+      end
     end
   end
 
