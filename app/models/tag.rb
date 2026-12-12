@@ -48,6 +48,9 @@ class Tag < ApplicationRecord
   RECENT_STATUS_LIMIT = 1000
   RECENT_STATUS_MAX_AGE = 1.year
 
+  # ⁂ Lucene rejects terms over 32766 bytes; 2048 characters stay under 8192 bytes in UTF-8.
+  MAX_INDEXABLE_LENGTH = 2048
+
   validates :name, presence: true, format: { with: HASHTAG_NAME_RE }
   validates :display_name, format: { with: HASHTAG_NAME_RE }
   validate :validate_name_change, on: :update, if: :name_changed?
@@ -68,6 +71,7 @@ class Tag < ApplicationRecord
                         }
   scope :matches_name, ->(term) { where(arel_table[:name].lower.matches(arel_table.lower("#{sanitize_sql_like(normalize_value_for(:name, term))}%"), nil, true)) } # Search with case-sensitive to use B-tree index
   scope :by_name_length, -> { order(Arel.sql('LENGTH(name)').asc, name: :asc) }
+  scope :indexable, -> { where(Arel.sql('LENGTH(name)').lteq(MAX_INDEXABLE_LENGTH)) }
 
   normalizes :name, with: ->(value) { HashtagNormalizer.new.normalize(value) }
   normalizes :display_name, with: ->(value) { value.gsub(HASHTAG_INVALID_CHARS_RE, '') }
@@ -80,6 +84,10 @@ class Tag < ApplicationRecord
 
   def display_name
     attributes['display_name'] || name
+  end
+
+  def indexable?
+    name.length <= MAX_INDEXABLE_LENGTH
   end
 
   def formatted_name

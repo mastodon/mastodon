@@ -229,6 +229,15 @@ RSpec.describe Tag do
     end
   end
 
+  describe '#indexable?' do
+    it 'returns whether the name is short enough to index' do
+      expect(Fabricate.build(:tag, name: 'a' * described_class::MAX_INDEXABLE_LENGTH))
+        .to be_indexable
+      expect(Fabricate.build(:tag, name: 'a' * (described_class::MAX_INDEXABLE_LENGTH + 1)))
+        .to_not be_indexable
+    end
+  end
+
   describe '#formatted_name' do
     it 'returns name with a proceeding hash symbol' do
       tag = Fabricate(:tag, name: 'foo')
@@ -314,6 +323,17 @@ RSpec.describe Tag do
     it 'uses the LIKE operator' do
       result = %q[SELECT "tags".* FROM "tags" WHERE LOWER("tags"."name") LIKE LOWER('100abc%')]
       expect(described_class.matches_name('100%abc').to_sql).to eq result
+    end
+  end
+
+  describe '.indexable' do
+    it 'returns tags with names short enough to index' do
+      short_tag = Fabricate(:tag, name: 'a' * described_class::MAX_INDEXABLE_LENGTH)
+      long_tag = Fabricate(:tag, name: 'b' * (described_class::MAX_INDEXABLE_LENGTH + 1))
+
+      expect(described_class.indexable)
+        .to include(short_tag)
+        .and not_include(long_tag)
     end
   end
 
