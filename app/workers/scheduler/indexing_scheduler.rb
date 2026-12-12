@@ -10,21 +10,41 @@ class Scheduler::IndexingScheduler
   IMPORT_BATCH_SIZE = 1000
   SCAN_BATCH_SIZE = 10 * IMPORT_BATCH_SIZE
 
-  def perform
-    return unless Chewy.enabled?
+  class ImportFailedError < StandardError
+    attr_reader :errors
 
-    indexes.each do |type|
-      with_redis do |redis|
-        redis.sscan_each("chewy:queue:#{type.name}", count: SCAN_BATCH_SIZE).each_slice(IMPORT_BATCH_SIZE) do |ids|
-          type.import!(ids)
+    def initialize(errors)
+      @errors = errors
 
-          redis.srem("chewy:queue:#{type.name}", ids)
-        end
-      end
+      super(errors.map { |index, error| "#{index.name}: #{error.class}: #{error.message}" }.join("\n"))
     end
   end
 
+  def perform
+    return unless Chewy.enabled?
+
+    errors = {}
+
+    indexes.each do |type|
+      import_queued(type)
+    rescue => e
+      errors[type] = e
+    end
+
+    raise ImportFailedError, errors, cause: errors.values.first if errors.any?
+  end
+
   private
+
+  def import_queued(type)
+    with_redis do |redis|
+      redis.sscan_each("chewy:queue:#{type.name}", count: SCAN_BATCH_SIZE).each_slice(IMPORT_BATCH_SIZE) do |ids|
+        type.import!(ids)
+
+        redis.srem("chewy:queue:#{type.name}", ids)
+      end
+    end
+  end
 
   def indexes
     [AccountsIndex, TagsIndex, PublicStatusesIndex, StatusesIndex]
