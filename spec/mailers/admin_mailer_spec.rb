@@ -28,7 +28,7 @@ RSpec.describe AdminMailer do
   end
 
   describe '.new_appeal' do
-    let(:appeal) { Fabricate(:appeal) }
+    let(:appeal) { Fabricate(:appeal, strike: Fabricate(:account_warning, action: :silence)) }
     let(:recipient) { Fabricate(:account, username: 'Kurt') }
     let(:mail)      { described_class.with(recipient: recipient).new_appeal(appeal) }
 
@@ -45,6 +45,7 @@ RSpec.describe AdminMailer do
         )
       expect(mail.body)
         .to match("#{appeal.account.username} is appealing a moderation decision by #{appeal.strike.account.username}")
+        .and match('which was to limit their account')
     end
   end
 
