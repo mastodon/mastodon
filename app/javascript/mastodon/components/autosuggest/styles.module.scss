@@ -57,17 +57,27 @@
   font-size: var(--fs-13);
 }
 
+.itemAccount {
+  overflow: hidden;
+}
+
 .itemAccountName {
   @include mixins.type-label;
 
   display: flex;
   align-items: stretch;
   gap: var(--space-1);
+
+  > bdi {
+    @include mixins.text-ellipsis;
+  }
 }
 
 .itemAccountHandle {
   @include mixins.type-caption;
+  @include mixins.text-ellipsis;
 
+  display: block;
   color: var(--color-text-tertiary);
 }
 
@@ -76,4 +86,5 @@
   align-items: center;
   color: var(--color-text-brand);
   font-weight: normal;
+  flex-shrink: 0;
 }

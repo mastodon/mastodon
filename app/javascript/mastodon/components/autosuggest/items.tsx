@@ -63,7 +63,7 @@ const AutosuggestAccount: React.FC<{ id: string }> = ({ id }) => {
   return (
     <>
       <Avatar account={account} className={classes.itemIcon} size={32} />
-      <div>
+      <div className={classes.itemAccount}>
         <DisplayName
           account={account}
           variant='noDomain'
