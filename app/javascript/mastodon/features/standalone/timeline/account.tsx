@@ -1,12 +1,22 @@
 import { DisplayName } from '@/mastodon/components/display_name';
 import type { AccountShapeFull } from '@/mastodon/models/account';
 
+import classes from './styles.module.scss';
+
 export const TimelineAccount: React.FC<{ account: AccountShapeFull }> = ({
   account,
 }) => {
   return (
-    <div>
+    <header className={classes.account}>
       <DisplayName account={account} />
-    </div>
+
+      <a
+        className={classes.overlay}
+        href={`/@${account.acct}`}
+        target='_blank'
+        rel='noopener'
+        aria-label=''
+      />
+    </header>
   );
 };

@@ -34,7 +34,7 @@ const Embed: React.FC<{
   return (
     <div className={classes.root}>
       {showAccount && <TimelineAccount account={account} />}
-      <TimelinePosts accountId={id} numPosts={numPosts} />
+      <TimelinePosts account={account} numPosts={numPosts} />
     </div>
   );
 };
