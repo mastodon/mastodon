@@ -3530,14 +3530,6 @@ a.status-card {
         --hover-bg-color: var(--color-bg-brand-soft);
       }
 
-      &.star-icon.active {
-        --default-icon-color: var(--color-text-favourite-highlight);
-        --hover-icon-color: var(--color-text-favourite-highlight);
-        --hover-bg-color: rgb(
-          from var(--color-text-favourite-highlight) r g b / 10%
-        );
-      }
-
       &.disabled {
         --default-icon-color: var(--color-text-on-media);
         --default-bg-color: transparent;
@@ -3545,6 +3537,11 @@ a.status-card {
         cursor: default;
         opacity: 0.4;
       }
+    }
+
+    .boost-button {
+      --fg: var(--color-text-on-media);
+      --bg-hover: rgb(from var(--color-text-on-media) r g b / 10%);
     }
   }
 }
