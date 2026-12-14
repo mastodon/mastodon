@@ -1,4 +1,12 @@
 @use '../fonts/inter-mailer';
+@use '../fonts/noto-sans-jp';
+@use '../fonts/noto-sans-tc';
+@use '../fonts/noto-sans-sc';
+@use '../fonts/noto-sans-hk';
+@use '../fonts/noto-sans-kr';
+@use '../fonts/noto-sans-thai';
+@use '../fonts/noto-sans-arabic';
+@use '../fonts/noto-sans-hebrew';
 @use '../mastodon/mixins';
 
 body {
@@ -22,7 +30,10 @@ h6 {
   background-color: transparent;
   padding: 0;
   border: none;
-  font-family: Inter, 'Lucida Grande', sans-serif;
+  font-family:
+    Inter, 'Noto Sans JP', 'Noto Sans TC', 'Noto Sans SC', 'Noto Sans HK',
+    'Noto Sans KR', 'Noto Sans Thai', 'Noto Sans Arabic', 'Noto Sans Hebrew',
+    'Lucida Grande', sans-serif;
 }
 
 img {
