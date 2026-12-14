@@ -14,11 +14,11 @@ class Admin::Metrics::Measure::TagServersMeasure < Admin::Metrics::Measure::Base
   protected
 
   def perform_total_query
-    tag.statuses.where('statuses.id BETWEEN ? AND ?', Mastodon::Snowflake.id_at(@start_at, with_random: false), Mastodon::Snowflake.id_at(@end_at, with_random: false)).joins(:account).count('distinct accounts.domain')
+    tag_statuses_count(snowflake_id(@start_at)..snowflake_id(@end_at))
   end
 
   def perform_previous_total_query
-    tag.statuses.where('statuses.id BETWEEN ? AND ?', Mastodon::Snowflake.id_at(@start_at - length_of_period, with_random: false), Mastodon::Snowflake.id_at(@end_at - length_of_period, with_random: false)).joins(:account).count('distinct accounts.domain')
+    tag_statuses_count(snowflake_id(@start_at - length_of_period)..snowflake_id(@end_at - length_of_period))
   end
 
   def sql_array
@@ -51,5 +51,14 @@ class Admin::Metrics::Measure::TagServersMeasure < Admin::Metrics::Measure::Base
 
   def params
     @params.permit(:id)
+  end
+
+  def tag_statuses_count(range)
+    tag
+      .statuses
+      .where(statuses: { id: range })
+      .joins(:account)
+      .distinct
+      .count(Account.arel_table[:domain])
   end
 end
