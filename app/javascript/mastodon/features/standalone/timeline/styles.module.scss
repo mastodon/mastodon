@@ -1,10 +1,15 @@
 @use '@/styles/mastodon/mixins';
 
 .root {
-  --header-height: 20px;
+  --header-height-inner: 20px;
+  --header-height: calc(var(--header-height-inner) + var(--space-4) * 2);
 
   height: 100vh;
   background-color: var(--color-bg-primary);
+
+  &.noAccount {
+    --header-height: 0px;
+  }
 }
 
 .overlay {
@@ -19,7 +24,7 @@
   @include mixins.elevation-1;
 
   padding: var(--space-4);
-  height: var(--header-height);
+  height: var(--header-height-inner);
   display: flex;
   align-items: center;
   position: fixed;
@@ -47,11 +52,9 @@
 }
 
 .posts {
-  --header-height-total: calc(var(--header-height) + var(--space-4) * 2);
-
   overflow-y: auto;
-  margin-block-start: var(--header-height-total);
-  max-height: calc(100vh - var(--header-height-total));
+  margin-block-start: var(--header-height);
+  max-height: calc(100vh - var(--header-height));
 }
 
 .post {

@@ -1,5 +1,7 @@
 import { useEffect } from 'react';
 
+import classNames from 'classnames';
+
 import { Provider } from 'react-redux';
 
 import { hydrateStore } from '@/mastodon/actions/store';
@@ -32,7 +34,9 @@ const Embed: React.FC<{
   dispatchRenderSignal();
 
   return (
-    <div className={classes.root}>
+    <div
+      className={classNames(classes.root, !showAccount && classes.noAccount)}
+    >
       {showAccount && <TimelineAccount account={account} />}
       <TimelinePosts account={account} numPosts={numPosts} />
     </div>
