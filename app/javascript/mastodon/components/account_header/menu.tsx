@@ -4,6 +4,7 @@ import type { FC } from 'react';
 import { defineMessages, FormattedMessage, useIntl } from 'react-intl';
 
 import {
+  CodeIcon,
   DotsThreeIcon,
   LinkIcon,
   ProhibitIcon,
@@ -77,7 +78,8 @@ export const AccountMenu: FC<
 
     return getMenuItems({
       account,
-      signedIn: !isMe && signedIn,
+      signedIn,
+      isMe,
       permissions,
       intl,
       relationship,
@@ -108,6 +110,7 @@ export const AccountMenu: FC<
 interface MenuItemsParams {
   account: Account;
   signedIn: boolean;
+  isMe: boolean;
   permissions: number;
   intl: ReturnType<typeof useIntl>;
   relationship?: Relationship;
@@ -121,6 +124,7 @@ const messages = defineMessages({
     id: 'account.menu.copied',
     defaultMessage: 'Copied account link to clipboard',
   },
+  embed: { id: 'account.menu.embed', defaultMessage: 'Show embed code' },
   mention: { id: 'account.menu.mention', defaultMessage: 'Mention' },
   noteDescription: {
     id: 'account.menu.note.description',
@@ -130,7 +134,7 @@ const messages = defineMessages({
     id: 'account.menu.direct',
     defaultMessage: 'Privately mention',
   },
-  redesignMessage: {
+  message: {
     id: 'account.menu.message',
     defaultMessage: 'Message',
     description:
@@ -234,6 +238,7 @@ const messages = defineMessages({
 function getMenuItems({
   account,
   signedIn,
+  isMe,
   permissions,
   intl,
   relationship,
@@ -279,11 +284,11 @@ function getMenuItems({
   }
 
   // Mention and direct message options
-  if (signedIn && !account.suspended) {
+  if (signedIn && !isMe && !account.suspended) {
     if (!account.invalid_handle) {
       if (!relationship?.following) {
         items.push(null, {
-          text: intl.formatMessage(messages.redesignMessage),
+          text: intl.formatMessage(messages.message),
           action: () => {
             dispatch(directCompose(account));
           },
@@ -293,7 +298,22 @@ function getMenuItems({
     }
   }
 
-  if (!signedIn) {
+  if (isMe) {
+    items.push({
+      text: intl.formatMessage(messages.embed),
+      icon: CodeIcon,
+      action: () => {
+        dispatch(
+          openModal({
+            modalType: 'ACCOUNT_EMBED',
+            modalProps: { acct: account.acct },
+          }),
+        );
+      },
+    });
+  }
+
+  if (!signedIn || isMe) {
     return items;
   }
 
