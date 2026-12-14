@@ -1,0 +1,2647 @@
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-1.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+20-22, U+27-2A, U+2C-3B, U+3F, U+41-4D, U+4F-5D, U+61-7B, U+7D, U+AB,
+    U+AE, U+B2, U+B7, U+BB, U+DF-E5, U+E7-EA, U+EC-ED, U+F1-F4, U+F6, U+F9-FA,
+    U+FC, U+101, U+103, U+113, U+12B, U+148, U+14D, U+16B, U+1CE, U+1D0,
+    U+300-301, U+1EBF, U+1EC7, U+2013-2014, U+2039-203A, U+2122, U+3001-3002,
+    U+3042, U+3044, U+3046, U+3048, U+304A-3055, U+3057, U+3059-305B, U+305D,
+    U+305F-3061, U+3063-306B, U+306D-3073, U+3075-3076, U+3078-3079, U+307B,
+    U+307E-307F, U+3081-308D, U+308F, U+3092-3093, U+30A1-30A4, U+30A6-30BB,
+    U+30BD, U+30BF-30C1, U+30C3-30C4, U+30C6-30CB, U+30CD-30D7, U+30D9-30E1,
+    U+30E3-30E7, U+30E9-30ED, U+30EF, U+30F3, U+30FB-30FC, U+4E00, U+4E2D,
+    U+65B0, U+65E5, U+6708-6709, U+70B9, U+7684, U+7F51, U+FF0C, U+FF0E, U+FF1A;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-2.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+D, U+3E, U+5F, U+7C, U+A0, U+A9, U+4E09-4E0B, U+4E0D-4E0E, U+4E13, U+4E1A,
+    U+4E2A, U+4E3A-4E3B, U+4E4B, U+4E86, U+4E8E, U+4EA7, U+4EBA, U+4EE5, U+4EEC,
+    U+4F1A, U+4F4D, U+4F53, U+4F5C, U+4F60, U+4FE1, U+5165, U+5168, U+516C,
+    U+5173, U+5176, U+5185, U+51FA, U+5206, U+5230, U+5236, U+524D, U+529B,
+    U+52A0-52A1, U+52A8, U+5316, U+533A, U+53CB, U+53D1, U+53EF, U+53F7-53F8,
+    U+5408, U+540C-540E, U+544A, U+548C, U+54C1, U+56DE, U+56FD-56FE, U+5728,
+    U+5730, U+5907, U+5916, U+591A, U+5927, U+5929, U+597D, U+5982, U+5B50,
+    U+5B66, U+5B89, U+5B9A, U+5B9E, U+5BA2, U+5BB6, U+5BF9, U+5C0F, U+5DE5,
+    U+5E02, U+5E38, U+5E73-5E74, U+5E7F, U+5EA6, U+5F00, U+5F0F, U+5F53, U+5F55,
+    U+5FAE, U+5FC3, U+6027, U+606F, U+60A8, U+60C5, U+610F, U+6210-6211, U+6237,
+    U+6240, U+624B, U+6280, U+62A5, U+63A5, U+63A8, U+63D0, U+6536, U+6570,
+    U+6587, U+65B9, U+65E0, U+65F6, U+660E, U+662D, U+662F, U+66F4, U+6700,
+    U+670D, U+672C, U+673A, U+6743, U+6765, U+679C, U+682A, U+6B21, U+6B63,
+    U+6CBB, U+6CD5, U+6CE8, U+6D3B, U+70ED, U+7247-7248, U+7269, U+7279, U+73B0,
+    U+7406, U+751F, U+7528, U+7535, U+767B, U+76F8, U+770B, U+77E5, U+793E,
+    U+79D1, U+7AD9, U+7B49, U+7C7B, U+7CFB, U+7EBF, U+7ECF, U+7F8E, U+8005,
+    U+8054, U+80FD, U+81EA, U+85CF, U+884C, U+8868, U+8981, U+89C6, U+8BBA,
+    U+8BDD, U+8BF4, U+8BF7, U+8D44, U+8FC7, U+8FD8-8FD9, U+8FDB, U+901A, U+9053,
+    U+90E8, U+91D1, U+957F, U+95E8, U+95EE, U+95F4, U+9762, U+9875, U+9898,
+    U+9996, U+9AD8, U+FF01, U+FF08-FF09;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-3.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+4E, U+201C-201D, U+3010-3011, U+4E07, U+4E1C, U+4E24, U+4E3E, U+4E48,
+    U+4E50, U+4E5F, U+4E8B-4E8C, U+4EA4, U+4EAB-4EAC, U+4ECB, U+4ECE, U+4ED6,
+    U+4EE3, U+4EF6-4EF7, U+4EFB, U+4F20, U+4F55, U+4F7F, U+4FDD, U+505A, U+5143,
+    U+5149, U+514D, U+5171, U+5177, U+518C, U+51FB, U+521B, U+5229, U+522B,
+    U+52A9, U+5305, U+5317, U+534E, U+5355, U+5357, U+535A, U+5373, U+539F,
+    U+53BB, U+53CA, U+53CD, U+53D6, U+53E3, U+53EA, U+53F0, U+5458, U+5546,
+    U+56DB, U+573A, U+578B, U+57CE, U+58F0, U+590D, U+5934, U+5973, U+5B57,
+    U+5B8C, U+5B98, U+5BB9, U+5BFC, U+5C06, U+5C11, U+5C31, U+5C55, U+5DF2,
+    U+5E03, U+5E76, U+5E94, U+5EFA, U+5F71, U+5F97, U+5FEB, U+6001, U+603B,
+    U+60F3, U+611F, U+6216, U+624D, U+6253, U+6295, U+6301, U+6392, U+641C,
+    U+652F, U+653E, U+6559, U+6599, U+661F, U+671F, U+672F, U+6761, U+67E5,
+    U+6807, U+6837, U+683C, U+6848, U+6B22, U+6B64, U+6BD4, U+6C14, U+6C34,
+    U+6C42, U+6CA1, U+6D41, U+6D77, U+6D88, U+6E05, U+6E38, U+6E90, U+7136,
+    U+7231, U+7531, U+767E, U+76EE, U+76F4, U+771F, U+7801, U+793A, U+79CD,
+    U+7A0B, U+7A7A, U+7ACB, U+7AE0, U+7B2C, U+7B80, U+7BA1, U+7CBE, U+7D22,
+    U+7EA7, U+7ED3, U+7ED9, U+7EDF, U+7F16, U+7F6E, U+8001, U+800C, U+8272,
+    U+8282, U+82B1, U+8350, U+88AB, U+88C5, U+897F, U+89C1, U+89C4, U+89E3,
+    U+8A00, U+8BA1, U+8BA4, U+8BAE-8BB0, U+8BBE, U+8BC1, U+8BC4, U+8BFB, U+8D28,
+    U+8D39, U+8D77, U+8D85, U+8DEF, U+8EAB, U+8F66, U+8F6C, U+8F7D, U+8FD0,
+    U+9009, U+90AE, U+90FD, U+91CC-91CD, U+91CF, U+95FB, U+9650, U+96C6, U+9891,
+    U+98CE, U+FF1F;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-4.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+2B, U+40, U+3000, U+300A-300B, U+4E16, U+4E66, U+4E70, U+4E91-4E92,
+    U+4E94, U+4E9B, U+4EC0, U+4ECA, U+4F01, U+4F17-4F18, U+4F46, U+4F4E, U+4F9B,
+    U+4FEE, U+503C, U+5065, U+50CF, U+513F, U+5148, U+518D, U+51C6, U+51E0,
+    U+5217, U+529E-529F, U+5341, U+534F, U+5361, U+5386, U+53C2, U+53C8, U+53CC,
+    U+53D7-53D8, U+5404, U+5411, U+5417, U+5427, U+5468, U+559C, U+5668, U+56E0,
+    U+56E2, U+56ED, U+5740, U+57FA, U+58EB, U+5904, U+592A, U+59CB, U+5A31,
+    U+5B58, U+5B9D, U+5BC6, U+5C71, U+5DDE, U+5DF1, U+5E08, U+5E26, U+5E2E,
+    U+5E93, U+5E97, U+5EB7, U+5F15, U+5F20, U+5F3A, U+5F62, U+5F69, U+5F88,
+    U+5F8B, U+5FC5, U+600E, U+620F, U+6218, U+623F, U+627E, U+628A, U+62A4,
+    U+62DB, U+62E9, U+6307, U+6362, U+636E, U+64AD, U+6539, U+653F, U+6548,
+    U+6574, U+6613, U+6625, U+663E, U+666F, U+672A, U+6750, U+6784, U+6A21,
+    U+6B3E, U+6B65, U+6BCF, U+6C11, U+6C5F, U+6D4B, U+6DF1, U+706B, U+7167,
+    U+724C, U+738B, U+73A9, U+73AF, U+7403, U+7537, U+754C, U+7559, U+767D,
+    U+7740, U+786E, U+795E, U+798F, U+79F0, U+7AEF, U+7B7E, U+7BB1, U+7EA2,
+    U+7EA6, U+7EC4, U+7EC6, U+7ECD, U+7EDC, U+7EF4, U+8003, U+80B2, U+81F3-81F4,
+    U+822A, U+827A, U+82F1, U+83B7, U+8425, U+89C2, U+89C8, U+8BA9, U+8BB8,
+    U+8BC6, U+8BD5, U+8BE2, U+8BE5, U+8BED, U+8C03, U+8D23, U+8D2D, U+8D34,
+    U+8D70, U+8DB3, U+8FBE, U+8FCE, U+8FD1, U+8FDE, U+9001, U+901F-9020, U+90A3,
+    U+914D, U+91C7, U+94FE, U+9500, U+952E, U+9605, U+9645, U+9662, U+9664,
+    U+9700, U+9752, U+975E, U+97F3, U+9879, U+9886, U+98DF, U+9A6C, U+9A8C,
+    U+9ED1, U+9F99;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-5.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+25, U+4E14, U+4E1D, U+4E3D, U+4E49, U+4E60, U+4E9A, U+4EB2, U+4EC5,
+    U+4EFD, U+4F3C, U+4F4F, U+4F8B, U+4FBF, U+5019, U+5145, U+514B, U+516B,
+    U+516D, U+5174, U+5178, U+517B, U+5199, U+519B, U+51B3, U+51B5, U+5207,
+    U+5212, U+5219, U+521D, U+52BF, U+533B, U+5343, U+5347, U+534A, U+536B,
+    U+5370, U+53E4, U+53F2, U+5403, U+542C, U+547D, U+54A8, U+54CD, U+54EA,
+    U+552E, U+56F4, U+5747, U+575B, U+5883, U+589E, U+5931, U+5947, U+5956-5957,
+    U+5A92, U+5B63, U+5B83, U+5BA4, U+5BB3, U+5BCC, U+5C14, U+5C1A, U+5C3D,
+    U+5C40, U+5C45, U+5C5E, U+5DF4, U+5E72, U+5E95, U+5F80, U+5F85, U+5FB7,
+    U+5FD7, U+601D, U+626B, U+627F, U+62C9, U+62CD, U+6309, U+63A7, U+6545,
+    U+65AD, U+65AF, U+65C5, U+666E, U+667A, U+670B, U+671B, U+674E, U+677F,
+    U+6781, U+6790, U+6797, U+6821, U+6838-6839, U+697C, U+6B27, U+6B62, U+6BB5,
+    U+6C7D, U+6C99, U+6D4E, U+6D6A, U+6E29, U+6E2F, U+6EE1, U+6F14, U+6F2B,
+    U+72B6, U+72EC, U+7387, U+7533, U+753B, U+76CA, U+76D8, U+7701, U+773C,
+    U+77ED, U+77F3, U+7814, U+793C, U+79BB, U+79C1, U+79D8, U+79EF, U+79FB,
+    U+7A76, U+7B11, U+7B54, U+7B56, U+7B97, U+7BC7, U+7C73, U+7D20, U+7EAA,
+    U+7EC8, U+7EDD, U+7EED, U+7EFC, U+7FA4, U+804C, U+8058, U+80CC, U+8111,
+    U+817E, U+826F, U+8303, U+843D, U+89C9, U+89D2, U+8BA2, U+8BBF, U+8BC9,
+    U+8BCD, U+8BE6, U+8C22, U+8C61, U+8D22, U+8D26-8D27, U+8D8A, U+8F6F, U+8F7B,
+    U+8F83, U+8F91, U+8FB9, U+8FD4, U+8FDC, U+9002, U+94B1, U+9519, U+95ED,
+    U+961F, U+9632-9633, U+963F, U+968F-9690, U+96BE, U+9876, U+9884, U+98DE,
+    U+9988, U+9999, U+9EC4, U+FF1B;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-6.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+7E, U+2026, U+4E03, U+4E25, U+4E30, U+4E34, U+4E45, U+4E5D, U+4E89,
+    U+4EAE, U+4ED8, U+4F11, U+4F19, U+4F24, U+4F34, U+4F59, U+4F73, U+4F9D,
+    U+4FB5, U+5047, U+505C, U+5170, U+519C, U+51CF, U+5267, U+5356, U+5374,
+    U+5382, U+538B, U+53E6, U+5426, U+542B, U+542F, U+5462, U+5473, U+554A,
+    U+5566, U+5708, U+571F, U+5757, U+57DF, U+57F9, U+5802, U+590F, U+591C,
+    U+591F, U+592B, U+5965, U+5979, U+5A01, U+5A5A, U+5B69, U+5B81, U+5BA1,
+    U+5BA3, U+5C3C, U+5C42, U+5C81, U+5DE7, U+5DEE, U+5E0C, U+5E10, U+5E55,
+    U+5E86, U+5E8F, U+5EA7, U+5F02, U+5F52, U+5F81, U+5FF5, U+60CA, U+60E0,
+    U+6279, U+62C5, U+62FF, U+63CF, U+6444, U+64CD, U+653B, U+65BD, U+65E9,
+    U+665A, U+66B4, U+66FE, U+6728, U+6740, U+6742, U+677E, U+67B6, U+680F,
+    U+68A6, U+68C0, U+699C, U+6B4C, U+6B66, U+6B7B, U+6BCD, U+6BDB, U+6C38,
+    U+6C47, U+6C49, U+6CB3, U+6CB9, U+6CE2, U+6D32, U+6D3E, U+6D4F, U+6E56,
+    U+6FC0, U+7075, U+7206, U+725B, U+72C2, U+73ED, U+7565, U+7591, U+7597,
+    U+75C5, U+76AE, U+76D1, U+76DF, U+7834, U+7968, U+7981, U+79C0, U+7A7F,
+    U+7A81, U+7AE5, U+7B14, U+7C89, U+7D27, U+7EAF, U+7EB3, U+7EB8, U+7EC7,
+    U+7EE7, U+7EFF, U+7F57, U+7FFB, U+805A, U+80A1, U+822C, U+82CF, U+82E5,
+    U+8363, U+836F, U+84DD, U+878D, U+8840, U+8857, U+8863, U+8865, U+8B66,
+    U+8BB2, U+8BDA, U+8C01, U+8C08, U+8C46, U+8D1F, U+8D35, U+8D5B, U+8D5E,
+    U+8DA3, U+8DDF, U+8F93, U+8FDD, U+8FF0, U+8FF7, U+8FFD, U+9000, U+9047,
+    U+9152, U+949F, U+94C1, U+94F6, U+9646, U+9648, U+9669, U+969C, U+96EA,
+    U+97E9, U+987B, U+987E, U+989D, U+9970, U+9986, U+9C7C, U+9C9C;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-7.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+26, U+3C, U+D7, U+4E4E, U+4E61, U+4E71, U+4EBF, U+4EE4, U+4F26, U+5012,
+    U+51AC, U+51B0, U+51B2, U+51B7, U+5218, U+521A, U+5220, U+5237, U+523B,
+    U+526F, U+5385, U+53BF, U+53E5, U+53EB, U+53F3, U+53F6, U+5409, U+5438,
+    U+54C8, U+54E5, U+552F, U+5584, U+5706, U+5723, U+5750, U+575A, U+5987-5988,
+    U+59B9, U+59D0, U+59D4, U+5B88, U+5B9C, U+5BDF, U+5BFB, U+5C01, U+5C04,
+    U+5C3E, U+5C4B, U+5C4F, U+5C9B, U+5CF0, U+5DDD, U+5DE6, U+5DE8, U+5E01,
+    U+5E78, U+5E7B, U+5E9C, U+5EAD, U+5EF6, U+5F39, U+5FD8, U+6000, U+6025,
+    U+604B, U+6076, U+613F, U+6258, U+6263, U+6267, U+6298, U+62A2, U+62E5,
+    U+62EC, U+6311, U+6377, U+6388-6389, U+63A2, U+63D2, U+641E, U+642D, U+654F,
+    U+6551, U+6597, U+65CF, U+65D7, U+65E7, U+6682, U+66F2, U+671D, U+672B,
+    U+6751, U+6768, U+6811, U+6863, U+6982, U+6BD2, U+6CF0, U+6D0B, U+6D17,
+    U+6D59, U+6DD8, U+6DFB, U+6E7E, U+6F6E, U+6FB3, U+706F, U+719F, U+72AF,
+    U+72D0, U+72D7, U+732B, U+732E, U+7389, U+73E0, U+7530, U+7687, U+76D6,
+    U+76DB, U+7840, U+786C, U+79CB, U+79D2, U+7A0E, U+7A33, U+7A3F, U+7A97,
+    U+7ADE-7ADF, U+7B26, U+7E41, U+7EC3, U+7F3A, U+8089, U+80DC, U+811A, U+8131,
+    U+8138, U+821E, U+8349, U+83DC, U+8457, U+867D, U+86CB, U+8A89, U+8BA8,
+    U+8BAD, U+8BEF, U+8BFE, U+8C6A, U+8D1D, U+8D4F, U+8D62, U+8DD1, U+8DF3,
+    U+8F6E, U+8FF9, U+900F, U+9014, U+9057, U+9192, U+91CE, U+9488, U+94A2,
+    U+9547, U+955C, U+95F2, U+9644, U+964D, U+96C4-96C5, U+96E8, U+96F6-96F7,
+    U+9732, U+9759, U+9760, U+987A, U+989C, U+9910, U+996D-996E, U+9B54, U+9E21,
+    U+9EBB, U+9F50;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-8.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+23, U+3D, U+4E01, U+4E39, U+4E73, U+4ECD, U+4ED9, U+4EEA, U+4F0A, U+4F1F,
+    U+4F5B, U+4FA0, U+4FC3, U+501F, U+50A8, U+515A, U+5175, U+51A0, U+51C0,
+    U+51E1, U+51E4, U+5200, U+520A, U+5224, U+523A, U+52AA, U+52B1, U+52B3,
+    U+5348, U+5353, U+5360, U+5371, U+5377, U+539A, U+541B, U+5434, U+547C,
+    U+54E6, U+5510, U+5531, U+5609, U+56F0, U+56FA, U+5733, U+574F, U+5851,
+    U+5854, U+5899, U+58C1, U+592E, U+5939, U+5976, U+5986, U+59BB, U+5A18,
+    U+5A74, U+5B59, U+5B87, U+5B97, U+5BA0, U+5BAB, U+5BBD-5BBE, U+5BF8, U+5C0A,
+    U+5C3A, U+5C4A, U+5E16, U+5E1D, U+5E2D, U+5E8A, U+6015, U+602A, U+6050,
+    U+6069, U+6162, U+61C2, U+6293, U+6297, U+62B1, U+62BD, U+62DF, U+62FC,
+    U+6302, U+635F, U+638C, U+63ED, U+6458, U+6469, U+6563, U+6620, U+6653,
+    U+6696-6697, U+66DD, U+675F, U+676F-6770, U+67D0, U+67D3, U+684C, U+6865,
+    U+6885, U+68B0, U+68EE, U+690D, U+6B23, U+6B32, U+6BD5, U+6C89, U+6D01,
+    U+6D25, U+6D89, U+6DA6, U+6DB2, U+6DF7, U+6ED1, U+6F02, U+70C8, U+70DF,
+    U+70E7, U+7126, U+7236, U+7259, U+731C, U+745E, U+74E3, U+751A, U+751C,
+    U+7532, U+7545, U+75DB, U+7761, U+7A0D, U+7B51, U+7CA4, U+7CD6, U+7D2B,
+    U+7EA0, U+7EB9, U+7ED8, U+7F18, U+7F29, U+8033, U+804A, U+80A4-80A5, U+80E1,
+    U+817F, U+829D, U+82E6, U+8336, U+840C, U+8499, U+864E, U+8651, U+865A,
+    U+88AD, U+89E6, U+8BD7, U+8BFA, U+8C37, U+8D25, U+8D38, U+8DDD, U+8FEA,
+    U+9010, U+9012, U+906D, U+907F-9080, U+90D1, U+9177, U+91CA, U+94FA, U+9501,
+    U+9634-9635, U+9694, U+9707, U+9738, U+9769, U+9A7B, U+9A97, U+9AA8, U+9B3C,
+    U+9C81, U+9ED8;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-9.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+4E4C, U+4E88, U+4EA1, U+4EA6, U+4ED3-4ED4, U+4EFF, U+4F30, U+4FA7, U+4FC4,
+    U+4FD7, U+500D, U+504F, U+5076-5077, U+517D, U+5192, U+51C9, U+51EF, U+5238,
+    U+5251, U+526A, U+52C7, U+52DF, U+52FF, U+53A6, U+53A8, U+53EC, U+5410,
+    U+559D, U+55B7, U+5634, U+573E, U+5783, U+585E, U+586B, U+58A8, U+5999,
+    U+59D3, U+5A1C, U+5A46, U+5B54-5B55, U+5B85, U+5B8B, U+5B8F, U+5BBF, U+5BD2,
+    U+5C16, U+5C24, U+5E05, U+5E45, U+5E7C, U+5E84, U+5F03, U+5F1F, U+5F31,
+    U+5F84, U+5F90, U+5FBD, U+5FC6, U+5FD9, U+5FE7, U+6052, U+6062, U+6089,
+    U+60A3, U+60D1, U+6167, U+622A, U+6234, U+624E, U+6269, U+626C, U+62B5,
+    U+62D2, U+6325, U+63E1, U+643A, U+6446, U+6562, U+656C, U+65E2, U+65FA,
+    U+660C, U+6628, U+6652, U+6668, U+6676, U+66FC, U+66FF, U+6717, U+676D,
+    U+67AA, U+67D4, U+6843, U+6881, U+68D2, U+695A, U+69FD, U+6A2A, U+6B8A,
+    U+6C60, U+6C64, U+6C9F, U+6CAA, U+6CC9, U+6CE1, U+6CFD, U+6D1B, U+6D1E,
+    U+6D6E, U+6DE1, U+6E10, U+6E7F, U+6F5C, U+704C, U+7070, U+7089, U+70B8,
+    U+718A, U+71C3, U+723D, U+732A, U+73CD, U+7518, U+756A, U+75AF, U+75BE,
+    U+75C7, U+76D2, U+76D7, U+7763, U+78E8, U+795D, U+79DF, U+7C4D, U+7D2F,
+    U+7EE9, U+7F13, U+7F8A, U+8000, U+8010, U+80AF, U+80F6, U+80F8, U+8212,
+    U+8273, U+82F9, U+83AB, U+83B1, U+83F2, U+8584, U+871C, U+8861, U+888B,
+    U+88C1, U+88E4, U+8BD1, U+8BF1, U+8C31, U+8D5A, U+8D75-8D76, U+8DE8, U+8F85,
+    U+8FA3, U+8FC5, U+9006, U+903C, U+904D, U+9075, U+9178, U+9274, U+950B,
+    U+9526, U+95EA, U+9636, U+9686, U+978B, U+987F, U+9A7E, U+9B42, U+9E1F,
+    U+9EA6, U+9F13, U+9F84, U+FF5E;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-10.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+300C-300D, U+4E54, U+4E58, U+4E95, U+4EC1, U+4F2F, U+4F38, U+4FA3, U+4FCA,
+    U+503E, U+5141, U+5144, U+517C, U+51CC, U+51ED, U+5242, U+52B2, U+52D2,
+    U+52E4, U+540A, U+5439, U+5448, U+5496, U+54ED, U+5565, U+5761, U+5766,
+    U+58EE, U+593A, U+594B, U+594F, U+5954, U+5996, U+59C6, U+59FF, U+5B64,
+    U+5BFF, U+5C18, U+5C1D, U+5C97, U+5CA9, U+5CB8, U+5E9F, U+5EC9, U+5F04,
+    U+5F7B, U+5FA1, U+5FCD, U+6012, U+60A6, U+60AC, U+60B2, U+60EF, U+626E,
+    U+6270, U+6276, U+62D6, U+62DC, U+6316, U+632F, U+633A, U+6355, U+63AA,
+    U+6447, U+649E, U+64C5, U+654C, U+65C1, U+65CB, U+65E6, U+6606, U+6731,
+    U+675C, U+67CF, U+67DC, U+6846, U+6B8B, U+6BEB, U+6C61, U+6C88, U+6CBF,
+    U+6CDB, U+6CEA, U+6D45, U+6D53, U+6D74, U+6D82, U+6DA8, U+6DB5, U+6DEB,
+    U+6EDA, U+6EE8, U+6F0F, U+706D, U+708E, U+70AE, U+70BC, U+70C2, U+70E6,
+    U+7237-7238, U+72FC, U+730E, U+731B, U+739B, U+73BB, U+7483, U+74DC, U+74F6,
+    U+7586, U+7626, U+775B, U+77FF, U+788E, U+78B0, U+7956, U+7965, U+79E6,
+    U+7AF9, U+7BEE, U+7C97, U+7EB1, U+7EB7, U+7ED1, U+7ED5, U+7F6A, U+7F72,
+    U+7FBD, U+8017, U+808C, U+80A9, U+80C6, U+80CE, U+8150, U+8170, U+819C,
+    U+820D, U+8230, U+8239, U+827E, U+8377, U+8389, U+83B2, U+8428, U+8463,
+    U+867E, U+88C2, U+88D9, U+8986, U+8BCA, U+8BDE, U+8C13, U+8C8C, U+8D21,
+    U+8D24, U+8D56, U+8D60, U+8D8B, U+8DB4, U+8E2A, U+8F68, U+8F89, U+8F9B,
+    U+8FA8, U+8FBD, U+9003, U+90CE, U+90ED, U+9189, U+94BB, U+9505, U+95F9,
+    U+963B, U+9655, U+966A, U+9677, U+96FE, U+9896, U+99A8, U+9A71, U+9A82,
+    U+9A91, U+9B45, U+9ECE, U+9F20, U+FEFF, U+FF0D;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-11.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+A5, U+2022, U+2192, U+2605, U+4E11, U+4E22, U+4E32, U+4F0D, U+4F0F,
+    U+4F69, U+4FF1, U+50B2, U+5154, U+51DD, U+51F0, U+5211, U+5269, U+533F,
+    U+5366-5367, U+5389, U+5413, U+5440, U+5446, U+5561, U+574A, U+5751, U+57AB,
+    U+5806, U+5821, U+582A, U+58F3, U+5938, U+5948, U+5978, U+59D1, U+5A03,
+    U+5A07, U+5AC1, U+5ACC, U+5AE9, U+5BB4, U+5BC4, U+5C3F, U+5E3D, U+5E7D,
+    U+5F92, U+5FAA, U+5FE0, U+5FFD, U+6016, U+60A0, U+60DC, U+60E8, U+614E,
+    U+6212, U+6284, U+62C6, U+62D3-62D4, U+63F4, U+642C, U+6478, U+6491-6492,
+    U+64E6, U+6591, U+65A4, U+664B, U+6735, U+6746, U+67F1, U+67F3, U+6842,
+    U+68AF, U+68C9, U+68CB, U+6A31, U+6B3A, U+6BC1, U+6C0F, U+6C27, U+6C57,
+    U+6CC4, U+6CE5, U+6D2A, U+6D66, U+6D69, U+6DAF, U+6E58, U+6ECB, U+6EF4,
+    U+707E, U+7092, U+70AB, U+71D5, U+7275, U+7384, U+73B2, U+7434, U+74E6,
+    U+74F7, U+75BC, U+76C8, U+76D0, U+7709, U+77AC, U+7855, U+78A7, U+78C1,
+    U+7A77, U+7B79, U+7C92, U+7CAE, U+7CD5, U+7EA4, U+7EB5, U+7EBD, U+7F5A,
+    U+7FD4, U+7FFC, U+8083, U+8096, U+80A0, U+80D6, U+80DE, U+8102, U+8109,
+    U+810F, U+8179, U+8292, U+82B3, U+8352, U+8361, U+83CC, U+841D, U+8461,
+    U+8482, U+8521, U+857E, U+866B, U+8776, U+8896, U+889C, U+88F8, U+8A9E,
+    U+8BC8, U+8BF8, U+8C0B, U+8C28, U+8D2B, U+8D2F, U+8D37, U+8D3A, U+8D54,
+    U+8DC3, U+8DCC, U+8DF5, U+8E0F, U+8E48, U+8F86, U+8F88, U+8F9E, U+8FC1,
+    U+8FC8, U+8FEB, U+9065, U+90A6, U+90BB, U+90C1, U+94DC, U+9521, U+9676,
+    U+96D5, U+970D, U+9897, U+997C, U+9A70, U+9A76, U+9A9A, U+9AD4, U+9E23,
+    U+9E7F, U+9F3B, U+E675, U+E6B9, U+FFE5;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-12.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+24, U+4E08, U+4E43, U+4E4F, U+4EF0, U+4F2A, U+507F, U+50AC, U+50BB,
+    U+5151, U+51BB, U+51F6, U+51FD, U+5272, U+52FE, U+5362, U+53C9, U+53D4,
+    U+53E0, U+543B, U+54F2, U+5507, U+5524, U+558A, U+55B5, U+561B, U+56CA,
+    U+5782, U+57C3, U+5893, U+5915, U+5949, U+5962, U+59AE, U+59DC, U+59FB,
+    U+5BD3, U+5C38, U+5CB3, U+5D07, U+5D29, U+5DE1, U+5DFE, U+5E15, U+5ECA,
+    U+5F2F, U+5F7C, U+5FCC, U+6021, U+609F, U+60F9, U+6108, U+6148, U+6155,
+    U+6170, U+61D2, U+6251, U+629B, U+62AB, U+62E8, U+62F3, U+6321, U+6350,
+    U+6566, U+659C, U+65E8, U+6635, U+6655, U+6670, U+66F9, U+6734, U+679D,
+    U+6851, U+6905, U+6B49, U+6B96, U+6C1B, U+6C41, U+6C6A, U+6C83, U+6CF3,
+    U+6D9B, U+6DCB, U+6E1D, U+6E20-6E21, U+6EAA, U+6EE4, U+6EE9, U+6F58, U+70E4,
+    U+722C, U+7262, U+7267, U+72B9, U+72E0, U+72EE, U+72F1, U+7334, U+73AB,
+    U+7433, U+7470, U+758F, U+75D5, U+764C, U+7686, U+76C6, U+76FE, U+7720,
+    U+77E2, U+7802, U+7816, U+788D, U+7891, U+7A00, U+7A9D, U+7B52, U+7BAD,
+    U+7C98, U+7CCA, U+7EBA, U+7EEA, U+7EF5, U+7F1D, U+7F69, U+806A, U+809A,
+    U+80BF, U+80C3, U+81C0, U+820C, U+82AC, U+82AF, U+82CD, U+82D7, U+838E,
+    U+839E, U+8404, U+84B8, U+852C, U+8587, U+85AA, U+8650, U+8679, U+86C7,
+    U+8702, U+87BA, U+886B, U+8870, U+8C10, U+8C23, U+8C6B, U+8D3E, U+8D4B-8D4C,
+    U+8D64, U+8D6B, U+8D74, U+8E29, U+8F69, U+8F74, U+8FB0, U+8FDF, U+901B,
+    U+9038, U+9093, U+90AA, U+9171, U+9489, U+94AE, U+94C3, U+9508, U+9510,
+    U+9601, U+9614, U+9675, U+97F5, U+9888, U+98D8, U+9971, U+9AA4, U+9E3F,
+    U+9E45, U+9E4F, U+9E70, U+9F7F, U+E715;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-13.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+200B, U+2103, U+4E18, U+4E27-4E28, U+4E38, U+4E59, U+4E8F, U+4EAD, U+4EC7,
+    U+4FE9, U+503A, U+5085, U+5146, U+51AF, U+51F8, U+52AB, U+5339, U+535C,
+    U+5378, U+538C, U+5398, U+53F9, U+5415, U+5475, U+54AA, U+54AC, U+54B8,
+    U+5582, U+5760, U+5764, U+57CB, U+5835, U+5885, U+5951, U+5983, U+59DA,
+    U+5A77, U+5B5D, U+5B5F, U+5BB5, U+5BC2, U+5BE8, U+5BFA, U+5C2C, U+5C34,
+    U+5C41, U+5C48, U+5C65, U+5CAD, U+5E06, U+5E42, U+5EF7, U+5F17, U+5F25,
+    U+5F6D, U+5F79, U+6028, U+6064, U+6068, U+606D, U+607C, U+6094, U+6109,
+    U+6124, U+6247, U+626D, U+6291, U+629A, U+62AC, U+62B9, U+62FE, U+6324,
+    U+6349, U+6367, U+6398, U+6495, U+64A4, U+64B0, U+64BC, U+64CE, U+658C,
+    U+65ED, U+6602, U+6674, U+6691, U+66A8, U+674F, U+679A, U+67EF, U+67F4,
+    U+680B, U+6876, U+68A8, U+6A59, U+6A61, U+6B20, U+6BC5, U+6D12, U+6D46,
+    U+6D8C, U+6DC0, U+6E14, U+6E23, U+6F06, U+7164, U+716E, U+7199, U+71E5,
+    U+72AC, U+742A, U+755C, U+75AB, U+75B2, U+75F4, U+7897, U+78B3, U+78C5,
+    U+7978, U+79FD, U+7A74, U+7B4B, U+7B5B, U+7ECE, U+7ED2, U+7EE3, U+7EF3,
+    U+7F50, U+7F55, U+7F9E, U+7FE0, U+809D, U+8106, U+814A, U+8154, U+817B,
+    U+818F, U+81C2, U+81ED, U+821F, U+82A6, U+82D1, U+8302, U+83C7, U+845B,
+    U+848B, U+84C9, U+85E4, U+86EE, U+8700, U+8774, U+886C, U+8881, U+8C1C,
+    U+8C79, U+8D2A, U+8D3C, U+8EBA, U+8F70, U+8FA9, U+8FB1, U+900A, U+9017,
+    U+901D, U+9022, U+906E, U+946B, U+94DD, U+94ED, U+953B, U+95FA, U+95FD,
+    U+964C, U+96C0, U+971C, U+971E, U+9753, U+9756, U+97E6, U+9881, U+9B4F,
+    U+9E2D, U+9F0E, U+E602, U+E604-E605, U+FF5C;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-14.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+B0, U+2191, U+2460-2461, U+25C6, U+300E, U+4E1B, U+4E7E, U+4ED5, U+4EF2,
+    U+4F10, U+4F1E, U+4F50, U+4FA6, U+4FAF, U+5021, U+50F5, U+5179, U+5180,
+    U+51D1, U+522E, U+52A3, U+52C3, U+52CB, U+5300, U+5319, U+5320, U+5349,
+    U+5395, U+53D9, U+541E, U+5428, U+543E, U+54C0, U+54D2, U+570B, U+5858,
+    U+58F6, U+5974, U+59A5, U+59E8, U+59EC, U+5A36, U+5A9A, U+5AB3, U+5B99,
+    U+5BAA, U+5CE1, U+5D14, U+5D4C, U+5DC5, U+5DE2, U+5E99, U+5E9E, U+5F18,
+    U+5F66, U+5F70, U+6070, U+60D5, U+60E7, U+6101, U+611A, U+6241, U+6252,
+    U+626F, U+6296, U+62BC, U+62CC, U+63A9, U+644A, U+6454, U+64A9, U+64B8,
+    U+6500, U+6572, U+65A5, U+65A9, U+65EC, U+660F, U+6749, U+6795, U+67AB,
+    U+68DA, U+6912, U+6BBF, U+6BEF, U+6CAB, U+6CCA, U+6CCC, U+6CFC, U+6D3D,
+    U+6D78, U+6DEE, U+6E17, U+6E34, U+6E83, U+6EA2, U+6EB6, U+6F20, U+6FA1,
+    U+707F, U+70D8, U+70EB, U+714C, U+714E, U+7235, U+7239, U+73CA, U+743C,
+    U+745C, U+7624, U+763E, U+76F2, U+77DB, U+77E9, U+780D, U+7838, U+7845,
+    U+78CA, U+796D, U+7A84, U+7AED, U+7B3C, U+7EB2, U+7F05, U+7F20, U+7F34,
+    U+7F62, U+7FC5, U+7FD8, U+7FF0, U+800D, U+8036, U+80BA, U+80BE, U+80C0-80C1,
+    U+8155, U+817A, U+8180, U+81E3, U+8206, U+8247, U+8270, U+8299, U+8304,
+    U+8393, U+83B9, U+83CA, U+840D, U+8427, U+8469, U+8471, U+84C4, U+84EC,
+    U+853D, U+8681-8682, U+8721, U+8854, U+88D5, U+88F9, U+8BC0, U+8C0A, U+8C29,
+    U+8C2D, U+8D41, U+8DEA, U+8EB2, U+8F9F, U+903B, U+903E, U+9102, U+9493,
+    U+94A5, U+94F8, U+95EF, U+95F7, U+9706, U+9709, U+9774, U+9887, U+98A0,
+    U+9E64, U+9F9F, U+E601, U+E603;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-15.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+5E, U+2190, U+250A, U+25BC, U+25CF, U+300F, U+4E56, U+4EA9, U+4F3D,
+    U+4F6C, U+4F88, U+4FA8, U+4FCF, U+5029, U+5188, U+51F9, U+5203, U+524A,
+    U+5256, U+529D, U+5375, U+53DB, U+541F, U+5435, U+5457, U+548B, U+54B1,
+    U+54C7, U+54D4, U+54E9, U+556A, U+5589, U+55BB, U+55E8, U+55EF, U+563B,
+    U+566A, U+576A, U+58F9, U+598D, U+599E, U+59A8, U+5A9B, U+5AE3, U+5BDE,
+    U+5C4C, U+5C60, U+5D1B, U+5DEB, U+5DF7, U+5E18, U+5F26, U+5F64, U+601C,
+    U+6084, U+60E9, U+614C, U+61BE, U+6208, U+621A, U+6233, U+6254, U+62D8,
+    U+62E6, U+62EF, U+6323, U+632A, U+633D, U+6361, U+6380, U+6405, U+640F,
+    U+6614, U+6642, U+6657, U+67A3, U+6808, U+683D, U+6850, U+6897, U+68B3,
+    U+68B5, U+68D5, U+6A58, U+6B47, U+6B6A, U+6C28, U+6C90, U+6CA7, U+6CF5,
+    U+6D51, U+6DA9, U+6DC7, U+6DD1, U+6E0A, U+6E5B, U+6F47, U+6F6D, U+70AD,
+    U+70F9, U+710A, U+7130, U+71AC, U+745F, U+7476, U+7490, U+7529, U+7538,
+    U+75D2, U+7696, U+76B1, U+76FC, U+777F, U+77DC, U+789F, U+795B, U+79BD,
+    U+79C9, U+7A3B, U+7A46, U+7AA5, U+7AD6, U+7CA5, U+7CB9, U+7CDF, U+7D6E,
+    U+7F06, U+7F38, U+7FA1, U+7FC1, U+8015, U+803B, U+80A2, U+80AA, U+8116,
+    U+813E, U+82AD, U+82BD, U+8305, U+8346, U+846C, U+8549, U+859B, U+8611,
+    U+8680, U+87F9, U+884D, U+8877, U+888D, U+88D4, U+898B, U+8A79, U+8A93,
+    U+8C05, U+8C0D, U+8C26, U+8D1E, U+8D31, U+8D81, U+8E22, U+8F90, U+8F96,
+    U+90CA, U+916C, U+917F, U+9187, U+918B, U+9499, U+94A9, U+9524, U+958B,
+    U+9600, U+9640, U+96B6, U+96EF, U+98D9, U+9976, U+997F, U+9A74, U+9A84,
+    U+9C8D, U+9E26, U+9E9F, U+AD6D, U+C5B4, U+D55C, U+FF0F;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-16.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+2003, U+2193, U+2462, U+4E19, U+4E2B, U+4E36, U+4EA8, U+4ED1, U+4ED7,
+    U+4F51, U+4F63, U+4F83, U+50E7, U+5112, U+5167, U+51A4, U+51B6, U+5239,
+    U+5265, U+532A, U+5351, U+537F, U+5401, U+548F, U+5492, U+54AF, U+54B3,
+    U+54BD, U+54D1, U+54DF, U+554F, U+5564, U+5598, U+5632, U+56A3, U+56E7,
+    U+574E, U+575D-575E, U+57D4, U+584C, U+58E4, U+5937, U+5955, U+5A05, U+5A49,
+    U+5AC2, U+5BB0, U+5C39, U+5C61, U+5D0E, U+5DE9, U+5E9A, U+5EB8, U+5F0A,
+    U+5F13, U+5F8C, U+608D, U+611B, U+6127, U+62A0, U+634F, U+635E, U+63FD,
+    U+6577, U+658B, U+65BC, U+660A, U+6643, U+6656, U+6760, U+67AF, U+67C4,
+    U+67E0, U+6817, U+68CD, U+690E, U+6960, U+69B4, U+6A71, U+6AAC, U+6B67,
+    U+6BB4, U+6C55, U+6C70, U+6C82, U+6CA6, U+6CB8, U+6CBE, U+6E9C, U+6EDE,
+    U+6EE5, U+6F4D, U+6F84, U+6F9C, U+7115, U+7121, U+722A, U+7261, U+7272,
+    U+7280, U+72F8, U+7504, U+754F, U+75D8, U+767C, U+76EF, U+778E, U+77BB,
+    U+77F6, U+786B, U+78B1, U+7948, U+7985, U+79BE, U+7A83, U+7A8D, U+7EAC,
+    U+7EEF, U+7EF8, U+7EFD, U+7F00, U+803D, U+8086, U+810A, U+8165, U+819D,
+    U+81A8, U+8214, U+829C, U+831C, U+8328, U+832B, U+8367, U+83E0, U+83F1,
+    U+8403, U+846B, U+8475, U+84B2, U+8513, U+8574, U+85AF, U+86D9, U+86DB,
+    U+8ACB, U+8BBD, U+8BE0-8BE1, U+8C0E, U+8D29, U+8D63, U+8E81, U+8F7F, U+9032,
+    U+9042, U+90B1, U+90B5, U+9165, U+9175, U+94A6, U+94C5, U+950C, U+9540,
+    U+9610, U+9699, U+96C7, U+973E, U+978D, U+97EC, U+97F6, U+984C, U+987D,
+    U+9882, U+9965, U+996A, U+9972, U+9A8F, U+9AD3, U+9AE6, U+9CB8, U+9EDB,
+    U+E600, U+E60F, U+E611, U+FF05, U+FF0B;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-17.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+60, U+631, U+2606, U+3014-3015, U+309C, U+33A1, U+4E52, U+4EC6, U+4F86,
+    U+4F8D, U+4FDE, U+4FEF, U+500B, U+502A, U+515C, U+518A, U+51A5, U+51F3,
+    U+5243, U+52C9, U+52D5, U+53A2, U+53EE, U+54CE, U+54FA, U+54FC, U+5580,
+    U+5587, U+563F, U+56DA, U+5792, U+5815, U+5960, U+59D7, U+5A1F, U+5B78,
+    U+5B9B, U+5BE1, U+5C4E, U+5C51, U+5C6F, U+5C9A, U+5CFB, U+5D16, U+5ED6,
+    U+5F27, U+5F6A, U+5F6C, U+603C, U+609A, U+6168, U+61C8, U+6236, U+62D0,
+    U+62F1, U+62FD, U+631A, U+6328, U+632B, U+6346, U+638F, U+63A0, U+63C9,
+    U+655E, U+6590, U+6615, U+6627, U+66AE, U+66E6, U+66F0, U+6703, U+67DA,
+    U+67EC, U+6816, U+6893, U+68AD, U+68F5, U+6977, U+6984, U+69DB, U+6B72,
+    U+6BB7, U+6CE3, U+6CFB, U+6D47, U+6DA1, U+6DC4, U+6E43, U+6EAF, U+6EFF,
+    U+6F8E, U+7011, U+7063, U+7076, U+7096, U+70BA, U+70DB, U+70EF, U+7119-711A,
+    U+7172, U+718F, U+7194, U+727A, U+72D9, U+72ED, U+7325, U+73AE, U+73BA,
+    U+73C0, U+7410, U+7426, U+7554, U+7576, U+75AE, U+75B9, U+762B, U+766B,
+    U+7682, U+7750, U+7779, U+7784, U+77EB, U+77EE, U+78F7, U+79E9, U+7A79,
+    U+7B1B, U+7B28, U+7BF7, U+7DB2, U+7EC5, U+7EEE, U+7F14, U+7F1A, U+7FE1,
+    U+8087, U+809B, U+8231, U+830E, U+835F, U+83E9, U+849C, U+851A, U+868A,
+    U+8718, U+874E, U+8822, U+8910, U+8944, U+8A3B, U+8BB6, U+8BBC, U+8D50,
+    U+8E72, U+8F9C, U+900D, U+904B, U+9063, U+90A2, U+90B9, U+94F2, U+952F,
+    U+9576-9577, U+9593, U+95F8, U+961C, U+9631, U+969B, U+96A7, U+96C1, U+9716,
+    U+9761, U+97AD, U+97E7, U+98A4, U+997A, U+9A73, U+9B44, U+9E3D, U+9ECF,
+    U+9ED4, U+FF11-FF12, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-18.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+10C, U+627-629, U+639, U+644, U+64A, U+203B, U+2265, U+2573, U+25B2,
+    U+3448-3449, U+4E1E, U+4E5E, U+4F3A, U+4F5F, U+4FEA, U+5026, U+508D, U+5189,
+    U+5254, U+5288, U+52D8, U+52FA, U+5306, U+5308, U+5384, U+53ED, U+543C,
+    U+5450, U+5455, U+5466, U+54C4, U+5578, U+55A7, U+561F, U+5631, U+572D,
+    U+575F, U+57AE, U+57E0, U+5830, U+594E, U+5984, U+5993, U+5BDD, U+5C0D,
+    U+5C7F, U+5C82, U+5E62, U+5ED3, U+5F08, U+607A, U+60BC, U+60DF, U+625B,
+    U+6292, U+62E2, U+6363, U+6467, U+6714, U+675E, U+6771, U+67A2, U+67FF,
+    U+6805, U+6813, U+6869, U+68A7, U+68E0, U+6930, U+6986, U+69A8, U+69DF,
+    U+6A44, U+6A5F, U+6C13, U+6C1F, U+6C22, U+6C2F, U+6C40, U+6C81, U+6C9B,
+    U+6CA5, U+6DA4, U+6DF3, U+6E85, U+6EBA, U+6F13, U+6F33, U+6F62, U+715E,
+    U+72C4, U+73D1, U+73FE, U+7405, U+7455, U+7487, U+7578, U+75A4, U+75EB,
+    U+7693, U+7738, U+7741, U+776B, U+7792, U+77A7, U+77A9, U+77B3, U+788C,
+    U+7984, U+79A7, U+79E4, U+7A1A, U+7A57, U+7AA6, U+7B0B, U+7B5D, U+7C27,
+    U+7C7D, U+7CAA, U+7CD9, U+7CEF, U+7EDA, U+7EDE, U+7F24, U+8046, U+80FA,
+    U+81B3, U+81FB, U+8207, U+8258, U+8335, U+8339, U+8354, U+840E, U+85B0,
+    U+85FB, U+8695, U+86AA, U+8717, U+8749, U+874C, U+8996, U+89BD, U+89C5,
+    U+8BDB, U+8BF5, U+8C5A, U+8D3F, U+8D9F, U+8E44, U+8FED, U+9005, U+9019,
+    U+904E, U+9082, U+90AF, U+90DD, U+90E1, U+90F8, U+9119, U+916F, U+9176,
+    U+949E, U+94A7, U+94C2, U+9525, U+9580, U+95DC, U+96E2, U+96FB, U+9A7C,
+    U+9A7F, U+9B41, U+9CA8, U+9CC4, U+9CDE, U+9E92, U+9EDE, U+E60B, U+E610,
+    U+FF10, U+FF13, U+FF3B, U+F012B;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-19.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+161, U+926, U+928, U+939, U+93F-940, U+94D, U+E17, U+E22, U+E44, U+2463,
+    U+25C7, U+25CE, U+2764, U+3009, U+3016-3017, U+4E4D, U+4E53, U+4F5A, U+4F70,
+    U+4FAE, U+4FD8, U+4FFA, U+5011, U+501A, U+516E, U+51C4, U+5225, U+5364,
+    U+547B, U+5495, U+54E8, U+54EE, U+5594, U+55D3, U+55DC, U+55FD, U+5662,
+    U+5669, U+566C, U+5742, U+5824, U+5834, U+598A, U+5992, U+59A9, U+5A04,
+    U+5B75, U+5B7D, U+5BC5, U+5C49, U+5C90, U+5E1C, U+5E27, U+5E2B, U+5E37,
+    U+5E90, U+618B, U+61F5, U+620A, U+6273, U+62F7, U+6342, U+6401-6402, U+6413,
+    U+6512, U+655B, U+65A7, U+65F1, U+65F7, U+665F, U+6687, U+66A7, U+673D,
+    U+67B8, U+6854, U+68D8, U+68FA, U+696D, U+6A02, U+6A0A, U+6A80, U+6B7C,
+    U+6BD9, U+6C2E, U+6C76, U+6CF8, U+6D4A, U+6D85, U+6E24, U+6E32, U+6EC7,
+    U+6ED5, U+6F88, U+700F, U+701A, U+7078, U+707C, U+70AC, U+70C1, U+7409,
+    U+7422, U+7480, U+74A8, U+752B, U+7574, U+7656, U+7699, U+7737, U+785D,
+    U+78BE, U+79B9, U+7A3D, U+7A91, U+7A9F, U+7AE3, U+7B77, U+7C3F, U+7D1A,
+    U+7D50, U+7D93, U+803F, U+8042, U+808B, U+8236, U+82B8-82B9, U+82EF, U+8309,
+    U+836B, U+83EF, U+8431, U+85C9, U+865E, U+868C, U+8759, U+8760, U+8845,
+    U+89BA, U+8A2A, U+8C41, U+8CEC, U+8D2C, U+8D4E, U+8E66, U+8E6D, U+8EAF,
+    U+902E, U+914B, U+916E, U+919B, U+949B, U+94A0, U+94B0, U+9541-9542, U+9556,
+    U+95EB, U+95F5, U+964B, U+968B, U+96CC-96CD, U+96CF, U+9704, U+9713, U+9890,
+    U+98A8, U+9985, U+9992, U+9A6D, U+9A81, U+9A86, U+9AB8, U+9CA4, U+9F9A,
+    U+E606-E607, U+E60A, U+E60C, U+E60E, U+FE0F, U+FF02, U+FF1E, U+FF3D;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-20.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+221A, U+2264, U+2464, U+25A0, U+3008, U+4E10, U+512A, U+5152, U+5201,
+    U+5241, U+5352, U+549A, U+54B2, U+54C6, U+54D7, U+54E1, U+5509, U+55C5,
+    U+560E, U+5618, U+565C, U+56BC, U+5716, U+576F, U+5784, U+57A2, U+589F,
+    U+5A20, U+5A25, U+5A29, U+5A34, U+5A7F, U+5AC9, U+5AD6, U+5B09, U+5B5C,
+    U+5BC7, U+5C27, U+5D2D, U+5DCD, U+5F1B, U+5F37, U+604D, U+6055, U+6073,
+    U+60EB, U+61FF, U+620C, U+62C7, U+62ED, U+6320, U+6345, U+6390, U+63B0,
+    U+64AE, U+64C2, U+64D2, U+6556, U+663C, U+667E, U+66D9, U+66F8, U+6756,
+    U+6789, U+689D, U+68F1, U+695E, U+6975, U+6A1F, U+6B0A, U+6B61, U+6B87,
+    U+6C5D, U+6C7E, U+6C92, U+6D31, U+6DF9, U+6E0D, U+6E2D, U+6F3E, U+70B3,
+    U+70BD, U+70CA, U+70E8, U+725F, U+72E9, U+733F, U+7396, U+739F, U+7459-745A,
+    U+74A7, U+75A1, U+75F0, U+76CF, U+76D4, U+7729, U+77AA, U+77B0, U+77E3,
+    U+780C, U+78D5, U+7941, U+7977, U+797A, U+79C3, U+7A20, U+7A92, U+7B71,
+    U+7BF1, U+7C9F, U+7EB6, U+7ECA, U+7EF7, U+7F07, U+7F09, U+7F15, U+7F81,
+    U+7FB9, U+8038, U+8098, U+80B4, U+8110, U+814B-814C, U+816E, U+818A, U+8205,
+    U+8235, U+828B, U+82A5, U+82B7, U+82D4, U+82DB, U+82DF, U+8317, U+8338,
+    U+8385-8386, U+83C1, U+83CF, U+8537, U+853B, U+854A, U+8715, U+8783, U+892A,
+    U+8A71, U+8AAA, U+8D58, U+8DBE, U+8F67, U+8FAB, U+8FC4, U+8FE6, U+9023,
+    U+9084, U+9091, U+916A, U+91C9, U+91DC, U+94B3, U+9502, U+9523, U+9551,
+    U+956F, U+960E, U+962A, U+962E, U+9647, U+96F3, U+9739, U+97A0, U+97ED,
+    U+983B, U+985E, U+988A, U+9A6F, U+9A8B, U+9AB7, U+9AC5, U+9E25, U+E608,
+    U+FF06, U+FF14-FF16;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-21.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+A1-A4, U+A6-A8, U+AA, U+AC, U+AF, U+B1, U+B3-B6, U+B8-BA, U+BC-D6,
+    U+D8-DE, U+E6, U+EB, U+EE-F0, U+F5, U+F7-F8, U+FB, U+FD-100, U+102,
+    U+104-107, U+10D, U+10F-112, U+115, U+117, U+119, U+11B, U+11E-11F, U+121,
+    U+123, U+125-127, U+129-12A, U+12D, U+12F-13F, U+141-142, U+144, U+146,
+    U+14B-14C, U+14F-153, U+158-15B, U+15E-160, U+163-165, U+168-16A, U+16D-175;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-22.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+176-17F, U+192, U+194, U+19A-19B, U+19D, U+1A0-1A1, U+1A3-1A4, U+1AA,
+    U+1AC-1AD, U+1AF-1BF, U+1D2, U+1D4, U+1D6, U+1D8, U+1DA, U+1DC, U+1E3,
+    U+1E7, U+1E9, U+1EE, U+1F0-1F1, U+1F3, U+1F5-1FF, U+219-21B, U+221,
+    U+223-226, U+228, U+22B, U+22F, U+231, U+234-237, U+23A-23B, U+23D,
+    U+250-252, U+254-255, U+259-25E, U+261-263, U+265, U+268, U+26A-26B,
+    U+26F-277, U+279, U+27B-280, U+282-283, U+285, U+28A, U+28C, U+28F, U+292,
+    U+294-296, U+298-29A, U+29C, U+29F, U+2A1-2A4, U+2A6-2A7, U+2A9, U+2AB;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-23.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+2AE-2B3, U+2B5-2BF, U+2C2-2C3, U+2C6-2D1, U+2D8-2DA, U+2DC, U+2E1-2E3,
+    U+2E5, U+2EB, U+2EE-2F0, U+2F2-2F7, U+2F9-2FF, U+302-30D, U+311, U+31B,
+    U+321-325, U+327-329, U+32B-32C, U+32E-32F, U+331-339, U+33C-33D, U+33F,
+    U+348, U+352, U+35C, U+35E-35F, U+361, U+363, U+368, U+36C, U+36F,
+    U+530-540, U+55D-55E, U+561, U+563, U+565, U+56B, U+56E-579;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-24.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+57B-580, U+589, U+5A1, U+5A3-5A4, U+5A7, U+5AA, U+5AE-5B9, U+5BB-5BF,
+    U+5D0-5EA, U+5F0-5F2, U+5F4, U+5F7, U+5FC-5FD, U+602, U+60C, U+61F,
+    U+621-626, U+62A-630, U+632-638, U+63A-63C, U+640-643, U+645-649, U+64B-64C,
+    U+64E-652, U+660-669, U+66B, U+670, U+674, U+676-677, U+679, U+67C,
+    U+67E-67F, U+686, U+68C, U+698-69A, U+6A1, U+6A3, U+6A9, U+6AD, U+6AF-6B4;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-25.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+6B5-6BF, U+6C1, U+6C6-6C8, U+6CB-6CC, U+6D0, U+6D2, U+6D5-6D6, U+6DE,
+    U+6E3, U+6E9, U+6F0-6F2, U+6F5-6F6, U+6F8-6FB, U+6FD, U+6FF, U+721, U+723,
+    U+72B, U+732, U+735-736, U+739, U+73B-73F, U+770, U+773, U+787, U+793,
+    U+7B7, U+7B9, U+7E3, U+7F5-7F7, U+7F9-7FA, U+7FC-7FD, U+7FF, U+901-903,
+    U+905-909, U+90F-910, U+913-918, U+91A-925, U+927, U+92A-930, U+932,
+    U+934-938, U+93C, U+93E, U+941-943, U+947-949, U+94B-94C, U+950-951,
+    U+953-954, U+95E, U+964, U+981-982, U+985-987, U+989, U+98F, U+993,
+    U+995-997, U+999-99C, U+99F, U+9A1, U+9A3-9A4;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-26.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+9A6-9A8, U+9AA-9B0, U+9B2, U+9B6-9B9, U+9BC, U+9BE-9C1, U+9C7, U+9CB,
+    U+9CD, U+9DF, U+9E1-9E2, U+9F3, U+A0A, U+A1C, U+A21, U+A28, U+A2A, U+A2C,
+    U+A30, U+A32, U+A3E, U+A40, U+A4B, U+A6D, U+A70, U+A97, U+A9C, U+AA4, U+AA8,
+    U+AAE, U+AB0, U+ABE-AC1, U+AC5, U+ACD, U+AE2, U+AED, U+B06, U+B13, U+B18,
+    U+B21, U+B2A, U+B3C, U+B3F, U+B67-B68, U+B87, U+B90, U+B95, U+B99-B9A,
+    U+B9C, U+B9F, U+BA3-BA4, U+BA8-BAA, U+BAE-BB0, U+BB2-BB5, U+BBE-BBF, U+BC1,
+    U+BC6-BC8, U+BCD, U+BF0, U+C17, U+C20, U+C24, U+C30, U+C32, U+C3E-C3F,
+    U+C41, U+C46, U+C4D, U+C6A, U+C95, U+CA0-CA1, U+CA5, U+CA8, U+CB0, U+CCD,
+    U+D02, U+D15, U+D2E-D30, U+D32-D33, U+D3E-D3F, U+D4D, U+D60, U+D82, U+D9A,
+    U+DAD, U+DB1, U+DBB, U+DBD, U+DC0-DC1, U+DC3-DC4, U+DCA, U+DCF, U+DD2-DD4,
+    U+E01-E02, U+E04-E06;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-27.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+E07-E0B, U+E0D-E16, U+E18-E21, U+E23-E25, U+E27-E3A, U+E3F-E43, U+E46-E4D,
+    U+E50-E51, U+E53, U+E5B, U+E82, U+E99, U+E9B, U+E9E, U+EA5, U+EA7, U+EAA,
+    U+EB2, U+EB4-EB6, U+EC8, U+F04, U+F0B, U+F0D-F0E, U+F12, U+F3A-F3D,
+    U+F40-F42, U+F44, U+F46, U+F49, U+F50-F51, U+F53-F56, U+F58, U+F5A,
+    U+F5E-F63, U+F66, U+F72, U+F74, U+F7A-F7C, U+F90, U+F92, U+FA1, U+FB1-FB3,
+    U+FD0, U+1000-1002, U+1004-1007, U+100A, U+1010-1012, U+1014-101C;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-28.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+101D-101F, U+1021, U+1027, U+102B-1032, U+1036-103E, U+10D0-10EE, U+1107,
+    U+1109, U+110B, U+1161, U+1175, U+11BA, U+121B, U+122D, U+1275, U+129B,
+    U+12A0, U+13A6, U+13A9, U+13AF, U+13B3, U+13E3, U+141B, U+1555, U+1557,
+    U+15DC, U+15E8, U+1780-1782, U+1784-1785, U+1787, U+178A, U+178E-1791,
+    U+1793-179C, U+179F-17A0, U+17A2, U+17B6-17B9, U+17BB-17BC, U+17BF,
+    U+17C1-17C7, U+17C9, U+17CB, U+17D2, U+17DB, U+17E1, U+1820, U+1828, U+182D,
+    U+1D00, U+1D04-1D05, U+1D07, U+1D0A-1D0B, U+1D0D, U+1D0F, U+1D17-1D18,
+    U+1D1B-1D1C, U+1D20-1D21, U+1D25, U+1D2C, U+1D2E, U+1D30-1D31;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-29.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+1D34-1D35, U+1D38-1D3A, U+1D3C, U+1D3F-1D40, U+1D49, U+1D4E-1D4F, U+1D52,
+    U+1D55, U+1D5B, U+1D5E, U+1D9C, U+1DA0, U+1DC4-1DC5, U+1E69, U+1E73,
+    U+1EA0-1EA9, U+1EAB-1EAD, U+1EAF, U+1EB1, U+1EB3, U+1EB5, U+1EB7, U+1EB9,
+    U+1EBB, U+1EBD-1EBE, U+1EC0-1EC3, U+1EC5-1EC6, U+1EC9-1ECD, U+1ECF-1ED3,
+    U+1ED5, U+1ED7-1EDF, U+1EE1, U+1EE3, U+1EE5-1EEB, U+1EED, U+1EEF-1EF1,
+    U+1EF3, U+1EF7, U+1EF9, U+1F62, U+1F7B, U+2001-2002, U+2004-2006,
+    U+2009-200A, U+200C-2012, U+2015-2016, U+201A, U+201E-2021, U+2023, U+2025,
+    U+2027-2028, U+202A-202D, U+202F-2030, U+2032-2033, U+2035, U+2038, U+203C,
+    U+203E-203F, U+2043-2044, U+2049, U+204D-204E, U+2060-2061, U+2070,
+    U+2074-2078, U+207A;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-30.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+207B-2083, U+208C-208E, U+2092, U+20A6, U+20A8-20AD, U+20AF, U+20B1,
+    U+20B4-20B5, U+20B8-20BA, U+20BD, U+20DB, U+20DD, U+20E0, U+20E3, U+2105,
+    U+2109, U+2113, U+2116-2117, U+2120-2121, U+2126, U+212B, U+2133, U+2139,
+    U+2194, U+2196-2199, U+21A0, U+21A9-21AA, U+21AF, U+21B3, U+21B5,
+    U+21BA-21BB, U+21C4, U+21CA, U+21CC, U+21D0-21D4, U+21E1, U+21E6-21E9,
+    U+2200, U+2202, U+2205-2208, U+220F, U+2211-2212, U+2215, U+2217-2219,
+    U+221D-2220, U+2223, U+2225, U+2227-222B, U+222E, U+2234-2237, U+223C-223D,
+    U+2248, U+224C, U+2252, U+2256, U+2260-2261, U+2266-2267, U+226A-226B,
+    U+226E-226F, U+2282-2283, U+2295, U+2297, U+2299, U+22A5, U+22B0-22B1,
+    U+22B9, U+22BF, U+22C5-22C6, U+22EF, U+2304, U+2307, U+230B, U+2312-2314,
+    U+2318, U+231A-231B, U+2323, U+239B, U+239D-239E, U+23A0;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-31.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+23E9, U+23F0, U+23F3, U+2445, U+2449, U+2465-2471, U+2474-249B, U+24B8,
+    U+24C2, U+24C7, U+24C9, U+24D0, U+24D2, U+24D4, U+24D8, U+24DD-24DE, U+24E3,
+    U+24E6, U+24E8, U+2500-2509, U+250B-2526, U+2528-2534, U+2536-2537,
+    U+253B-2548, U+254A;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-32.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+254B, U+2550-2551, U+2554, U+2557, U+255A-255B, U+255D, U+255F-2560,
+    U+2562-2563, U+2565-2567, U+2569-256A, U+256C-2572, U+2579, U+2580-2595,
+    U+25A1, U+25A3, U+25A9-25AD, U+25B0, U+25B3-25BB, U+25BD-25C2, U+25C4,
+    U+25C8-25CB, U+25CD, U+25D0-25D1, U+25D4-25D5, U+25D8, U+25DC-25E6,
+    U+25EA-25EB, U+25EF, U+25FE, U+2600-2604, U+2609, U+260E-260F, U+2611,
+    U+2614-2615, U+2618, U+261A-2620, U+2622-2623, U+262A, U+262D-2630,
+    U+2639-2640, U+2642, U+2648-264F;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-33.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+2650-2655, U+2658, U+265A-265B, U+265D-265E, U+2660-266D, U+266F, U+267B,
+    U+2688, U+2693-2696, U+2698-2699, U+269C, U+26A0-26A1, U+26A4, U+26AA-26AB,
+    U+26BD-26BE, U+26C4-26C5, U+26D4, U+26E9, U+26F0-26F1, U+26F3, U+26F5,
+    U+26FD, U+2702, U+2704-2706, U+2708-270F, U+2712-2718, U+271A-271B, U+271D,
+    U+271F, U+2721, U+2724-2730, U+2732-2734, U+273A, U+273D-2744, U+2747-2749,
+    U+274C, U+274E-274F, U+2753-2757, U+275B, U+275D-275E, U+2763, U+2765-2767,
+    U+276E-276F, U+2776-277E, U+2780-2782, U+278A-278C, U+278E, U+2794-2796;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-34.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+279C, U+279F-27A2, U+27A4-27A5, U+27A8, U+27B0, U+27B2-27B3, U+27B9,
+    U+27E8-27E9, U+27F6, U+2800, U+28EC, U+2913, U+2921-2922, U+2934-2935,
+    U+2A2F, U+2B05-2B07, U+2B50, U+2B55, U+2BC5-2BC6, U+2E1C-2E1D, U+2EBB,
+    U+2F00, U+2F08, U+2F24, U+2F2D, U+2F2F-2F30, U+2F3C, U+2F45, U+2F63-2F64,
+    U+2F74, U+2F83, U+2F8F, U+2FBC, U+3003, U+3005-3007, U+3012-3013,
+    U+301C-301E, U+3021, U+3023-3024, U+3030, U+3034-3035, U+3041, U+3043,
+    U+3045, U+3047, U+3049, U+3056, U+3058, U+305C, U+305E, U+3062, U+306C,
+    U+3074, U+3077, U+307A, U+307C-307D, U+3080, U+308E, U+3090-3091,
+    U+3099-309B, U+309D-309E, U+30A5, U+30BC, U+30BE, U+30C2, U+30C5, U+30CC,
+    U+30D8, U+30E2, U+30E8, U+30EE, U+30F0-30F2, U+30F4-30F6, U+30FD-30FE,
+    U+3105-3126;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-35.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+3127-3129, U+3131, U+3134, U+3137, U+3139, U+3141-3142, U+3145,
+    U+3147-3148, U+314B, U+314D-314E, U+315C, U+3160-3161, U+3163-3164, U+3186,
+    U+318D, U+3192, U+3196-3198, U+319E-319F, U+3220-3229, U+3231, U+3268,
+    U+3297, U+3299, U+32A3, U+338E-338F, U+3395, U+339C-339E, U+33C4,
+    U+33D1-33D2, U+33D5, U+3434, U+34DC, U+34EE, U+353E, U+355D, U+3566, U+3575,
+    U+3592, U+35A0-35A1, U+35AD, U+35CE, U+36A2, U+36AB, U+38A8, U+3DAB, U+3DE7,
+    U+3DEB, U+3E1A, U+3F1B, U+3F6D, U+4495, U+4723, U+48FA, U+4CA3, U+4E02,
+    U+4E04-4E06, U+4E0C, U+4E0F, U+4E15, U+4E17, U+4E1F-4E21, U+4E26, U+4E29,
+    U+4E2C, U+4E2F, U+4E31, U+4E35, U+4E37, U+4E3C, U+4E3F-4E42, U+4E44,
+    U+4E46-4E47, U+4E57, U+4E5A-4E5C, U+4E64-4E65, U+4E67, U+4E69, U+4E6D,
+    U+4E78, U+4E7F-4E82, U+4E85, U+4E87, U+4E8A, U+4E8D, U+4E93, U+4E96,
+    U+4E98-4E99, U+4E9C, U+4E9E-4EA0, U+4EA2-4EA3, U+4EA5, U+4EB0-4EB1,
+    U+4EB3-4EB6;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-36.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+4EB8-4EB9, U+4EBB-4EBE, U+4EC2-4EC4, U+4EC8-4EC9, U+4ECC, U+4ECF-4ED0,
+    U+4ED2, U+4EDA-4EDB, U+4EDD-4EE1, U+4EE6-4EE9, U+4EEB, U+4EEE-4EEF,
+    U+4EF3-4EF5, U+4EF8-4EFA, U+4EFC, U+4F00, U+4F03-4F05, U+4F08-4F09, U+4F0B,
+    U+4F0E, U+4F12-4F13, U+4F15, U+4F1B, U+4F1D, U+4F21-4F22, U+4F25,
+    U+4F27-4F29, U+4F2B-4F2E, U+4F31-4F33, U+4F36-4F37, U+4F39, U+4F3E,
+    U+4F40-4F41, U+4F43, U+4F47-4F49, U+4F54, U+4F57-4F58, U+4F5D-4F5E,
+    U+4F61-4F62, U+4F64-4F65, U+4F67, U+4F6A, U+4F6E-4F6F, U+4F72, U+4F74-4F7E,
+    U+4F80-4F82, U+4F84, U+4F89-4F8A, U+4F8E-4F98, U+4F9E, U+4FA1, U+4FA5,
+    U+4FA9-4FAA, U+4FAC, U+4FB3, U+4FB6-4FB8, U+4FBD, U+4FC2, U+4FC5-4FC6,
+    U+4FCD-4FCE, U+4FD0-4FD1, U+4FD3, U+4FDA-4FDC, U+4FDF-4FE0, U+4FE2;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-37.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+4FE3-4FE4, U+4FE6, U+4FE8, U+4FEB-4FED, U+4FF3, U+4FF5-4FF6, U+4FF8,
+    U+4FFE, U+5001, U+5005-5006, U+5009, U+500C, U+500F, U+5013-5018,
+    U+501B-501E, U+5022-5025, U+5027-5028, U+502B-502E, U+5030, U+5033-5034,
+    U+5036-5039, U+503B, U+5041-5043, U+5045-5046, U+5048-504A, U+504C-504E,
+    U+5051, U+5053, U+5055-5057, U+505B, U+505E, U+5060, U+5062-5063, U+5067,
+    U+506A, U+506C, U+5070-5072, U+5074-5075, U+5078, U+507B, U+507D-507E,
+    U+5080, U+5088-5089, U+5091-5092, U+5095, U+5097-509E, U+50A2-50A3,
+    U+50A5-50A7, U+50A9, U+50AD, U+50B3, U+50B5, U+50B7, U+50BA, U+50BE,
+    U+50C4-50C5, U+50C7, U+50CA, U+50CD, U+50D1, U+50D5-50D6, U+50DA, U+50DE,
+    U+50E5-50E6, U+50EC-50EE, U+50F0-50F1, U+50F3, U+50F9-50FB, U+50FE-5102,
+    U+5104, U+5106-5107, U+5109-510B, U+510D, U+510F;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-38.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+5110, U+5113, U+5115, U+5117-5118, U+511A-511C, U+511E-511F, U+5121,
+    U+5128, U+512B-512D, U+5131-5135, U+5137-5139, U+513C, U+5140, U+5142,
+    U+5147, U+514C, U+514E-5150, U+5155-5158, U+5162, U+5169, U+5172, U+517F,
+    U+5181-5184, U+5186-5187, U+518B, U+518F, U+5191, U+5195-5197, U+519A,
+    U+51A2-51A3, U+51A6-51AB, U+51AD-51AE, U+51B1, U+51B4, U+51BC-51BD, U+51BF,
+    U+51C3, U+51C7-51C8, U+51CA-51CB, U+51CD-51CE, U+51D4, U+51D6, U+51DB-51DC,
+    U+51E6, U+51E8-51EB, U+51F1, U+51F5, U+51FC, U+51FF, U+5202, U+5205, U+5208,
+    U+520B, U+520D-520E, U+5215-5216, U+5228, U+522A, U+522C-522D, U+5233,
+    U+523C-523D, U+523F-5240, U+5245, U+5247, U+5249, U+524B-524C, U+524E,
+    U+5250, U+525B-525F, U+5261, U+5263-5264, U+5270, U+5273, U+5275, U+5277,
+    U+527D, U+527F, U+5281-5285, U+5287, U+5289, U+528B, U+528D, U+528F,
+    U+5291-5293, U+529A;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-39.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+52A2, U+52A6-52A7, U+52AC-52AD, U+52AF, U+52B4-52B5, U+52B9, U+52BB-52BC,
+    U+52BE, U+52C1, U+52C5, U+52CA, U+52CD, U+52D0, U+52D6-52D7, U+52D9, U+52DB,
+    U+52DD-52DE, U+52E0, U+52E2-52E3, U+52E5, U+52E7-52F0, U+52F2-52F3,
+    U+52F5-52F9, U+52FB-52FC, U+5302, U+5304, U+530B, U+530D, U+530F-5310,
+    U+5315, U+531A, U+531C-531D, U+5321, U+5323, U+5326, U+532E-5331, U+5338,
+    U+533C-533E, U+5340, U+5344-5345, U+534B-534D, U+5350, U+5354, U+5358,
+    U+535D-535F, U+5363, U+5368-5369, U+536C, U+536E-536F, U+5372, U+5379-537B,
+    U+537D, U+538D-538E, U+5390, U+5393-5394, U+5396, U+539B-539D, U+53A0-53A1,
+    U+53A3-53A5, U+53A9, U+53AD-53AE, U+53B0, U+53B2-53B3, U+53B5-53B8, U+53BC,
+    U+53BE, U+53C1, U+53C3-53C7, U+53CE-53CF, U+53D2-53D3, U+53D5, U+53DA,
+    U+53DE-53DF, U+53E1-53E2, U+53E7-53E9, U+53F1, U+53F4-53F5, U+53FA;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-40.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+53FB-5400, U+5402, U+5405-5407, U+540B, U+540F, U+5412, U+5414, U+5416,
+    U+5418-541A, U+541D, U+5420-5423, U+5425, U+5429-542A, U+542D-542E,
+    U+5431-5433, U+5436, U+543D, U+543F, U+5442-5443, U+5449, U+544B-544C,
+    U+544E, U+5451-5454, U+5456, U+5459, U+545B-545C, U+5461, U+5463-5464,
+    U+546A-5472, U+5474, U+5476-5478, U+547A, U+547E-5484, U+5486, U+548A,
+    U+548D-548E, U+5490-5491, U+5494, U+5497-5499, U+549B, U+549D, U+54A1-54A7,
+    U+54A9, U+54AB, U+54AD, U+54B4-54B5, U+54B9, U+54BB, U+54BE-54BF,
+    U+54C2-54C3, U+54C9-54CC, U+54CF-54D0, U+54D3, U+54D5-54D6, U+54D9-54DA,
+    U+54DC-54DE, U+54E2, U+54E7, U+54F3-54F4, U+54F8-54F9, U+54FD-54FF, U+5501,
+    U+5504-5506, U+550C-550F, U+5511-5514, U+5516-5517;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-41.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+5519, U+551B, U+551D-551E, U+5520, U+5522-5523, U+5526-5527, U+552A-552C,
+    U+5530, U+5532-5535, U+5537-5538, U+553B-5541, U+5543-5544, U+5547-5549,
+    U+554B, U+554D, U+5550, U+5553, U+5555-5558, U+555B-555F, U+5567-5569,
+    U+556B-5572, U+5574-5577, U+557B-557C, U+557E-557F, U+5581, U+5583,
+    U+5585-5586, U+5588, U+558B-558C, U+558E-5591, U+5593, U+5599-559A, U+559F,
+    U+55A5-55A6, U+55A8-55AC, U+55AE, U+55B0-55B3, U+55B6, U+55B9-55BA,
+    U+55BC-55BE, U+55C4, U+55C6-55C7, U+55C9, U+55CC-55D2, U+55D4-55DB,
+    U+55DD-55DF, U+55E1, U+55E3-55E6, U+55EA-55EE, U+55F0-55F3, U+55F5-55F7,
+    U+55FB, U+55FE, U+5600-5601;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-42.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+5605-5606, U+5608, U+560C-560D, U+560F, U+5614, U+5616-5617, U+561A,
+    U+561C, U+561E, U+5621-5625, U+5627, U+5629, U+562B-5630, U+5636,
+    U+5638-563A, U+563C, U+5640-5642, U+5649, U+564C-5650, U+5653-5655,
+    U+5657-565B, U+5660, U+5663-5664, U+5666, U+566B, U+566F-5671, U+5673-567C,
+    U+567E, U+5684-5687, U+568C, U+568E-5693, U+5695, U+5697, U+569B-569C,
+    U+569E-569F, U+56A1-56A2, U+56A4-56A9, U+56AC-56AF, U+56B1, U+56B4,
+    U+56B6-56B8, U+56BF, U+56C1-56C3, U+56C9, U+56CD, U+56D1, U+56D4,
+    U+56D6-56D9, U+56DD, U+56DF, U+56E1, U+56E3-56E6, U+56E8-56EC, U+56EE-56EF,
+    U+56F1-56F3, U+56F5, U+56F7-56F9, U+56FC, U+56FF-5700, U+5703-5704, U+5709;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-43.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+570A, U+570C-570D, U+570F, U+5712-5713, U+5718-5719, U+571C, U+571E,
+    U+5725, U+5727, U+5729-572A, U+572C, U+572E-572F, U+5734-5735, U+5739,
+    U+573B, U+5741, U+5743, U+5745, U+5749, U+574C-574D, U+575C, U+5763,
+    U+5768-5769, U+576B, U+576D-576E, U+5770, U+5773, U+5775, U+5777,
+    U+577B-577C, U+5785-5786, U+5788, U+578C, U+578E-578F, U+5793-5795,
+    U+5799-57A1, U+57A3-57A4, U+57A6-57AA, U+57AC-57AD, U+57AF-57B2,
+    U+57B4-57B6, U+57B8-57B9, U+57BD-57BF, U+57C2, U+57C4-57C8, U+57CC-57CD,
+    U+57CF, U+57D2, U+57D5-57DE, U+57E1-57E2, U+57E4-57E5, U+57E7, U+57EB,
+    U+57ED, U+57EF, U+57F4-57F8, U+57FC-57FD, U+5800-5801, U+5803, U+5805,
+    U+5807, U+5809, U+580B-580E, U+5811, U+5814, U+5819, U+581B-5820,
+    U+5822-5823, U+5825-5826, U+582C, U+582F;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-44.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+5831, U+583A, U+583D, U+583F-5842, U+5844-5846, U+5848, U+584A, U+584D,
+    U+5852, U+5857, U+5859-585A, U+585C-585D, U+5862, U+5868-5869, U+586C-586D,
+    U+586F-5873, U+5875, U+5879, U+587D-587E, U+5880-5881, U+5888-588A, U+588D,
+    U+5892, U+5896-5898, U+589A, U+589C-589D, U+58A0-58A1, U+58A3, U+58A6,
+    U+58A9, U+58AB-58AE, U+58B0, U+58B3, U+58BB-58BF, U+58C2-58C3, U+58C5-58C8,
+    U+58CA, U+58CC, U+58CE, U+58D1-58D3, U+58D5, U+58D8-58D9, U+58DE-58DF,
+    U+58E2, U+58E9, U+58EC, U+58EF, U+58F1-58F2, U+58F5, U+58F7-58F8, U+58FA,
+    U+58FD, U+5900, U+5902, U+5906, U+5908-590C, U+590E, U+5910, U+5914, U+5919,
+    U+591B, U+591D-591E, U+5920, U+5922-5925, U+5928, U+592C-592D, U+592F,
+    U+5932, U+5936, U+593C, U+593E, U+5940-5942, U+5944, U+594C-594D, U+5950,
+    U+5953, U+5958, U+595A, U+5961, U+5966-5968, U+596A, U+596C-596E, U+5977,
+    U+597B-597C;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-45.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+5981, U+598F, U+5997-5998, U+599A, U+599C-599D, U+59A0-59A1, U+59A3-59A4,
+    U+59A7, U+59AA-59AD, U+59AF, U+59B2-59B3, U+59B5-59B6, U+59B8, U+59BA,
+    U+59BD-59BE, U+59C0-59C1, U+59C3-59C4, U+59C7-59CA, U+59CC-59CD, U+59CF,
+    U+59D2, U+59D5-59D6, U+59D8-59D9, U+59DB, U+59DD-59E0, U+59E2-59E7,
+    U+59E9-59EB, U+59EE, U+59F1, U+59F3, U+59F5, U+59F7-59F9, U+59FD, U+5A06,
+    U+5A08-5A0A, U+5A0C-5A0D, U+5A11-5A13, U+5A15-5A16, U+5A1A-5A1B,
+    U+5A21-5A23, U+5A2D-5A2F, U+5A32, U+5A38, U+5A3C, U+5A3E-5A45, U+5A47,
+    U+5A4A, U+5A4C-5A4D, U+5A4F-5A51, U+5A53, U+5A55-5A57, U+5A5E, U+5A60,
+    U+5A62, U+5A65-5A67, U+5A6A, U+5A6C-5A6D, U+5A72-5A73, U+5A75-5A76,
+    U+5A79-5A7C, U+5A81-5A84, U+5A8C, U+5A8E, U+5A93, U+5A96-5A97, U+5A9C,
+    U+5A9E, U+5AA0, U+5AA3-5AA4, U+5AAA, U+5AAE-5AAF, U+5AB1;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-46.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+5AB2, U+5AB4-5AB5, U+5AB7-5ABA, U+5ABD-5ABF, U+5AC3-5AC4, U+5AC6-5AC8,
+    U+5ACA-5ACB, U+5ACD, U+5ACF-5AD2, U+5AD4, U+5AD8-5ADA, U+5ADC, U+5ADF-5AE2,
+    U+5AE4, U+5AE6, U+5AE8, U+5AEA-5AED, U+5AF0-5AF3, U+5AF5, U+5AF9-5AFB,
+    U+5AFD, U+5B01, U+5B05, U+5B08, U+5B0B-5B0C, U+5B11, U+5B16-5B17, U+5B1B,
+    U+5B21-5B22, U+5B24, U+5B27-5B2E, U+5B30, U+5B32, U+5B34, U+5B36-5B38,
+    U+5B3E-5B40, U+5B43, U+5B45, U+5B4A-5B4B, U+5B51-5B53, U+5B56, U+5B5A-5B5B,
+    U+5B62, U+5B65, U+5B67, U+5B6A-5B6E, U+5B70-5B71, U+5B73, U+5B7A-5B7B,
+    U+5B7F-5B80, U+5B84, U+5B8D, U+5B91, U+5B93-5B95, U+5B9F, U+5BA5-5BA6,
+    U+5BAC, U+5BAE, U+5BB8, U+5BC0, U+5BC3, U+5BCB, U+5BD0-5BD1, U+5BD4-5BD8,
+    U+5BDA-5BDC, U+5BE2, U+5BE4-5BE7, U+5BE9, U+5BEB-5BEC, U+5BEE-5BF0,
+    U+5BF2-5BF3;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-47.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+5BF5-5BF6, U+5BFE, U+5C02-5C03, U+5C05, U+5C07-5C09, U+5C0B-5C0C, U+5C0E,
+    U+5C10, U+5C12-5C13, U+5C15, U+5C17, U+5C19, U+5C1B-5C1C, U+5C1E-5C1F,
+    U+5C22, U+5C25, U+5C28, U+5C2A-5C2B, U+5C2F-5C30, U+5C37, U+5C3B,
+    U+5C43-5C44, U+5C46-5C47, U+5C4D, U+5C50, U+5C59, U+5C5B-5C5C, U+5C62-5C64,
+    U+5C66, U+5C6C, U+5C6E, U+5C74, U+5C78-5C7E, U+5C80, U+5C83-5C84, U+5C88,
+    U+5C8B-5C8D, U+5C91, U+5C94-5C96, U+5C98-5C99, U+5C9C, U+5C9E, U+5CA1-5CA3,
+    U+5CAB-5CAC, U+5CB1, U+5CB5, U+5CB7, U+5CBA, U+5CBD-5CBF, U+5CC1,
+    U+5CC3-5CC4, U+5CC7, U+5CCB, U+5CD2, U+5CD8-5CD9, U+5CDF-5CE0, U+5CE3-5CE6,
+    U+5CE8-5CEA, U+5CED, U+5CEF, U+5CF3-5CF4, U+5CF6, U+5CF8, U+5CFD,
+    U+5D00-5D04, U+5D06, U+5D08, U+5D0B-5D0D, U+5D0F-5D13, U+5D15, U+5D17-5D1A,
+    U+5D1D-5D22, U+5D24-5D27, U+5D2E-5D31;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-48.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+5D32-5D34, U+5D3C-5D3E, U+5D41-5D44, U+5D46-5D48, U+5D4A-5D4B, U+5D4E,
+    U+5D50, U+5D52, U+5D55-5D58, U+5D5A-5D5D, U+5D68-5D69, U+5D6B-5D6C, U+5D6F,
+    U+5D74, U+5D7F, U+5D82-5D89, U+5D8B-5D8C, U+5D8F, U+5D92-5D93, U+5D99,
+    U+5D9D, U+5DB2, U+5DB6-5DB7, U+5DBA, U+5DBC-5DBD, U+5DC2-5DC3, U+5DC6-5DC7,
+    U+5DC9, U+5DCC, U+5DD2, U+5DD4, U+5DD6-5DD8, U+5DDB-5DDC, U+5DE3, U+5DED,
+    U+5DEF, U+5DF3, U+5DF6, U+5DFA-5DFD, U+5DFF-5E00, U+5E07, U+5E0F, U+5E11,
+    U+5E13-5E14, U+5E19-5E1B, U+5E22, U+5E25, U+5E28, U+5E2A, U+5E2F-5E31,
+    U+5E33-5E34, U+5E36, U+5E39-5E3C, U+5E3E, U+5E40, U+5E44, U+5E46-5E48,
+    U+5E4C, U+5E4F, U+5E53-5E54, U+5E57, U+5E59, U+5E5B, U+5E5E-5E5F, U+5E61,
+    U+5E63, U+5E6A-5E6B, U+5E75, U+5E77, U+5E79-5E7A, U+5E7E, U+5E80-5E81,
+    U+5E83, U+5E85, U+5E87, U+5E8B, U+5E91-5E92, U+5E96, U+5E98, U+5E9B, U+5E9D,
+    U+5EA0-5EA2;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-49.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+5EA3-5EA5, U+5EA8, U+5EAB, U+5EAF, U+5EB3, U+5EB5-5EB6, U+5EB9, U+5EBE,
+    U+5EC1-5EC3, U+5EC6, U+5EC8, U+5ECB-5ECC, U+5ED1-5ED2, U+5ED4, U+5ED9-5EDB,
+    U+5EDD, U+5EDF-5EE0, U+5EE2-5EE3, U+5EE8, U+5EEA, U+5EEC, U+5EEF-5EF0,
+    U+5EF3-5EF4, U+5EF8, U+5EFB-5EFC, U+5EFE-5EFF, U+5F01, U+5F07, U+5F0B-5F0E,
+    U+5F10-5F12, U+5F14, U+5F1A, U+5F22, U+5F28-5F29, U+5F2C-5F2D, U+5F35-5F36,
+    U+5F38, U+5F3B-5F43, U+5F45-5F4A, U+5F4C-5F4E, U+5F50, U+5F54, U+5F56-5F59,
+    U+5F5B-5F5F, U+5F61, U+5F63, U+5F65, U+5F67-5F68, U+5F6B, U+5F6E-5F6F,
+    U+5F72-5F78, U+5F7A, U+5F7E-5F7F, U+5F82-5F83, U+5F87, U+5F89-5F8A, U+5F8D,
+    U+5F91, U+5F93, U+5F95, U+5F98-5F99, U+5F9C, U+5F9E, U+5FA0, U+5FA6-5FA9,
+    U+5FAC-5FAD, U+5FAF, U+5FB3-5FB5, U+5FB9, U+5FBC, U+5FC4, U+5FC9, U+5FCB,
+    U+5FCE-5FD0;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-50.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+5FD1-5FD6, U+5FDA-5FDE, U+5FE1-5FE2, U+5FE4-5FE5, U+5FEA, U+5FED-5FEE,
+    U+5FF1-5FF3, U+5FF6, U+5FF8, U+5FFB, U+5FFE-5FFF, U+6002-6006, U+600A,
+    U+600D, U+600F, U+6014, U+6019, U+601B, U+6020, U+6023, U+6026, U+6029,
+    U+602B, U+602E-602F, U+6031, U+6033, U+6035, U+6039, U+603F, U+6041-6043,
+    U+6046, U+604F, U+6053-6054, U+6058-605B, U+605D-605E, U+6060, U+6063,
+    U+6065, U+6067, U+606A-606C, U+6075, U+6078-6079, U+607B, U+607D, U+607F,
+    U+6083, U+6085-6087, U+608A, U+608C, U+608E-608F, U+6092-6093, U+6095-6097,
+    U+609B-609D, U+60A2, U+60A7, U+60A9-60AB, U+60AD, U+60AF-60B1, U+60B3-60B6,
+    U+60B8, U+60BB, U+60BD-60BE, U+60C0-60C3, U+60C6-60C9, U+60CB, U+60CE,
+    U+60D3-60D4, U+60D7-60DB, U+60DD, U+60E1-60E4, U+60E6, U+60EA, U+60EC-60EE,
+    U+60F0-60F1, U+60F4, U+60F6;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-51.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+60FA, U+6100, U+6106, U+610D-610E, U+6112, U+6114-6115, U+6119, U+611C,
+    U+6120, U+6122-6123, U+6126, U+6128-6130, U+6136-6137, U+613A, U+613D-613E,
+    U+6144, U+6146-6147, U+614A-614B, U+6151, U+6153, U+6158, U+615A,
+    U+615C-615D, U+615F, U+6161, U+6163-6165, U+616B-616C, U+616E, U+6171,
+    U+6173-6177, U+617E, U+6182, U+6187, U+618A, U+618D-618E, U+6190-6191,
+    U+6194, U+6199-619A, U+619C, U+619F, U+61A1, U+61A3-61A4, U+61A7-61A9,
+    U+61AB-61AD, U+61B2-61B3, U+61B5-61B7, U+61BA-61BB, U+61BF, U+61C3-61C4,
+    U+61C6-61C7, U+61C9-61CB, U+61D0-61D1, U+61D3-61D4, U+61D7, U+61DA,
+    U+61DF-61E1, U+61E6, U+61EE, U+61F0, U+61F2, U+61F6-61F8, U+61FA,
+    U+61FC-61FE, U+6200, U+6206-6207, U+6209, U+620B, U+620D-620E, U+6213-6215,
+    U+6217, U+6219, U+621B-6223, U+6225-6226, U+622C, U+622E-6230, U+6232,
+    U+6238;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-52.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+623B, U+623D-623E, U+6243, U+6246, U+6248-6249, U+624C, U+6255, U+6259,
+    U+625E, U+6260-6261, U+6265-6266, U+626A, U+6271, U+627A, U+627C-627D,
+    U+6283, U+6286, U+6289, U+628E, U+6294, U+629C, U+629E-629F, U+62A1, U+62A8,
+    U+62BA-62BB, U+62BF, U+62C2, U+62C4, U+62C8, U+62CA-62CB, U+62CE-62CF,
+    U+62D1, U+62D7, U+62D9-62DA, U+62DD, U+62E0-62E1, U+62E3-62E4, U+62E7,
+    U+62EB, U+62EE, U+62F0, U+62F4-62F6, U+6308, U+630A-630E, U+6310,
+    U+6312-6313, U+6317, U+6319, U+631B, U+631D-631F, U+6322, U+6326, U+6329,
+    U+6331-6332, U+6334-6337, U+6339, U+633B-633C, U+633E-6340, U+6343, U+6347,
+    U+634B-634E, U+6354, U+635C-635D, U+6368-6369, U+636D, U+636F-6372, U+6376,
+    U+637A-637B, U+637D, U+6382-6383, U+6387, U+638A-638B, U+638D-638E, U+6391,
+    U+6393-6397, U+6399, U+639B, U+639E-639F, U+63A1, U+63A3-63A4, U+63AC-63AE,
+    U+63B1-63B5, U+63B7-63BB;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-53.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+63BC, U+63BE, U+63C0, U+63C3-63C4, U+63C6, U+63C8, U+63CD-63CE, U+63D1,
+    U+63D6, U+63DA-63DB, U+63DE, U+63E0, U+63E3, U+63E9-63EA, U+63EE, U+63F2,
+    U+63F5-63FA, U+63FC, U+63FE-6400, U+6406, U+640B-640D, U+6410, U+6414,
+    U+6416-6417, U+641B, U+6420-6423, U+6425-6428, U+642A, U+6431-6432,
+    U+6434-6437, U+643D-6442, U+6445, U+6448, U+6450-6452, U+645B-645F, U+6462,
+    U+6465, U+6468, U+646D, U+646F-6471, U+6473, U+6477, U+6479-647D,
+    U+6482-6485, U+6487-6488, U+648C, U+6490, U+6493, U+6496-649A, U+649D,
+    U+64A0, U+64A5, U+64AB-64AC, U+64B1-64B7, U+64B9-64BB, U+64BE-64C1, U+64C4,
+    U+64C7, U+64C9-64CB, U+64D0, U+64D4, U+64D7-64D8, U+64DA, U+64DE,
+    U+64E0-64E2, U+64E4, U+64E9, U+64EC, U+64F0-64F2, U+64F4, U+64F7;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-54.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+64F8, U+64FA, U+64FC, U+64FE-64FF, U+6503, U+6509, U+650F, U+6514, U+6518,
+    U+651C-651E, U+6522-6525, U+652A-652C, U+652E, U+6530-6532, U+6534-6535,
+    U+6537-6538, U+653A, U+653C-653D, U+6542, U+6549-654B, U+654D-654E,
+    U+6553-6555, U+6557-6558, U+655D, U+6564, U+6569, U+656B, U+656D-656F,
+    U+6571, U+6573, U+6575-6576, U+6578-657E, U+6581-6583, U+6585-6586, U+6589,
+    U+658E-658F, U+6592-6593, U+6595-6596, U+659B, U+659D, U+659F-65A1, U+65A3,
+    U+65AB-65AC, U+65B2, U+65B6-65B7, U+65BA-65BB, U+65BE-65C0, U+65C2-65C4,
+    U+65C6-65C8, U+65CC, U+65CE, U+65D0, U+65D2-65D3, U+65D6, U+65DB, U+65DD,
+    U+65E1, U+65E3, U+65EE-65F0, U+65F3-65F5, U+65F8, U+65FB-65FC, U+65FE-6600,
+    U+6603, U+6607, U+6609, U+660B, U+6610-6611, U+6619-661A, U+661C-661E,
+    U+6621, U+6624, U+6626, U+662A-662C, U+662E, U+6630-6631, U+6633-6634,
+    U+6636;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-55.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+663A-663B, U+663D, U+6641, U+6644-6645, U+6649, U+664C, U+664F, U+6654,
+    U+6659, U+665B, U+665D-665E, U+6660-6667, U+6669, U+666B-666C, U+6671,
+    U+6673, U+6677-6679, U+667C, U+6680-6681, U+6684-6685, U+6688-6689,
+    U+668B-668E, U+6690, U+6692, U+6695, U+6698, U+669A, U+669D, U+669F-66A0,
+    U+66A2-66A3, U+66A6, U+66AA-66AB, U+66B1-66B2, U+66B5, U+66B8-66B9, U+66BB,
+    U+66BE, U+66C1, U+66C6-66C9, U+66CC, U+66D5-66D8, U+66DA-66DC, U+66DE-66E2,
+    U+66E8-66EA, U+66EC, U+66F1, U+66F3, U+66F7, U+66FA, U+66FD, U+6702, U+6705,
+    U+670A, U+670F-6710, U+6713, U+6715, U+6719, U+6722-6723, U+6725-6727,
+    U+6729, U+672D-672E, U+6732-6733, U+6736, U+6739, U+673B, U+673F, U+6744,
+    U+6748, U+674C-674D, U+6753, U+6755, U+6762, U+6767, U+6769-676C, U+676E,
+    U+6772-6773, U+6775, U+6777, U+677A-677D, U+6782-6783, U+6787, U+678A-678D,
+    U+678F;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-56.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+6792-6793, U+6796, U+6798, U+679E-67A1, U+67A5, U+67A7-67A9, U+67AC-67AD,
+    U+67B0-67B1, U+67B3, U+67B5, U+67B7, U+67B9, U+67BB-67BC, U+67C0-67C1,
+    U+67C3, U+67C5-67CA, U+67D1-67D2, U+67D7-67D9, U+67DD-67DF, U+67E2-67E4,
+    U+67E6-67E9, U+67F0, U+67F5, U+67F7-67F8, U+67FA-67FB, U+67FD-67FE,
+    U+6800-6801, U+6803-6804, U+6806, U+6809-680A, U+680C, U+680E, U+6812,
+    U+681D-681F, U+6822, U+6824-6829, U+682B-682D, U+6831-6835, U+683B, U+683E,
+    U+6840-6841, U+6844-6845, U+6849, U+684E, U+6853, U+6855-6856, U+685C-685D,
+    U+685F-6862, U+6864, U+6866-6868, U+686B, U+686F, U+6872, U+6874, U+6877,
+    U+687F, U+6883, U+6886, U+688F, U+689B, U+689F-68A0, U+68A2-68A3, U+68B1,
+    U+68B6, U+68B9-68BA, U+68BC-68BF, U+68C1-68C4, U+68C6, U+68C8, U+68CA,
+    U+68CC, U+68D0-68D1, U+68D3, U+68D7, U+68DD, U+68DF;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-57.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+68E1, U+68E3-68E4, U+68E6-68ED, U+68EF-68F0, U+68F2, U+68F4, U+68F6-68F7,
+    U+68F9, U+68FB-68FD, U+68FF-6902, U+6906-6908, U+690B, U+6910, U+691A-691C,
+    U+691F-6920, U+6924-6925, U+692A, U+692D, U+6934, U+6939, U+693C-6945,
+    U+694A-694B, U+6952-6954, U+6957, U+6959, U+695B, U+695D, U+695F,
+    U+6962-6964, U+6966, U+6968-696C, U+696E-696F, U+6971, U+6973-6974,
+    U+6978-6979, U+697D, U+697F-6980, U+6985, U+6987-698A, U+698D-698E,
+    U+6994-6999, U+699B, U+69A3-69A4, U+69A6-69A7, U+69AB, U+69AD-69AE, U+69B1,
+    U+69B7, U+69BB-69BC, U+69C1, U+69C3-69C5, U+69C7, U+69CA-69CE, U+69D0-69D1,
+    U+69D3-69D4, U+69D7-69DA, U+69E0, U+69E4, U+69E6, U+69EC-69ED, U+69F1-69F3,
+    U+69F8, U+69FA-69FC, U+69FE-6A00;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-58.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+6A01, U+6A06, U+6A09, U+6A0B, U+6A11, U+6A13, U+6A17-6A19, U+6A1B, U+6A1E,
+    U+6A23, U+6A28-6A29, U+6A2B, U+6A2F-6A30, U+6A35, U+6A38-6A40, U+6A46-6A48,
+    U+6A4A-6A4B, U+6A4E, U+6A50, U+6A52, U+6A5B, U+6A5E, U+6A62, U+6A65-6A67,
+    U+6A6B, U+6A79, U+6A7C, U+6A7E-6A7F, U+6A84, U+6A86, U+6A8E, U+6A90-6A91,
+    U+6A94, U+6A97, U+6A9C, U+6A9E, U+6AA0, U+6AA2, U+6AA4, U+6AA9, U+6AAB,
+    U+6AAE-6AB0, U+6AB2-6AB3, U+6AB5, U+6AB7-6AB8, U+6ABA-6ABB, U+6ABD, U+6ABF,
+    U+6AC2-6AC4, U+6AC6, U+6AC8, U+6ACC, U+6ACE, U+6AD2-6AD3, U+6AD8-6ADC,
+    U+6ADF-6AE0, U+6AE4-6AE5, U+6AE7-6AE8, U+6AFB, U+6B04-6B05, U+6B0D-6B13,
+    U+6B16-6B17, U+6B19, U+6B24-6B25, U+6B2C, U+6B37-6B39, U+6B3B, U+6B3D,
+    U+6B43, U+6B46, U+6B4E, U+6B50, U+6B53-6B54, U+6B58-6B59, U+6B5B, U+6B60,
+    U+6B69, U+6B6D, U+6B6F-6B70, U+6B73-6B74, U+6B77-6B7A, U+6B80-6B84;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-59.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+6B85-6B86, U+6B89, U+6B8D, U+6B91-6B93, U+6B95, U+6B97-6B98, U+6B9A-6B9B,
+    U+6B9E, U+6BA1-6BA4, U+6BA9-6BAA, U+6BAD, U+6BAF-6BB0, U+6BB2-6BB3,
+    U+6BBA-6BBD, U+6BC0, U+6BC2, U+6BC6, U+6BCA-6BCC, U+6BCE, U+6BD0-6BD1,
+    U+6BD3, U+6BD6-6BD8, U+6BDA, U+6BE1, U+6BE6, U+6BEC, U+6BF1, U+6BF3-6BF5,
+    U+6BF9, U+6BFD, U+6C05-6C08, U+6C0D, U+6C10, U+6C15-6C1A, U+6C21,
+    U+6C23-6C26, U+6C29-6C2D, U+6C30-6C33, U+6C35-6C37, U+6C39-6C3A,
+    U+6C3C-6C3F, U+6C46, U+6C4A-6C4C, U+6C4E-6C50, U+6C54, U+6C56, U+6C59-6C5C,
+    U+6C5E, U+6C63, U+6C67-6C69, U+6C6B, U+6C6D, U+6C6F, U+6C72-6C74,
+    U+6C78-6C7A, U+6C7C, U+6C84-6C87, U+6C8B-6C8C, U+6C8F, U+6C91, U+6C93-6C96,
+    U+6C98, U+6C9A, U+6C9D, U+6CA2-6CA4, U+6CA8-6CA9, U+6CAC-6CAE, U+6CB1;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-60.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+6CB2, U+6CB4-6CB5, U+6CB7, U+6CBA, U+6CBC-6CBD, U+6CC1-6CC3, U+6CC5-6CC7,
+    U+6CD0-6CD4, U+6CD6-6CD7, U+6CD9-6CDA, U+6CDE-6CE0, U+6CE4, U+6CE6, U+6CE9,
+    U+6CEB-6CEF, U+6CF1-6CF2, U+6CF6-6CF7, U+6CFA, U+6CFE, U+6D03-6D05,
+    U+6D07-6D08, U+6D0A, U+6D0C, U+6D0E-6D11, U+6D13-6D14, U+6D16, U+6D18-6D1A,
+    U+6D1C, U+6D1F, U+6D22-6D23, U+6D26-6D29, U+6D2B, U+6D2E-6D30, U+6D33,
+    U+6D35-6D36, U+6D38-6D3A, U+6D3C, U+6D3F, U+6D42-6D44, U+6D48-6D49, U+6D4D,
+    U+6D50, U+6D52, U+6D54, U+6D56-6D58, U+6D5A-6D5C, U+6D5E, U+6D60-6D61,
+    U+6D63-6D65, U+6D67, U+6D6C-6D6D, U+6D6F, U+6D75, U+6D7B-6D7D, U+6D87,
+    U+6D8A, U+6D8E, U+6D90-6D9A, U+6D9C-6DA0, U+6DA2-6DA3, U+6DA7, U+6DAA-6DAC,
+    U+6DAE, U+6DB3-6DB4, U+6DB6, U+6DB8, U+6DBC, U+6DBF, U+6DC2;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-61.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+6DC3, U+6DC5-6DC6, U+6DC9, U+6DCC, U+6DCF, U+6DD2-6DD3, U+6DD6,
+    U+6DD9-6DDE, U+6DE0, U+6DE4, U+6DE6, U+6DE8-6DEA, U+6DEC, U+6DEF-6DF0,
+    U+6DF5-6DF6, U+6DF8, U+6DFA, U+6DFC, U+6E03-6E04, U+6E07-6E09, U+6E0B-6E0C,
+    U+6E0E, U+6E11, U+6E13, U+6E15-6E16, U+6E19-6E1B, U+6E1E-6E1F, U+6E22,
+    U+6E25-6E27, U+6E2B-6E2C, U+6E36-6E37, U+6E39-6E3A, U+6E3C-6E41,
+    U+6E44-6E45, U+6E47, U+6E49-6E4B, U+6E4D-6E4E, U+6E51, U+6E53-6E55,
+    U+6E5C-6E5F, U+6E61-6E63, U+6E65-6E67, U+6E6A-6E6B, U+6E6D-6E70,
+    U+6E72-6E74, U+6E76-6E78, U+6E7C, U+6E80-6E82, U+6E86-6E87, U+6E89, U+6E8D,
+    U+6E8F, U+6E96, U+6E98, U+6E9D-6E9F, U+6EA1, U+6EA5-6EA7, U+6EAB,
+    U+6EB1-6EB2, U+6EB4, U+6EB7, U+6EBB-6EBD, U+6EBF-6EC6, U+6EC8-6EC9, U+6ECC,
+    U+6ECF-6ED0, U+6ED3-6ED4, U+6ED7;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-62.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+6ED8-6ED9, U+6EDB, U+6EDD, U+6EDF-6EE0, U+6EE2, U+6EE6, U+6EEA, U+6EEC,
+    U+6EEE-6EEF, U+6EF2-6EF3, U+6EF7-6EFA, U+6EFE, U+6F01, U+6F03, U+6F08-6F09,
+    U+6F15-6F16, U+6F19, U+6F22-6F25, U+6F28-6F2A, U+6F2C-6F2D, U+6F2F,
+    U+6F31-6F32, U+6F36-6F38, U+6F3F, U+6F43-6F46, U+6F48, U+6F4B, U+6F4E-6F4F,
+    U+6F51, U+6F54-6F57, U+6F59-6F5B, U+6F5E-6F5F, U+6F61, U+6F64-6F67,
+    U+6F69-6F6C, U+6F6F-6F72, U+6F74-6F76, U+6F78-6F7E, U+6F80-6F83, U+6F86,
+    U+6F89, U+6F8B-6F8D, U+6F90, U+6F92, U+6F94, U+6F97-6F98, U+6F9B,
+    U+6FA3-6FA5, U+6FA7, U+6FAA, U+6FAF, U+6FB1, U+6FB4, U+6FB6, U+6FB9,
+    U+6FC1-6FCB, U+6FD1-6FD3, U+6FD5, U+6FDB, U+6FDE-6FE1, U+6FE4, U+6FE9,
+    U+6FEB-6FEC, U+6FEE-6FF1, U+6FFA, U+6FFE;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-63.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+7005-7006, U+7009, U+700B, U+700D, U+7015, U+7018, U+701B, U+701D-701F,
+    U+7023, U+7026-7028, U+702C, U+702E-7030, U+7035, U+7037, U+7039-703A,
+    U+703C-703E, U+7044, U+7049-704B, U+704F, U+7051, U+7058, U+705A,
+    U+705C-705E, U+7061, U+7064, U+7066, U+706C, U+707D, U+7080-7081,
+    U+7085-7086, U+708A, U+708F, U+7091, U+7094-7095, U+7098-7099, U+709C-709D,
+    U+709F, U+70A4, U+70A9-70AA, U+70AF-70B2, U+70B4-70B7, U+70BB, U+70C0,
+    U+70C3, U+70C7, U+70CB, U+70CE-70CF, U+70D4, U+70D9-70DA, U+70DC-70DD,
+    U+70E0, U+70E9, U+70EC, U+70F7, U+70FA, U+70FD, U+70FF, U+7104, U+7108-7109,
+    U+710C, U+7110, U+7113-7114, U+7116-7118, U+711C, U+711E, U+7120,
+    U+712E-712F, U+7131, U+713C, U+7142, U+7144-7147, U+7149-714B, U+7150,
+    U+7152, U+7155-7156, U+7159-715A, U+715C, U+7161, U+7165-7166, U+7168-7169,
+    U+716D, U+7173-7174, U+7176, U+7178, U+717A, U+717D, U+717F-7180, U+7184,
+    U+7186-7188, U+7192, U+7198;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-64.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+719C, U+71A0, U+71A4-71A5, U+71A8, U+71AF, U+71B1-71BC, U+71BE,
+    U+71C1-71C2, U+71C4, U+71C8-71CB, U+71CE-71D0, U+71D2, U+71D4, U+71D9-71DA,
+    U+71DC, U+71DF-71E0, U+71E6-71E8, U+71EA, U+71ED-71EE, U+71F4, U+71F6,
+    U+71F9, U+71FB-71FC, U+71FF-7200, U+7207, U+720C-720D, U+7210, U+7216,
+    U+721A-721E, U+7223, U+7228, U+722B, U+722D-722E, U+7230, U+7232,
+    U+723A-723C, U+723E-7242, U+7246, U+724B, U+724D-724E, U+7252, U+7256,
+    U+7258, U+725A, U+725C-725D, U+7260, U+7264-7266, U+726A, U+726C,
+    U+726E-726F, U+7271, U+7273-7274, U+7278, U+727B, U+727D-727E, U+7281-7282,
+    U+7284, U+7287, U+728A, U+728D, U+728F, U+7292, U+729B, U+729F-72A0, U+72A7,
+    U+72AD-72AE, U+72B0-72B5, U+72B7-72B8, U+72BA-72BE, U+72C0-72C1, U+72C3,
+    U+72C5-72C6, U+72C8, U+72CC-72CE, U+72D2, U+72D6, U+72DB;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-65.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+72DD-72DF, U+72E1, U+72E5-72E6, U+72E8, U+72EF-72F0, U+72F2-72F4,
+    U+72F6-72F7, U+72F9-72FB, U+72FD, U+7300-7304, U+7307, U+730A-730C,
+    U+7313-7317, U+731D-7322, U+7327, U+7329, U+732C-732D, U+7330-7331, U+7333,
+    U+7335-7337, U+7339, U+733D-733E, U+7340, U+7342, U+7344-7345, U+734A,
+    U+734D-7350, U+7352, U+7355, U+7357, U+7359, U+735F-7360, U+7362-7363,
+    U+7365, U+7368, U+736C-736D, U+736F-7370, U+7372, U+7374-7376, U+7378,
+    U+737A-737B, U+737D-737E, U+7382-7383, U+7386, U+7388, U+738A, U+738C-7393,
+    U+7395, U+7397-739A, U+739C, U+739E, U+73A0-73A3, U+73A5-73A8, U+73AA,
+    U+73AD, U+73B1, U+73B3, U+73B6-73B7, U+73B9, U+73C2, U+73C5-73C9, U+73CC,
+    U+73CE-73D0, U+73D2, U+73D6, U+73D9, U+73DB-73DE, U+73E3, U+73E5-73E6;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-66.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+73E7-73EA, U+73EE-73F0, U+73F2, U+73F4-73F5, U+73F7, U+73F9-73FA,
+    U+73FC-73FD, U+73FF-7402, U+7404, U+7407-7408, U+740A-740F, U+7418,
+    U+741A-741C, U+741E, U+7424-7425, U+7428-7429, U+742C-7430, U+7432,
+    U+7435-7436, U+7438-743B, U+743E-7441, U+7443-7446, U+7448, U+744A-744B,
+    U+7452, U+7457, U+745B, U+745D, U+7460, U+7462-7465, U+7467-746A, U+746D,
+    U+746F, U+7471, U+7473-7474, U+7477, U+747A, U+747E, U+7481-7482, U+7484,
+    U+7486, U+7488-748B, U+748E-748F, U+7493, U+7498, U+749A, U+749C-74A0,
+    U+74A3, U+74A6, U+74A9-74AA, U+74AE, U+74B0-74B2, U+74B6, U+74B8-74BA,
+    U+74BD, U+74BF, U+74C1, U+74C3, U+74C5, U+74C8, U+74CA, U+74CC, U+74CF,
+    U+74D1-74D2, U+74D4-74D5, U+74D8-74DB, U+74DE-74E0, U+74E2, U+74E4-74E5,
+    U+74E7-74E9, U+74EE;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-67.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+74EF, U+74F4, U+74FF, U+7501, U+7503, U+7505, U+7508, U+750D, U+750F,
+    U+7511, U+7513, U+7515, U+7517, U+7519, U+7521-7527, U+752A, U+752C-752D,
+    U+752F, U+7534, U+7536, U+753A, U+753E, U+7540, U+7544, U+7547-754B,
+    U+754D-754E, U+7550-7553, U+7556-7557, U+755A-755B, U+755D-755E, U+7560,
+    U+7562, U+7564, U+7566-7568, U+756B-756C, U+756F-7573, U+7575, U+7579-757C,
+    U+757E-757F, U+7581-7584, U+7587, U+7589-758E, U+7590, U+7592, U+7594,
+    U+7596, U+7599-759A, U+759D, U+759F-75A0, U+75A3, U+75A5, U+75A8,
+    U+75AC-75AD, U+75B0-75B1, U+75B3-75B5, U+75B8, U+75BD, U+75C1-75C4,
+    U+75C8-75CA, U+75CC-75CD, U+75D4, U+75D6, U+75D9, U+75DE, U+75E0,
+    U+75E2-75E4, U+75E6-75EA, U+75F1-75F3, U+75F7, U+75F9-75FA, U+75FC,
+    U+75FE-7601, U+7603, U+7605-7606, U+7608-7609;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-68.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+760A-760E, U+7610-7619, U+761B-761D, U+761F-7622, U+7625, U+7627-762A,
+    U+762E-7630, U+7632-7635, U+7638-763A, U+763C-763D, U+763F-7640,
+    U+7642-7643, U+7647-7648, U+764D-764E, U+7652, U+7654, U+7658, U+765A,
+    U+765C, U+765E-765F, U+7661-7663, U+7665, U+7669, U+766C, U+766E-766F,
+    U+7671-7673, U+7675-7676, U+7678-767A, U+767F, U+7681, U+7683, U+7688,
+    U+768A-768C, U+768E, U+7690-7692, U+7695, U+7698, U+769A-769B, U+769D-76A0,
+    U+76A2, U+76A4-76A7, U+76AB-76AC, U+76AF-76B0, U+76B2, U+76B4-76B5,
+    U+76BA-76BB, U+76BF, U+76C2-76C3, U+76C5, U+76C9, U+76CC-76CE, U+76DC-76DE,
+    U+76E1-76EA, U+76F1, U+76F9-76FB, U+76FD, U+76FF-7700, U+7703-7704,
+    U+7707-7708, U+770C-770E;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-69.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+770F, U+7712, U+7714, U+7716, U+7719-771B, U+771E, U+7721-7722, U+7726,
+    U+7728, U+772B-7730, U+7732-7736, U+7739-773A, U+773D-773F, U+7743,
+    U+7746-7747, U+774C-774F, U+7751-7752, U+7758-775A, U+775C-775E, U+7762,
+    U+7765-7766, U+7768-776A, U+776C-776D, U+7771-7772, U+777A, U+777C-777E,
+    U+7780, U+7785, U+7787, U+778B-778D, U+778F-7791, U+7793, U+779E-77A0,
+    U+77A2, U+77A5, U+77AD, U+77AF, U+77B4-77B7, U+77BD-77C0, U+77C2, U+77C5,
+    U+77C7, U+77CD, U+77D6-77D7, U+77D9-77DA, U+77DD-77DE, U+77E7, U+77EA,
+    U+77EC, U+77EF, U+77F8, U+77FB, U+77FD-77FE, U+7800, U+7803, U+7806, U+7809,
+    U+780F-7812, U+7815, U+7817-7818, U+781A-781F, U+7821-7823, U+7825-7827,
+    U+7829, U+782B-7830, U+7832-7833, U+7835, U+7837, U+7839-783C;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-70.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+783E, U+7841-7844, U+7847-7849, U+784B-784C, U+784E-7854, U+7856-7857,
+    U+7859-785A, U+7865, U+7869-786A, U+786D, U+786F, U+7876-7877, U+787C,
+    U+787E-787F, U+7881, U+7887-7889, U+7893-7894, U+7898-789E, U+78A1, U+78A3,
+    U+78A5, U+78A9, U+78AD, U+78B2, U+78B4, U+78B6, U+78B9-78BA, U+78BC, U+78BF,
+    U+78C3, U+78C9, U+78CB, U+78D0-78D2, U+78D4, U+78D9-78DA, U+78DC, U+78DE,
+    U+78E1, U+78E5-78E6, U+78EA, U+78EC, U+78EF, U+78F1-78F2, U+78F4,
+    U+78FA-78FB, U+78FE, U+7901-7902, U+7905, U+7907, U+7909, U+790B-790C,
+    U+790E, U+7910, U+7913, U+7919-791B, U+791E-791F, U+7921, U+7924, U+7926,
+    U+792A-792B, U+7934, U+7936, U+7939, U+793B, U+793D, U+7940, U+7942-7943,
+    U+7945-7947, U+7949-794A, U+794C, U+794E-7951, U+7953-7955, U+7957-795A,
+    U+795C, U+795F-7960, U+7962, U+7964, U+7966-7967, U+7969, U+796B, U+796F,
+    U+7972, U+7974, U+7979, U+797B;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-71.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+797C, U+797E-7980, U+7982, U+7986-7987, U+7989-798E, U+7992, U+7994-7995,
+    U+7997-7998, U+799A-799C, U+799F, U+79A3-79A6, U+79A8-79AC, U+79AE-79B1,
+    U+79B3-79B5, U+79B8, U+79BA, U+79BF, U+79C2, U+79C6, U+79C8, U+79CF,
+    U+79D5-79D6, U+79DD-79DE, U+79E3, U+79E7-79E8, U+79EB, U+79ED, U+79F4,
+    U+79F7-79F8, U+79FA, U+79FE, U+7A02-7A03, U+7A05, U+7A0A, U+7A14, U+7A17,
+    U+7A19, U+7A1C, U+7A1E-7A1F, U+7A23, U+7A25-7A26, U+7A2C, U+7A2E,
+    U+7A30-7A32, U+7A36-7A37, U+7A39, U+7A3C, U+7A40, U+7A42, U+7A47, U+7A49,
+    U+7A4C-7A4F, U+7A51, U+7A55, U+7A5B, U+7A5D-7A5E, U+7A62-7A63, U+7A66,
+    U+7A68-7A69, U+7A6B, U+7A70, U+7A78, U+7A80, U+7A85-7A88, U+7A8A, U+7A90,
+    U+7A93-7A96, U+7A98, U+7A9B-7A9C, U+7A9E, U+7AA0-7AA1, U+7AA3, U+7AA8-7AAA,
+    U+7AAC-7AB0, U+7AB3, U+7AB8, U+7ABA, U+7ABD-7ABF, U+7AC4-7AC5, U+7AC7-7AC8;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-72.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+7ACA, U+7AD1-7AD2, U+7ADA-7ADD, U+7AE1, U+7AE4, U+7AE6, U+7AF4-7AF7,
+    U+7AFA-7AFB, U+7AFD-7B0A, U+7B0C, U+7B0E-7B0F, U+7B13, U+7B15-7B16,
+    U+7B18-7B19, U+7B1E-7B20, U+7B22-7B25, U+7B29-7B2B, U+7B2D-7B2E,
+    U+7B30-7B3B, U+7B3E-7B3F, U+7B41-7B42, U+7B44-7B47, U+7B4A, U+7B4C-7B50,
+    U+7B58, U+7B5A, U+7B5C, U+7B60, U+7B66-7B67, U+7B69, U+7B6C-7B6F,
+    U+7B72-7B76, U+7B7B-7B7D, U+7B7F, U+7B82, U+7B85, U+7B87, U+7B8B-7B96,
+    U+7B98-7B99, U+7B9B-7B9F, U+7BA2-7BA4, U+7BA6-7BAC, U+7BAE-7BB0, U+7BB4,
+    U+7BB7-7BB9, U+7BBB, U+7BC0-7BC1;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-73.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+7BC3-7BC4, U+7BC6, U+7BC8-7BCC, U+7BD1, U+7BD3-7BD4, U+7BD9-7BDA, U+7BDD,
+    U+7BE0-7BE1, U+7BE4-7BE6, U+7BE9-7BEA, U+7BEF, U+7BF4, U+7BF6, U+7BFC,
+    U+7BFE, U+7C01, U+7C03, U+7C07-7C08, U+7C0A-7C0D, U+7C0F, U+7C11,
+    U+7C15-7C16, U+7C19, U+7C1E-7C21, U+7C23-7C24, U+7C26, U+7C28-7C33, U+7C35,
+    U+7C37-7C3B, U+7C3D-7C3E, U+7C40-7C41, U+7C43, U+7C47-7C48, U+7C4C, U+7C50,
+    U+7C53-7C54, U+7C59, U+7C5F-7C60, U+7C63-7C65, U+7C6C, U+7C6E, U+7C72,
+    U+7C74, U+7C79-7C7A, U+7C7C, U+7C81-7C82, U+7C84-7C85, U+7C88, U+7C8A-7C91,
+    U+7C93-7C96, U+7C99, U+7C9B-7C9E, U+7CA0-7CA2, U+7CA6-7CA9, U+7CAC,
+    U+7CAF-7CB3, U+7CB5-7CB7, U+7CBA-7CBD, U+7CBF-7CC2, U+7CC5, U+7CC7-7CC9;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-74.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+7CCC-7CCD, U+7CD7, U+7CDC, U+7CDE, U+7CE0, U+7CE4-7CE5, U+7CE7-7CE8,
+    U+7CEC, U+7CF0, U+7CF5-7CF9, U+7CFC, U+7CFE, U+7D00, U+7D04-7D0B, U+7D0D,
+    U+7D10-7D14, U+7D17-7D19, U+7D1B-7D1F, U+7D21, U+7D24-7D26, U+7D28-7D2A,
+    U+7D2C-7D2E, U+7D30-7D31, U+7D33, U+7D35-7D36, U+7D38-7D3A, U+7D40,
+    U+7D42-7D44, U+7D46, U+7D4B-7D4C, U+7D4F, U+7D51, U+7D54-7D56, U+7D58,
+    U+7D5B-7D5C, U+7D5E, U+7D61-7D63, U+7D66, U+7D68, U+7D6A-7D6C, U+7D6F,
+    U+7D71-7D73, U+7D75-7D77, U+7D79-7D7A, U+7D7E, U+7D81, U+7D84-7D8B, U+7D8D,
+    U+7D8F, U+7D91, U+7D94, U+7D96, U+7D98-7D9A, U+7D9C-7DA0, U+7DA2, U+7DA6,
+    U+7DAA-7DB1, U+7DB4-7DB8, U+7DBA-7DBF, U+7DC1;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-75.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+7DC4, U+7DC7-7DC8, U+7DCA-7DCD, U+7DCF, U+7DD1-7DD2, U+7DD4, U+7DD6-7DD8,
+    U+7DDA-7DE0, U+7DE2-7DE6, U+7DE8-7DED, U+7DEF, U+7DF1-7DF5, U+7DF7, U+7DF9,
+    U+7DFB-7DFC, U+7DFE-7E02, U+7E04, U+7E08-7E0B, U+7E12, U+7E1B, U+7E1E,
+    U+7E20, U+7E22-7E23, U+7E26, U+7E29, U+7E2B, U+7E2E-7E2F, U+7E31, U+7E37,
+    U+7E39-7E3E, U+7E40, U+7E43-7E44, U+7E46-7E47, U+7E4A-7E4B, U+7E4D-7E4E,
+    U+7E51, U+7E54-7E56, U+7E58-7E5B, U+7E5D-7E5E, U+7E61, U+7E66-7E67,
+    U+7E69-7E6B, U+7E6D, U+7E70, U+7E73, U+7E77, U+7E79, U+7E7B-7E7D,
+    U+7E81-7E82, U+7E8C-7E8D, U+7E8F, U+7E92-7E94, U+7E96, U+7E98, U+7E9A-7E9C,
+    U+7E9E-7E9F, U+7EA1, U+7EA3, U+7EA5, U+7EA8-7EA9, U+7EAB, U+7EAD-7EAE,
+    U+7EB0, U+7EBB, U+7EBE, U+7EC0-7EC2, U+7EC9, U+7ECB-7ECC, U+7ED0, U+7ED4;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-76.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+7ED7, U+7EDB, U+7EE0-7EE2, U+7EE5-7EE6, U+7EE8, U+7EEB, U+7EF0-7EF2,
+    U+7EF6, U+7EFA-7EFB, U+7EFE, U+7F01-7F04, U+7F08, U+7F0A-7F12, U+7F17,
+    U+7F19, U+7F1B-7F1C, U+7F1F, U+7F21-7F23, U+7F25-7F28, U+7F2A-7F33,
+    U+7F35-7F37, U+7F3D, U+7F42, U+7F44-7F45, U+7F4C-7F4D, U+7F52, U+7F54,
+    U+7F58-7F59, U+7F5D, U+7F5F-7F61, U+7F63, U+7F65, U+7F68, U+7F70-7F71,
+    U+7F73-7F75, U+7F77, U+7F79, U+7F7D-7F7E, U+7F85-7F86, U+7F88-7F89,
+    U+7F8B-7F8C, U+7F90-7F91, U+7F94-7F96, U+7F98-7F9B, U+7F9D, U+7F9F, U+7FA3,
+    U+7FA7-7FA9, U+7FAC-7FB2, U+7FB4, U+7FB6, U+7FB8, U+7FBC, U+7FBF-7FC0,
+    U+7FC3, U+7FCA, U+7FCC, U+7FCE, U+7FD2, U+7FD5, U+7FD9-7FDB, U+7FDF, U+7FE3,
+    U+7FE5-7FE7, U+7FE9, U+7FEB-7FEC, U+7FEE-7FEF, U+7FF1, U+7FF3-7FF4, U+7FF9;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-77.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+7FFA, U+7FFE, U+8004, U+8006, U+800B, U+800E, U+8011-8012, U+8014, U+8016,
+    U+8018-8019, U+801C, U+801E, U+8026-802A, U+8031, U+8034-8035, U+8037,
+    U+8043, U+804B, U+804D, U+8052, U+8056, U+8059, U+805E, U+8061, U+8068-8069,
+    U+806E-8074, U+8076-8078, U+807C-8080, U+8082, U+8084-8085, U+8088, U+808F,
+    U+8093, U+809C, U+809F, U+80AB, U+80AD-80AE, U+80B1, U+80B6-80B8,
+    U+80BC-80BD, U+80C2, U+80C4, U+80CA, U+80CD, U+80D1, U+80D4, U+80D7,
+    U+80D9-80DB, U+80DD, U+80E0, U+80E4-80E5, U+80E7-80ED, U+80EF-80F1,
+    U+80F3-80F4, U+80FC, U+8101, U+8104-8105, U+8107-8108, U+810C-810E,
+    U+8112-8115, U+8117-8119, U+811B-811F, U+8121-8130, U+8132-8134, U+8137,
+    U+8139, U+813F-8140, U+8142, U+8146, U+8148;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-78.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+814D-814E, U+8151, U+8153, U+8158-815A, U+815E, U+8160, U+8166-8169,
+    U+816B, U+816D, U+8171, U+8173-8174, U+8178, U+817C-817D, U+8182, U+8188,
+    U+8191, U+8198-819B, U+81A0, U+81A3, U+81A5-81A6, U+81A9, U+81B6,
+    U+81BA-81BB, U+81BD, U+81BF, U+81C1, U+81C3, U+81C6, U+81C9-81CA,
+    U+81CC-81CD, U+81D1, U+81D3-81D4, U+81D8, U+81DB-81DC, U+81DE-81DF, U+81E5,
+    U+81E7-81E9, U+81EB-81EC, U+81EE-81EF, U+81F5, U+81F8, U+81FA, U+81FC,
+    U+81FE, U+8200-8202, U+8204, U+8208-820A, U+820E-8210, U+8216-8218,
+    U+821B-821C, U+8221-8224, U+8226-8228, U+822B, U+822D, U+822F, U+8232-8234,
+    U+8237-8238, U+823A-823B, U+823E, U+8244, U+8249, U+824B, U+824F,
+    U+8259-825A, U+825F, U+8266, U+8268, U+826E, U+8271, U+8276-8279, U+827D,
+    U+827F, U+8283-8284, U+8288-828A, U+828D-8291, U+8293-8294, U+8296-8298,
+    U+829F-82A1, U+82A3-82A4, U+82A7-82A8;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-79.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+82A9-82AB, U+82AE, U+82B0, U+82B2, U+82B4-82B6, U+82BC, U+82BE,
+    U+82C0-82C2, U+82C4-82C8, U+82CA-82CC, U+82CE, U+82D0, U+82D2-82D3,
+    U+82D5-82D6, U+82D8-82D9, U+82DC-82DE, U+82E0-82E4, U+82E7, U+82E9-82EB,
+    U+82ED-82EE, U+82F3-82F4, U+82F7-82F8, U+82FA-8301, U+8306-8308,
+    U+830C-830D, U+830F, U+8311, U+8313-8315, U+8318, U+831A-831B, U+831D,
+    U+8324, U+8327, U+832A, U+832C-832D, U+832F, U+8331-8334, U+833A-833C,
+    U+8340, U+8343-8345, U+8347-8348, U+834A, U+834C, U+834F, U+8351, U+8356,
+    U+8358-835C, U+835E, U+8360, U+8364-8366, U+8368-836A, U+836C-836E, U+8373,
+    U+8378, U+837B-837D, U+837F-8380, U+8382, U+8388, U+838A-838B, U+8392,
+    U+8394, U+8396, U+8398-8399, U+839B-839C, U+83A0, U+83A2-83A3, U+83A8-83AA,
+    U+83AE-83B0, U+83B3;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-80.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+83B4, U+83B6, U+83B8, U+83BA, U+83BC-83BD, U+83BF-83C0, U+83C2, U+83C5,
+    U+83C8-83C9, U+83CB, U+83D1, U+83D3-83D6, U+83D8, U+83DB, U+83DD, U+83DF,
+    U+83E1, U+83E5, U+83EA-83EB, U+83F0, U+83F4, U+83F8-83F9, U+83FB, U+83FD,
+    U+83FF, U+8401, U+8406, U+840A-840B, U+840F, U+8411, U+8418, U+841C, U+8420,
+    U+8422-8424, U+8426, U+8429, U+842C, U+8438-8439, U+843B-843C, U+843F,
+    U+8446-8447, U+8449, U+844E, U+8451-8452, U+8456, U+8459-845A, U+845C,
+    U+8462, U+8466, U+846D, U+846F-8470, U+8473, U+8476-8478, U+847A, U+847D,
+    U+8484-8485, U+8487, U+8489, U+848C, U+848E, U+8490, U+8493-8494, U+8497,
+    U+849B, U+849E-849F, U+84A1, U+84A5, U+84A8, U+84AF, U+84B4, U+84B9-84BF,
+    U+84C1-84C2, U+84C5-84C7, U+84CA-84CB, U+84CD, U+84D0-84D1, U+84D3, U+84D6,
+    U+84DF-84E0, U+84E2-84E3, U+84E5-84E7, U+84EE, U+84F3, U+84F6, U+84FA,
+    U+84FC, U+84FF-8500, U+850C, U+8511, U+8514-8515, U+8517-8518, U+851F,
+    U+8523, U+8525-8526, U+8529, U+852B, U+852D;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-81.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+8532, U+8534-8535, U+8538-853A, U+853C, U+8543, U+8545, U+8548, U+854E,
+    U+8553, U+8556-8557, U+8559, U+855E, U+8561, U+8564-8565, U+8568-856A,
+    U+856D, U+856F-8570, U+8572, U+8576, U+8579-857B, U+8580, U+8585-8586,
+    U+8588, U+858A, U+858F, U+8591, U+8594, U+8599, U+859C, U+85A2, U+85A4,
+    U+85A6, U+85A8-85A9, U+85AB-85AC, U+85AE, U+85B7-85B9, U+85BE, U+85C1,
+    U+85C7, U+85CD, U+85D0, U+85D3, U+85D5, U+85DC-85DD, U+85DF-85E0,
+    U+85E5-85E6, U+85E8-85EA, U+85F4, U+85F9, U+85FE-85FF, U+8602, U+8605-8607,
+    U+860A-860B, U+8616, U+8618, U+861A, U+8627, U+8629, U+862D, U+8638, U+863C,
+    U+863F, U+864D, U+864F, U+8652-8655, U+865B-865C, U+865F, U+8662, U+8667,
+    U+866C, U+866E, U+8671, U+8675, U+867A-867C, U+867F, U+868B, U+868D, U+8693,
+    U+869C-869D, U+86A1, U+86A3-86A4, U+86A7-86A9, U+86AC, U+86AF-86B1,
+    U+86B4-86B6, U+86BA, U+86C0, U+86C4, U+86C6, U+86C9-86CA, U+86CD-86D1,
+    U+86D4, U+86D8, U+86DE-86DF;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-82.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+86E4, U+86E6, U+86E9, U+86ED, U+86EF-86F4, U+86F8-86F9, U+86FB, U+86FE,
+    U+8703, U+8706-870A, U+870D, U+8711-8713, U+871A, U+871E, U+8722-8723,
+    U+8725, U+8729, U+872E, U+8731, U+8734, U+8737, U+873A-873B, U+873E-8740,
+    U+8742, U+8747-8748, U+8753, U+8755, U+8757-8758, U+875D, U+875F,
+    U+8762-8766, U+8768, U+876E, U+8770, U+8772, U+8775, U+8778, U+877B-877E,
+    U+8782, U+8785, U+8788, U+878B, U+8793, U+8797, U+879A, U+879E-87A0,
+    U+87A2-87A3, U+87A8, U+87AB-87AD, U+87AF, U+87B3, U+87B5, U+87BD, U+87C0,
+    U+87C4, U+87C6, U+87CA-87CB, U+87D1-87D2, U+87DB-87DC, U+87DE, U+87E0,
+    U+87E5, U+87EA, U+87EC, U+87EE, U+87F2-87F3, U+87FB, U+87FD-87FE,
+    U+8802-8803, U+8805, U+880A-880B, U+880D, U+8813-8816, U+8819, U+881B,
+    U+881F, U+8821, U+8823, U+8831-8832, U+8835-8836, U+8839, U+883B-883C,
+    U+8844, U+8846, U+884A, U+884E, U+8852-8853, U+8855, U+8859, U+885B,
+    U+885D-885E, U+8862, U+8864;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-83.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+8869-886A, U+886E-886F, U+8872, U+8879, U+887D-887F, U+8882, U+8884-8886,
+    U+8888, U+888F, U+8892-8893, U+889B, U+88A2, U+88A4, U+88A6, U+88A8, U+88AA,
+    U+88AE, U+88B1, U+88B4, U+88B7, U+88BC, U+88C0, U+88C6-88C9, U+88CE-88CF,
+    U+88D1-88D3, U+88D8, U+88DB-88DD, U+88DF, U+88E1-88E3, U+88E5, U+88E8,
+    U+88EC, U+88F0-88F1, U+88F3-88F4, U+88FC-88FE, U+8900, U+8902, U+8906-8907,
+    U+8909-890C, U+8912-8915, U+8918-891B, U+8921, U+8925, U+892B, U+8930,
+    U+8932, U+8934, U+8936, U+893B, U+893D, U+8941, U+894C, U+8955-8956, U+8959,
+    U+895C, U+895E-8960, U+8966, U+896A, U+896C, U+896F-8970, U+8972, U+897B,
+    U+897E, U+8980, U+8983, U+8985, U+8987-8988, U+898C, U+898F, U+8993, U+8997,
+    U+899A, U+89A1, U+89A7, U+89A9-89AA, U+89B2-89B3, U+89B7, U+89C0, U+89C7,
+    U+89CA-89CC, U+89CE-89D1, U+89D6, U+89DA, U+89DC, U+89DE, U+89E5, U+89E7,
+    U+89EB, U+89EF, U+89F1, U+89F3-89F4, U+89F8, U+89FF, U+8A01;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-84.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+8A02-8A03, U+8A07-8A0A, U+8A0E-8A0F, U+8A13, U+8A15-8A18, U+8A1A-8A1B,
+    U+8A1D, U+8A1F, U+8A22-8A23, U+8A25, U+8A2B, U+8A2D, U+8A31, U+8A33-8A34,
+    U+8A36-8A38, U+8A3A, U+8A3C, U+8A3E, U+8A40-8A41, U+8A46, U+8A48, U+8A50,
+    U+8A52, U+8A54-8A55, U+8A58, U+8A5B, U+8A5D-8A63, U+8A66, U+8A69-8A6B,
+    U+8A6D-8A6E, U+8A70, U+8A72-8A73, U+8A7A, U+8A85, U+8A87, U+8A8A,
+    U+8A8C-8A8D, U+8A90-8A92, U+8A95, U+8A98, U+8AA0-8AA1, U+8AA3-8AA6,
+    U+8AA8-8AA9, U+8AAC-8AAE, U+8AB0, U+8AB2, U+8AB8-8AB9, U+8ABC, U+8ABE-8ABF,
+    U+8AC7, U+8ACF, U+8AD2, U+8AD6-8AD7, U+8ADB-8ADC, U+8ADF, U+8AE1,
+    U+8AE6-8AE8, U+8AEB, U+8AED-8AEE, U+8AF1, U+8AF3-8AF4, U+8AF7-8AF8, U+8AFA,
+    U+8AFE, U+8B00-8B02, U+8B07, U+8B0A, U+8B0C, U+8B0E, U+8B10, U+8B17, U+8B19,
+    U+8B1B, U+8B1D, U+8B20-8B21, U+8B26, U+8B28, U+8B2C, U+8B33, U+8B39,
+    U+8B3E-8B3F, U+8B41, U+8B45, U+8B49, U+8B4C, U+8B4F, U+8B57-8B58, U+8B5A,
+    U+8B5C;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-85.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+8B5E, U+8B60, U+8B6C, U+8B6F-8B70, U+8B72, U+8B74, U+8B77, U+8B7D, U+8B80,
+    U+8B83, U+8B8A, U+8B8C, U+8B90, U+8B93, U+8B99-8B9A, U+8BA0, U+8BA3,
+    U+8BA5-8BA7, U+8BAA-8BAC, U+8BB3-8BB5, U+8BB7, U+8BB9, U+8BC2-8BC3, U+8BC5,
+    U+8BCB-8BCC, U+8BCE-8BD0, U+8BD2-8BD4, U+8BD6, U+8BD8-8BD9, U+8BDC, U+8BDF,
+    U+8BE3-8BE4, U+8BE7-8BE9, U+8BEB-8BEC, U+8BEE, U+8BF0, U+8BF2-8BF3, U+8BF6,
+    U+8BF9, U+8BFC-8BFD, U+8BFF-8C00, U+8C02, U+8C04, U+8C06-8C07, U+8C0C,
+    U+8C0F, U+8C11-8C12, U+8C14-8C1B, U+8C1D-8C21, U+8C24-8C25, U+8C27,
+    U+8C2A-8C2C, U+8C2E-8C30, U+8C32-8C36, U+8C3F, U+8C47-8C4C, U+8C4E-8C50,
+    U+8C54-8C56, U+8C62, U+8C68, U+8C6C, U+8C73, U+8C78, U+8C7A, U+8C82, U+8C85,
+    U+8C89-8C8A, U+8C8D-8C8E, U+8C90, U+8C93-8C94, U+8C98, U+8C9D-8C9E,
+    U+8CA0-8CA2, U+8CA7-8CAC;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-86.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+8CAF-8CB0, U+8CB3-8CB4, U+8CB6-8CB9, U+8CBB-8CBD, U+8CBF-8CC4,
+    U+8CC7-8CC8, U+8CCA, U+8CCD, U+8CD1, U+8CD3, U+8CDB-8CDC, U+8CDE, U+8CE0,
+    U+8CE2-8CE4, U+8CE6-8CE8, U+8CEA, U+8CED, U+8CF4, U+8CF8, U+8CFA,
+    U+8CFC-8CFD, U+8D04-8D05, U+8D07-8D08, U+8D0A, U+8D0D, U+8D0F, U+8D13-8D14,
+    U+8D16, U+8D1B, U+8D20, U+8D2E, U+8D30, U+8D32-8D33, U+8D36, U+8D3B, U+8D3D,
+    U+8D40, U+8D42-8D43, U+8D45-8D46, U+8D48-8D4A, U+8D4D, U+8D51, U+8D53,
+    U+8D55, U+8D59, U+8D5C-8D5D, U+8D5F, U+8D61, U+8D66-8D67, U+8D6A, U+8D6D,
+    U+8D71, U+8D73, U+8D84, U+8D90-8D91, U+8D94-8D95, U+8D99, U+8DA8, U+8DAF,
+    U+8DB1, U+8DB5, U+8DB8, U+8DBA, U+8DBC, U+8DBF, U+8DC2, U+8DC4, U+8DC6,
+    U+8DCB, U+8DCE-8DCF, U+8DD6-8DD7, U+8DDA-8DDB, U+8DDE, U+8DE1, U+8DE3-8DE4,
+    U+8DE9, U+8DEB-8DEC, U+8DF0-8DF1, U+8DF6-8DFD, U+8E05, U+8E07, U+8E09-8E0A,
+    U+8E0C, U+8E0E, U+8E10, U+8E14, U+8E1D-8E1F, U+8E23, U+8E26, U+8E2B-8E2C;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-87.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+8E2D-8E31, U+8E34-8E35, U+8E39-8E3A, U+8E3D, U+8E40-8E42, U+8E47,
+    U+8E49-8E4B, U+8E50-8E53, U+8E59-8E5A, U+8E5F-8E60, U+8E64, U+8E69, U+8E6C,
+    U+8E70, U+8E74, U+8E76, U+8E7A-8E7C, U+8E7F, U+8E84-8E85, U+8E87, U+8E89,
+    U+8E8B, U+8E8D, U+8E8F-8E90, U+8E94, U+8E99, U+8E9C, U+8E9E, U+8EAA, U+8EAC,
+    U+8EB0, U+8EB6, U+8EC0, U+8EC6, U+8ECA-8ECE, U+8ED2, U+8EDA, U+8EDF, U+8EE2,
+    U+8EEB, U+8EF8, U+8EFB-8EFE, U+8F03, U+8F09, U+8F0B, U+8F12-8F15, U+8F1B,
+    U+8F1D, U+8F1F, U+8F29-8F2A, U+8F2F, U+8F36, U+8F38, U+8F3B, U+8F3E-8F3F,
+    U+8F44-8F45, U+8F49, U+8F4D-8F4E, U+8F5F, U+8F6B, U+8F6D, U+8F71-8F73,
+    U+8F75-8F76, U+8F78-8F7A, U+8F7C, U+8F7E, U+8F81-8F82, U+8F84, U+8F87,
+    U+8F8A-8F8B, U+8F8D-8F8F, U+8F94-8F95, U+8F97-8F9A, U+8FA6, U+8FAD-8FAF,
+    U+8FB2, U+8FB5-8FB7, U+8FBA-8FBC, U+8FBF, U+8FC2, U+8FCB, U+8FCD, U+8FD3,
+    U+8FD5, U+8FD7, U+8FDA;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-88.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+8FE2-8FE5, U+8FE8-8FE9, U+8FEE, U+8FF3-8FF4, U+8FF8, U+8FFA, U+9004,
+    U+900B, U+9011, U+9015-9016, U+901E, U+9021, U+9026, U+902D, U+902F, U+9031,
+    U+9035-9036, U+9039-903A, U+9041, U+9044-9046, U+904A, U+904F-9052,
+    U+9054-9055, U+9058-9059, U+905B-905E, U+9060-9062, U+9068-9069, U+906F,
+    U+9072, U+9074, U+9076-907A, U+907C-907D, U+9081, U+9083, U+9085,
+    U+9087-908B, U+908F, U+9095, U+9097, U+9099-909B, U+909D, U+90A0-90A1,
+    U+90A8-90A9, U+90AC, U+90B0, U+90B2-90B4, U+90B6, U+90B8, U+90BA,
+    U+90BD-90BE, U+90C3-90C5, U+90C7-90C8, U+90CF-90D0, U+90D3, U+90D5, U+90D7,
+    U+90DA-90DC, U+90DE, U+90E2, U+90E4, U+90E6-90E7, U+90EA-90EB, U+90EF,
+    U+90F4-90F5, U+90F7, U+90FE-9100, U+9104, U+9109, U+910C, U+9112,
+    U+9114-9115, U+9118, U+911C, U+911E, U+9120, U+9122-9123, U+9127, U+912D,
+    U+912F-9132, U+9139-913A, U+9143, U+9146, U+9149-914A;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-89.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+914C, U+914E-9150, U+9154, U+9157, U+915A, U+915D-915E, U+9161-9164,
+    U+9169, U+9170, U+9172, U+9174, U+9179-917A, U+917D-917E, U+9182-9183,
+    U+9185, U+918C-918D, U+9190-9191, U+919A, U+919C, U+91A1-91A4, U+91A8,
+    U+91AA-91AF, U+91B4-91B5, U+91B8, U+91BA, U+91BE, U+91C0-91C1, U+91C6,
+    U+91C8, U+91CB, U+91D0, U+91D2, U+91D7-91D8, U+91DD, U+91E3, U+91E6-91E7,
+    U+91ED, U+91F0, U+91F5, U+91F9, U+9200, U+9205, U+9207-920A, U+920D-920E,
+    U+9210, U+9214-9215, U+921C, U+921E, U+9221, U+9223-9227, U+9229-922A,
+    U+922D, U+9234-9235, U+9237, U+9239-923A, U+923C-9240, U+9244-9246, U+9249,
+    U+924E-924F, U+9251, U+9253, U+9257, U+925B, U+925E, U+9262, U+9264-9266,
+    U+9268, U+926C, U+926F, U+9271, U+927B, U+927E, U+9280, U+9283, U+9285-928A,
+    U+928E, U+9291, U+9293, U+9296, U+9298, U+929C-929D, U+92A8, U+92AB-92AE,
+    U+92B3, U+92B6;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-90.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+92B7, U+92B9, U+92C1, U+92C5-92C6, U+92C8, U+92CC, U+92D0, U+92D2, U+92E4,
+    U+92EA, U+92EC-92ED, U+92F0, U+92F3, U+92F8, U+92FC, U+9304, U+9306, U+9310,
+    U+9312, U+9315, U+9318, U+931A, U+931E, U+9320-9322, U+9324, U+9326-9329,
+    U+932B-932C, U+932F, U+9331-9332, U+9335-9336, U+933E, U+9340-9341,
+    U+934A-9360, U+9362-9363, U+9365-936B, U+936E, U+9375, U+937E, U+9382,
+    U+938A, U+938C, U+938F, U+9393-9394, U+9396-9397, U+939A, U+93A2, U+93A7,
+    U+93AC-93CD, U+93D0-93D1, U+93D6-93D8, U+93DE-93DF, U+93E1-93E2, U+93E4,
+    U+93F8, U+93FB, U+93FD, U+940E-940F;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-91.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+9410-941A, U+941C-942B, U+942D-942E, U+9432-9433, U+9435, U+9438, U+943A,
+    U+943E, U+9444, U+944A, U+9451-9452, U+945A, U+9462-9463, U+9465,
+    U+9470-9487, U+948A-9492, U+9494-9498, U+949A, U+949C-949D, U+94A1,
+    U+94A3-94A4, U+94A8, U+94AA-94AD, U+94AF, U+94B2, U+94B4-94BA, U+94BC-94C0,
+    U+94C4, U+94C6-94DB, U+94DE-94E6;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-92.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+94E7-94EC, U+94EE-94F1, U+94F3, U+94F5, U+94F7, U+94F9, U+94FB-94FD,
+    U+94FF, U+9503-9504, U+9506-9507, U+9509-950A, U+950D-950F, U+9511-9518,
+    U+951A-9520, U+9522, U+9528-952D, U+9530-953A, U+953C-953F, U+9543-9546,
+    U+9548-9550, U+9552-9555, U+9557-955B, U+955D-9568, U+956A-956D,
+    U+9570-9574, U+9583, U+9586, U+9589, U+958E-958F, U+9591-9592, U+9594,
+    U+9598-9599, U+959E-95A0, U+95A2-95A6, U+95A8-95B2, U+95B4, U+95B8;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-93.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+95B9-95CA, U+95CC-95CD, U+95D4-95D6, U+95D8, U+95E1-95E2, U+95E9,
+    U+95F0-95F1, U+95F3, U+95F6, U+95FC, U+95FE-95FF, U+9602-9604, U+9606-960D,
+    U+960F, U+9611-9613, U+9615-9617, U+9619-961B, U+961D, U+9621, U+9628,
+    U+962F, U+963C-963E, U+9641-9642, U+9649, U+9654, U+965B-965F, U+9661,
+    U+9663, U+9665, U+9667-9668, U+966C, U+9670, U+9672-9674, U+9678, U+967A,
+    U+967D, U+9682, U+9685, U+9688, U+968A, U+968D-968E, U+9695, U+9697-9698,
+    U+969E, U+96A0, U+96A3-96A4, U+96A8, U+96AA, U+96B0-96B1, U+96B3-96B4,
+    U+96B7-96B9, U+96BB-96BD, U+96C9, U+96CB, U+96CE, U+96D1-96D2, U+96D6,
+    U+96D9, U+96DB-96DC, U+96DE, U+96E0, U+96E3, U+96E9, U+96EB, U+96F0-96F2,
+    U+96F9, U+96FF, U+9701-9702, U+9705, U+9708, U+970A, U+970E-970F, U+9711,
+    U+9719, U+9727;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-94.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+972A, U+972D, U+9730, U+973D, U+9742, U+9744, U+9748-9749, U+9750-9751,
+    U+975A-975C, U+9763, U+9765-9766, U+976C-976D, U+9773, U+9776, U+977A,
+    U+977C, U+9784-9785, U+978E-978F, U+9791-9792, U+9794-9795, U+9798, U+979A,
+    U+979E, U+97A3, U+97A5-97A6, U+97A8, U+97AB-97AC, U+97AE-97AF, U+97B2,
+    U+97B4, U+97C6, U+97CB-97CC, U+97D3, U+97D8, U+97DC, U+97E1, U+97EA-97EB,
+    U+97EE, U+97FB, U+97FE-97FF, U+9801-9803, U+9805-9806, U+9808, U+980C,
+    U+9810-9814, U+9817-9818, U+981E, U+9820-9821, U+9824, U+9828, U+982B-982D,
+    U+9830, U+9834, U+9838-9839, U+983C, U+9846, U+984D-984F, U+9851-9852,
+    U+9854-9855, U+9857-9858, U+985A-985B, U+9862-9863, U+9865, U+9867, U+986B,
+    U+986F-9871, U+9877-9878, U+987C, U+9880, U+9883, U+9885, U+9889,
+    U+988B-988F, U+9893-9895, U+9899-989B, U+989E-989F, U+98A1-98A2,
+    U+98A5-98A7, U+98A9, U+98AF, U+98B1, U+98B6, U+98BA, U+98BE, U+98C3-98C4,
+    U+98C6-98C7;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-95.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+98C8, U+98CF-98D6, U+98DA-98DB, U+98DD, U+98E1-98E2, U+98E7-98EA, U+98EC,
+    U+98EE-98EF, U+98F2, U+98F4, U+98FC-98FE, U+9903, U+9905, U+9908, U+990A,
+    U+990C-990D, U+9913-9914, U+9918, U+991A-991B, U+991E, U+9921, U+9928,
+    U+992C, U+992E, U+9935, U+9938-9939, U+993D-993E, U+9945, U+994B-994C,
+    U+9951-9952, U+9954-9955, U+9957, U+995E, U+9963, U+9966-9969, U+996B-996C,
+    U+996F, U+9974-9975, U+9977-9979, U+997D-997E, U+9980-9981, U+9983-9984,
+    U+9987, U+998A-998B, U+998D-9991, U+9993-9995, U+9997-9998, U+99A5,
+    U+99AB-99AE, U+99B1, U+99B3-99B4, U+99BC, U+99BF, U+99C1, U+99C3-99C6,
+    U+99CC, U+99D0, U+99D2, U+99D5, U+99DB, U+99DD, U+99E1, U+99ED, U+99F1,
+    U+99FF, U+9A01, U+9A03-9A04, U+9A0E-9A0F, U+9A11-9A13, U+9A19, U+9A1B,
+    U+9A28, U+9A2B, U+9A30, U+9A32, U+9A37, U+9A40, U+9A45, U+9A4A, U+9A4D-9A4E,
+    U+9A52, U+9A55, U+9A57, U+9A5A-9A5B;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-96.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+9A5F, U+9A62, U+9A65, U+9A69, U+9A6B, U+9A6E, U+9A75, U+9A77-9A7A, U+9A7D,
+    U+9A80, U+9A83, U+9A85, U+9A87-9A8A, U+9A8D-9A8E, U+9A90, U+9A92-9A93,
+    U+9A95-9A96, U+9A98-9A99, U+9A9B-9AA2, U+9AA5, U+9AA7, U+9AAF-9AB1,
+    U+9AB5-9AB6, U+9AB9-9ABA, U+9ABC, U+9AC0-9AC4, U+9AC8, U+9ACB-9ACC,
+    U+9ACE-9ACF, U+9AD1-9AD2, U+9AD9, U+9ADF, U+9AE1, U+9AE3, U+9AEA-9AEB,
+    U+9AED-9AEF, U+9AF4, U+9AF9, U+9AFB, U+9B03-9B04, U+9B06, U+9B08, U+9B0D,
+    U+9B0F-9B10, U+9B13, U+9B18, U+9B1A, U+9B1F, U+9B22-9B23, U+9B25,
+    U+9B27-9B28, U+9B2A, U+9B2F, U+9B31-9B32, U+9B3B, U+9B43, U+9B46-9B49,
+    U+9B4D-9B4E, U+9B51, U+9B56, U+9B58, U+9B5A, U+9B5C, U+9B5F, U+9B61-9B62,
+    U+9B6F, U+9B77, U+9B80, U+9B88, U+9B8B, U+9B8E, U+9B91, U+9B9F-9BA0, U+9BA8,
+    U+9BAA-9BAB, U+9BAD-9BAE, U+9BB0-9BB1, U+9BB8, U+9BC9-9BCA, U+9BD3, U+9BD6,
+    U+9BDB, U+9BE8, U+9BF0-9BF1, U+9C02, U+9C10, U+9C15, U+9C24, U+9C2D, U+9C32,
+    U+9C39;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-97.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+9C3B, U+9C40, U+9C47-9C49, U+9C53, U+9C57, U+9C64, U+9C72, U+9C77-9C78,
+    U+9C7B, U+9C7F-9C80, U+9C82-9C83, U+9C85-9C8C, U+9C8E-9C92, U+9C94-9C9B,
+    U+9C9E-9CA3, U+9CA5-9CA7, U+9CA9, U+9CAB, U+9CAD-9CAE, U+9CB1-9CB7,
+    U+9CB9-9CBD, U+9CBF-9CC0, U+9CC3, U+9CC5-9CC7, U+9CC9-9CD1, U+9CD3-9CDA,
+    U+9CDC-9CDD, U+9CDF, U+9CE1-9CE3, U+9CE5, U+9CE9, U+9CEE-9CEF, U+9CF3-9CF4,
+    U+9CF6, U+9CFC-9CFD, U+9D02, U+9D08-9D09, U+9D12, U+9D1B, U+9D1E, U+9D26,
+    U+9D28, U+9D37, U+9D3B, U+9D3F, U+9D51, U+9D59, U+9D5C-9D5D, U+9D5F-9D61,
+    U+9D6C, U+9D70, U+9D72, U+9D7A, U+9D7E, U+9D84, U+9D89, U+9D8F, U+9D92,
+    U+9DAF, U+9DB4, U+9DB8, U+9DBC, U+9DC4, U+9DC7, U+9DC9, U+9DD7, U+9DDF,
+    U+9DF2, U+9DF9;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-98.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+9DFA, U+9E0A, U+9E11, U+9E1A, U+9E1E, U+9E20, U+9E22, U+9E28-9E2C,
+    U+9E2E-9E33, U+9E35-9E3B, U+9E3E, U+9E40-9E44, U+9E46-9E4E, U+9E51, U+9E53,
+    U+9E55-9E58, U+9E5A-9E5C, U+9E5E-9E63, U+9E66-9E6E, U+9E71, U+9E73, U+9E75,
+    U+9E78-9E79, U+9E7C-9E7E, U+9E82, U+9E86-9E88, U+9E8B-9E8C, U+9E90-9E91,
+    U+9E93, U+9E95, U+9E97, U+9E9D, U+9EA4-9EA5, U+9EA9-9EAA, U+9EB4-9EB5,
+    U+9EB8-9EBA, U+9EBC-9EBF, U+9EC3, U+9EC9, U+9ECD, U+9ED0, U+9ED2-9ED3,
+    U+9ED5-9ED6, U+9ED9, U+9EDC-9EDD, U+9EDF-9EE0, U+9EE2, U+9EE5, U+9EE7-9EEA,
+    U+9EEF, U+9EF1, U+9EF3-9EF4, U+9EF6, U+9EF9, U+9EFB-9EFC, U+9EFE, U+9F0B,
+    U+9F0D, U+9F10, U+9F14, U+9F17, U+9F19, U+9F22, U+9F29, U+9F2C, U+9F2F,
+    U+9F31, U+9F37, U+9F39;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-99.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+9F3D-9F3E, U+9F41, U+9F4A-9F4B, U+9F51-9F52, U+9F61-9F63, U+9F66-9F67,
+    U+9F80-9F81, U+9F83, U+9F85-9F8D, U+9F90-9F91, U+9F94-9F96, U+9F98,
+    U+9F9B-9F9C, U+9F9E, U+9FA0, U+9FA2, U+9FF4, U+A001, U+A007, U+A025,
+    U+A046-A047, U+A057, U+A072, U+A078-A079, U+A083, U+A085, U+A100, U+A118,
+    U+A132, U+A134, U+A1F4, U+A242, U+A4A6, U+A4AA, U+A4B0-A4B1, U+A4B3,
+    U+A9C1-A9C2, U+AC00-AC01, U+AC04, U+AC08, U+AC10-AC11, U+AC13-AC16, U+AC19,
+    U+AC1C-AC1D, U+AC24, U+AC70-AC71, U+AC74, U+AC77-AC78, U+AC80-AC81, U+AC83,
+    U+AC8C, U+AC90, U+AC9F-ACA0, U+ACA8-ACA9, U+ACAC, U+ACB0, U+ACBD, U+ACC1,
+    U+ACC4, U+ACE0-ACE1, U+ACE4, U+ACE8, U+ACF3, U+ACF5, U+ACFC-ACFD, U+AD00,
+    U+AD0C, U+AD11, U+AD1C, U+AD34, U+AD50, U+AD64, U+AD6C, U+AD70, U+AD74,
+    U+AD7F, U+AD81, U+AD8C, U+ADC0, U+ADC8, U+ADDC, U+ADE0, U+ADF8-ADF9, U+ADFC,
+    U+AE00, U+AE08-AE09, U+AE0B, U+AE30, U+AE34, U+AE38, U+AE40, U+AE4A, U+AE4C,
+    U+AE54, U+AE68, U+AEBC, U+AED8, U+AF2C-AF2D, U+AF34;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-100.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+AF43, U+AFB8, U+AFBC, U+AFC0, U+AFC8, U+B004, U+B010, U+B016, U+B021,
+    U+B025, U+B029, U+B040, U+B044-B045, U+B048-B049, U+B04C, U+B054,
+    U+B056-B057, U+B05D, U+B060, U+B078-B079, U+B07C, U+B083, U+B086,
+    U+B08C-B08D, U+B098-B099, U+B09C-B09E, U+B0A0, U+B0A8, U+B0AC-B0AE, U+B0B4,
+    U+B0B8, U+B0BC, U+B0C9, U+B0D0, U+B0E5, U+B0EF, U+B108, U+B10C, U+B110,
+    U+B113, U+B118, U+B123-B124, U+B132-B133, U+B136-B137, U+B140-B141, U+B144,
+    U+B150, U+B155, U+B161, U+B174, U+B178-B179, U+B17C, U+B180, U+B188, U+B18D,
+    U+B192-B193, U+B204, U+B207-B209, U+B231, U+B245, U+B274, U+B290, U+B294,
+    U+B298, U+B2A5-B2A6, U+B2C8-B2C9, U+B2CC, U+B2D0, U+B2D8, U+B2DB, U+B2DD,
+    U+B2E4-B2E5, U+B2E8, U+B2EB-B2ED, U+B2F4-B2F5, U+B2F7, U+B2F9, U+B300,
+    U+B304, U+B313, U+B334, U+B340, U+B354-B355, U+B358, U+B35C, U+B369, U+B370,
+    U+B374, U+B378, U+B3C4-B3C5, U+B3C8, U+B3CC, U+B3D9, U+B3FC, U+B410, U+B418,
+    U+B41C, U+B420, U+B429, U+B450, U+B458, U+B465, U+B4A4, U+B4B7, U+B4C0,
+    U+B4DC-B4DD, U+B4E0, U+B4E3-B4E4, U+B4EF, U+B4F1;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-101.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+B514, U+B518, U+B51C, U+B526, U+B529, U+B530-B531, U+B538, U+B545, U+B54C,
+    U+B5A0-B5A1, U+B5A4, U+B5A8, U+B5BB, U+B5C4, U+B610, U+B69C, U+B6B1, U+B6F0,
+    U+B728, U+B73B, U+B77C-B77D, U+B780, U+B784, U+B78C-B78D, U+B790-B791,
+    U+B798-B799, U+B79C, U+B7A8-B7A9, U+B7AC, U+B7C9, U+B7EC-B7ED, U+B7F0,
+    U+B7F4, U+B7FC-B7FD, U+B801, U+B807-B809, U+B80C, U+B81B, U+B824-B825,
+    U+B828, U+B838-B839, U+B840, U+B85C-B85D, U+B860, U+B864, U+B86C-B86D,
+    U+B86F, U+B871, U+B8CC, U+B8E1, U+B8E8-B8E9, U+B8EC, U+B8F8-B8FA, U+B8FF,
+    U+B958-B959, U+B95C, U+B974, U+B978, U+B97C, U+B984, U+B9AC-B9AD, U+B9B0,
+    U+B9B4, U+B9BC-B9BD, U+B9BF, U+B9C1, U+B9C8-B9C9, U+B9CC, U+B9CE, U+B9D0,
+    U+B9D8, U+B9DB, U+B9DD-B9DE, U+B9E4-B9E5, U+B9E8, U+B9F9, U+BA38-BA39,
+    U+BA3C, U+BA40, U+BA48, U+BA4B, U+BA4D, U+BA54-BA55, U+BA58, U+BA5C, U+BA70,
+    U+BA74, U+BA85, U+BA87, U+BAA8-BAA9, U+BAAC, U+BAB0, U+BAB8, U+BABB, U+BABD,
+    U+BB18, U+BB34-BB35, U+BB38, U+BB3C, U+BB50, U+BB58, U+BBA4, U+BBF8, U+BBFC,
+    U+BBFF-BC00, U+BC0D, U+BC0F, U+BC14-BC15;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-102.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+BC16, U+BC18, U+BC1B-BC1D, U+BC24-BC25, U+BC29, U+BC30-BC31, U+BC45,
+    U+BC84, U+BC88, U+BC8C, U+BC94-BC95, U+BC97, U+BCA0, U+BCA4, U+BCA8, U+BCB3,
+    U+BCBC-BCBD, U+BCC0, U+BCC4, U+BCD1, U+BCF4-BCF5, U+BCF8, U+BCFC, U+BD04,
+    U+BD09, U+BD10, U+BD24, U+BD80-BD81, U+BD84, U+BD88-BD89, U+BD99, U+BDD4,
+    U+BDF0, U+BE0C, U+BE10, U+BE14, U+BE44-BE45, U+BE48, U+BE4C, U+BE59, U+BE5B,
+    U+BE60, U+BE68, U+BE75, U+BE7C, U+BED0, U+BF40, U+BF7E, U+BFD0, U+C058,
+    U+C05C, U+C090, U+C0AC-C0AD, U+C0B0, U+C0B4, U+C0B6, U+C0BC, U+C0C1,
+    U+C0C8-C0C9, U+C0DD, U+C0E4, U+C0EC, U+C0F5, U+C0F7, U+C11C-C11D, U+C120,
+    U+C124, U+C12C-C12D, U+C131, U+C138-C139, U+C13C, U+C140, U+C148, U+C154,
+    U+C158, U+C15C, U+C168, U+C18C-C18D, U+C190, U+C194, U+C1A1, U+C1C4, U+C1FC,
+    U+C218-C219, U+C21C, U+C220, U+C228, U+C258, U+C26C, U+C27D, U+C288, U+C2A4,
+    U+C2A8, U+C2AC, U+C2B4-C2B5, U+C2B9, U+C2DC-C2DD, U+C2E0, U+C2E4,
+    U+C2EB-C2ED, U+C2F1, U+C2F6, U+C2F8, U+C30D, U+C368, U+C378, U+C3D8, U+C464,
+    U+C4F0, U+C4F8, U+C528, U+C544-C545, U+C548, U+C54A, U+C54C, U+C554;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-103.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+C555, U+C558-C559, U+C55E, U+C560-C561, U+C564, U+C568, U+C571, U+C575,
+    U+C57C-C57D, U+C580, U+C591, U+C598, U+C5B5, U+C5B8, U+C5BC, U+C5C4-C5C9,
+    U+C5CE, U+C5D0-C5D1, U+C5D4, U+C5D8, U+C5E0, U+C5EC-C5ED, U+C5F0, U+C5F4,
+    U+C5FC-C5FD, U+C600-C601, U+C606, U+C608, U+C61B, U+C624-C625, U+C628,
+    U+C62C, U+C637, U+C639, U+C640, U+C644, U+C654-C655, U+C65C, U+C678,
+    U+C694-C695, U+C6A9, U+C6B0-C6B1, U+C6B4, U+C6B8, U+C6C0, U+C6C3, U+C6C5,
+    U+C6CC, U+C6D0, U+C6D4, U+C6E0, U+C6E8, U+C6EC, U+C6F9, U+C704, U+C708,
+    U+C720-C721, U+C724, U+C728, U+C73C, U+C740, U+C744, U+C74C, U+C751, U+C758,
+    U+C774-C775, U+C778, U+C77C, U+C784-C785, U+C787-C78A, U+C790-C791, U+C794,
+    U+C796, U+C798, U+C7A0-C7A1, U+C7A5, U+C7AC, U+C7C1, U+C800-C801, U+C804,
+    U+C808, U+C80A, U+C810-C811, U+C815-C816, U+C81C-C81D, U+C820, U+C824,
+    U+C838, U+C84C, U+C870-C871, U+C874, U+C878, U+C880, U+C885, U+C88B-C88C,
+    U+C8C4, U+C8E0, U+C8FC-C8FD, U+C900, U+C904, U+C90C-C90D, U+C911, U+C918,
+    U+C96C, U+C988-C989;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-104.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+C98C, U+C990, U+C998, U+C99D, U+C9C0-C9C1, U+C9C4, U+C9C8, U+C9D0-C9D1,
+    U+C9D3, U+C9D5, U+C9DC-C9DD, U+C9E7, U+C9F1, U+C9F8, U+CA4C, U+CABD,
+    U+CC0C-CC0D, U+CC28-CC29, U+CC2C, U+CC2E, U+CC30, U+CC38, U+CC3D-CC3E,
+    U+CC44-CC45, U+CC60, U+CC98-CC99, U+CC9C, U+CCA0, U+CCA8, U+CCAB, U+CCAD,
+    U+CCB4, U+CCD0, U+CCE4, U+CD08, U+CD0C, U+CD1D, U+CD2C, U+CD5C, U+CD94-CD95,
+    U+CD98, U+CD9C, U+CDA4, U+CDA9, U+CDE8, U+CE04, U+CE20, U+CE35, U+CE58-CE59,
+    U+CE5C, U+CE60, U+CE68, U+CE6B, U+CE6D, U+CE74, U+CE78, U+CE7C, U+CE84,
+    U+CE90, U+CE94, U+CEA0, U+CEE4, U+CEE8, U+CEEC, U+CEF4-CEF5, U+CF00, U+CF13,
+    U+CF1C, U+CF54, U+CF58, U+CF5C, U+CF64, U+CF69, U+CF70, U+CF8C, U+CFE0-CFE1,
+    U+CFE8, U+CFF5, U+D050, U+D06C, U+D070, U+D074, U+D07C, U+D0A4, U+D0A8,
+    U+D0AC, U+D0B4, U+D0B9, U+D0C0-D0C1, U+D0C4, U+D0C8, U+D0D0-D0D1, U+D0D5,
+    U+D0DC-D0DD, U+D130, U+D134, U+D138, U+D14C-D14D, U+D150, U+D154, U+D15C,
+    U+D1A0-D1A1, U+D1A4, U+D1B5, U+D1F4, U+D22C, U+D280, U+D29C, U+D2B8-D2B9,
+    U+D2BC, U+D2C0, U+D2C8, U+D2F0-D2F1, U+D2F4, U+D300, U+D305, U+D30C, U+D310,
+    U+D314;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-105.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+D31D, U+D328-D329, U+D32C, U+D37C-D37D, U+D380, U+D398, U+D39C, U+D3B8,
+    U+D3C9, U+D3D0, U+D3EC-D3ED, U+D3F0, U+D3F4, U+D45C, U+D478, U+D480, U+D488,
+    U+D48D, U+D4E8, U+D504, U+D508, U+D50C, U+D53C-D53D, U+D540, U+D544, U+D54F,
+    U+D551, U+D558-D559, U+D560, U+D568-D569, U+D56B, U+D56D, U+D574,
+    U+D588-D589, U+D5A5, U+D5C8, U+D5CC, U+D5D8, U+D5DD, U+D5E4, U+D5E8, U+D5EC,
+    U+D600-D601, U+D604, U+D608, U+D611, U+D615, U+D61C, U+D638-D639, U+D63C,
+    U+D640, U+D648, U+D64D, U+D654-D655, U+D658, U+D65C, U+D669, U+D68C-D68D,
+    U+D6A8, U+D6C4, U+D6C8, U+D718, U+D734, U+D750-D751, U+D754, U+D758, U+D761,
+    U+D765, U+D76C, U+D788, U+D78C, U+D790, U+D798, U+E000-E034;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-106.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+E035-E036, U+E039, U+E03D, U+E040-E04C, U+E04E-E050, U+E054, U+E056-E058,
+    U+E05B-E05E, U+E060, U+E062, U+E069, U+E06C-E07C, U+E07E-E08D, U+E08F-E095,
+    U+E097, U+E099-E09A, U+E09C, U+E09E, U+E0A0-E0A6, U+E0AC, U+E0B3, U+E0B6,
+    U+E0B9, U+E0BC-E0BE, U+E0C2, U+E0C7, U+E0CB-E0DF, U+E0E1-E0F2, U+E0F4,
+    U+E0F6, U+E0F8, U+E0FE-E101;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-107.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+E102-E104, U+E107-E108, U+E10A-E10B, U+E10E, U+E110-E111, U+E114,
+    U+E116-E117, U+E11A-E11F, U+E122, U+E124, U+E126, U+E129-E135, U+E137-E139,
+    U+E13C-E13D, U+E141-E147, U+E14A-E14D, U+E150-E151, U+E15B-E162, U+E165,
+    U+E168-E169, U+E174, U+E177-E17B, U+E17E-E180, U+E182, U+E184-E196, U+E199,
+    U+E19B, U+E19D-E1A2, U+E1A4-E1A5, U+E1A7-E1AE, U+E1B1, U+E1BA-E1C0,
+    U+E1C6-E1C7, U+E1CD, U+E1CF, U+E1D3, U+E1D6-E1D8, U+E1DA, U+E1DF-E1E0,
+    U+E1E2, U+E1E4, U+E1E7-E1EA, U+E1EC-E1ED;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-108.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+E1EE-E1F8, U+E1FA-E1FF, U+E201-E209, U+E20B-E20C, U+E215, U+E217-E21E,
+    U+E220, U+E223-E224, U+E234, U+E236, U+E244-E255, U+E257, U+E25A-E25D,
+    U+E261, U+E263, U+E265-E26A, U+E291-E292, U+E294, U+E2A2-E2A3, U+E2A5-E2A7,
+    U+E2AC, U+E2AE-E2AF, U+E2B4, U+E2BA-E2BC, U+E2BE, U+E2C1, U+E2C3-E2C5,
+    U+E2C8, U+E2E5, U+E2F0, U+E2F2, U+E300-E327, U+E32E;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-109.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+E34E, U+E350, U+E35F-E368, U+E36A, U+E370-E371, U+E375, U+E377-E379,
+    U+E37C, U+E37F-E380, U+E383-E384, U+E3AC, U+E3AE, U+E3C0, U+E3C7, U+E3CB,
+    U+E3CF, U+E3D3, U+E3D5, U+E408-E40A, U+E40C, U+E412, U+E415, U+E418-E419,
+    U+E41C-E422, U+E424-E427, U+E429-E42A, U+E431-E433, U+E436-E437, U+E43B,
+    U+E43D, U+E43F-E440, U+E46A, U+E479, U+E47C, U+E47F, U+E486, U+E48B,
+    U+E491-E492, U+E495, U+E49A, U+E49D, U+E4C6-E4C9, U+E4CC-E4CF, U+E4E3-E4E4,
+    U+E4EF, U+E4F3-E4F4, U+E4FB-E4FC, U+E4FF-E500, U+E505, U+E50D, U+E511,
+    U+E516, U+E519, U+E51C, U+E55F, U+E566, U+E568-E56B, U+E576, U+E57D,
+    U+E582-E584, U+E5C3, U+E5C5-E5C6, U+E5CA, U+E5CC-E5CF, U+E5D2-E5D4, U+E5D9,
+    U+E5E3-E5E6, U+E5E9, U+E5EB-E5EE, U+E5F0-E5F1, U+E5F5, U+E5F7, U+E5F9-E5FB,
+    U+E5FD, U+E609, U+E60D;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-110.woff2")
+    format('woff2-variations');
+  unicode-range: U+E612-E674, U+E676-E69C;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-111.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+E69D-E6AE, U+E6B0, U+E6B2-E6B8, U+E6BA-E6CC, U+E6CE-E6D1, U+E6D4-E6DF,
+    U+E6E1-E6E2, U+E6E4-E6EE, U+E6F0, U+E6F2, U+E6F4-E6F6, U+E6F8, U+E6FA-E6FF,
+    U+E701-E709, U+E70B-E70E, U+E710-E712, U+E714, U+E716-E71D, U+E71F-E720,
+    U+E722-E723, U+E725-E726, U+E728-E729, U+E72B-E730, U+E732, U+E734-E737,
+    U+E739, U+E73C, U+E73E, U+E741, U+E745-E747, U+E749;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-112.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+E74A-E74B, U+E74D-E750, U+E752, U+E754-E757, U+E759, U+E75D, U+E764,
+    U+E766, U+E768, U+E76A-E76E, U+E772-E775, U+E777, U+E779-E77B, U+E77D-E77E,
+    U+E780-E781, U+E783-E78D, U+E78F-E791, U+E794-E796, U+E79C-E79E, U+E7A0,
+    U+E7A2, U+E7A4-E7AE, U+E7B0, U+E7B2, U+E7B5, U+E7B9, U+E7BB, U+E7C2,
+    U+E7C6-E7CC, U+E7CE-E7CF, U+E7D1-E7D2, U+E7D6, U+E7DD, U+E7DF-E7E0, U+E7E6,
+    U+E7E9-E7EA, U+E7EC, U+E7F7, U+E7FD-E808, U+E80A-E80F, U+E812-E813,
+    U+E815-E818, U+E820, U+E822-E823, U+E826, U+E829, U+E82B, U+E830-E832,
+    U+E834-E838, U+E83A, U+E83C, U+E843-E844, U+E84C, U+E860-E862;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-113.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+E863-E866, U+E869, U+E87A, U+E88A, U+E88F, U+E895, U+E8A3, U+E8A9, U+E8AD,
+    U+E8B6, U+E8DB-E8DC, U+E8E2, U+E8EE, U+E8F9, U+E8FE-E914, U+E916-E919,
+    U+E91B, U+E922-E924, U+E92E, U+E930, U+E942, U+E944-E947, U+E94D,
+    U+E953-E954, U+E957-E958, U+E974, U+E97F, U+E98A, U+E98C, U+E98E,
+    U+E990-E992, U+E996, U+E99E, U+E9A2, U+E9A6, U+E9B9, U+E9D1, U+EA06-EA08,
+    U+EA0A-EA0B, U+EA10, U+EA12-EA13, U+EA22, U+EA26, U+EA29, U+EA2B, U+EA41,
+    U+EA8A-EA8B, U+EDAF, U+EE27, U+EE32, U+EE50, U+EE53, U+F000-F005, U+F007,
+    U+F010-F011, U+F013-F015, U+F019, U+F020, U+F025, U+F02D, U+F02F, U+F034,
+    U+F039-F03A, U+F03E, U+F044, U+F052, U+F057, U+F059, U+F05C, U+F067, U+F06C,
+    U+F06E, U+F073, U+F075-F078, U+F07A, U+F07D, U+F07F, U+F087-F088, U+F08A,
+    U+F095, U+F09E, U+F0A1;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-114.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+F0A7, U+F0B2, U+F0B7, U+F0C9, U+F0D8, U+F0DA, U+F0DC-F0DD, U+F0E0, U+F0E6,
+    U+F0EB, U+F0FC, U+F101, U+F104-F105, U+F107, U+F10B, U+F11B, U+F14B, U+F18A,
+    U+F193, U+F1D6-F1D7, U+F244, U+F27A, U+F296, U+F2AE, U+F471, U+F4B3,
+    U+F610-F611, U+F880-F881, U+F8EC, U+F8F5, U+F8FF, U+F901, U+F90A,
+    U+F92C-F92D, U+F934, U+F937, U+F941, U+F965, U+F967, U+F969, U+F96B, U+F96F,
+    U+F974, U+F978-F979, U+F97E, U+F981, U+F98A, U+F98E, U+F997, U+F99C, U+F9B2,
+    U+F9B5, U+F9BA, U+F9BE, U+F9CA, U+F9D0-F9D1, U+F9DD, U+F9E0-F9E1, U+F9E4,
+    U+F9F7, U+FA00-FA01, U+FA08, U+FA0A, U+FA11, U+FB01-FB02, U+FDFC, U+FE0E,
+    U+FE30-FE31, U+FE33-FE44, U+FE49-FE52, U+FE54-FE57, U+FE59-FE66,
+    U+FE68-FE6B, U+FE8E, U+FE92-FE93, U+FEAE, U+FEB8, U+FECB-FECC, U+FEE0;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-115.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+FEE3, U+FEF3, U+FF03-FF04, U+FF07, U+FF0A, U+FF17-FF19, U+FF1C-FF1D,
+    U+FF20-FF3A, U+FF3C, U+FF3E-FF5B, U+FF5D, U+FF61-FF65, U+FF67-FF6A, U+FF6C,
+    U+FF6F-FF78, U+FF7A-FF7D, U+FF80-FF84, U+FF86, U+FF89-FF8E, U+FF92,
+    U+FF97-FF9B, U+FF9D-FF9F, U+FFE0-FFE4, U+FFE6, U+FFE9, U+FFEB, U+FFED,
+    U+FFFC, U+1F004, U+1F170-1F171, U+1F192-1F195, U+1F198-1F19A, U+1F1E6-1F1E8;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-116.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+1F1E9-1F1F5, U+1F1F7-1F1FF, U+1F21A, U+1F232, U+1F234-1F237,
+    U+1F250-1F251, U+1F300, U+1F302-1F308, U+1F30A-1F311, U+1F315,
+    U+1F319-1F320, U+1F324, U+1F327, U+1F32A, U+1F32C-1F32D, U+1F330-1F357,
+    U+1F359-1F37E;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-117.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+1F37F-1F38B, U+1F38D-1F393, U+1F396-1F397, U+1F399, U+1F39E,
+    U+1F3A0-1F3A2, U+1F3A4-1F3A5, U+1F3A7-1F3A9, U+1F3AB-1F3AF, U+1F3B1,
+    U+1F3B5-1F3BE, U+1F3C0-1F3C1, U+1F3C3-1F3C6, U+1F3CA-1F3CB, U+1F3CD,
+    U+1F3D4, U+1F3D6, U+1F3DD, U+1F3E0-1F3E2, U+1F3E5, U+1F3E8, U+1F3EB,
+    U+1F3EE, U+1F3F0, U+1F3F3-1F3F4, U+1F3FB-1F3FF, U+1F402, U+1F407-1F40F,
+    U+1F411-1F416, U+1F418-1F41D, U+1F41F-1F428, U+1F42C-1F44A;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-118.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+1F44B-1F4B0, U+1F4B2-1F4B3, U+1F4B5, U+1F4B8, U+1F4BB-1F4BC,
+    U+1F4C5-1F4C8, U+1F4CC-1F4CD, U+1F4D1, U+1F4D6, U+1F4DA, U+1F4DD-1F4DE,
+    U+1F4E2-1F4E4, U+1F4E6-1F4E7, U+1F4E9, U+1F4EC, U+1F4EE, U+1F4F0-1F4F2,
+    U+1F4F7-1F4FA, U+1F4FD, U+1F505-1F506, U+1F50A;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-119.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+1F50B, U+1F50D-1F50E, U+1F511-1F512, U+1F514, U+1F517, U+1F519-1F51F,
+    U+1F525, U+1F528, U+1F52A-1F52B, U+1F52E-1F531, U+1F534-1F535,
+    U+1F537-1F53B, U+1F54A, U+1F550-1F55B, U+1F56F, U+1F575-1F576, U+1F578,
+    U+1F57A, U+1F590, U+1F595-1F596, U+1F5A4, U+1F5E3, U+1F5FC-1F5FD,
+    U+1F600-1F64F, U+1F680, U+1F684, U+1F687, U+1F689;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/chinese-simplified-wght-normal-120.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+1F68C, U+1F692-1F693, U+1F695, U+1F697-1F69B, U+1F6A2, U+1F6A8-1F6A9,
+    U+1F6AB-1F6AC, U+1F6B2, U+1F6B4, U+1F6B6, U+1F6BD, U+1F6BF-1F6C1, U+1F6CD,
+    U+1F6CF, U+1F6D2, U+1F6EB, U+1F847, U+1F910-1F914, U+1F916-1F919,
+    U+1F91D-1F924, U+1F926-1F92B, U+1F92D, U+1F92F-1F930, U+1F933, U+1F937,
+    U+1F940-1F943, U+1F947, U+1F94A, U+1F951, U+1F953-1F955, U+1F957-1F958,
+    U+1F95A-1F95B, U+1F95D-1F95E, U+1F962-1F965, U+1F969-1F96A, U+1F980-1F981,
+    U+1F984-1F986, U+1F98A-1F98C, U+1F990-1F991, U+1F995, U+1F9C0, U+1F9D0,
+    U+1F9DA, U+1F9DC, U+1F9E1, U+20024, U+210C1, U+22C51, U+282E2,
+    U+F0001-F0005, U+F0012-F0013, U+F0019, U+F0023, U+F0025, U+F0063, U+F00B8,
+    U+F00CB, U+F00CD, U+F00D6, U+F00E1, U+F0101-F0104, U+F012C-F012D, U+F012F,
+    U+F0138, U+F013C, U+F0143, U+F0148, U+F0159, U+F0163, U+F016D, U+F0174,
+    U+F0198, U+F01BA, U+F01C7, U+F01D6, U+F01EF, U+F0208-F0209, U+F0223-F0224,
+    U+F027E, U+F0292;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/cyrillic-wght-normal.woff2")
+    format('woff2-variations');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/latin-wght-normal.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/latin-ext-wght-normal.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
+    U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc:vf@5.3.2/vietnamese-wght-normal.woff2")
+    format('woff2-variations');
+  unicode-range:
+    U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1,
+    U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329,
+    U+1EA0-1EF9, U+20AB;
+}
