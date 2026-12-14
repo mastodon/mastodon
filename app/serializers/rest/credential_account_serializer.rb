@@ -35,7 +35,15 @@ class REST::CredentialAccountSerializer < REST::AccountSerializer
       confirmed: object.user.confirmed?,
       approved: object.user.approved?,
       error_code: error,
-      error: error.nil? ? nil : I18n.t(error, scope: 'accounts.api_errors'),
+      error: error_message(error),
     }
+  end
+
+  private
+
+  def error_message(error)
+    return if error.nil?
+
+    I18n.t("accounts.api_errors.#{error}")
   end
 end

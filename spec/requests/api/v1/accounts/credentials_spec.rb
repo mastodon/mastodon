@@ -26,6 +26,7 @@ RSpec.describe 'credentials API' do
             indexable: false,
           }),
           locked: true,
+          state: include(error: nil, error_code: nil),
         })
       end
 
@@ -41,6 +42,7 @@ RSpec.describe 'credentials API' do
 
           expect(response.parsed_body).to include({
             locked: true,
+            state: include(error: nil, error_code: nil),
           })
         end
       end
