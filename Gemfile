@@ -104,7 +104,7 @@ gem 'rdf-normalize', '~> 0.5'
 
 gem 'prometheus_exporter', '~> 2.2', require: false
 
-gem 'opentelemetry-api', '~> 1.11.0'
+gem 'opentelemetry-api', '~> 1.12.0'
 
 group :opentelemetry do
   gem 'opentelemetry-exporter-otlp', '~> 0.37.0', require: false
@@ -113,7 +113,7 @@ group :opentelemetry do
   gem 'opentelemetry-instrumentation-concurrent_ruby', '~> 0.25.0', require: false
   gem 'opentelemetry-instrumentation-excon', '~> 0.29.0', require: false
   gem 'opentelemetry-instrumentation-faraday', '~> 0.33.0', require: false
-  gem 'opentelemetry-instrumentation-http', '~> 0.30.0', require: false
+  gem 'opentelemetry-instrumentation-http', '~> 0.31.0', require: false
   gem 'opentelemetry-instrumentation-http_client', '~> 0.29.0', require: false
   gem 'opentelemetry-instrumentation-net_http', '~> 0.30.0', require: false
   gem 'opentelemetry-instrumentation-pg', '~> 0.37.0', require: false
