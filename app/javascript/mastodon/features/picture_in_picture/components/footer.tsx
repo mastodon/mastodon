@@ -99,7 +99,6 @@ export const Footer: React.FC<{
       </StatusReblogButton>
 
       <IconButton
-        className='star-icon'
         animate
         active={like.active}
         title={like.title}
