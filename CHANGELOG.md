@@ -2,6 +2,23 @@
 
 All notable changes to this project will be documented in this file.
 
+## [5.0.2] - 2026-12-14
+
+### Security
+
+- Fix search index ingestion denial of service (#42329 and #42332 by @ClearlyClaire and @rixx)
+- Updated dependencies
+
+### Added
+
+- Add support for `revoked` and `expires` to FEP-521a keypairs (#42194 by @ClearlyClaire)
+
+### Fixed
+
+- Fix color of media modal boost button (#42342 by @ChaosExAnima)
+- Fix account gallery badges (#42340 by @ChaosExAnima)
+- Fix account names exceeding autosuggest width (#42334 by @ChaosExAnima)
+
 ## [5.0.1] - 2026-12-10
 
 ### Security
