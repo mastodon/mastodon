@@ -7,15 +7,6 @@
   background-color: var(--color-bg-primary);
 }
 
-.logo {
-  position: absolute;
-  inset-block-start: var(--space-4);
-  inset-inline-end: var(--space-4);
-  color: var(--color-text-tertiary);
-  width: 40px;
-  height: 40px;
-}
-
 .overlay {
   display: block;
   position: absolute;
@@ -37,6 +28,22 @@
   border: none;
   border-block-end: var(--border-default);
   z-index: 10;
+
+  :global(.display-name) {
+    margin-inline-start: var(--space-1);
+    transition: color 200ms ease-in;
+  }
+
+  .overlay:hover + :global(.display-name) {
+    color: var(--color-text-brand);
+  }
+}
+
+.logo {
+  color: var(--color-text-tertiary);
+  height: 20px;
+  width: auto;
+  margin-inline-start: auto;
 }
 
 .posts {
