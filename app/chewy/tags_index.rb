@@ -34,7 +34,7 @@ class TagsIndex < Chewy::Index
     },
   }
 
-  index_scope ::Tag.listable.where('length(name) <= ?', Tag::HASHTAG_LENGTH_LIMIT)
+  index_scope ::Tag.listable.indexable
 
   crutch :time_period do
     7.days.ago.to_date..0.days.ago.to_date
