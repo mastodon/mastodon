@@ -33,15 +33,20 @@
   border: none;
   border-block-end: var(--border-default);
   z-index: 10;
+  gap: var(--space-2);
 
   :global(.display-name) {
     margin-inline-start: var(--space-1);
-    transition: color 200ms ease-in;
   }
+}
 
-  .overlay:hover + :global(.display-name) {
-    color: var(--color-text-brand);
-  }
+.nameWrapper {
+  display: flex;
+}
+
+.handle {
+  margin-inline-start: var(--space-2);
+  color: var(--color-text-secondary);
 }
 
 .logo {
