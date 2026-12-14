@@ -34,7 +34,7 @@ export const TimelinePosts: React.FC<{
     <div className={classes.posts}>
       {timeline.items.slice(0, numPosts).map((id) => (
         <div key={id} className={classes.post}>
-          <Status id={id} />
+          <Status id={id} showActions={false} />
           <a
             className={classes.overlay}
             href={statusLink({ account, id })}

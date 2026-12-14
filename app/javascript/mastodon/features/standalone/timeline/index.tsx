@@ -9,7 +9,6 @@ import { LoadingIndicator } from '@/mastodon/components/loading_indicator';
 import { FocusTargetProvider } from '@/mastodon/components/navigation_focus_target';
 import { Router } from '@/mastodon/components/router';
 import { usePlainAccount } from '@/mastodon/hooks/useAccount';
-import { useRenderSignal } from '@/mastodon/hooks/useRenderSignal';
 import { initialState } from '@/mastodon/initial_state';
 import { IntlProvider } from '@/mastodon/locales';
 import { store } from '@/mastodon/store';
@@ -24,14 +23,10 @@ const Embed: React.FC<{
   numPosts: number;
 }> = ({ id, showAccount, numPosts }) => {
   const account = usePlainAccount(id);
-  const dispatchRenderSignal = useRenderSignal();
 
   if (!account) {
     return <LoadingIndicator />;
   }
-
-  // This allows us to calculate the correct page height for embeds
-  dispatchRenderSignal();
 
   return (
     <div
