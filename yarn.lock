@@ -3143,7 +3143,7 @@ __metadata:
     express: "npm:5.3.0"
     globals: "npm:17.14.0"
     ioredis: "npm:6.1.1"
-    jsdom: "npm:31.0.1"
+    jsdom: "npm:31.2.0"
     pg: "npm:8.23.1"
     pg-connection-string: "npm:2.14.1"
     pino: "npm:10.4.0"
@@ -6404,21 +6404,21 @@ __metadata:
   languageName: node
   linkType: hard
 
-"bcp-47-match@npm:^2.0.3":
-  version: 2.0.3
-  resolution: "bcp-47-match@npm:2.0.3"
-  checksum: 10c0/ae5c202854df8a9ad4777dc3b49562578495a69164869f365a88c1a089837a9fbbce4c0c44f6f1a5e44c7841f47e91fe6fea00306ca49ce5ec95a7eb71f839c4
+"bcp-47-match@npm:^3.0.0":
+  version: 3.0.0
+  resolution: "bcp-47-match@npm:3.0.0"
+  checksum: 10c0/a85b9cc9831a7e46512c5a80f898f08517b236e279c34493b3db5fd99b20e58546c903d30d74cd5848cdec27fb20408aa884cdd3f3499ba8db55ecd2f72568fe
   languageName: node
   linkType: hard
 
-"bcp-47@npm:^2.1.2":
-  version: 2.1.2
-  resolution: "bcp-47@npm:2.1.2"
+"bcp-47@npm:^3.0.1":
+  version: 3.0.1
+  resolution: "bcp-47@npm:3.0.1"
   dependencies:
     is-alphabetical: "npm:^2.0.0"
     is-alphanumerical: "npm:^2.0.0"
     is-decimal: "npm:^2.0.0"
-  checksum: 10c0/78524dc70cac7efe048457e054c45b1f1b3fafcadef94667ef28d7e409da3627706b991b3e4702bf6affde9a9b37fd209b2d22ee24fff4d27400dbb14bd4f61d
+  checksum: 10c0/85dcb8df998595c3be1166fa5ff3a77f38b5b93f2530e42a03756e4895de60c153635339efe4d9e4a854521db736fbd434effff91f394008817aeefe8805ca0a
   languageName: node
   linkType: hard
 
@@ -9334,34 +9334,34 @@ __metadata:
   languageName: node
   linkType: hard
 
-"jsdom@npm:31.0.1":
-  version: 31.0.1
-  resolution: "jsdom@npm:31.0.1"
+"jsdom@npm:31.2.0":
+  version: 31.2.0
+  resolution: "jsdom@npm:31.2.0"
   dependencies:
     "@exodus/bytes": "npm:^1.16.0"
-    bcp-47: "npm:^2.1.2"
-    bcp-47-match: "npm:^2.0.3"
+    bcp-47: "npm:^3.0.1"
+    bcp-47-match: "npm:^3.0.0"
     data-urls: "npm:^8.0.0"
     decimal.js: "npm:^10.6.0"
     html-encoding-sniffer: "npm:^7.0.0"
     is-potential-custom-element-name: "npm:^1.0.1"
-    lru-cache: "npm:^11.5.3"
-    parse5: "npm:^8.1.0"
-    parse5-parser-stream: "npm:^8.1.0"
+    lru-cache: "npm:^11.6.0"
+    parse5: "npm:^8.1.1"
+    parse5-parser-stream: "npm:^8.1.1"
     saxes: "npm:^6.0.0"
-    tough-cookie: "npm:^6.0.2"
-    undici: "npm:^8.12.3"
+    tough-cookie: "npm:^6.1.0"
+    undici: "npm:^8.14.1"
     w3c-xmlserializer: "npm:^6.0.0"
     webidl-conversions: "npm:^8.0.1"
     whatwg-mimetype: "npm:^5.0.0"
-    whatwg-url: "npm:^17.3.0"
+    whatwg-url: "npm:^17.3.1"
     xml-name-validator: "npm:^5.0.0"
   peerDependencies:
     "@napi-rs/canvas": ^1.0.13
   peerDependenciesMeta:
     "@napi-rs/canvas":
       optional: true
-  checksum: 10c0/e0f5567543401f2897984682a4139e42b8190fe8ed3f5d53f7e391333cb98b553870018685dbea5eb98549649ac8d5980800a774729a19aabca6fa0fd2b5f83d
+  checksum: 10c0/8519d9cff28a24d608702f04e4966e28208f9fa3c32cc79b1357551dbba4d8bb5955b13b7a629cf445e1d77a20d30723a0bfa9c622293ef2c33dc5c220c96d5c
   languageName: node
   linkType: hard
 
@@ -9704,10 +9704,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"lru-cache@npm:^11.0.0, lru-cache@npm:^11.5.3":
-  version: 11.5.3
-  resolution: "lru-cache@npm:11.5.3"
-  checksum: 10c0/2ad9bce6343a3544a1fd15364d8b35609aa52b2593d21fdc4877cabfe003b0f3deca4f9d6e9d13262f06e9e3d159de45c0a2f3edfc3adb46192333b5f146d8ed
+"lru-cache@npm:^11.0.0, lru-cache@npm:^11.6.0":
+  version: 11.6.0
+  resolution: "lru-cache@npm:11.6.0"
+  checksum: 10c0/ed8fa3a937130f927be3aca00c58293841bf516dea3fe1e7de11d685941fc9c090dc3345d8e664647af4d4b3c9d095913b7f7eb5ba345068903efb66c940c8a3
   languageName: node
   linkType: hard
 
@@ -10657,7 +10657,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"parse5-parser-stream@npm:^8.1.0":
+"parse5-parser-stream@npm:^8.1.1":
   version: 8.1.1
   resolution: "parse5-parser-stream@npm:8.1.1"
   dependencies:
@@ -10666,7 +10666,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"parse5@npm:^8.1.0, parse5@npm:^8.1.1":
+"parse5@npm:^8.1.1":
   version: 8.1.1
   resolution: "parse5@npm:8.1.1"
   dependencies:
@@ -13253,7 +13253,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"tough-cookie@npm:^6.0.2, tough-cookie@npm:^6.1.0":
+"tough-cookie@npm:^6.1.0":
   version: 6.1.0
   resolution: "tough-cookie@npm:6.1.0"
   dependencies:
@@ -13548,10 +13548,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"undici@npm:^8.12.3, undici@npm:^8.4.1":
-  version: 8.13.1
-  resolution: "undici@npm:8.13.1"
-  checksum: 10c0/ee202b4da4f4a663e723696c6d6f6f27f3424aaddd652ceccf1062beaddce171809445cbdbedc50dcd53f0119a1fe8ce20f7c5d320039e71915418dfc98b58a0
+"undici@npm:^8.14.1, undici@npm:^8.4.1":
+  version: 8.14.1
+  resolution: "undici@npm:8.14.1"
+  checksum: 10c0/ce604ad22d8387b49a97d4e264f7ced1ec8468129baed6da7a9787ee5c90738726d6f14cfc70b983e23c4911df9c6b2f5b4a321ee85520598c0f755e01692d76
   languageName: node
   linkType: hard
 
@@ -14029,14 +14029,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"whatwg-url@npm:^17.1.2, whatwg-url@npm:^17.3.0":
-  version: 17.3.0
-  resolution: "whatwg-url@npm:17.3.0"
+"whatwg-url@npm:^17.1.2, whatwg-url@npm:^17.3.1":
+  version: 17.3.1
+  resolution: "whatwg-url@npm:17.3.1"
   dependencies:
     "@exodus/bytes": "npm:^1.16.0"
     tr46: "npm:^7.0.0"
     webidl-conversions: "npm:^8.0.1"
-  checksum: 10c0/865502309e64e3e46c6e68307da4e517b45630752479d4a117ea5c3bd6ce97be5d2a36072ae0e4ad5dc5fe80e1f00c5dc665e1f9a99c3bc9fd5b7d1127e965c8
+  checksum: 10c0/bcd064aee3c86c8fa6514b57768fac99c916f8b327b18c73645121ab437022061cbf5377d348c20a436db028b33a2e93106a65adbf968a1dded69d1654952788
   languageName: node
   linkType: hard
 
