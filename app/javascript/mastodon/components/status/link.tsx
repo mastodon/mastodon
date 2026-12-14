@@ -131,7 +131,10 @@ const LinkEmbedCard: React.FC<{
           <Blurhash hash={card.blurhash} dummy={!useBlurhash} />
 
           {!status.hidden && (
-            <div data-interactive-post-content='true'>
+            <div
+              data-interactive-post-content='true'
+              className={classes.gallerySpoilerBox}
+            >
               <Button size='sm' variant='solid' onClick={onShow}>
                 <FormattedMessage
                   id='content_warning.media.show_short'
