@@ -85,10 +85,6 @@ export const MediaItem: React.FC<{
 
   const badges = [];
 
-  if (description && description.length > 0) {
-    badges.push(<AltTextBadge key='alt' description={description} />);
-  }
-
   if (!visible) {
     thumbnail = (
       <div className='media-gallery__item__overlay'>
@@ -160,19 +156,13 @@ export const MediaItem: React.FC<{
 
     if (type === 'gifv') {
       badges.push(
-        <span
-          key='gif'
-          className='media-gallery__alt__label media-gallery__alt__label--non-interactive'
-        >
+        <span key='gif' className='media-gallery__label'>
           GIF
         </span>,
       );
     } else {
       badges.push(
-        <span
-          key='video'
-          className='media-gallery__alt__label media-gallery__alt__label--non-interactive'
-        >
+        <span key='video' className='media-gallery__label'>
           {formatTime(Math.floor(duration))}
         </span>,
       );
@@ -206,6 +196,8 @@ export const MediaItem: React.FC<{
       {badges.length > 0 && (
         <div className='media-gallery__item__badges'>{badges}</div>
       )}
+
+      {description && <AltTextBadge description={description} />}
     </div>
   );
 };
