@@ -71,3 +71,4 @@ The following table summarizes those limits.
 | Media and avatar/header descriptions (`name`/`summary`)       | 10000      | Description will be truncated      |
 | Collection name (`FeaturedCollection` `name`)                 | 256        | Name will be truncated             |
 | Collection description (`FeaturedCollection` `summary`)       | 2048       | Description will be truncated      |
+| Hashtag name                                                  | 512        | Hashtag will be ignored            |
