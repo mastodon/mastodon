@@ -85,10 +85,6 @@ export const MediaItem: React.FC<{
 
   const badges = [];
 
-  if (description && description.length > 0) {
-    badges.push(<AltTextBadge key='alt' description={description} />);
-  }
-
   if (!visible) {
     thumbnail = (
       <div className='media-gallery__item__overlay'>
@@ -206,6 +202,8 @@ export const MediaItem: React.FC<{
       {badges.length > 0 && (
         <div className='media-gallery__item__badges'>{badges}</div>
       )}
+
+      {description && <AltTextBadge description={description} />}
     </div>
   );
 };
