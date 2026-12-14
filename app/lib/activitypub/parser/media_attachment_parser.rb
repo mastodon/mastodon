@@ -11,7 +11,8 @@ class ActivityPub::Parser::MediaAttachmentParser
   def significantly_changes?(previous_record)
     remote_url != previous_record.remote_url ||
       thumbnail_remote_url != previous_record.thumbnail_remote_url ||
-      description != previous_record.description
+      description != previous_record.description ||
+      normalized_focus != previous_record.focus
   end
 
   def remote_url
@@ -36,6 +37,15 @@ class ActivityPub::Parser::MediaAttachmentParser
 
   def focus
     @json['focalPoint']
+  end
+
+  # `MediaAttachment#focus` returns the stored point as an `"x,y"` string
+  # (or nil), so normalize the incoming `focalPoint` the same way before
+  # comparing. A removed focal point therefore counts as a change.
+  def normalized_focus
+    return if focus.blank?
+
+    (focus.is_a?(Enumerable) ? focus : focus.split(',')).map(&:to_f).join(',')
   end
 
   def blurhash

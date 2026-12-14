@@ -270,12 +270,19 @@ class MediaAttachment < ApplicationRecord
   end
 
   def focus=(point)
-    return if point.blank?
-
-    x, y = (point.is_a?(Enumerable) ? point : point.split(',')).map(&:to_f)
-
     meta = (file.instance_read(:meta) || {}).with_indifferent_access.slice(*META_KEYS)
-    meta['focus'] = { 'x' => x, 'y' => y }
+
+    if point.blank?
+      # A blank point means the focal point was removed (e.g. a remote
+      # update that no longer carries `focalPoint`), so clear any
+      # previously stored value instead of keeping it.
+      return unless meta.key?('focus')
+
+      meta.delete('focus')
+    else
+      x, y = (point.is_a?(Enumerable) ? point : point.split(',')).map(&:to_f)
+      meta['focus'] = { 'x' => x, 'y' => y }
+    end
 
     file.instance_write(:meta, meta)
   end

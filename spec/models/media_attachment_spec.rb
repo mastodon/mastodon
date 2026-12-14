@@ -21,6 +21,29 @@ RSpec.describe MediaAttachment, :attachment_processing do
     end
   end
 
+  describe '#focus=' do
+    let(:media_attachment) { described_class.new }
+
+    it 'stores the focal point' do
+      media_attachment.focus = [0.3, -0.4]
+
+      expect(media_attachment.focus).to eq '0.3,-0.4'
+    end
+
+    it 'clears a previously stored focal point when given a blank point' do
+      media_attachment.focus = [0.3, -0.4]
+      media_attachment.focus = nil
+
+      expect(media_attachment.focus).to be_nil
+    end
+
+    it 'does nothing when given a blank point and no focal point is stored' do
+      media_attachment.focus = nil
+
+      expect(media_attachment.focus).to be_nil
+    end
+  end
+
   describe 'local?' do
     subject { media_attachment.local? }
 
