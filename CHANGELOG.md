@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+## [4.7.9] - 2026-12-14
+
+### Security
+
+- Fix search index ingestion denial of service (#42329 and #42332 by @ClearlyClaire and @rixx)
+- Updated dependencies
+
+### Added
+
+- Add support for `revoked` and `expires` to FEP-521a keypairs (#42194 by @ClearlyClaire)
+
 ## [4.7.8] - 2026-12-10
 
 ### Security
