@@ -3546,6 +3546,11 @@ a.status-card {
         opacity: 0.4;
       }
     }
+
+    .boost-button {
+      --fg: var(--color-text-on-media);
+      --bg-hover: rgb(from var(--color-text-on-media) r g b / 10%);
+    }
   }
 }
 
