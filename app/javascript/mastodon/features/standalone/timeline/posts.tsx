@@ -6,6 +6,8 @@ import { Status } from '@/mastodon/components/status';
 import { selectTimelineByParams } from '@/mastodon/selectors/timelines';
 import { useAppDispatch, useAppSelector } from '@/mastodon/store';
 
+import classes from './styles.module.scss';
+
 export const TimelinePosts: React.FC<{
   accountId: string;
   numPosts: number;
@@ -26,7 +28,7 @@ export const TimelinePosts: React.FC<{
   }
 
   return (
-    <div>
+    <div className={classes.posts}>
       {timeline.items.slice(0, numPosts).map((value) => (
         <Status id={value} key={value} />
       ))}

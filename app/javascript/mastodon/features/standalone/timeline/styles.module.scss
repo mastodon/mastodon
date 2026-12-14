@@ -1,6 +1,7 @@
 .root {
-  position: relative;
   padding: var(--space-4);
+  height: 100%;
+  overflow: hidden;
 }
 
 .logo {
@@ -16,4 +17,8 @@
   display: block;
   position: absolute;
   inset: 0;
+}
+
+.posts {
+  overflow-y: auto;
 }
