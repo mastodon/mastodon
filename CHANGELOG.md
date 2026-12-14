@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [4.4.32] - 2026-12-14
+
+### Security
+
+- Fix search index ingestion denial of service (#42329 and #42332 by @ClearlyClaire and @rixx)
+
 ## [4.4.31] - 2026-12-10
 
 ### Security
