@@ -156,19 +156,13 @@ export const MediaItem: React.FC<{
 
     if (type === 'gifv') {
       badges.push(
-        <span
-          key='gif'
-          className='media-gallery__alt__label media-gallery__alt__label--non-interactive'
-        >
+        <span key='gif' className='media-gallery__label'>
           GIF
         </span>,
       );
     } else {
       badges.push(
-        <span
-          key='video'
-          className='media-gallery__alt__label media-gallery__alt__label--non-interactive'
-        >
+        <span key='video' className='media-gallery__label'>
           {formatTime(Math.floor(duration))}
         </span>,
       );
