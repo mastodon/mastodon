@@ -4,6 +4,8 @@ class EmailSubscriptionMailer < ApplicationMailer
   include BulkMailSettingsConcern
   include Redisable
 
+  STATUS_EXCERPT_LENGTH = 17
+
   layout 'mailer'
 
   helper :accounts
@@ -30,11 +32,19 @@ class EmailSubscriptionMailer < ApplicationMailer
     @statuses = statuses
 
     I18n.with_locale(locale) do
-      mail subject: I18n.t(@statuses.size == 1 ? 'singular' : 'plural', scope: 'email_subscription_mailer.notification.subject', name: @subscription.account.display_name, excerpt: @statuses.first.text.truncate(17))
+      mail subject: notification_subject
     end
   end
 
   private
+
+  def notification_subject
+    if @statuses.one?
+      I18n.t('email_subscription_mailer.notification.subject.singular', excerpt: @statuses.first.text.truncate(STATUS_EXCERPT_LENGTH))
+    else
+      I18n.t('email_subscription_mailer.notification.subject.plural', name: @subscription.account.display_name)
+    end
+  end
 
   def set_list_headers
     headers(
