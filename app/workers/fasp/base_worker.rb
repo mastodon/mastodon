@@ -8,7 +8,7 @@ class Fasp::BaseWorker
   private
 
   def with_provider(provider)
-    return unless provider.confirmed? && provider.available?
+    return unless provider.in_use? && provider.available?
 
     begin
       yield

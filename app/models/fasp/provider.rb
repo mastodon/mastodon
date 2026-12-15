@@ -6,16 +6,16 @@
 #
 #  id                      :bigint(8)        not null, primary key
 #  base_url                :string           not null
-#  confirmed               :boolean          default(FALSE), not null
 #  contact_email           :string
 #  delivery_last_failed_at :datetime
 #  fediverse_account       :string
 #  name                    :string           not null
 #  privacy_policy          :jsonb
-#  provider_public_key_pem :string           not null
-#  remote_identifier       :string           not null
-#  server_private_key_pem  :string           not null
+#  provider_public_key_pem :string
+#  remote_identifier       :string
+#  server_private_key_pem  :string
 #  sign_in_url             :string
+#  state                   :integer          default("known"), not null
 #  created_at              :datetime         not null
 #  updated_at              :datetime         not null
 #
@@ -24,6 +24,10 @@ class Fasp::Provider < ApplicationRecord
 
   RETRY_INTERVAL = 1.hour
 
+  self.ignored_columns += %w(confirmed)
+
+  enum :state, { known: 0, in_use: 1, paused: 2 }
+
   has_many :fasp_backfill_requests, inverse_of: :fasp_provider, class_name: 'Fasp::BackfillRequest', dependent: :delete_all
   has_many :fasp_debug_callbacks, inverse_of: :fasp_provider, class_name: 'Fasp::DebugCallback', dependent: :delete_all
   has_many :fasp_subscriptions, inverse_of: :fasp_provider, class_name: 'Fasp::Subscription', dependent: :delete_all
@@ -31,14 +35,14 @@ class Fasp::Provider < ApplicationRecord
 
   validates :name, presence: true
   validates :base_url, presence: true, url: true
-  validates :provider_public_key_pem, presence: true
-  validates :remote_identifier, presence: true
 
-  before_create :create_keypair
+  with_options if: :in_use? do
+    validates :provider_public_key_pem, presence: true
+    validates :remote_identifier, presence: true
+  end
 
-  scope :confirmed, -> { where(confirmed: true) }
   scope :with_capability, lambda { |capability_name|
-    joins(:fasp_capabilities).where(fasp_capabilities: { name: capability_name, enabled: true })
+    in_use.joins(:fasp_capabilities).where(fasp_capabilities: { name: capability_name, enabled: true })
   }
 
   accepts_nested_attributes_for :fasp_capabilities
@@ -48,7 +52,7 @@ class Fasp::Provider < ApplicationRecord
   end
 
   def capability_enabled?(capability_name)
-    return false unless confirmed?
+    return false unless in_use?
 
     fasp_capabilities.exists?(name: capability_name, enabled: true)
   end
@@ -89,9 +93,8 @@ class Fasp::Provider < ApplicationRecord
     "#{base}#{path}"
   end
 
-  def update_info!(confirm: false)
+  def update_info!
     self.class.transaction do
-      self.confirmed = true if confirm
       provider_info = Fasp::Request.new(self).get('/provider_info')
       assign_attributes(
         privacy_policy: provider_info['privacyPolicy'],

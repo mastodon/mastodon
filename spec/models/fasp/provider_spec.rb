@@ -6,7 +6,7 @@ RSpec.describe Fasp::Provider do
   include ProviderRequestHelper
 
   describe '#capability_enabled?' do
-    subject { Fabricate(:fasp_provider, confirmed:, fasp_capabilities:) }
+    subject { Fabricate(:fasp_provider, state:, fasp_capabilities:) }
 
     let(:fasp_capabilities) do
       [
@@ -15,8 +15,8 @@ RSpec.describe Fasp::Provider do
       ]
     end
 
-    context 'when the provider is not confirmed' do
-      let(:confirmed) { false }
+    context 'when the provider is not in use' do
+      let(:state) { :known }
 
       it 'always returns false' do
         expect(subject).to_not be_capability_enabled('one')
@@ -24,8 +24,8 @@ RSpec.describe Fasp::Provider do
       end
     end
 
-    context 'when the provider is confirmed' do
-      let(:confirmed) { true }
+    context 'when the provider is in use' do
+      let(:state) { :in_use }
 
       it 'returns true for enabled and false for disabled or missing capabilities' do
         expect(subject).to_not be_capability_enabled('one')
@@ -112,31 +112,15 @@ RSpec.describe Fasp::Provider do
                             })
     end
 
-    context 'when setting confirm to `true`' do
-      it 'updates the provider and marks it as `confirmed`' do
-        subject.update_info!(confirm: true)
+    it 'updates the provider' do
+      subject.update_info!
 
-        expect(subject.contact_email).to eq 'newcontact@example.com'
-        expect(subject.fediverse_account).to eq '@newfedi@social.example.com'
-        expect(subject.privacy_policy).to eq 'https::///example.com/privacy'
-        expect(subject.sign_in_url).to eq 'https://myprov.example.com/sign_in'
-        expect(subject).to be_confirmed
-        expect(subject).to be_persisted
-        expect(subject.fasp_capabilities).to be_present
-      end
-    end
-
-    context 'when setting confirm to `false`' do
-      it 'updates the provider but does not mark it as `confirmed`' do
-        subject.update_info!
-
-        expect(subject.contact_email).to eq 'newcontact@example.com'
-        expect(subject.fediverse_account).to eq '@newfedi@social.example.com'
-        expect(subject.privacy_policy).to eq 'https::///example.com/privacy'
-        expect(subject.sign_in_url).to eq 'https://myprov.example.com/sign_in'
-        expect(subject).to_not be_confirmed
-        expect(subject).to be_persisted
-      end
+      expect(subject.contact_email).to eq 'newcontact@example.com'
+      expect(subject.fediverse_account).to eq '@newfedi@social.example.com'
+      expect(subject.privacy_policy).to eq 'https::///example.com/privacy'
+      expect(subject.sign_in_url).to eq 'https://myprov.example.com/sign_in'
+      expect(subject).to be_persisted
+      expect(subject.fasp_capabilities).to be_present
     end
   end
 

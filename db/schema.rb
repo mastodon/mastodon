@@ -598,19 +598,20 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_182613) do
   end
 
   create_table "fasp_providers", force: :cascade do |t|
-    t.string "base_url", null: false
     t.boolean "confirmed", default: false, null: false
-    t.string "contact_email"
-    t.datetime "created_at", null: false
-    t.datetime "delivery_last_failed_at"
-    t.string "fediverse_account"
     t.string "name", null: false
-    t.jsonb "privacy_policy"
-    t.string "provider_public_key_pem", null: false
-    t.string "remote_identifier", null: false
-    t.string "server_private_key_pem", null: false
+    t.string "base_url", null: false
     t.string "sign_in_url"
+    t.string "remote_identifier"
+    t.string "provider_public_key_pem"
+    t.string "server_private_key_pem"
+    t.jsonb "privacy_policy"
+    t.string "contact_email"
+    t.string "fediverse_account"
+    t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.datetime "delivery_last_failed_at"
+    t.integer "state", default: 0, null: false
     t.index ["base_url"], name: "index_fasp_providers_on_base_url", unique: true
   end
 
