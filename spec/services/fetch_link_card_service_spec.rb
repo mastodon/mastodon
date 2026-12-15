@@ -16,6 +16,7 @@ RSpec.describe FetchLinkCardService do
     stub_request(:get, 'http://example.com/redirect-to-404').to_return(status: 302, headers: { 'Location' => 'http://example.com/not-found' })
     stub_request(:get, 'http://example.com/oembed?url=http://example.com/html').to_return(headers: { 'Content-Type' => 'application/json' }, body: '{ "version": "1.0", "type": "link", "title": "oEmbed title" }')
     stub_request(:get, 'http://example.com/oembed?format=json&url=http://example.com/html').to_return(headers: { 'Content-Type' => 'application/json' }, body: '{ "version": "1.0", "type": "link", "title": "oEmbed title" }')
+    stub_request(:get, 'http://example.com/oembed?url=http://example.com/live').to_return(headers: { 'Content-Type' => 'application/json' }, body: '{ "version": "1.0", "type": "video", "html": "<iframe></iframe>" }')
 
     stub_request(:get, 'http://example.xn--fiqs8s')
     stub_request(:get, 'http://example.com/日本語')
@@ -285,6 +286,17 @@ RSpec.describe FetchLinkCardService do
         it 'uses the original URL' do
           expect(status.preview_card&.url).to eq 'http://example.com/redirect-to-404'
         end
+      end
+    end
+
+    context 'with a URL of a page with a video oEmbed response missing the title' do
+      let(:html) { '<!doctype html><title>Hello world</title><meta property="og:title" content="OpenGraph title"><link rel="alternate" type="application/json+oembed" href="http://example.com/oembed?url=http://example.com/live">' }
+      let(:status) { Fabricate(:status, text: 'http://example.com/html') }
+
+      it 'creates preview card from OpenGraph' do
+        expect(a_request(:get, 'http://example.com/oembed?url=http://example.com/live')).to have_been_made.once
+        expect(status.preview_card).to_not be_nil
+        expect(status.preview_card.title).to eq 'OpenGraph title'
       end
     end
 
