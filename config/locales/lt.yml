@@ -306,6 +306,7 @@ lt:
         update_ip_block_html: "%{name} pakeitė taisyklę IP %{target}"
         update_report_html: "%{name} atnaujino ataskaitą %{target}"
         update_status_html: "%{name} atnaujino įrašą %{target}"
+        update_tag_html: "%{name} pakeitė %{target} nustatymus: "
         update_user_role_html: "%{name} pakeitė %{target} vaidmenį"
         update_username_block_html: "%{name} atnaujino taisyklę naudotojo vardams, turintiems %{target}"
       deleted_account: ištrinta paskyra
@@ -462,6 +463,10 @@ lt:
       reset: Išvalyti
       resolved_dns_records_hint_html: Domeno vardas nukreipia į šiuos MX domenus, kurie galiausiai yra atsakingi už el. laiškų priėmimą. Užblokuojant MX domeną, bus užblokuota registracija iš bet kurio el. pašto adreso, kuris naudoja tą patį MX domeną, net jei matomas domeno vardas yra kitoks. <strong>Būkite atsargūs, kad neužblokuotumėte pagrindinių el. pašto paslaugų teikėjų.</strong>
       search: Paieška
+    email_subscriptions:
+      compliance_settings:
+        privacy_policy:
+          hint: Nuoroda į šią politiką pateikta kiekvieno el. laiško apačioje
     export_domain_allows:
       new:
         title: Importuoti domeno leidžiamus
@@ -484,7 +489,7 @@ lt:
       title: FAST
     follow_recommendations:
       description_html: "<strong>Rekomendacijos padeda naujiems vartotojams greitai rasti įdomų turinį</strong>. Kai vartotojas nėra pakankamai bendravęs su kitais, kad būtų galima suformuoti asmeninį turinį, vietoj to rekomenduojami šios paskyros. Jos perskaičiuojamos kasdien, remiantis kas pastaruoju metu sulaukė didžiausio susidomėjimo ir turi daugiausiai vietinių sekėjų tam tikra kalba."
-      language: Kalbui
+      language: Kalba
       status: Būsena
       suppress: Slėpti rekomendacijas
       suppressed: Paslėpta
@@ -591,6 +596,7 @@ lt:
       unassign: Nepriskirti
       unresolved: Neišspręsti
       updated_at: Atnaujinti
+      view_profile: Peržiūrėti profilį
     roles:
       categories:
         invites: Kvietimai
@@ -607,6 +613,11 @@ lt:
     rules:
       description_html: Nors dauguma teigia, kad perskaitė paslaugų teikimo sąlygas ir su jomis sutinka, paprastai žmonės jas perskaito tik tada, kai kyla problema. <strong>Padarykite, kad jūsų serverio taisykles būtų lengviau peržvelgti iš pirmo žvilgsnio, pateikdami jas paprastu sąrašu su punkteliais.</strong> Stenkitės, kad atskiros taisyklės būtų trumpos ir paprastos, tačiau taip pat stenkitės jų neskaidyti į daug atskirų punktų.
     settings:
+      about:
+        title: Apie
+      appearance:
+        preamble: Keisti „Mastodon“ žiniatinklio sąsają.
+        title: Išvaizda
       branding:
         preamble: Jūsų serverio pavadinimas išskiria jį iš kitų tinklo serverių. Ši informacija gali būti rodoma įvairiose aplinkose, pavyzdžiui, „Mastodon“ žiniatinklio sąsajoje, programėlėse, nuorodų peržiūrose kitose svetainėse, žinučių programėlėse ir pan. Dėl to geriausia, kad ši informacija būtų aiški, trumpa ir glausta.
         title: Firminio ženklo kūrimas
@@ -967,6 +978,10 @@ lt:
       your_appeal_approved: Tavo apeliacija buvo patvirtinta
       your_appeal_pending: Pateikei apeliaciją
       your_appeal_rejected: Tavo apeliacija buvo atmesta
+  edit_profile:
+    privacy_redesign_body: Dabar sprendimą, ar rodyti savo sekamus asmenis ir sekėjus, galima priimti tiesiogiai iš savo profilio.
+    redesign_button: Eiti ten
+    redesign_title: Pasiekiama nauja profilio redagavimo funkcija
   email_subscription_mailer:
     confirmation:
       action: Patvirtinkite el. pašto adresą
