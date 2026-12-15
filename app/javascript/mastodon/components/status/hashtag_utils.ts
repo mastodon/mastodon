@@ -66,6 +66,40 @@ function localeAwareInclude(collection: string[], value: string) {
   );
 }
 
+/**
+ * Removes the last line from the content and returns an element containing it
+ * This is usually the last paragraph, but if the content ends with a link outside of a paragraph,
+ * it is everything after the last line break or block
+ */
+function extractLastLine(content: DocumentFragment, lastChild: ChildNode) {
+  if (!(lastChild instanceof HTMLAnchorElement)) {
+    return content.removeChild(lastChild);
+  }
+
+  const lastLine = document.createElement('p');
+  let node: ChildNode | null = lastChild;
+
+  while (
+    node &&
+    !(node instanceof Element && node.matches('br, p, pre, blockquote, ul, ol'))
+  ) {
+    lastLine.prepend(node);
+    node = content.lastChild;
+  }
+
+  return lastLine;
+}
+
+function removeTrailingLineBreaks(content: DocumentFragment) {
+  while (
+    content.lastChild &&
+    (content.lastChild instanceof HTMLBRElement ||
+      !content.lastChild.textContent?.trim())
+  ) {
+    content.lastChild.remove();
+  }
+}
+
 // We use an intermediate function here to make it easier to test
 export function computeHashtagBarForStatus(
   status: Pick<
@@ -97,7 +131,7 @@ export function computeHashtagBarForStatus(
 
   if (!lastChild || lastChild.nodeType === Node.TEXT_NODE) return defaultResult;
 
-  template.content.removeChild(lastChild);
+  const lastLine = extractLastLine(template.content, lastChild);
   const contentWithoutLastLine = template;
 
   // First, try to parse
@@ -117,7 +151,7 @@ export function computeHashtagBarForStatus(
 
   const normalizedTagNames = tagNames.map((tag) => tag.normalize('NFKC'));
 
-  Array.from(lastChild.childNodes).forEach((node) => {
+  Array.from(lastLine.childNodes).forEach((node) => {
     if (isNodeLinkHashtag(node) && node.textContent) {
       const normalized = normalizeHashtag(node.textContent);
 
@@ -154,6 +188,7 @@ export function computeHashtagBarForStatus(
     // if the last line only contains hashtags, and we either:
     // - have other content in the status
     // - dont have other content, but a media and no CW. If it has a CW, then we do not remove the content to avoid having an empty content behind the CW button
+    removeTrailingLineBreaks(contentWithoutLastLine.content);
     statusContent = contentWithoutLastLine.innerHTML;
     // and add the tags to the bar
     hashtagsInBar.push(...lastLineHashtags);
