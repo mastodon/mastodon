@@ -16,16 +16,20 @@ const meta = {
   title: 'Components/Conceal',
   args: {
     active: true,
+    blurBackground: true,
     blurRadius: 20,
   },
   argTypes: {
+    blurBackground: {
+      control: 'boolean',
+    },
     blurRadius: {
       control: { type: 'range', min: 1, max: 50 },
     },
   },
   render(props) {
     return (
-      <Conceal {...props} blurBackground style={style}>
+      <Conceal {...props} style={style}>
         <img
           src='https://cataas.com/cat/bYBTjiFUqjUPIBUD'
           width='1280'
@@ -50,7 +54,6 @@ export const Controls: Story = {
     return (
       <Conceal
         active={isActive}
-        blurBackground
         controls={
           <Button variant='solid' onClick={onToggle}>
             {isActive ? 'Show' : 'Hide'}

@@ -6,6 +6,7 @@ export const Conceal: React.FC<
   {
     active: boolean;
     activeClassName?: string;
+    /** Add scaled duplicate children, to fix issues with the borders blurring into the background. */
     blurBackground?: boolean;
     blurRadius?: number;
     containerClassName?: string;
