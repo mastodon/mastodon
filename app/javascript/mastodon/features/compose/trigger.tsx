@@ -257,7 +257,7 @@ export const ComposeButton: React.FC<{
           onClick={handleMinimizedTextClick}
         >
           {!isMinimized ? (
-            <ComposeForm autoFocus={false} className={classes.composeForm} />
+            <ComposeForm className={classes.composeForm} />
           ) : (
             <ComposeFormHeader />
           )}
