@@ -1,0 +1,58 @@
+.root {
+  --fade-time: 100ms;
+
+  overflow: hidden;
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(
+      var(--color-bg-highlight) 1px,
+      transparent 0
+    );
+    background-size: var(--space-2) var(--space-2);
+    background-repeat: repeat;
+    z-index: 2;
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      visibility 0s linear var(--fade-time),
+      opacity var(--fade-time) ease-in-out;
+  }
+}
+
+.active::after {
+  visibility: visible;
+  opacity: 1;
+  transition:
+    visibility 0s linear 0s,
+    opacity var(--fade-time) ease-in-out;
+}
+
+.container {
+  filter: blur(0);
+  will-change: filter;
+  transition: filter var(--fade-time) ease;
+}
+
+.concealed {
+  filter: blur(var(--blur-radius, 20px));
+}
+
+.background {
+  position: absolute;
+  inset: 0;
+  transform: scale(1.1);
+  z-index: -1;
+}
+
+.controls {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}

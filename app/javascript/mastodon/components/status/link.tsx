@@ -133,7 +133,7 @@ const LinkEmbedCard: React.FC<{
           {!status.hidden && (
             <div
               data-interactive-post-content='true'
-              className={classes.gallerySpoilerBox}
+              className={classes.cardMediaSpoilerButton}
             >
               <Button size='sm' variant='solid' onClick={onShow}>
                 <FormattedMessage

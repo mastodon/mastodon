@@ -1,10 +1,7 @@
 @use '@/styles/mastodon/mixins';
 
 .galleryWrapper {
-  position: relative;
   border-radius: var(--radius-4);
-  overflow: hidden;
-  filter: blur(0); // Fixes issue in Chromium where the child blur radius is ignoring overflow: hidden.
 
   :global(.media-gallery) {
     margin-top: 0;
@@ -51,17 +48,7 @@
   }
 }
 
-.gallerySpoilerBox,
-.gallerySpoilerButton {
-  position: absolute;
-  z-index: 10;
-}
-
 .gallerySpoilerBox {
-  display: grid;
-  place-content: center;
-  inset: 0;
-
   > p {
     @include mixins.type-body-compact;
 
@@ -72,6 +59,8 @@
 }
 
 .gallerySpoilerButton {
+  position: absolute;
+  z-index: 10;
   inset-block-start: var(--space-2);
   inset-inline-end: var(--space-2);
 }
@@ -144,6 +133,14 @@
     height: 100%;
     width: 100%;
   }
+}
+
+.cardMediaSpoilerButton {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .cardAuthors {

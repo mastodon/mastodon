@@ -87,27 +87,30 @@ export function mainMediaAttachmentFactory(type: MediaAttachmentType) {
 
 type MediaData = Record<
   '1' | '2' | '3',
-  { url: string; width: number; height: number }
+  { url: string; width: number; height: number; blurhash?: string }
 >;
 
-const imageIdToData = {
+const imageIdToData: MediaData = {
   '1': {
     url: 'https://cataas.com/cat/bYBTjiFUqjUPIBUD',
+    blurhash: 'LLFY.QIA%NM{~URPofRk?ZaeRPRj',
     width: 1280,
     height: 964,
   },
   '2': {
     url: 'https://cataas.com/cat/YFaQ4xWYoWURSz37',
+    blurhash: 'L:IhKgof%Mj[~pj[t7j[xuazM{j[',
     width: 964,
     height: 1280,
   },
   '3': {
     url: 'https://cataas.com/cat/EbVq9zMc4Xxv7s73',
+    blurhash: 'LJDl+dV=RkWE~VnNV@ayV#jIRio0',
     width: 960,
     height: 1280,
   },
-} satisfies MediaData;
-const gifIdToData = {
+};
+const gifIdToData: MediaData = {
   '1': {
     url: 'https://www.pexels.com/download/video/11760787/',
     width: 2160,
@@ -123,7 +126,7 @@ const gifIdToData = {
     width: 3840,
     height: 2160,
   },
-} satisfies MediaData;
+};
 
 export function extraAttachmentFactory(
   type: ExtraAttachmentType,
@@ -136,12 +139,19 @@ export function extraAttachmentFactory(
         id,
         type: 'image',
         url: metaData.url,
+        blurhash: metaData.blurhash,
         meta: {
           original: {
             width: metaData.width,
             height: metaData.height,
             size: `${metaData.width}x${metaData.height}`,
             aspect: metaData.width / metaData.height,
+          },
+          small: {
+            width: metaData.width / 10,
+            height: metaData.height / 10,
+            size: `${metaData.width / 10}x${metaData.height / 10}`,
+            aspect: metaData.width / 10 / (metaData.height / 10),
           },
         },
       });
@@ -150,10 +160,15 @@ export function extraAttachmentFactory(
         id,
         type: 'gifv',
         url: metaData.url,
+        blurhash: metaData.blurhash,
         meta: {
           original: {
             width: metaData.width,
             height: metaData.height,
+          },
+          small: {
+            width: metaData.width / 10,
+            height: metaData.height / 10,
           },
         },
       });
