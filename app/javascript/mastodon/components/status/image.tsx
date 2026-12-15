@@ -10,9 +10,9 @@ import type { MediaAttachmentShape } from '@/mastodon/models/status';
 import { useAppDispatch } from '@/mastodon/store';
 
 import { AltTextBadge } from '../alt_text_badge';
+import { Conceal } from '../conceal';
 
 import classes from './image.module.scss';
-import mainClasses from './styles.module.scss';
 import type { StatusImageAttachmentJSON } from './types';
 import { attachmentAspectRatio } from './utils';
 
@@ -169,37 +169,33 @@ export const StatusImageGrid: React.FC<
     className?: string;
     sensitive?: boolean;
   } & React.ComponentPropsWithRef<'div'>
-> = ({ count, children, className, sensitive, ...props }) => {
+> = ({ count, children, className, sensitive = false, ...props }) => {
   if (count <= 1) {
     return (
-      <div
+      <Conceal
+        active={sensitive}
+        blurBackground
         className={classNames(
           className,
           classes.mediaRoot,
           classes.mediaSingle,
-          mainClasses.contentWarningBlur,
-          sensitive && mainClasses.contentWarningBlurActive,
         )}
         {...props}
       >
         {children}
-      </div>
+      </Conceal>
     );
   }
 
   return (
-    <div
-      className={classNames(
-        className,
-        classes.mediaRoot,
-        classes.mediaGrid,
-        mainClasses.contentWarningBlur,
-        sensitive && mainClasses.contentWarningBlurActive,
-      )}
+    <Conceal
+      active={sensitive}
+      blurBackground
+      className={classNames(className, classes.mediaRoot, classes.mediaGrid)}
       data-number={count}
       {...props}
     >
       {children}
-    </div>
+    </Conceal>
   );
 };
