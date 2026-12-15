@@ -40,7 +40,11 @@ export const ColumnsArea: React.FC<{
 
   if (minimalShell) {
     return (
-      <div ref={ref} className={classNames(classes.root, classes.rootMinimal)}>
+      <div
+        ref={ref}
+        data-content-root
+        className={classNames(classes.root, classes.rootMinimal)}
+      >
         {isMobile && <MobileNavigation />}
         <div className={classes.main}>
           <div>{children}</div>
@@ -55,6 +59,7 @@ export const ColumnsArea: React.FC<{
     return (
       <div
         ref={ref}
+        data-content-root
         className={classes.root}
         data-collapsed={isSidebarCollapsed}
       >
@@ -75,6 +80,7 @@ export const ColumnsArea: React.FC<{
   return (
     <div
       ref={ref}
+      data-content-root
       className={multiColClasses.root}
       data-collapsed={isSidebarCollapsed}
     >
