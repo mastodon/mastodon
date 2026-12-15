@@ -27,6 +27,14 @@ RSpec.describe ReactionValidator do
 
       context 'with emoji already used' do
         it { is_expected.to allow_value('❤️').for(:name) }
+
+        describe '#limit_reached?' do
+          let(:reaction) { Fabricate.build(:announcement_reaction, announcement:, name: '❤️') }
+
+          it 'excludes all reactions with the same name when checking the limit' do
+            expect(described_class.new.send(:limit_reached?, reaction)).to be false
+          end
+        end
       end
 
       context 'with emoji not already used' do
