@@ -7,6 +7,8 @@ RSpec.describe Tag do
 
   describe 'Validations' do
     describe 'name' do
+      it { is_expected.to validate_length_of(:name).is_at_most(described_class::HASHTAG_LENGTH_LIMIT) }
+
       context 'with a new record' do
         subject { Fabricate.build :tag, name: 'original' }
 
@@ -222,6 +224,20 @@ RSpec.describe Tag do
       expect(results)
         .to include(fun)
         .and not_include(games)
+    end
+  end
+
+  describe '.indexable' do
+    it 'returns tags with names short enough to index' do
+      short_tag = Fabricate :tag, name: 'apple'
+      long_tag = Fabricate :tag, name: 'bananabananabanana'
+
+      # Set limit to be smaller than some pre-existing records
+      stub_const 'Tag::HASHTAG_LENGTH_LIMIT', 6
+
+      expect(described_class.indexable)
+        .to include(short_tag)
+        .and not_include(long_tag)
     end
   end
 
