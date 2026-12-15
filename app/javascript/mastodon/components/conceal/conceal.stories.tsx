@@ -25,7 +25,7 @@ const meta = {
   },
   render(props) {
     return (
-      <Conceal {...props} style={style}>
+      <Conceal {...props} blurBackground style={style}>
         <img
           src='https://cataas.com/cat/bYBTjiFUqjUPIBUD'
           width='1280'
@@ -50,13 +50,14 @@ export const Controls: Story = {
     return (
       <Conceal
         active={isActive}
-        {...props}
-        style={style}
+        blurBackground
         controls={
           <Button variant='solid' onClick={onToggle}>
             {isActive ? 'Show' : 'Hide'}
           </Button>
         }
+        style={style}
+        {...props}
       >
         <img
           src='https://cataas.com/cat/bYBTjiFUqjUPIBUD'

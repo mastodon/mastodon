@@ -1,8 +1,4 @@
-import { useCallback, useRef, useState } from 'react';
-
 import classNames from 'classnames';
-
-import { useResizeObserver } from '@react-aria/utils';
 
 import classes from './styles.module.scss';
 
@@ -10,6 +6,7 @@ export const Conceal: React.FC<
   {
     active: boolean;
     activeClassName?: string;
+    blurBackground?: boolean;
     blurRadius?: number;
     containerClassName?: string;
     controls?: React.ReactNode;
@@ -18,6 +15,7 @@ export const Conceal: React.FC<
 > = ({
   active,
   activeClassName,
+  blurBackground = false,
   blurRadius = 20,
   children,
   className,
@@ -26,22 +24,8 @@ export const Conceal: React.FC<
   controlsClassName,
   ...restProps
 }) => {
-  const [size, setSize] = useState<number>(); // Minimum of width or height.
-  const containerRef = useRef<HTMLDivElement>(null);
-  const onResize = useCallback(() => {
-    if (!containerRef.current) {
-      return;
-    }
-    const { width, height } = containerRef.current.getBoundingClientRect();
-    setSize(Math.min(width, height));
-  }, []);
-
-  useResizeObserver({ ref: containerRef, onResize });
-
   const containerStyle = {
     ['--blur-radius']: `${blurRadius}px`,
-    // Calculate the scale based on blur radius and dimensions, which avoids bleeding.
-    ['--blur-scale']: size ? 1 + (2 * blurRadius) / size : 1.05,
   } as React.CSSProperties;
 
   return (
@@ -60,11 +44,14 @@ export const Conceal: React.FC<
           classes.container,
           active && classes.concealed,
         )}
-        ref={containerRef}
         style={containerStyle}
         inert={active}
       >
         {children}
+
+        {active && blurBackground && (
+          <div className={classes.background}>{children}</div>
+        )}
       </div>
       {controls && (
         <div className={classNames(controlsClassName, classes.controls)}>

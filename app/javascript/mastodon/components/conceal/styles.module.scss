@@ -33,15 +33,18 @@
 
 .container {
   filter: blur(0);
-  will-change: filter, transform;
-  transition:
-    filter var(--fade-time) ease,
-    transform var(--fade-time) ease;
+  will-change: filter;
+  transition: filter var(--fade-time) ease;
 }
 
 .concealed {
   filter: blur(var(--blur-radius, 20px));
-  transform: scale(var(--blur-scale, 1.04));
+}
+
+.background {
+  position: absolute;
+  inset: 0;
+  transform: scale(1.1);
 }
 
 .controls {

@@ -347,6 +347,7 @@ const MediaAttachmentWrapper: React.FC<MediaAttachmentWrapperProps> = ({
         classes.galleryHideActions,
         mediaFilters.length > 0 && classes.galleryFilterBlur,
       )}
+      blurBackground
       className={classNames(
         classes.galleryWrapper,
         aspectRatioForce && classes.galleryWrapperAspectForce,
