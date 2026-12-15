@@ -1,4 +1,10 @@
-import { useId, useLayoutEffect, useRef } from 'react';
+import {
+  useContext,
+  useEffectEvent,
+  useId,
+  useLayoutEffect,
+  useRef,
+} from 'react';
 
 import {
   addToScrollLockStack,
@@ -9,6 +15,8 @@ import {
   useAppDispatch,
   useAppSelector,
 } from 'mastodon/store';
+
+import { ScrollBehaviorContext } from '../containers/scroll_container/scroll_context';
 
 export const getShouldLockBodyScroll = createAppSelector(
   [
@@ -31,28 +39,32 @@ export const getShouldLockBodyScroll = createAppSelector(
 export const BodyScrollLock: React.FC = () => {
   const shouldLockBodyScroll = useAppSelector(getShouldLockBodyScroll);
   const originalScrollPosRef = useRef<number>(null);
+  const scrollBehaviorContext = useContext(ScrollBehaviorContext);
+
+  const getCurrentScrollBehavior = useEffectEvent(
+    () => scrollBehaviorContext?.scrollBehavior,
+  );
 
   useLayoutEffect(() => {
     const pageContent = document.querySelector('[data-content-root]');
+    if (!pageContent) return;
 
     if (shouldLockBodyScroll) {
       const originalScrollPos = document.documentElement.scrollTop;
       originalScrollPosRef.current = originalScrollPos;
 
+      getCurrentScrollBehavior()?.startIgnoringScrollEvents();
       document.documentElement.classList.add('has-modal');
-      if (pageContent) {
-        pageContent.scrollTop = originalScrollPos;
-      }
+      pageContent.scrollTop = originalScrollPos;
     } else {
       document.documentElement.classList.remove('has-modal');
 
-      if (originalScrollPosRef.current) {
+      if (originalScrollPosRef.current !== null) {
         document.documentElement.scrollTop = originalScrollPosRef.current;
         originalScrollPosRef.current = null;
       }
-      if (pageContent) {
-        pageContent.scrollTop = 0;
-      }
+      pageContent.scrollTop = 0;
+      getCurrentScrollBehavior()?.stopIgnoringScrollEvents();
     }
   }, [shouldLockBodyScroll]);
 

@@ -52,9 +52,9 @@ export default class Mastodon extends PureComponent {
                 <ScrollContext>
                   <FocusTargetProvider>
                     <Route path='/' component={UI} />
+                    <BodyScrollLock />
                   </FocusTargetProvider>
                 </ScrollContext>
-                <BodyScrollLock />
               </Router>
 
               <Helmet defaultTitle={title} titleTemplate={`%s - ${title}`} />
