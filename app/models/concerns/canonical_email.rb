@@ -12,8 +12,12 @@ module CanonicalEmail
       email
         .downcase
         .split('@', 2)
-        .then { |local, domain| [canonical_username(local), domain] }
+        .then { |local, domain| [canonical_username(local), canonical_domain(domain)] }
         .join('@')
+    end
+
+    def canonical_domain(domain)
+      Addressable::URI.new(host: domain).normalized_host
     end
 
     def canonical_username(username)
