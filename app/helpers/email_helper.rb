@@ -8,6 +8,7 @@ module EmailHelper
   def email_to_canonical_email(str)
     username, domain = str.downcase.split('@', 2)
     username, = username.delete('.').split('+', 2)
+    domain = Addressable::URI.new(host: domain).normalized_host
 
     "#{username}@#{domain}"
   end
