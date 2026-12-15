@@ -1,0 +1,19 @@
+- content_for :page_title do
+  = t('admin.fasp.providers.add_new')
+
+%hr.spacer/
+
+= form_with url: admin_fasp_providers_path, class: 'simple_form' do |form|
+  .fields-group
+    .input.with_label.text.rule_hint.field_with_hint.required
+      .label_input
+        %label.text.required{ for: 'hostname' }
+          = t('simple_form.labels.fasp.provider.hostname')
+          %abbr{ title: 'required', aria: { hidden: true } } *
+        .label_input__wrapper
+          = form.text_field :hostname, class: 'text required', aria: { describedby: 'hostname-hint' }, required: true
+        %span.hint#hostname-hint
+          = t('simple_form.hints.fasp.provider.hostname')
+
+  .actions
+    = button_tag t('admin.fasp.providers.add_new'), type: :submit, class: 'btn'

@@ -2691,3 +2691,30 @@ h3.server-checks-category {
     }
   }
 }
+
+table.providers {
+  tr {
+    height: var(--space-12);
+  }
+
+  td {
+    vertical-align: middle;
+
+    &:first-child {
+      width: var(--space-10);
+    }
+  }
+
+  .providers__initials {
+    width: auto;
+    min-height: var(--space-10);
+    padding: var(--space-2) var(--space-4);
+    margin: var(--space-2);
+    text-align: center;
+    color: var(--color-text-primary);
+    background: var(--color-bg-highlight);
+    border: 0;
+    border-radius: var(--radius-2);
+    font-weight: bold;
+  }
+}

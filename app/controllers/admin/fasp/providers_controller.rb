@@ -6,15 +6,35 @@ class Admin::Fasp::ProvidersController < Admin::BaseController
   def index
     authorize [:admin, :fasp, :provider], :index?
 
-    @providers = Fasp::Provider.order(confirmed: :asc, created_at: :desc)
+    providers = Fasp::Provider.order(confirmed: :asc, created_at: :desc)
+    @used_providers, @unused_providers = providers.partition(&:in_use?)
   end
 
   def show
     authorize [:admin, @provider], :show?
   end
 
+  def new
+    authorize [:admin, :fasp, :provider], :create?
+  end
+
   def edit
     authorize [:admin, @provider], :update?
+  end
+
+  def create
+    authorize [:admin, :fasp, :provider], :create?
+
+    options = {}
+    if Fasp::AddProviderService.new.perform(params[:hostname])
+      options[:notice] = t('admin.fasp.providers.added')
+    else
+      options[:alert] = t('admin.fasp.providers.adding_failed')
+    end
+
+    redirect_to admin_fasp_providers_path, **options
+  rescue ActiveRecord::RecordNotUnique
+    redirect_to admin_fasp_providers_path, alert: t('admin.fasp.providers.already_exists')
   end
 
   def update

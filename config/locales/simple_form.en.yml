@@ -78,6 +78,9 @@ en:
       email_domain_block:
         domain: This can be the domain name that shows up in the e-mail address or the MX record it uses. They will be checked upon sign-up.
         with_dns_records: An attempt to resolve the given domain's DNS records will be made and the results will also be blocked
+      fasp:
+        provider:
+          hostname: Enter the full hostname of the provider, e.g. `provider.example.com`
       featured_tag:
         name: 'Here are some of the hashtags you used the most recently:'
       filters:
@@ -301,6 +304,9 @@ en:
         whole_word: Whole word
       email_domain_block:
         with_dns_records: Include MX records and IPs of the domain
+      fasp:
+        provider:
+          hostname: Hostname
       featured_tag:
         name: Hashtag
       filters:
