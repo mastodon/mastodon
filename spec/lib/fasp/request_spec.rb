@@ -9,7 +9,7 @@ RSpec.describe Fasp::Request do
   subject { described_class.new(provider) }
 
   let(:provider) do
-    Fabricate(:fasp_provider, base_url: 'https://reqprov.example.com/fasp')
+    Fabricate(:confirmed_fasp, base_url: 'https://reqprov.example.com/fasp')
   end
 
   shared_examples 'a provider request' do |method|

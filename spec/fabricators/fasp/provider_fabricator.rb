@@ -3,13 +3,13 @@
 Fabricator(:fasp_provider, from: 'Fasp::Provider') do
   name                    { Faker::App.name }
   base_url                { Faker::Internet.unique.url }
+end
+
+Fabricator(:confirmed_fasp, from: :fasp_provider) do
   sign_in_url             { Faker::Internet.url }
   remote_identifier       'MyString'
   provider_public_key_pem "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAh2ldXsaej2MXj0DHdCx7XibSo66uKlrLfJ5J6hte1Gk=\n-----END PUBLIC KEY-----\n"
   server_private_key_pem  "-----BEGIN PRIVATE KEY-----\nMC4CAQAwBQYDK2VwBCIEICDjlajhVb8XfzyTchQWKraMKwtQW+r4opoAg7V3kw1Q\n-----END PRIVATE KEY-----\n"
-end
-
-Fabricator(:confirmed_fasp, from: :fasp_provider) do
   state :in_use
   fasp_capabilities do
     [
@@ -19,8 +19,7 @@ Fabricator(:confirmed_fasp, from: :fasp_provider) do
   end
 end
 
-Fabricator(:debug_fasp, from: :fasp_provider) do
-  state :in_use
+Fabricator(:debug_fasp, from: :confirmed_fasp) do
   fasp_capabilities do
     [
       Fabricate.build(:fasp_capability, name: 'callback', enabled: true),
@@ -28,8 +27,7 @@ Fabricator(:debug_fasp, from: :fasp_provider) do
   end
 end
 
-Fabricator(:follow_recommendation_fasp, from: :fasp_provider) do
-  state :in_use
+Fabricator(:follow_recommendation_fasp, from: :confirmed_fasp) do
   fasp_capabilities do
     [
       Fabricate.build(:fasp_capability, name: 'follow_recommendation', enabled: true),
@@ -37,8 +35,7 @@ Fabricator(:follow_recommendation_fasp, from: :fasp_provider) do
   end
 end
 
-Fabricator(:account_search_fasp, from: :fasp_provider) do
-  state :in_use
+Fabricator(:account_search_fasp, from: :confirmed_fasp) do
   fasp_capabilities do
     [
       Fabricate.build(:fasp_capability, name: 'account_search', enabled: true),
@@ -46,8 +43,7 @@ Fabricator(:account_search_fasp, from: :fasp_provider) do
   end
 end
 
-Fabricator(:data_sharing_fasp, from: :fasp_provider) do
-  state :in_use
+Fabricator(:data_sharing_fasp, from: :confirmed_fasp) do
   fasp_capabilities do
     [
       Fabricate.build(:fasp_capability, name: 'data_sharing', enabled: true),

@@ -9,6 +9,10 @@
   %td
     - if provider.in_use?
       = table_link_to 'edit', t('admin.fasp.providers.edit'), edit_admin_fasp_provider_path(provider)
+    - if provider.known? && provider.registration_url?
+      = table_link_to 'open_in_new', t('admin.fasp.providers.register'), provider.registration_url_with_return_parameter
+    - if provider.known?
+      = table_link_to 'check', t('admin.fasp.providers.enable'), admin_fasp_provider_registration_path(provider), data: { method: :post }
     - if provider.sign_in_url.present?
       = table_link_to 'open_in_new', t('admin.fasp.providers.sign_in'), provider.sign_in_url, target: '_blank'
     - if provider.capability_enabled?('callback')
