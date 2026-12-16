@@ -3,11 +3,6 @@
 class Themes
   include Singleton
 
-  THEME_COLORS = {
-    dark: '#000000',
-    light: '#ffffff',
-  }.freeze
-
   def initialize
     @conf = YAML.load_file(Rails.root.join('config', 'themes.yml'))
   end
