@@ -20,6 +20,10 @@ namespace :api, format: false do
       end
     end
 
+    namespace :registration do
+      resource :completion, only: [:show]
+    end
+
     # Declare empty root route to get a helper method for the
     # FASP base URL
     root ''
@@ -35,7 +39,7 @@ namespace :admin do
     resources :providers do
       resources :debug_calls, only: [:create]
 
-      resource :registration, only: [:create, :destroy]
+      resource :registration, only: [:new, :create, :destroy]
     end
 
     resources :capabilities, only: [] do
