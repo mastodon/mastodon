@@ -1,0 +1,18 @@
+- content_for :page_title do
+  = t('admin.fasp.providers.enable_provider')
+
+= form_with url: admin_fasp_provider_registration_path(@provider), class: 'simple_form' do |f|
+  %p.lead= t('admin.fasp.providers.manual_registration_successful')
+
+  %table.table
+    %tbody
+      %tr
+        %th= Fasp::Provider.human_attribute_name(:name)
+        %td= @provider.name
+      %tr
+        %th= Fasp::Provider.human_attribute_name(:base_url)
+        %td= @provider.base_url
+
+  .actions
+    = link_to t('admin.fasp.providers.back_to_list'), admin_fasp_providers_path, class: 'btn button button-secondary'
+    = f.submit t('admin.fasp.providers.enable'), class: 'btn button'

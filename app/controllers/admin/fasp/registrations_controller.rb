@@ -3,6 +3,10 @@
 class Admin::Fasp::RegistrationsController < Admin::BaseController
   before_action :set_provider
 
+  def new
+    authorize [:admin, :fasp, :provider], :create?
+  end
+
   def create
     authorize [:admin, :fasp, :provider], :create?
 
