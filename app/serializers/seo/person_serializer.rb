@@ -12,7 +12,7 @@ class SEO::PersonSerializer < ActiveModel::Serializer
   end
 
   def name
-    object.display_name.presence || object.username
+    object.display_name_or_username
   end
 
   def alternate_name

@@ -2,7 +2,7 @@
 
 module AccountsHelper
   def display_name(account, **options)
-    str = account.display_name.presence || account.username
+    str = account.display_name_or_username
 
     if options[:custom_emojify]
       prerender_custom_emojis(h(str), account.emojis)

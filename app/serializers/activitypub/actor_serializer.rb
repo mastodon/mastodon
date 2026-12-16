@@ -121,7 +121,7 @@ class ActivityPub::ActorSerializer < ActivityPub::Serializer
   end
 
   def name
-    object.unavailable? ? object.username : (object.display_name.presence || object.username)
+    object.unavailable? ? object.username : object.display_name_or_username
   end
 
   def summary
