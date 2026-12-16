@@ -78,7 +78,6 @@ class Api::V1::StatusesController < Api::BaseController
   def destroy
     authorize @status, :destroy?
 
-    # Status is not actually removed yet, simulate removal during serialization
     with_account_stat_reduction(@status.account) do
       render json: @status, serializer: REST::StatusSerializer, source_requested: true
     end
