@@ -513,6 +513,9 @@ lt:
         policy: Politika
         reason: Viešoji priežastis
         title: Turinio politika
+      dashboard:
+        instance_followers_measure: mūsų sekėjai ten
+        instance_follows_measure: jų sekėjai čia
       delivery:
         all: Visi
       delivery_available: Pristatymas galimas
@@ -1257,6 +1260,7 @@ lt:
     webauthn_authentication: Saugumo raktai
   severed_relationships:
     download: Atsisiųsti (%{count})
+    lost_followers: Prarasti sekėjai
     preamble: Užblokavus domeną arba prižiūrėtojams nusprendus pristabdyti nuotolinio serverio veiklą, gali prarasti sekimus ir sekėjus. Kai taip atsitiks, galėsi atsisiųsti nutrauktų sąryšių sąrašus, kad juos patikrinti ir galbūt importuoti į kitą serverį.
     type: Įvykis
   statuses:
@@ -1293,6 +1297,7 @@ lt:
     quote_post_author: Paminėjo %{acct} įrašą
     title: '%{name}: "%{quote}"'
     visibilities:
+      private: Tik sekėjai
       public: Vieša
       unlisted_long: Paslėptas nuo „Mastodon“ paieškos rezultatų, tendencijų ir viešų įrašų sienų
   statuses_cleanup:
