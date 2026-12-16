@@ -13,7 +13,7 @@ module Devise
       def authenticate!
         resource = mapping.to.authenticate_with_ldap(params[scope])
 
-        if resource && !resource.otp_required_for_login?
+        if resource && !resource.two_factor_enabled?
           success!(resource)
         else
           fail(:invalid) # rubocop:disable Style/SignalException -- method is from Warden::Strategies::Base
