@@ -61,7 +61,7 @@ export const TimelinePosts: React.FC<{
     <div className={classes.posts}>
       {timeline.items.map((id) => (
         <div key={id} className={classes.post}>
-          <Status id={id} showActions={false} />
+          <Status id={id} contextType='embed' />
           <a
             className={classes.overlay}
             href={statusLink({ account, id })}
