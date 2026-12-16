@@ -39,6 +39,7 @@ body {
   border-block-end: var(--border-default);
   z-index: 10;
   background-color: var(--color-bg-primary);
+  padding: 0 var(--space-4);
 }
 
 .accountContents {
@@ -57,11 +58,17 @@ body {
 
 .nameWrapper {
   display: flex;
+  flex-wrap: wrap;
 }
 
 .handle {
   margin-inline-start: var(--space-2);
   color: var(--color-text-secondary);
+
+  @media screen and (width <= 500px) {
+    flex-basis: 100%;
+    margin-inline-start: 0;
+  }
 }
 
 .logo {
