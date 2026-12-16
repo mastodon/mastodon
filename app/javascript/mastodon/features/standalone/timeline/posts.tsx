@@ -6,9 +6,35 @@ import { Status } from '@/mastodon/components/status';
 import { statusLink } from '@/mastodon/components/status/utils';
 import type { AccountShapeFull } from '@/mastodon/models/account';
 import { selectTimelineByParams } from '@/mastodon/selectors/timelines';
-import { useAppDispatch, useAppSelector } from '@/mastodon/store';
+import {
+  createAppSelector,
+  useAppDispatch,
+  useAppSelector,
+} from '@/mastodon/store';
 
 import classes from './styles.module.scss';
+
+const selectTimeline = createAppSelector(
+  [
+    (state, accountId: string) =>
+      selectTimelineByParams(state, { type: 'account', userId: accountId }),
+    (state) => state.statuses,
+    (_state, _accountId, numPosts: number) => numPosts,
+  ],
+  (timeline, statuses, numPosts) => ({
+    isLoading: timeline?.isLoading ?? true,
+    items:
+      timeline?.items
+        .filter(
+          (id) =>
+            // Normal viewers won't see non-public posts, but logged in users may see public posts.
+            statuses.getIn([id, 'visibility']) === 'public' &&
+            !statuses.getIn([id, 'spoiler_text']),
+        )
+        .slice(0, numPosts)
+        .toArray() ?? [],
+  }),
+);
 
 export const TimelinePosts: React.FC<{
   account: AccountShapeFull;
@@ -16,23 +42,24 @@ export const TimelinePosts: React.FC<{
 }> = ({ account, numPosts }) => {
   const accountId = account.id;
   const timeline = useAppSelector((state) =>
-    selectTimelineByParams(state, { type: 'account', userId: accountId }),
+    selectTimeline(state, accountId, numPosts),
   );
 
   const dispatch = useAppDispatch();
   useEffect(() => {
     void dispatch(
-      expandTimelineByParams({ type: 'account', userId: accountId }),
+      // Use maximum number of posts in order to ensure we have enough to filter.
+      expandTimelineByParams({ type: 'account', userId: accountId, limit: 40 }),
     );
   }, [accountId, dispatch]);
 
-  if (!timeline || timeline.isLoading) {
+  if (timeline.isLoading) {
     return <LoadingIndicator />;
   }
 
   return (
     <div className={classes.posts}>
-      {timeline.items.slice(0, numPosts).map((id) => (
+      {timeline.items.map((id) => (
         <div key={id} className={classes.post}>
           <Status id={id} showActions={false} />
           <a

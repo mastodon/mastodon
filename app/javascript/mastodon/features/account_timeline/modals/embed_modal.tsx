@@ -90,6 +90,8 @@ const AccountEmbedModal: React.FC<{ acct: string; onClose: () => void }> = ({
           sandbox='allow-scripts allow-same-origin'
           title='Preview'
           className={classes.embedIframe}
+          // eslint-disable-next-line react/no-unknown-property
+          credentialless
         />
       </ModalBody>
 
