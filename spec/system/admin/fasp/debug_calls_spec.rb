@@ -22,7 +22,7 @@ RSpec.describe 'FASP Debug Calls', feature: :fasp do
       expect(page).to have_css('h1', text: I18n.t('admin.fasp.providers.title'))
       expect(page).to have_css('td', text: provider.name)
 
-      within 'table#providers' do
+      within 'table#used-providers' do
         click_on I18n.t('admin.fasp.providers.callback')
       end
 

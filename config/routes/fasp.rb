@@ -28,7 +28,7 @@ namespace :admin do
       resources :callbacks, only: [:index, :destroy]
     end
 
-    resources :providers, only: [:index, :show, :edit, :update, :destroy] do
+    resources :providers do
       resources :debug_calls, only: [:create]
     end
 

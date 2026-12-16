@@ -612,6 +612,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_182613) do
     t.datetime "updated_at", null: false
     t.datetime "delivery_last_failed_at"
     t.integer "state", default: 0, null: false
+    t.string "registration_url"
     t.index ["base_url"], name: "index_fasp_providers_on_base_url", unique: true
   end
 

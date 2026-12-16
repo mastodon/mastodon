@@ -12,6 +12,7 @@
 #  name                    :string           not null
 #  privacy_policy          :jsonb
 #  provider_public_key_pem :string
+#  registration_url        :string
 #  remote_identifier       :string
 #  server_private_key_pem  :string
 #  sign_in_url             :string
@@ -41,11 +42,17 @@ class Fasp::Provider < ApplicationRecord
     validates :remote_identifier, presence: true
   end
 
+  before_validation :set_name
+
   scope :with_capability, lambda { |capability_name|
     in_use.joins(:fasp_capabilities).where(fasp_capabilities: { name: capability_name, enabled: true })
   }
 
   accepts_nested_attributes_for :fasp_capabilities
+
+  def hostname
+    Addressable::URI.parse(base_url).hostname
+  end
 
   def enabled_capabilities
     fasp_capabilities.select(&:enabled).map(&:id)
@@ -126,6 +133,10 @@ class Fasp::Provider < ApplicationRecord
   end
 
   private
+
+  def set_name
+    self.name ||= hostname if base_url
+  end
 
   def create_keypair
     self.server_private_key_pem ||=

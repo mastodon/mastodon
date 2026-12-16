@@ -1,20 +1,42 @@
 - content_for :page_title do
   = t('admin.fasp.providers.title')
 
-- content_for :heading do
-  %h1= t('admin.fasp.providers.title')
-  = render 'admin/fasp/shared/links'
+- content_for :heading_actions do
+  - if can? :create, [:admin, :fasp, :provider]
+    = link_to t('admin.fasp.providers.add_new'), new_admin_fasp_provider_path, class: 'button'
 
-- unless @providers.empty?
+= render 'admin/fasp/shared/links'
+
+- unless @used_providers.empty?
   %hr.spacer
 
+  %h2= t('admin.fasp.providers.used_providers')
+
   .table-wrapper
-    %table.table#providers
+    %table.table.providers#used-providers
       %thead
         %tr
+          %th
           %th= t('admin.fasp.providers.name')
           %th= t('admin.fasp.providers.base_url')
           %th= t('admin.fasp.providers.status')
           %th
       %tbody
-        = render partial: 'provider', collection: @providers
+        = render partial: 'provider', collection: @used_providers
+
+- unless @unused_providers.empty?
+  %hr.spacer
+
+  %h2= t('admin.fasp.providers.unused_providers')
+
+  .table-wrapper
+    %table.table.providers#unused-providers
+      %thead
+        %tr
+          %th
+          %th= t('admin.fasp.providers.name')
+          %th= t('admin.fasp.providers.base_url')
+          %th
+          %th
+      %tbody
+        = render partial: 'provider', collection: @unused_providers
