@@ -9,6 +9,7 @@ import { setComposeToStatus } from './compose';
 import { importFetchedStatus, importFetchedAccount } from './importer';
 import { fetchContext } from './statuses_typed';
 import { deleteFromTimelines } from './timelines';
+import { FOCUS_TARGET } from '../components/navigation_focus_target';
 
 export * from './statuses_typed';
 
@@ -360,7 +361,7 @@ export const navigateToStatus = (statusId) => {
     const acct = state.accounts.getIn([accountId, 'acct']);
 
     if (acct) {
-      browserHistory.push(`/@${acct}/${statusId}`);
+      browserHistory.push(`/@${acct}/${statusId}`, {focusTarget: FOCUS_TARGET.POST});
     }
   };
 };
