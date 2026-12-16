@@ -12,6 +12,7 @@ class Api::V1::StatusesController < Api::BaseController
   before_action :set_thread, only:           [:create]
   before_action :set_quoted_status, only:    [:create]
   before_action :check_statuses_limit, only: [:index]
+  before_action :set_current_account_status, only: [:update, :destroy]
 
   after_action :destroy_cleanup, only: :destroy
 
@@ -55,7 +56,6 @@ class Api::V1::StatusesController < Api::BaseController
   end
 
   def update
-    @status = Status.where(account: current_account).find(params[:id])
     authorize @status, :update?
 
     update_options = {
@@ -76,7 +76,6 @@ class Api::V1::StatusesController < Api::BaseController
   end
 
   def destroy
-    @status = Status.where(account: current_account).find(params[:id])
     authorize @status, :destroy?
 
     # Status is not actually removed yet, simulate removal during serialization
@@ -95,6 +94,10 @@ class Api::V1::StatusesController < Api::BaseController
 
   def with_account_stat_reduction(account, &block)
     account.with(statuses_count: account.statuses_count - 1, &block)
+  end
+
+  def set_current_account_status
+    @status = current_account.statuses.find(params[:id])
   end
 
   def set_statuses
