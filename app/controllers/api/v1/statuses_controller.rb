@@ -13,6 +13,8 @@ class Api::V1::StatusesController < Api::BaseController
   before_action :set_quoted_status, only:    [:create]
   before_action :check_statuses_limit, only: [:index]
 
+  after_action :destroy_cleanup, only: :destroy
+
   override_rate_limit_headers :create, family: :statuses
   override_rate_limit_headers :update, family: :statuses
 
@@ -77,20 +79,19 @@ class Api::V1::StatusesController < Api::BaseController
     @status = Status.where(account: current_account).find(params[:id])
     authorize @status, :destroy?
 
-    json = with_account_stat_reduction(@status.account) do
-      # Generate JSON before `discard_with_reblogs` to preserve media URLs for serialization
-      render_to_body json: @status, serializer: REST::StatusSerializer, source_requested: true
+    # Status is not actually removed yet, simulate removal during serialization
+    with_account_stat_reduction(@status.account) do
+      render json: @status, serializer: REST::StatusSerializer, source_requested: true
     end
-
-    @status.discard_with_reblogs
-    StatusPin.find_by(status: @status)&.destroy
-
-    RemovalWorker.perform_async(@status.id, { 'redraft' => !truthy_param?(:delete_media) })
-
-    render json: json
   end
 
   private
+
+  def destroy_cleanup
+    @status.discard_with_reblogs
+    StatusPin.find_by(status: @status)&.destroy
+    RemovalWorker.perform_async(@status.id, { 'redraft' => !truthy_param?(:delete_media) })
+  end
 
   def with_account_stat_reduction(account, &block)
     account.with(statuses_count: account.statuses_count - 1, &block)
