@@ -119,10 +119,7 @@ export const QuotedStatus: React.FC<{
     return null;
   }
 
-  const statusTo = {
-    pathname: statusLink(status),
-    state: { reference: 'status' },
-  };
+  const statusTo = statusLink(status);
 
   return (
     <Card

@@ -1,13 +1,22 @@
 import type { AccountShape } from '@/mastodon/models/account';
 import type { AccountStatusShape } from '@/mastodon/models/status';
 
+import { FOCUS_TARGET } from '../navigation_focus_target';
+import type { MastodonLocationDescriptor } from '../router';
+
 import type { StatusImageAttachmentJSON } from './types';
 
 export function statusLink({
   account,
   id,
 }: Pick<AccountStatusShape, 'account' | 'id'>) {
-  return `/@${account.acct}/${id}`;
+  return {
+    pathname: `/@${account.acct}/${id}`,
+    state: {
+      focusTarget: FOCUS_TARGET.POST,
+      reference: 'status',
+    },
+  } satisfies MastodonLocationDescriptor;
 }
 
 export function accountStatusLinkProps(
