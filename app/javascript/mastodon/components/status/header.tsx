@@ -153,13 +153,7 @@ export const StatusHeaderAuthors: React.FC<
       {displayName}
       {/* Wrap the bullet with a span to not have the whitespace collapse */}
       <span aria-hidden='true'>&bull;</span>
-      <Link
-        to={{
-          pathname: statusLink(status),
-          state: { reference: 'status' },
-        }}
-        className={classes.date}
-      >
+      <Link to={statusLink(status)} className={classes.date}>
         <RelativeTimestamp timestamp={status.created_at} />
       </Link>
       {!!status.edited_at && (
