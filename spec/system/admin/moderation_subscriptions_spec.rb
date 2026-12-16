@@ -8,6 +8,10 @@ RSpec.describe 'using the moderation subscription interface', feature: :moderati
   end
 
   context 'with a new subscription' do
+    before do
+      stub_request(:get, 'https://example.org/blocklist.csv').to_return(status: 404)
+    end
+
     it 'allows saving it, editing it and deleting it' do
       visit admin_moderation_subscriptions_path
       expect(page)
@@ -18,6 +22,10 @@ RSpec.describe 'using the moderation subscription interface', feature: :moderati
       expect(page)
         .to have_title(I18n.t('admin.moderation_subscriptions.new.title'))
 
+      # Enter the URL for preflight
+      fill_in 'moderation_subscription_url', with: 'https://example.org/blocklist.csv'
+      click_on I18n.t('admin.moderation_subscriptions.preflight.continue')
+
       # Submitting while leaving out some required fields
       fill_in 'moderation_subscription_name', with: 'My first blocklist'
       expect { click_on I18n.t('admin.moderation_subscriptions.new.create') }
@@ -26,7 +34,6 @@ RSpec.describe 'using the moderation subscription interface', feature: :moderati
         .to have_text(/errors below/)
 
       # Filling in the missing fields and submitting
-      fill_in 'moderation_subscription_url', with: 'https://example.org/blocklist.csv'
       fill_in 'moderation_subscription_priority', with: 0
       expect { click_on I18n.t('admin.moderation_subscriptions.new.create') }
         .to change(ModerationSubscription, :count).by(1)

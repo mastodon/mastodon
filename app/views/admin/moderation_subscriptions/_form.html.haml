@@ -14,6 +14,18 @@
                hint: t('admin.moderation_subscriptions.priority_hint'),
                wrapper: :with_label
 
+- if form.object.errors.include?(:type)
+  .fields-group
+    = form.input :type,
+                 include_blank: false,
+                 collection: %w(csv_list json),
+                 label: t('admin.moderation_subscriptions.subscription_type'),
+                 hint: t('admin.moderation_subscriptions.subscription_type_hint'),
+                 label_method: ->(type) { t("admin.moderation_subscriptions.subscription_types.#{type}") },
+                 wrapper: :with_label
+- else
+  = form.hidden_field :type
+
 .fields-group
   = form.input :list_action,
                as: :radio_buttons,
