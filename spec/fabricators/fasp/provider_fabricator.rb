@@ -10,7 +10,7 @@ Fabricator(:fasp_provider, from: 'Fasp::Provider') do
 end
 
 Fabricator(:confirmed_fasp, from: :fasp_provider) do
-  confirmed true
+  state :in_use
   fasp_capabilities do
     [
       Fabricate.build(:fasp_capability, name: 'callback'),
@@ -20,7 +20,7 @@ Fabricator(:confirmed_fasp, from: :fasp_provider) do
 end
 
 Fabricator(:debug_fasp, from: :fasp_provider) do
-  confirmed true
+  state :in_use
   fasp_capabilities do
     [
       Fabricate.build(:fasp_capability, name: 'callback', enabled: true),
@@ -29,7 +29,7 @@ Fabricator(:debug_fasp, from: :fasp_provider) do
 end
 
 Fabricator(:follow_recommendation_fasp, from: :fasp_provider) do
-  confirmed true
+  state :in_use
   fasp_capabilities do
     [
       Fabricate.build(:fasp_capability, name: 'follow_recommendation', enabled: true),
@@ -38,7 +38,7 @@ Fabricator(:follow_recommendation_fasp, from: :fasp_provider) do
 end
 
 Fabricator(:account_search_fasp, from: :fasp_provider) do
-  confirmed true
+  state :in_use
   fasp_capabilities do
     [
       Fabricate.build(:fasp_capability, name: 'account_search', enabled: true),
@@ -47,7 +47,7 @@ Fabricator(:account_search_fasp, from: :fasp_provider) do
 end
 
 Fabricator(:data_sharing_fasp, from: :fasp_provider) do
-  confirmed true
+  state :in_use
   fasp_capabilities do
     [
       Fabricate.build(:fasp_capability, name: 'data_sharing', enabled: true),

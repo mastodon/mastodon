@@ -19,8 +19,6 @@ namespace :api, format: false do
         resources :event_subscriptions, only: [:create, :destroy]
       end
     end
-
-    resource :registration, only: [:create]
   end
 end
 
@@ -32,8 +30,6 @@ namespace :admin do
 
     resources :providers, only: [:index, :show, :edit, :update, :destroy] do
       resources :debug_calls, only: [:create]
-
-      resource :registration, only: [:new, :create]
     end
 
     resources :capabilities, only: [] do
