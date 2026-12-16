@@ -4,7 +4,7 @@ class Themes
   include Singleton
 
   THEME_COLORS = {
-    dark: '#181820',
+    dark: '#000000',
     light: '#ffffff',
   }.freeze
 
