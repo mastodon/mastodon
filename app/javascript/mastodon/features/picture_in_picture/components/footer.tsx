@@ -20,7 +20,7 @@ import { useAppSelector, useAppDispatch } from 'mastodon/store';
 const messages = defineMessages({
   reply: { id: 'status.reply', defaultMessage: 'Reply' },
   replyAll: { id: 'status.replyAll', defaultMessage: 'Reply to thread' },
-  open: { id: 'status.open', defaultMessage: 'Expand this status' },
+  open: { id: 'status.open', defaultMessage: 'Expand this post' },
 });
 
 type GetStatusSelector = (
