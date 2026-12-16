@@ -22,23 +22,25 @@ export const TimelineAccount: React.FC<{ account: AccountShapeFull }> = ({
         aria-label=''
       />
 
-      <Avatar account={account} />
+      <div className={classes.accountContents}>
+        <Avatar account={account} />
 
-      <div className={classes.nameWrapper}>
-        <FormattedMessage
-          id='embed_timeline.account'
-          defaultMessage='Latest posts by {accountName}'
-          values={{
-            accountName: <DisplayName account={account} variant='noDomain' />,
-          }}
-        />
+        <div className={classes.nameWrapper}>
+          <FormattedMessage
+            id='embed_timeline.account'
+            defaultMessage='Latest posts by {accountName}'
+            values={{
+              accountName: <DisplayName account={account} variant='noDomain' />,
+            }}
+          />
 
-        <span className={classes.handle}>
-          @{account.acct}@{domain}
-        </span>
+          <span className={classes.handle}>
+            @{account.acct}@{domain}
+          </span>
+        </div>
+
+        <Icon icon={IconLogo} className={classes.logo} />
       </div>
-
-      <Icon icon={IconLogo} className={classes.logo} />
     </header>
   );
 };

@@ -3,9 +3,12 @@
 .root {
   --header-height-inner: 20px;
   --header-height: calc(var(--header-height-inner) + var(--space-4) * 2);
+  --max-width: 600px;
 
   height: 100vh;
   background-color: var(--color-bg-primary);
+  max-width: var(--max-width);
+  margin: 0 auto;
 
   &.noAccount {
     --header-height: 0px;
@@ -23,16 +26,21 @@
 .account {
   @include mixins.elevation-1;
 
-  padding: var(--space-4);
-  height: var(--header-height-inner);
-  display: flex;
-  align-items: center;
   position: fixed;
   inset-inline: 0;
   inset-block-start: 0;
   border: none;
   border-block-end: var(--border-default);
   z-index: 10;
+}
+
+.accountContents {
+  max-width: calc(var(--max-width) - var(--space-4) * 2);
+  margin: 0 auto;
+  padding: var(--space-4) 0;
+  height: var(--header-height-inner);
+  display: flex;
+  align-items: center;
   gap: var(--space-2);
 
   :global(.display-name) {
