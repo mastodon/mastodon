@@ -11,6 +11,7 @@ import ready from 'mastodon/ready';
 import { store } from 'mastodon/store';
 
 import { isDevelopment, isProduction } from './utils/environment';
+import { setThemeColorMetaTag } from './utils/theme';
 
 function main() {
   perf.start('main()');
@@ -40,6 +41,7 @@ function main() {
       </StrictMode>,
     );
     store.dispatch(setupBrowserNotifications());
+    setThemeColorMetaTag();
 
     if (
       me &&
