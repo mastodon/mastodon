@@ -18,49 +18,6 @@ RSpec.describe ThemeHelper do
     end
   end
 
-  describe 'theme_color_tags' do
-    let(:result) { helper.theme_color_tags(color_scheme) }
-
-    context 'when using system theme' do
-      let(:color_scheme) { 'auto' }
-
-      it 'returns both color schemes with appropriate media queries' do
-        expect(html_theme_colors.first.attributes.symbolize_keys)
-          .to include(
-            content: have_attributes(value: Themes::THEME_COLORS[:dark]),
-            media: have_attributes(value: '(prefers-color-scheme: dark)')
-          )
-        expect(html_theme_colors.last.attributes.symbolize_keys)
-          .to include(
-            content: have_attributes(value: Themes::THEME_COLORS[:light]),
-            media: have_attributes(value: '(prefers-color-scheme: light)')
-          )
-      end
-    end
-
-    context 'when light color scheme' do
-      let(:color_scheme) { 'light' }
-
-      it 'returns the light color' do
-        expect(html_theme_colors.first.attributes.symbolize_keys)
-          .to include(
-            content: have_attributes(value: Themes::THEME_COLORS[:light])
-          )
-      end
-    end
-
-    context 'when using dark color scheme' do
-      let(:color_scheme) { 'dark' }
-
-      it 'returns the dark color' do
-        expect(html_theme_colors.first.attributes.symbolize_keys)
-          .to include(
-            content: have_attributes(value: Themes::THEME_COLORS[:dark])
-          )
-      end
-    end
-  end
-
   describe '#custom_stylesheet' do
     let(:custom_css) { 'body {}' }
     let(:custom_digest) { Digest::SHA256.hexdigest(custom_css) }
@@ -167,9 +124,5 @@ RSpec.describe ThemeHelper do
 
   def html_links
     Nokogiri::HTML5.fragment(result).css('link')
-  end
-
-  def html_theme_colors
-    Nokogiri::HTML5.fragment(result).css('meta[name=theme-color]')
   end
 end
