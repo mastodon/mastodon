@@ -3,7 +3,8 @@
 module ProviderRequestHelper
   private
 
-  def stub_provider_request(provider, path: '/', method: :get, response_status: 200, response_body: '')
+  def stub_provider_request(provider, path: '/', method: :get, response_status: 200, response_body: '', private_key: nil)
+    cached_provider_keys[provider] = OpenSSL::PKey.new_raw_private_key('ed25519', Base64.strict_decode64(private_key)) if private_key
     response_body = encode_body(response_body)
     response_headers = {
       'content-type' => 'application/json',
@@ -47,15 +48,14 @@ module ProviderRequestHelper
   end
 
   def private_key_for(provider)
-    @cached_provider_keys ||= {}
-    @cached_provider_keys[provider] ||=
+    cached_provider_keys[provider] ||=
       begin
         key = OpenSSL::PKey.generate_key('ed25519')
         provider.update!(provider_public_key_pem: key.public_to_pem)
         key
       end
 
-    Linzer.new_ed25519_key(@cached_provider_keys[provider].private_to_pem, provider.id.to_s)
+    Linzer.new_ed25519_key(cached_provider_keys[provider].private_to_pem, provider.id.to_s)
   end
 
   def encode_body(body)
@@ -67,5 +67,9 @@ module ProviderRequestHelper
 
   def content_digest(content)
     "sha-256=:#{OpenSSL::Digest.base64digest('sha256', content)}:"
+  end
+
+  def cached_provider_keys
+    @cached_provider_keys ||= {}
   end
 end

@@ -6,7 +6,7 @@ RSpec.describe Fasp::Provider do
   include ProviderRequestHelper
 
   describe '#capability_enabled?' do
-    subject { Fabricate(:fasp_provider, state:, fasp_capabilities:) }
+    subject { Fabricate(:confirmed_fasp, state:, fasp_capabilities:) }
 
     let(:fasp_capabilities) do
       [
@@ -36,7 +36,7 @@ RSpec.describe Fasp::Provider do
   end
 
   describe '#server_private_key' do
-    subject { Fabricate(:fasp_provider) }
+    subject { Fabricate(:confirmed_fasp) }
 
     it 'returns an OpenSSL::PKey::PKey' do
       expect(subject.server_private_key).to be_a OpenSSL::PKey::PKey
@@ -44,7 +44,7 @@ RSpec.describe Fasp::Provider do
   end
 
   describe '#server_public_key_base64' do
-    subject { Fabricate(:fasp_provider) }
+    subject { Fabricate(:confirmed_fasp) }
 
     it 'returns the server public key base64 encoded' do
       expect(subject.server_public_key_base64).to eq 'T2RHkakkqAOWEMRYv9OY7LGsuIcAdmBlxuXOKax6sjw='
@@ -52,7 +52,7 @@ RSpec.describe Fasp::Provider do
   end
 
   describe '#provider_public_key_base64=' do
-    subject { Fabricate(:fasp_provider) }
+    subject { Fabricate(:confirmed_fasp) }
 
     it 'allows setting the provider public key from a base64 encoded raw key' do
       subject.provider_public_key_base64 = '9qgjOfWRhozWc9dwx5JmbshizZ7TyPBhYk9+b5tE3e4='
@@ -62,7 +62,7 @@ RSpec.describe Fasp::Provider do
   end
 
   describe '#provider_public_key' do
-    subject { Fabricate(:fasp_provider) }
+    subject { Fabricate(:confirmed_fasp) }
 
     it 'returns an OpenSSL::PKey::PKey' do
       expect(subject.provider_public_key).to be_a OpenSSL::PKey::PKey
@@ -70,7 +70,7 @@ RSpec.describe Fasp::Provider do
   end
 
   describe '#provider_public_key_raw' do
-    subject { Fabricate(:fasp_provider) }
+    subject { Fabricate(:confirmed_fasp) }
 
     it 'returns a string comprised of raw bytes' do
       expect(subject.provider_public_key_raw).to be_a String
@@ -79,7 +79,7 @@ RSpec.describe Fasp::Provider do
   end
 
   describe '#provider_public_key_fingerprint' do
-    subject { Fabricate(:fasp_provider) }
+    subject { Fabricate(:confirmed_fasp) }
 
     it 'returns a base64 encoded sha256 hash of the public key' do
       expect(subject.provider_public_key_fingerprint).to eq '/AmW9EMlVq4o+Qcu9lNfTE8Ss/v9+evMPtyj2R437qE='
@@ -87,7 +87,7 @@ RSpec.describe Fasp::Provider do
   end
 
   describe '#url' do
-    subject { Fabricate(:fasp_provider, base_url: 'https://myprovider.example.com/fasp_base/') }
+    subject { Fabricate(:confirmed_fasp, base_url: 'https://myprovider.example.com/fasp_base/') }
 
     it 'returns a full URL for a given path' do
       url = subject.url('/test_path')
@@ -96,7 +96,7 @@ RSpec.describe Fasp::Provider do
   end
 
   describe '#update_info!' do
-    subject { Fabricate(:fasp_provider, base_url: 'https://myprov.example.com/fasp/') }
+    subject { Fabricate(:confirmed_fasp, base_url: 'https://myprov.example.com/fasp/') }
 
     before do
       stub_provider_request(subject,
@@ -125,7 +125,7 @@ RSpec.describe Fasp::Provider do
   end
 
   describe '#delivery_failure_tracker' do
-    subject { Fabricate(:fasp_provider) }
+    subject { Fabricate(:confirmed_fasp) }
 
     it 'returns a `DeliverFailureTracker` instance' do
       expect(subject.delivery_failure_tracker).to be_a(DeliveryFailureTracker)
@@ -133,7 +133,7 @@ RSpec.describe Fasp::Provider do
   end
 
   describe '#available?' do
-    subject { Fabricate(:fasp_provider, delivery_last_failed_at:) }
+    subject { Fabricate(:confirmed_fasp, delivery_last_failed_at:) }
 
     let(:delivery_last_failed_at) { nil }
 
@@ -171,7 +171,7 @@ RSpec.describe Fasp::Provider do
   end
 
   describe '#update_availability!' do
-    subject { Fabricate(:fasp_provider, delivery_last_failed_at:) }
+    subject { Fabricate(:confirmed_fasp, delivery_last_failed_at:) }
 
     before do
       allow(subject.delivery_failure_tracker).to receive(:available?).and_return(available)
@@ -226,6 +226,37 @@ RSpec.describe Fasp::Provider do
 
           expect(subject.delivery_last_failed_at).to eq Time.zone.now
         end
+      end
+    end
+  end
+
+  describe '#registration_url_with_return_parameter' do
+    subject { provider.registration_url_with_return_parameter }
+
+    context 'when no registration url is set' do
+      let(:provider) { Fabricate.build(:fasp_provider) }
+
+      it { is_expected.to be_nil }
+    end
+
+    context 'when registration url has no query component' do
+      let(:provider) { Fabricate(:fasp_provider, registration_url: 'https://example.com/reg') }
+
+      it 'appends a query with a return id' do
+        url = Addressable::URI.parse(subject)
+
+        expect(url.query_values.size).to eq 1
+        expect(url.query_values.keys.first).to eq 'return_id'
+      end
+    end
+
+    context 'when registration url already has a query component' do
+      let(:provider) { Fabricate(:fasp_provider, registration_url: 'https://example.com/reg?p=23') }
+
+      it 'appends return id to existing query' do
+        url = Addressable::URI.parse(subject)
+
+        expect(url.query_values.keys).to contain_exactly('p', 'return_id')
       end
     end
   end

@@ -50,6 +50,10 @@ class Fasp::Provider < ApplicationRecord
 
   accepts_nested_attributes_for :fasp_capabilities
 
+  def self.create_keypair
+    OpenSSL::PKey.generate_key('ed25519')
+  end
+
   def hostname
     Addressable::URI.parse(base_url).hostname
   end
@@ -132,15 +136,20 @@ class Fasp::Provider < ApplicationRecord
     save!
   end
 
+  def registration_url_with_return_parameter
+    return unless registration_url?
+
+    url = Addressable::URI.parse(registration_url)
+    url.query_values = (url.query_values || {}).merge({
+      return_id: signed_id(expires_in: 2.hours, purpose: :reg),
+    })
+    url.to_s
+  end
+
   private
 
   def set_name
     self.name ||= hostname if base_url
-  end
-
-  def create_keypair
-    self.server_private_key_pem ||=
-      OpenSSL::PKey.generate_key('ed25519').private_to_pem
   end
 
   def retry_worthwile?
