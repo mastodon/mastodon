@@ -77,7 +77,7 @@ const AccountEmbedModal: React.FC<{ acct: string; onClose: () => void }> = ({
         />
 
         <CopyPasteText
-          value={`<iframe src="${url}" width="400" height="800"></iframe>`}
+          value={`<iframe src="${url}" width="500" height="800"></iframe>`}
         />
 
         <FormattedMessage
