@@ -5,7 +5,7 @@ require 'devise/strategies/base'
 
 module Devise
   module Strategies
-    class TwoFactorLdapAuthenticatable < Base
+    class TwoFactorLdapAuthenticatable < Authenticatable
       def valid?
         valid_params? && mapping.to.respond_to?(:authenticate_with_ldap)
       end
