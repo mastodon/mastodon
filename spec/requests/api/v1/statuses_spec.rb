@@ -519,6 +519,7 @@ RSpec.describe '/api/v1/statuses' do
         expect(response.content_type)
           .to start_with('application/json')
         expect(response.parsed_body).to include(
+          account: include(statuses_count: 0),
           id: status.id.to_s,
           media_attachments: contain_exactly(
             a_hash_including(
