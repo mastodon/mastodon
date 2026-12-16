@@ -3,7 +3,6 @@ import { useEffect } from 'react';
 import { expandTimelineByParams } from '@/mastodon/actions/timelines_typed';
 import { LoadingIndicator } from '@/mastodon/components/loading_indicator';
 import { Status } from '@/mastodon/components/status';
-import { statusLink } from '@/mastodon/components/status/utils';
 import type { AccountShapeFull } from '@/mastodon/models/account';
 import { selectTimelineByParams } from '@/mastodon/selectors/timelines';
 import {
@@ -64,7 +63,7 @@ export const TimelinePosts: React.FC<{
           <Status id={id} contextType='embed' />
           <a
             className={classes.overlay}
-            href={statusLink({ account, id })}
+            href={`/@${account.acct}/${id}`}
             target='_blank'
             rel='noopener'
             aria-label=''
