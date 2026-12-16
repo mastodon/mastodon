@@ -1,5 +1,11 @@
 @use '@/styles/mastodon/mixins';
 
+body {
+  &:global(.embed) {
+    overflow: initial;
+  }
+}
+
 .root {
   --header-height-inner: 20px;
   --header-height: calc(var(--header-height-inner) + var(--space-4) * 2);
@@ -32,6 +38,7 @@
   border: none;
   border-block-end: var(--border-default);
   z-index: 10;
+  background-color: var(--color-bg-primary);
 }
 
 .accountContents {
@@ -65,7 +72,6 @@
 }
 
 .posts {
-  overflow-y: auto;
   margin-block-start: var(--header-height);
   max-height: calc(100vh - var(--header-height));
 }
