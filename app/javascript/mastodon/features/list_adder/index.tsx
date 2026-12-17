@@ -4,7 +4,7 @@ import { FormattedMessage, useIntl, defineMessages } from 'react-intl';
 
 import { isFulfilled } from '@reduxjs/toolkit';
 
-import { StackIcon, XIcon } from '@phosphor-icons/react';
+import { StackIcon, StackPlusIcon, XIcon } from '@phosphor-icons/react';
 
 import { Toggle } from '@/mastodon/components/form_fields';
 import { fetchLists } from 'mastodon/actions/lists';
@@ -95,7 +95,7 @@ const NewListItem: React.FC<{
   return (
     <form className='lists__item' onSubmit={handleSubmit}>
       <label className='lists__item__title'>
-        <Icon id='list-ul' icon={StackIcon} />
+        <Icon id='list-ul' icon={StackPlusIcon} />
 
         <input
           type='text'
