@@ -26,19 +26,23 @@ html:not([data-color-scheme]) {
   @include dark.tokens;
   @include utils.invert-on-dark;
 
-  &[data-theme-color='lime'] {
+  &[data-theme-color='lime'],
+  [data-theme-color='lime'] & {
     @include dark.base-lime;
   }
 
-  &[data-theme-color='pink'] {
+  &[data-theme-color='pink'],
+  [data-theme-color='pink'] & {
     @include dark.base-pink;
   }
 
-  &[data-theme-color='orange'] {
+  &[data-theme-color='orange'],
+  [data-theme-color='orange'] & {
     @include dark.base-orange;
   }
 
-  &[data-theme-color='cyan'] {
+  &[data-theme-color='cyan'],
+  [data-theme-color='cyan'] & {
     @include dark.base-cyan;
   }
 }
@@ -50,19 +54,23 @@ html:not([data-color-scheme]) {
   @include light.tokens;
   @include utils.invert-on-light;
 
-  &[data-theme-color='lime'] {
+  &[data-theme-color='lime'],
+  [data-theme-color='lime'] & {
     @include light.base-lime;
   }
 
-  &[data-theme-color='pink'] {
+  &[data-theme-color='pink'],
+  [data-theme-color='pink'] & {
     @include light.base-pink;
   }
 
-  &[data-theme-color='orange'] {
+  &[data-theme-color='orange'],
+  [data-theme-color='orange'] & {
     @include light.base-orange;
   }
 
-  &[data-theme-color='cyan'] {
+  &[data-theme-color='cyan'],
+  [data-theme-color='cyan'] & {
     @include light.base-cyan;
   }
 }
