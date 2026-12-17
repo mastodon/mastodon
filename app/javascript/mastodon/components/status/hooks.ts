@@ -582,7 +582,7 @@ const menuMessages = defineMessages({
   },
   block: { id: 'account.block', defaultMessage: 'Block @{name}' },
   share: { id: 'status.share', defaultMessage: 'Share' },
-  open: { id: 'status.open', defaultMessage: 'Expand this status' },
+  open: { id: 'status.open', defaultMessage: 'Expand this post' },
   report: { id: 'status.report', defaultMessage: 'Report @{name}' },
   muteConversation: {
     id: 'status.mute_conversation',
