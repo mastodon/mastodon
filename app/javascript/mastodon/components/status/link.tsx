@@ -36,7 +36,10 @@ export const LinkCard: React.FC<{
   const providerUrl = new URL(card.provider_url || card.url);
 
   return (
-    <Card lang={card.language ?? undefined}>
+    <Card
+      image={card.image && <LinkCardImage card={card} />}
+      lang={card.language ?? undefined}
+    >
       <CardTitle
         afterContent={
           card.published_at && (
@@ -154,5 +157,19 @@ const LinkEmbedCard: React.FC<{
     <div className={classes.cardMedia}>
       <MediaCard key={`${status.id}-${status.edited_at}`} card={card} />
     </div>
+  );
+};
+
+const LinkCardImage: React.FC<{ card: CardShape }> = ({ card }) => {
+  const [loaded, { onTrue: onLoad }] = useToggle();
+  if (!card.image) {
+    return null;
+  }
+
+  return (
+    <>
+      <img src={card.image} alt={card.image_description} onLoad={onLoad} />
+      {!loaded && card.blurhash && <Blurhash hash={card.blurhash} />}
+    </>
   );
 };
