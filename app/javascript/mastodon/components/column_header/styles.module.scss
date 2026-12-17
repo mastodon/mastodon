@@ -129,7 +129,7 @@
   min-width: 0;
   border-radius: var(--radius-4);
 
-  &:focus-visible,
+  :global(body.show-column-header-focus) &:focus-visible,
   &:has(+ .scrollTopButton:focus-visible) {
     outline: var(--outline-focus-default);
     outline-offset: var(--space-1);

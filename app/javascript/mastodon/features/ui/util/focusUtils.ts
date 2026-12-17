@@ -105,6 +105,24 @@ export function focusColumn(index = 1) {
 
   title.focus();
   title.closest('[data-column-root')?.scrollIntoView();
+
+  // Add a class to show a visible focus ring around the column title,
+  // and remove it on the next focus event
+  document.body.classList.add('show-column-header-focus');
+  document.addEventListener(
+    'focus',
+    (event) => {
+      const isFocusedElementAColumnTitle =
+        event.target instanceof HTMLElement &&
+        event.target.id.startsWith(getColumnSkipLinkId(null));
+
+      if (!isFocusedElementAColumnTitle) {
+        document.body.classList.remove('show-column-header-focus');
+      }
+    },
+    { once: true, capture: true },
+  );
+
   return true;
 }
 
