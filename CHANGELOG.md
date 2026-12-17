@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
+## [4.6.16] - 2026-12-17
+
+### Security
+
+- Fix LDAP and PAM authentication bypassing security measures (high severity, [GHSA-32f6-v6fv-7vfh](https://github.com/mastodon/mastodon/security/advisories/GHSA-32f6-v6fv-7vfh))
+- Fix canonical email blocks not normalizing domain names (moderate severity, [GHSA-w3cq-4mh9-vh4c](https://github.com/mastodon/mastodon/security/advisories/GHSA-w3cq-4mh9-vh4c))
+
+### Fixed
+
+- Fix tag length limit preventing changes on already-known tags (#42393 by @ClearlyClaire)
+- Fix profile directory not returning a 404 when disabled (#42374 by @ClearlyClaire)
+
 ## [4.6.15] - 2026-12-14
 
 ### Security
