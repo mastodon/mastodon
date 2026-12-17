@@ -2,6 +2,32 @@
 
 All notable changes to this project will be documented in this file.
 
+## [5.0.3] - 2026-12-17
+
+### Security
+
+- Fix FEP-8b32 EdDSA proof bypass (high severity, [GHSA-g9cx-w6x4-9hmq](https://github.com/mastodon/mastodon/security/advisories/GHSA-g9cx-w6x4-9hmq))
+- Fix LDAP and PAM authentication bypassing Webauthn 2FA and other security measures (high severity, [GHSA-32f6-v6fv-7vfh](https://github.com/mastodon/mastodon/security/advisories/GHSA-32f6-v6fv-7vfh))
+- Fix canonical email blocks not normalizing domain names (moderate severity, [GHSA-w3cq-4mh9-vh4c](https://github.com/mastodon/mastodon/security/advisories/GHSA-w3cq-4mh9-vh4c))
+
+### Fixed
+
+- Fix link card images not showing up (#42418 by @ChaosExAnima)
+- Fix admin accounts table colors not being applied properly (from #42394 by @diondiondion)
+- Fix missing tooltip on post timestamp, improve post date screen reader label (#42390 by @diondiondion)
+- Fix multiple CSS compatibility issues with old browsers (#42411 by @diondiondion)
+- Fix tag length limit preventing changes on already-known tags (#42393 by @ClearlyClaire)
+- Fix button styling in media modal (#42391 and #42419 by @ChaosExAnima)
+- Fix posts not always being scrolled into view when opened (#42384 by @diondiondion)
+- Fix profile directory not returning a 404 when disabled (#42374 by @ClearlyClaire)
+- Fix page scrolling down when opening the composer on iPhone (#42372 by @diondiondion)
+- Fix several compatibility issues with the Content Warning blur styles (#42371 by @ChaosExAnima)
+- Fix misaligned “Show media” button for link embeds (#42336 by @ChaosExAnima)
+
+### Changed
+
+- Change icon for Custom Feeds to avoid confusion with the RSS icon (#42420 by @diondiondion)
+
 ## [5.0.2] - 2026-12-14
 
 ### Security
