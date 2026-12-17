@@ -1,4 +1,5 @@
 @use 'utils';
+@use 'sass:color';
 
 @mixin base-indigo {
   --base-color-bg: var(--color-white);
@@ -223,4 +224,16 @@
   --rich-text-container-color: rgb(255 216 231 / 100%);
   --rich-text-text-color: rgb(114 47 83 / 100%);
   --rich-text-decorations-color: rgb(255 175 212 / 100%);
+
+  /* FALLBACK COLORS FOR LEGACY BROWSERS (UNTHEMED) */
+  @supports not (color: rgb(from black r g b / 10%)) {
+    --color-text-secondary: #{color.change(black, $alpha: 70%)};
+    --color-text-tertiary: #{color.change(black, $alpha: 60%)};
+    --color-bg-overlay: #{color.change(black, $alpha: 50%)};
+    --color-bg-highlight: #{color.change(black, $alpha: 5%)};
+    --color-bg-highlight-solid: #{color.mix(black, white, $weight: 5%)};
+    --color-border-primary: #{color.change(black, $alpha: 15%)};
+    --color-border-column: #{color.change(black, $alpha: 15%)};
+    --color-border-input: #{color.change(black, $alpha: 70%)};
+  }
 }

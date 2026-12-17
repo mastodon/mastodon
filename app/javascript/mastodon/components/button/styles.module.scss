@@ -143,6 +143,11 @@ a.base {
   --bg-hover-opacity: 10%;
   --bg-hover: rgb(from var(--bg-color) r g b / var(--bg-hover-opacity));
 
+  @supports not (color: rgb(from black r g b / 10%)) {
+    --bg: var(--color-bg-highlight);
+    --bg-hover: var(--color-bg-highlight);
+  }
+
   &.neutral {
     @include active {
       --bg: var(--color-bg-inverted);
@@ -183,6 +188,11 @@ a.base {
     --bg-opacity: 50%;
     --bg-hover-opacity: 40%;
     --fg: var(--color-text-on-overlay);
+
+    @supports not (color: rgb(from black r g b / 10%)) {
+      --bg: var(--bg-color);
+      --bg-hover: var(--bg-color);
+    }
 
     // Appears like the solid variant in high-contrast mode
     [data-contrast='high'] & {
