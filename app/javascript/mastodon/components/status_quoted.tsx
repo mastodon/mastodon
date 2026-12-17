@@ -385,6 +385,16 @@ export const StatusQuoteManager = (props: StatusQuoteManagerProps) => {
   });
   const quote = status?.get('quote') as QuoteMap | undefined;
 
+  // [채팅] DM(공개범위 direct)은 채팅 페이지에서만 보여 준다.
+  // 홈·프로필·북마크·알림 등 어떤 목록에서도 그리지 않는다.
+  // (글 상세 페이지 'thread' 에서만 예외로 보여 줌 — 링크로 직접 들어온 경우)
+  if (
+    status?.get('visibility') === 'direct' &&
+    props.contextType !== 'thread'
+  ) {
+    return null;
+  }
+
   if (quote) {
     return (
       <TypedStatusContainer {...props}>

@@ -25,6 +25,11 @@ const initialState = ImmutableMap({
       reply: true,
     }),
 
+    // [답글 이어 보기] 홈에서 원글과 답글을 선으로 이어 보여 줄지 (기본: 켜짐)
+    thread: ImmutableMap({
+      grouped: true,
+    }),
+
     regex: ImmutableMap({
       body: '',
     }),

@@ -2,11 +2,14 @@
 
 class Api::V1::ConversationsController < Api::BaseController
   LIMIT = 20
+  MAX_NAME_LENGTH = 50 # [채팅] 방 이름 최대 글자 수
 
   before_action -> { doorkeeper_authorize! :read, :'read:statuses' }, only: :index
   before_action -> { doorkeeper_authorize! :write, :'write:conversations' }, except: :index
   before_action :require_user!
   before_action :set_conversation, except: :index
+  # [채팅] 방 이름 변경은 관리자만
+  before_action :require_chat_admin!, only: :update
   after_action :insert_pagination_headers, only: :index
 
   def index
@@ -24,12 +27,26 @@ class Api::V1::ConversationsController < Api::BaseController
     render json: @conversation, serializer: REST::ConversationSerializer
   end
 
+  # [채팅] 채팅방 이름 변경 (관리자 전용)
+  # PUT /api/v1/conversations/:id  { name: "방 이름" }
+  # 빈 문자열을 보내면 이름이 지워지고, 화면은 참가자 이름으로 돌아간다.
+  def update
+    name = params[:name].to_s.strip.presence&.first(MAX_NAME_LENGTH)
+    @conversation.conversation.update!(name: name)
+    render json: @conversation, serializer: REST::ConversationSerializer
+  end
+
   def destroy
     @conversation.destroy!
     render_empty
   end
 
   private
+
+  # [채팅] 관리자(역할에 "관리자" 권한이 있는 계정)가 아니면 403 거부
+  def require_chat_admin!
+    forbidden unless current_user.role.administrator?
+  end
 
   def set_conversation
     @conversation = AccountConversation.where(account: current_account).find(params[:id])
@@ -38,6 +55,7 @@ class Api::V1::ConversationsController < Api::BaseController
   def paginated_conversations
     AccountConversation.where(account: current_account)
       .includes(
+        :conversation, # [채팅] 방 이름을 함께 불러오기 (쿼리 반복 방지)
         account: [:account_stat, user: :role],
         last_status: [
           :media_attachments,

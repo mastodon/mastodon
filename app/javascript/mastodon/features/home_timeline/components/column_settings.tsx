@@ -60,6 +60,20 @@ export const ColumnSettings: React.FC = () => {
               />
             }
           />
+
+          {/* [답글 이어 보기] 유저가 직접 켜고 끄는 토글 */}
+          <SettingToggle
+            prefix='home_timeline'
+            settings={settings}
+            settingPath={['thread', 'grouped']}
+            onChange={onChange}
+            label={
+              <FormattedMessage
+                id='home.column_settings.group_threads'
+                defaultMessage='Connect replies in threads'
+              />
+            }
+          />
         </div>
       </section>
     </div>

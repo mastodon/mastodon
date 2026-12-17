@@ -1,0 +1,156 @@
+// ─────────────────────────────────────────────────────────────
+// [트위터 스타일] 프로필 사진 + 게시물(툿) 여백·배치
+// 기본 마스토돈 스타일(components.scss)은 건드리지 않고,
+// 이 파일에서 "덮어쓰기"만 한다. 이 파일을 지우면 원래대로 돌아간다.
+// 트위터 기준 수치
+//   - 프로필 사진   : 40px, 동그라미
+//   - 게시물 여백   : 위아래 12px / 좌우 16px
+//   - 사진↔본문 간격 : 12px
+//   - 이름 @아이디 · 시간 : 한 줄
+//   - 본문          : 15px / 줄간격 20px
+// ─────────────────────────────────────────────────────────────
+
+html {
+  // 마스토돈 전체에서 쓰는 "프로필 사진 모서리" 값 (원래 8px → 동그라미)
+  --avatar-border-radius: 50%;
+
+  // 아래 규칙들과 home_thread.scss 가 함께 쓰는 치수
+  --tw-pad-y: 12px; // 게시물 위아래 여백
+  --tw-pad-x: 16px; // 게시물 좌우 여백
+  --tw-avatar: 40px; // 프로필 사진 크기
+  --tw-gap: 12px; // 프로필 사진과 본문 사이 간격
+  --tw-indent: calc(var(--tw-avatar) + var(--tw-gap)); // 본문 들여쓰기 = 52px
+}
+
+// ── 1. 게시물 바깥 여백 ─────────────────────────────────────
+.status {
+  padding: var(--tw-pad-y) var(--tw-pad-x);
+
+  // 마스토돈 "타래 안 글" 들여쓰기 값도 같은 값으로 맞춘다
+  --thread-margin: var(--tw-indent);
+}
+
+// ── 2. 프로필 사진 40px ───────────────────────────────────────
+// (크기가 HTML 에 46px 로 박혀 있어서 !important 로 덮어씀)
+// 인용된 글(.status--is-quote) 안의 작은 사진은 건드리지 않는다
+.status:not(.status--is-quote)
+  > .status__info
+  .status__avatar
+  .account__avatar {
+  width: var(--tw-avatar) !important;
+  height: var(--tw-avatar) !important;
+}
+
+// ── 3. 머리줄: "이름 @아이디 · 시간" 한 줄 ─────────────────────
+.status:not(.status--is-quote) > .status__info {
+  justify-content: flex-start; // 시간을 오른쪽 끝이 아니라 아이디 바로 옆으로
+  align-items: flex-start; // 이름을 프로필 사진 "위쪽"에 맞춤
+  gap: 4px;
+  padding-bottom: 2px;
+  min-width: 0;
+
+  .status__display-name {
+    align-items: flex-start;
+    gap: var(--tw-gap);
+    margin-inline-end: 0; // 원래 auto(시간을 오른쪽 끝으로 미는 값) → 0
+    min-width: 0;
+
+    // 원래 overflow: hidden 이라, 아래로 걸친 프로필 사진이 잘렸다 → 보이게
+    // (긴 이름 말줄임(…)은 아래 .display-name 쪽에서 따로 처리)
+    overflow: visible;
+
+    // 프로필 사진은 왼쪽에 길게 걸치되, 머리줄 높이는 한 줄(20px)만 차지하게.
+    // → 본문이 이름 바로 아래에서 시작한다 (트위터와 같은 배치)
+    .status__avatar {
+      margin-block-end: calc(20px - var(--tw-avatar));
+    }
+
+    // 원래: 이름 / @아이디 두 줄 → 한 줄로
+    .display-name {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+      min-width: 0;
+      line-height: 20px;
+      overflow: hidden; // 긴 이름은 여기서 잘라 말줄임(…) 처리
+    }
+
+    .display-name__html {
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .display-name__account {
+      color: var(--color-text-secondary);
+      font-weight: 400;
+    }
+  }
+}
+
+// 시간: "· 9월 29일" 처럼 점을 붙이고 아이디 옆에 둠
+.status__relative-time {
+  height: auto;
+  line-height: 20px;
+  white-space: nowrap;
+
+  &::before {
+    content: '·';
+    margin-inline-end: 4px;
+  }
+}
+
+// ── 4. 본문·첨부·버튼줄을 프로필 사진 오른쪽으로 들여쓰기 ─────────
+// (.status 안에서 머리줄과 세로선을 뺀 나머지 전부)
+.status:not(.status--is-quote) > :not(.status__info, .status__line) {
+  margin-inline-start: var(--tw-indent);
+  width: calc(100% - var(--tw-indent));
+}
+
+// "OO님이 부스트" 같은 윗줄도 본문 위치에 맞춤
+.status__prepend {
+  padding: var(--tw-pad-y) var(--tw-pad-x) 0;
+  padding-inline-start: calc(var(--tw-pad-x) + var(--tw-indent) - 24px);
+  font-size: 13px;
+  line-height: 16px;
+}
+
+// ── 5. 본문 글자 ──────────────────────────────────────────────
+.status .status__content {
+  font-size: 15px;
+  line-height: 20px;
+}
+
+// ── 6. 버튼줄 (답글·부스트·좋아요·북마크·공유) ─────────────────
+.status .status__action-bar {
+  margin-top: 12px;
+  max-width: 425px; // 트위터처럼 너무 넓게 퍼지지 않게
+  justify-content: space-between;
+}
+
+// ── 7. 세로선(답글 이어 보기)을 새 사진 크기에 맞춰 다시 계산 ──────
+// 선의 x 위치 = 좌우 여백 + (사진 크기 - 선 두께 2px) / 2
+.status__line {
+  inset-inline-start: calc(var(--tw-pad-x) + (var(--tw-avatar) - 2px) / 2);
+  height: calc(var(--tw-pad-y) - 4px); // 위 글 → 이 글 사진 위까지
+
+  .status__wrapper:has(> .status__prepend) &:not(&--full, &--first) {
+    // 윗줄(부스트 표시 등) 높이만큼 더 내려와야 사진 위에 닿는다
+    height: calc(var(--tw-pad-y) * 2 + 16px - 4px);
+  }
+
+  &--full {
+    height: 100%;
+
+    &::before {
+      top: calc(var(--tw-pad-y) - 4px);
+      height: calc(var(--tw-avatar) + 8px); // 사진 뒤를 지나가는 부분
+    }
+  }
+
+  &--first {
+    top: calc(var(--tw-pad-y) + var(--tw-avatar) + 4px); // 사진 바로 아래부터
+    height: calc(100% - (var(--tw-pad-y) + var(--tw-avatar) + 4px));
+  }
+}

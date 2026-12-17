@@ -34,6 +34,11 @@ export function DirectTimeline() {
   return import('../../direct_timeline');
 }
 
+// [채팅] 트위터 DM 같은 채팅 페이지
+export function Messages() {
+  return import('../../messages');
+}
+
 export function ListTimeline () {
   return import('../../list_timeline');
 }

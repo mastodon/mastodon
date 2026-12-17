@@ -99,7 +99,7 @@ namespace :api, format: false do
       end
     end
 
-    resources :conversations, only: [:index, :destroy] do
+    resources :conversations, only: [:index, :update, :destroy] do # [채팅] :update = 방 이름 변경
       member do
         post :read
         post :unread
@@ -167,6 +167,7 @@ namespace :api, format: false do
     resource :domain_blocks, only: [:show, :create, :destroy]
 
     resource :directory, only: [:show]
+    resources :local_accounts, only: [:index] # [채팅] 서버 유저 전체 목록 (참가자 고르기용)
 
     resources :follow_requests, only: [:index] do
       member do

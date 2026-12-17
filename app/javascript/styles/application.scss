@@ -15,6 +15,9 @@
 @use 'mastodon/forms';
 @use 'mastodon/accounts';
 @use 'mastodon/components';
+@use 'mastodon/home_thread'; // [답글 이어 보기]
+@use 'mastodon/twitter_style'; // [트위터 스타일]
+@use 'mastodon/messages'; // [채팅]
 @use 'mastodon/polls';
 @use 'mastodon/modal';
 @use 'mastodon/emoji_picker';

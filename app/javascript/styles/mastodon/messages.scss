@@ -1,0 +1,586 @@
+// ─────────────────────────────────────────────────────────────
+// [채팅] 트위터 DM 같은 채팅 페이지 (/messages)
+// 배치
+//   - 넓은 화면(가운데 칸이 700px 이상) : 방 목록 | 대화창  두 칸
+//   - 좁은 화면(모바일)                  : 목록 ↔ 대화창 한 칸씩
+// 색은 마스토돈 색 변수를 써서 라이트/다크 모드를 자동으로 따라간다.
+// ─────────────────────────────────────────────────────────────
+
+@use 'variables' as *;
+
+// ── 0. 채팅 페이지에서는 가운데 칸을 넓힌다 (트위터 DM 처럼) ─────
+// 글쓰기 칸(왼쪽)을 숨기고 가운데 칸 최대 너비를 600px → 990px
+.columns-area__panels:has(.messages-page) {
+  .columns-area__panels__pane--compositional {
+    @media screen and (min-width: $no-gap-breakpoint) {
+      display: none;
+    }
+  }
+
+  .columns-area__panels__main {
+    max-width: 990px;
+  }
+}
+
+// ── 1. 전체 배치 ─────────────────────────────────────────────
+.messages-layout {
+  // 좁은 화면 기본: 한 칸만
+  &__chat {
+    display: none;
+  }
+
+  &--chat-open {
+    .messages-layout__list {
+      display: none;
+    }
+
+    .messages-layout__chat {
+      display: block;
+    }
+  }
+
+  // 넓은 화면: 두 칸 (가운데 칸 너비 기준 → 컨테이너 쿼리)
+  @container column (width >= 700px) {
+    display: grid;
+    grid-template-columns: 340px minmax(0, 1fr);
+
+    &__list {
+      display: block !important;
+      position: sticky;
+      top: 0;
+      height: 100dvh;
+      overflow-y: auto;
+      border-inline-end: 1px solid var(--color-border-primary);
+    }
+
+    &__chat {
+      display: block;
+    }
+
+    // 두 칸일 때는 대화창의 뒤로가기 버튼이 필요 없음
+    .messages-chat__back {
+      display: none;
+    }
+  }
+}
+
+// ── 2. 공통: 동그란 아이콘 버튼 ─────────────────────────────────
+.messages-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text-primary);
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible,
+  &.active {
+    background: var(--color-bg-secondary);
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  .icon {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.messages-bot-badge {
+  margin-inline-start: 4px;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: var(--color-bg-secondary);
+  color: var(--color-text-secondary);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+// ── 3. 방 목록 ────────────────────────────────────────────────
+.messages-list-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 53px;
+  padding: 0 16px;
+  background: var(--color-bg-primary);
+
+  h1 {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 24px;
+  }
+}
+
+.messages-list {
+  &__item {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    color: var(--color-text-primary);
+    text-decoration: none;
+
+    &:hover {
+      background: var(--color-bg-secondary);
+    }
+
+    // 지금 열려 있는 방: 옅은 파란 배경 + 오른쪽 파란 줄 (트위터와 동일)
+    &--active {
+      background: var(--color-bg-brand-softest);
+      box-shadow: inset -2px 0 0 var(--color-bg-brand-base);
+    }
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  &__top {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    min-width: 0;
+    font-size: 15px;
+    line-height: 20px;
+  }
+
+  &__names {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-weight: 700;
+  }
+
+  &__acct,
+  &__time {
+    flex: 0 0 auto;
+    color: var(--color-text-secondary);
+    white-space: nowrap;
+  }
+
+  &__acct {
+    flex-shrink: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__preview {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: var(--color-text-secondary);
+    font-size: 15px;
+    line-height: 20px;
+  }
+
+  // 안 읽은 방: 미리보기 글자를 진하게
+  &__item--unread &__preview {
+    color: var(--color-text-primary);
+    font-weight: 500;
+  }
+
+  &__dot {
+    flex: 0 0 auto;
+    align-self: center;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-bg-brand-base);
+  }
+}
+
+.messages-empty,
+.messages-placeholder {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 32px;
+  color: var(--color-text-secondary);
+  font-size: 15px;
+  line-height: 20px;
+
+  strong {
+    color: var(--color-text-primary);
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 28px;
+  }
+
+  .button {
+    align-self: flex-start;
+    margin-top: 16px;
+  }
+}
+
+.messages-placeholder {
+  max-width: 400px;
+  margin: 20vh auto 0;
+}
+
+// ── 4. 대화창 ─────────────────────────────────────────────────
+.messages-chat {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+
+  // 머리줄: 화면 위에 붙어 있음
+  &__header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 53px;
+    padding: 0 12px;
+    background: var(--color-bg-primary);
+    border-bottom: 1px solid var(--color-border-primary);
+  }
+
+  &__title {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-width: 0;
+    line-height: 18px;
+
+    strong,
+    span {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    strong {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    span {
+      color: var(--color-text-secondary);
+      font-size: 13px;
+    }
+  }
+
+  &__picker {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--color-border-primary);
+  }
+
+  &__hint {
+    margin-top: 8px;
+    color: var(--color-text-secondary);
+    font-size: 13px;
+  }
+
+  // 메시지 목록: 남는 높이를 모두 차지 → 입력창이 항상 맨 아래
+  &__scroll {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    gap: 2px;
+    padding: 16px;
+  }
+}
+
+// ── 5. 말풍선 ─────────────────────────────────────────────────
+.messages-bubble-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  max-width: 85%;
+
+  // 같은 사람의 연속 메시지 묶음 끝에는 간격을 더 둔다
+  &--run-end {
+    margin-bottom: 12px;
+  }
+
+  // 내 메시지: 오른쪽 정렬
+  &--mine {
+    align-self: flex-end;
+    flex-direction: row-reverse;
+  }
+
+  &__avatar {
+    flex: 0 0 32px;
+    width: 32px;
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+  }
+
+  &--mine &__body {
+    align-items: flex-end;
+  }
+
+  &__name {
+    margin: 0 0 2px 12px;
+    color: var(--color-text-secondary);
+    font-size: 13px;
+    line-height: 16px;
+  }
+
+  &__time {
+    margin: 4px 4px 0;
+    color: var(--color-text-secondary);
+    font-size: 13px;
+    line-height: 16px;
+  }
+}
+
+.messages-bubble {
+  max-width: 100%;
+  padding: 12px 16px;
+  border-radius: 24px 24px 24px 4px; // 상대: 왼쪽 아래만 뾰족
+  background: var(--color-bg-tertiary);
+  color: var(--color-text-primary);
+  font-size: 15px;
+  line-height: 20px;
+  white-space: pre-wrap; // 줄바꿈 그대로 표시
+  overflow-wrap: anywhere; // 긴 링크도 말풍선 밖으로 안 넘치게
+
+  // 내 메시지: 파란 말풍선, 오른쪽 아래만 뾰족
+  .messages-bubble-row--mine & {
+    border-radius: 24px 24px 4px;
+    background: var(--color-bg-brand-base);
+    color: var(--color-text-on-brand-base);
+  }
+}
+
+// ── 6. 입력창: 화면 아래에 붙어 있음 ─────────────────────────────
+.messages-composer {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  margin: 0;
+  padding: 4px 12px;
+  padding-bottom: calc(4px + env(safe-area-inset-bottom));
+  background: var(--color-bg-primary);
+  border-top: 1px solid var(--color-border-primary);
+
+  // 모바일: 아래쪽 메뉴바 바로 위에 붙도록
+  @media screen and (width < $mobile-menu-breakpoint) {
+    bottom: var(--mobile-bottom-nav-height);
+  }
+
+  &__input {
+    flex: 1 1 auto;
+    min-height: 40px;
+    max-height: 160px;
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 16px;
+    background: var(--color-bg-secondary);
+    color: var(--color-text-primary);
+    font: inherit;
+    font-size: 15px;
+    line-height: 20px;
+    resize: none;
+    field-sizing: content; // 글이 길어지면 입력창이 자동으로 늘어남 (지원 브라우저)
+
+    &:focus {
+      outline: 2px solid var(--color-border-brand);
+    }
+
+    &:disabled {
+      opacity: 0.5;
+    }
+  }
+
+  &__send {
+    margin-bottom: 2px;
+    color: var(--color-text-brand);
+  }
+}
+
+// ── 7. 참가자 고르기 ───────────────────────────────────────────
+.messages-picker {
+  &__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  &__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 10px 2px 2px;
+    border: 1px solid var(--color-border-primary);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--color-text-primary);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+
+    &:hover {
+      border-color: var(--color-border-brand);
+      color: var(--color-text-brand);
+    }
+  }
+
+  &__input {
+    width: 100%;
+    padding: 10px 16px;
+    border: 1px solid var(--color-border-primary);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--color-text-primary);
+    font: inherit;
+    font-size: 15px;
+
+    &:focus {
+      outline: 2px solid var(--color-border-brand);
+      border-color: transparent;
+    }
+  }
+
+  &__results {
+    margin-top: 4px;
+    max-height: 320px; // 유저가 많으면 이 안에서 스크롤
+    overflow-y: auto;
+  }
+
+  &__result {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 8px 4px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--color-text-primary);
+    text-align: start;
+    font: inherit;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--color-bg-secondary);
+    }
+  }
+
+  &__names {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    font-size: 15px;
+    line-height: 20px;
+
+    span {
+      color: var(--color-text-secondary);
+    }
+  }
+}
+
+// ── 8. 방 이름 바꾸기 (관리자) ─────────────────────────────────
+.messages-rename {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+
+  .messages-picker__input {
+    flex: 1 1 200px;
+    width: auto;
+  }
+
+  .messages-chat__hint {
+    flex-basis: 100%;
+    margin-top: 0;
+    color: var(--color-text-error);
+  }
+}
+
+// ── 9. 새 메시지 알림 팝업 (화면 위쪽 가운데) ─────────────────────
+.chat-notifier {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(360px, calc(100vw - 32px));
+  padding: 12px 16px;
+  border: 1px solid var(--color-border-primary);
+  border-radius: 16px;
+  background: var(--color-bg-primary);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 20%);
+  color: var(--color-text-primary);
+  text-align: start;
+  font: inherit;
+  cursor: pointer;
+  transform: translateX(-50%);
+  animation: chat-notifier-in 0.2s ease-out;
+
+  &:hover {
+    background: var(--color-bg-secondary);
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    font-size: 15px;
+    line-height: 20px;
+
+    strong {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      font-weight: 700;
+    }
+  }
+
+  &__room {
+    color: var(--color-text-secondary);
+    font-weight: 400;
+  }
+
+  &__preview {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: var(--color-text-secondary);
+  }
+}
+
+@keyframes chat-notifier-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}

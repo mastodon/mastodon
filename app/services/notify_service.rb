@@ -223,6 +223,15 @@ class NotifyService < BaseService
     # For certain conditions we don't need to create a notification at all
     return if drop?
 
+    # [채팅] DM(공개범위 direct 멘션)은 알림창에 알림을 만들지 않고,
+    #        받는 사람의 채팅방(대화 목록)에만 넣는다.
+    #        → 채팅 목록에 방이 생기고 "안 읽음"으로 표시된다.
+    #        (차단·뮤트 등으로 걸러져야 하는 경우는 위의 drop? 에서 이미 빠짐)
+    if direct_message?
+      push_to_conversation!
+      return
+    end
+
     @notification.filtered = filter?
     @notification.set_group_key!
     @notification.save!

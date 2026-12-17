@@ -35,6 +35,7 @@ import BundleColumnError from './components/bundle_column_error';
 import { NavigationBar } from './components/navigation_bar';
 import { UploadArea } from './components/upload_area';
 import { HashtagMenuController } from './components/hashtag_menu_controller';
+import { ChatNotifier } from '../messages/components/chat_notifier'; // [채팅] 새 메시지 팝업
 import { ColumnsArea } from './components/columns_area';
 import LoadingBarContainer from './containers/loading_bar_container';
 import ModalContainer from './containers/modal_container';
@@ -51,7 +52,7 @@ import {
   Following,
   Reblogs,
   Favourites,
-  DirectTimeline,
+  Messages, // [채팅]
   HashtagTimeline,
   Notifications,
   NotificationRequests,
@@ -208,7 +209,11 @@ class SwitchingColumnsArea extends PureComponent {
             <WrappedRoute path='/public' exact component={Firehose} componentParams={{ feedType: 'public' }} content={children} />
             <WrappedRoute path='/public/local' exact component={Firehose} componentParams={{ feedType: 'community' }} content={children} />
             <WrappedRoute path='/public/remote' exact component={Firehose} componentParams={{ feedType: 'public:remote' }} content={children} />
-            <WrappedRoute path={['/conversations', '/timelines/direct']} component={DirectTimeline} content={children} />
+            {/* [채팅] "개인 멘션" 페이지 대신 채팅 페이지로 이동 */}
+            <Redirect from='/conversations' to='/messages' exact />
+            <Redirect from='/timelines/direct' to='/messages' exact />
+            {/* [채팅] /messages = 방 목록, /messages/new = 새 채팅, /messages/:id = 대화창 */}
+            <WrappedRoute path={['/messages/:id', '/messages']} component={Messages} content={children} />
             <WrappedRoute path='/tags/:id' component={HashtagTimeline} content={children} />
             <WrappedRoute path='/links/:url' component={LinkTimeline} content={children} />
             <WrappedRoute path='/lists/new' component={ListEdit} content={children} />
@@ -563,7 +568,7 @@ class UI extends PureComponent {
   };
 
   handleHotkeyGoToDirect = () => {
-    this.props.history.push('/conversations');
+    this.props.history.push('/messages'); // [채팅] 개인 멘션 대신 채팅 페이지
   };
 
   handleHotkeyGoToStart = () => {
@@ -660,6 +665,8 @@ class UI extends PureComponent {
           {!minimalShell && <NavigationBar />}
           {layout !== 'mobile' && <PictureInPicture />}
           <AlertsController />
+          {/* [채팅] 새 채팅 메시지가 오면 화면 위쪽에 팝업 (로그인했을 때만) */}
+          {this.props.identity.signedIn && <ChatNotifier />}
           {!disableHoverCards && <HoverCardController />}
           <HashtagMenuController />
           <LoadingBarContainer className='loading-bar' />

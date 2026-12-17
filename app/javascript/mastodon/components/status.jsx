@@ -453,7 +453,10 @@ class Status extends ImmutablePureComponent {
           <FormattedMessage id='status.direct_indicator' defaultMessage='Private mention' tagName='span' />
         </div>
       );
-    } else if (showThread && status.get('in_reply_to_id')) {
+    // [답글 이어 보기] 바로 위에 부모 글이 선으로 이어져 보이면(connectUp)
+    // 누구에게 보낸 답글인지 이미 보이므로 "OO님에게 답장" 표시를 생략한다.
+    // 부모 글이 화면에 안 보일 때만 표시한다.
+    } else if (showThread && status.get('in_reply_to_id') && !connectUp) {
       prepend = (
         <StatusThreadLabel accountId={status.getIn(['account', 'id'])} inReplyToAccountId={status.get('in_reply_to_account_id')} />
       );

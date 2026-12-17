@@ -12,7 +12,6 @@ import { useDrag } from '@use-gesture/react';
 
 import { useAccount } from '@/mastodon/hooks/useAccount';
 import AddIcon from '@/material-icons/400-24px/add.svg?react';
-import AlternateEmailIcon from '@/material-icons/400-24px/alternate_email.svg?react';
 import BookmarksActiveIcon from '@/material-icons/400-24px/bookmarks-fill.svg?react';
 import BookmarksIcon from '@/material-icons/400-24px/bookmarks.svg?react';
 import CollectionsActiveIcon from '@/material-icons/400-24px/category-fill.svg?react';
@@ -20,6 +19,8 @@ import CollectionsIcon from '@/material-icons/400-24px/category.svg?react';
 import HomeActiveIcon from '@/material-icons/400-24px/home-fill.svg?react';
 import HomeIcon from '@/material-icons/400-24px/home.svg?react';
 import InfoIcon from '@/material-icons/400-24px/info.svg?react';
+import MailActiveIcon from '@/material-icons/400-24px/mail-fill.svg?react'; // [채팅]
+import MailIcon from '@/material-icons/400-24px/mail.svg?react'; // [채팅]
 import NotificationsActiveIcon from '@/material-icons/400-24px/notifications-fill.svg?react';
 import NotificationsIcon from '@/material-icons/400-24px/notifications.svg?react';
 import PersonAddActiveIcon from '@/material-icons/400-24px/person_add-fill.svg?react';
@@ -51,6 +52,7 @@ import { selectUnreadNotificationGroupsCount } from 'mastodon/selectors/notifica
 import { useAppSelector, useAppDispatch } from 'mastodon/store';
 
 import { AnnualReportNavItem } from '../annual_report/nav_item';
+import { useUnreadChatCount } from '../messages/chat_watcher'; // [채팅]
 
 import { DisabledAccountBanner } from './components/disabled_account_banner';
 import { FollowedTagsPanel } from './components/followed_tags_panel';
@@ -78,6 +80,7 @@ const messages = defineMessages({
       'Label for the main navigation; should not contain the word "navigation".',
   },
   direct: { id: 'navigation_bar.direct', defaultMessage: 'Private mentions' },
+  chat: { id: 'navigation_bar.messages', defaultMessage: 'Messages' }, // [채팅]
   favourites: { id: 'navigation_bar.favourites', defaultMessage: 'Favorites' },
   bookmarks: { id: 'navigation_bar.bookmarks', defaultMessage: 'Bookmarks' },
   collections: {
@@ -141,6 +144,37 @@ const NotificationsLink = () => {
         />
       }
       text={intl.formatMessage(messages.notifications)}
+    />
+  );
+};
+
+// [채팅] "채팅" 메뉴 — 안 읽은 채팅방 수를 숫자 배지로 표시
+const MessagesLink: React.FC = () => {
+  const intl = useIntl();
+  const { signedIn } = useIdentity();
+  const count = useUnreadChatCount(signedIn);
+
+  return (
+    <ColumnLink
+      transparent
+      to='/messages'
+      icon={
+        <IconWithBadge
+          id='mail'
+          icon={MailIcon}
+          count={count}
+          className='column-link__icon'
+        />
+      }
+      activeIcon={
+        <IconWithBadge
+          id='mail'
+          icon={MailActiveIcon}
+          count={count}
+          className='column-link__icon'
+        />
+      }
+      text={intl.formatMessage(messages.chat)}
     />
   );
 };
@@ -370,15 +404,11 @@ export const NavigationPanel: React.FC<{ multiColumn?: boolean }> = ({
                 text={intl.formatMessage(messages.collections)}
               />
             </li>
+            {/* [채팅] 트위터 DM 같은 채팅 페이지 */}
             <li>
-              <ColumnLink
-                transparent
-                to='/conversations'
-                icon='at'
-                iconComponent={AlternateEmailIcon}
-                text={intl.formatMessage(messages.direct)}
-              />
+              <MessagesLink />
             </li>
+            {/* [채팅] "개인 멘션" 메뉴는 숨김 — DM 은 관리자가 포함된 채팅 페이지에서만 주고받는다 */}
 
             <li role='separator' />
 

@@ -1,0 +1,46 @@
+// ─────────────────────────────────────────────────────────────
+// [답글 이어 보기] 홈 타임라인 스타일
+// 세로선(.status__line)과 들여쓰기(.status--in-thread)는
+// 마스토돈 기본 스타일(components.scss)을 그대로 쓴다.
+// 여기서는 "더 많은 답글 보기" 링크와 덩어리 끝 구분선만 꾸민다.
+// ─────────────────────────────────────────────────────────────
+
+// 프로필 사진 가운데 x 위치 (치수는 twitter_style.scss 의 변수를 같이 씀)
+$thread-line-x: calc(var(--tw-pad-x) + (var(--tw-avatar) - 2px) / 2);
+
+.status-thread-gap {
+  position: relative;
+
+  // 왼쪽 여백 = 글 여백 + 본문 들여쓰기 → 본문 글자가 시작하는 위치와 맞춘다.
+  padding-block: 2px 12px;
+  padding-inline: calc(var(--tw-pad-x) + var(--tw-indent)) var(--tw-pad-x);
+
+  // 원글 아바타에서 내려오는 선을 링크 옆까지 점선으로 이어 준다
+  // ("중간에 글이 생략됨"을 표시)
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    inset-inline-start: $thread-line-x;
+    border-inline-start: 2px dotted var(--color-border-primary);
+  }
+
+  &__link {
+    color: var(--color-text-brand);
+    font-size: 14px;
+    line-height: 20px;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      text-decoration: underline;
+    }
+  }
+}
+
+// 덩어리 안의 글들은 아래 구분선이 없으므로(status--in-thread),
+// 이 줄이 덩어리 전체의 아래 구분선 역할을 한다. 글자는 없다.
+.status-thread-end {
+  border-bottom: 1px solid var(--color-border-primary);
+}

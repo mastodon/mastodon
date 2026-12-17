@@ -12,6 +12,9 @@ import { InlineFollowSuggestions } from 'mastodon/features/home_timeline/compone
 import { PinnedShowAllButton } from '@/mastodon/features/account_timeline/components/pinned_statuses';
 
 import { StatusQuoteManager } from '../components/status_quoted';
+// [답글 이어 보기] "더 많은 답글 보기" 링크 / 덩어리 끝 구분선
+import { ThreadGapLink, ThreadEnd } from './thread_more_link';
+import { isThreadGapId, isThreadEndId, parseThreadGapId } from '../utils/home_thread_grouping';
 
 import { LoadGap } from './load_gap';
 import ScrollableList from './scrollable_list';
@@ -38,6 +41,8 @@ export default class StatusList extends ImmutablePureComponent {
     lastId: PropTypes.string,
     bindToDocument: PropTypes.bool,
     statusProps: PropTypes.object,
+    // [답글 이어 보기] { [글ID]: { previousId, nextId, rootId } } — 없으면 기능 꺼짐
+    threadLinks: PropTypes.object,
   };
 
   static defaultProps = {
@@ -54,7 +59,7 @@ export default class StatusList extends ImmutablePureComponent {
   };
 
   render () {
-    const { statusIds, featuredStatusIds, onLoadMore, timelineId, statusProps, ...other }  = this.props;
+    const { statusIds, featuredStatusIds, onLoadMore, timelineId, statusProps, threadLinks, ...other }  = this.props;
     const { isLoading, isPartial } = other;
 
     if (isPartial) {
@@ -77,7 +82,21 @@ export default class StatusList extends ImmutablePureComponent {
               onClick={onLoadMore}
             />
           );
-        default:
+        default: {
+          // [답글 이어 보기] 원글과 최신 답글 사이의 "더 많은 답글 보기"
+          if (isThreadGapId(statusId)) {
+            return <ThreadGapLink key={statusId} rootId={parseThreadGapId(statusId).rootId} />;
+          }
+
+          // [답글 이어 보기] 덩어리 끝 구분선 (글자 없음)
+          if (isThreadEndId(statusId)) {
+            return <ThreadEnd key={statusId} />;
+          }
+
+          // [답글 이어 보기] 덩어리에 속한 글이면 앞/뒤 글 정보를 넘긴다.
+          // status.jsx 가 이 값을 보고 아바타 아래로 세로선을 이어 그린다.
+          const link = threadLinks?.[statusId];
+
           return (
             <StatusQuoteManager
               key={statusId}
@@ -86,9 +105,13 @@ export default class StatusList extends ImmutablePureComponent {
               scrollKey={this.props.scrollKey}
               showThread
               withCounters={this.props.withCounters}
+              previousId={link?.previousId}
+              nextId={link?.nextId}
+              rootId={link?.rootId}
               {...statusProps}
             />
           );
+        }
         }
       })
     ) : null;
