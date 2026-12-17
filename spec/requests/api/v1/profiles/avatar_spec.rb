@@ -11,7 +11,8 @@ RSpec.describe 'Profile API Avatar' do
     Fabricate(
       :account,
       avatar: fixture_file_upload('avatar.gif', 'image/gif'),
-      header: fixture_file_upload('attachment.jpg', 'image/jpeg')
+      header: fixture_file_upload('attachment.jpg', 'image/jpeg'),
+      avatar_description: 'My avatar is a picture of my favourite sheep'
     )
   end
   let(:user) { account.user }
@@ -36,6 +37,8 @@ RSpec.describe 'Profile API Avatar' do
       account.reload
       expect(account.avatar)
         .to_not exist
+      expect(account.avatar_description)
+        .to be_blank
       expect(account.header)
         .to exist
       expect(ActivityPub::UpdateDistributionWorker)

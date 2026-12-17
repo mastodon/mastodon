@@ -11,7 +11,8 @@ RSpec.describe 'Profile API Header' do
     Fabricate(
       :account,
       avatar: fixture_file_upload('avatar.gif', 'image/gif'),
-      header: fixture_file_upload('attachment.jpg', 'image/jpeg')
+      header: fixture_file_upload('attachment.jpg', 'image/jpeg'),
+      header_description: 'My header is a picture of my favourite sunset'
     )
   end
   let(:user) { account.user }
@@ -38,6 +39,8 @@ RSpec.describe 'Profile API Header' do
         .to exist
       expect(account.header)
         .to_not exist
+      expect(account.header_description)
+        .to be_blank
       expect(ActivityPub::UpdateDistributionWorker)
         .to have_enqueued_sidekiq_job(account.id)
     end
