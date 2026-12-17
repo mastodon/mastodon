@@ -229,9 +229,9 @@
   @supports not (color: rgb(from black r g b / 10%)) {
     --color-text-secondary: #{color.change(white, $alpha: 70%)};
     --color-text-tertiary: #{color.change(white, $alpha: 60%)};
-    --color-bg-overlay: #{color.change(white, $alpha: 50%)};
+    --color-bg-overlay: #{color.change(black, $alpha: 50%)};
     --color-bg-highlight: #{color.change(white, $alpha: 5%)};
-    --color-bg-highlight-solid: var(--color-bg-highlight);
+    --color-bg-highlight-solid: #{color.mix(white, black, $weight: 5%)};
     --color-border-primary: #{color.change(white, $alpha: 15%)};
     --color-border-column: #{color.change(white, $alpha: 15%)};
     --color-border-input: #{color.change(white, $alpha: 70%)};

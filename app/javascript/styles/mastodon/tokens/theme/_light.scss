@@ -231,7 +231,7 @@
     --color-text-tertiary: #{color.change(black, $alpha: 60%)};
     --color-bg-overlay: #{color.change(black, $alpha: 50%)};
     --color-bg-highlight: #{color.change(black, $alpha: 5%)};
-    --color-bg-highlight-solid: var(--color-bg-highlight);
+    --color-bg-highlight-solid: #{color.mix(black, white, $weight: 5%)};
     --color-border-primary: #{color.change(black, $alpha: 15%)};
     --color-border-column: #{color.change(black, $alpha: 15%)};
     --color-border-input: #{color.change(black, $alpha: 70%)};
