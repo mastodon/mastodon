@@ -48,7 +48,8 @@ class Tag < ApplicationRecord
 
   RECENT_STATUS_LIMIT = 1000
 
-  validates :name, presence: true, format: { with: HASHTAG_NAME_RE }, length: { maximum: HASHTAG_LENGTH_LIMIT }
+  validates :name, length: { maximum: HASHTAG_LENGTH_LIMIT }, on: :create
+  validates :name, presence: true, format: { with: HASHTAG_NAME_RE }
   validates :display_name, format: { with: HASHTAG_NAME_RE }
   validate :validate_name_change, if: -> { !new_record? && name_changed? }
   validate :validate_display_name_change, if: -> { !new_record? && display_name_changed? }
