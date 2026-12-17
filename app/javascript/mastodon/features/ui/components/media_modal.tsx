@@ -310,6 +310,7 @@ export const MediaModal = forwardRef<HTMLDivElement, MediaModalProps>(
       <div
         {...bind()}
         className='modal-root__modal media-modal'
+        data-color-scheme='dark'
         ref={handleRef}
       >
         <animated.div
