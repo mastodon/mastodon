@@ -862,6 +862,7 @@ body > [data-popover-placement] {
     border-radius: var(--radius-round);
     border: var(--border-default);
 
+    // Increase specificity to override .admin-wrapper .icon styles
     .icon.icon {
       display: block;
       width: 14px;
