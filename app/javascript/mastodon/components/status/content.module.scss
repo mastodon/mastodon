@@ -43,6 +43,7 @@
 
   &:lang(#{vars.$vertical-lr-langs}) {
     writing-mode: vertical-lr;
+    max-height: 15em;
     max-height: 10lh;
     overflow-wrap: normal;
 
@@ -61,6 +62,7 @@
     unicode-bidi: plaintext;
 
     &:not(:last-child) {
+      margin-block-end: 0.8em;
       margin-block-end: 0.6lh;
     }
   }
