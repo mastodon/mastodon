@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import { PureComponent } from 'react';
 
-import { defineMessages, FormattedMessage } from 'react-intl';
+import { FormattedMessage } from 'react-intl';
 
 import { Helmet } from '@unhead/react/helmet';
 
@@ -22,11 +22,6 @@ import StatusListContainer from '../ui/containers/status_list_container';
 import { ColumnHeader, ColumnSettingsMenu } from '@/mastodon/components/column_header';
 import { FeedColumnSettings } from './components/feed_column_settings';
 import { MultiColumnMenuItems } from '@/mastodon/components/column_header/multicolumn_settings';
-
-const messages = defineMessages({
-  title: { id: 'column.public', defaultMessage: 'Federated timeline' },
-  title_redesign: { id: 'column.other_servers', defaultMessage: 'Other Servers' },
-});
 
 const mapStateToProps = (state, { columnId }) => {
   const uuid = columnId;
@@ -133,7 +128,10 @@ class PublicTimeline extends PureComponent {
       />
     );
 
-    const title = intl.formatMessage(messages.title_redesign)
+    const title = intl.formatMessage({
+      id: 'column.other_servers',
+      defaultMessage: 'Other Servers',
+    });
 
     return (
       <Column bindToDocument={!multiColumn} label={title}>
@@ -142,7 +140,12 @@ class PublicTimeline extends PureComponent {
           withUnreadMarker={hasUnread}
           extraButtons={
             <ColumnSettingsMenu
-              labelPrefix={title}
+              label={
+                <FormattedMessage
+                  id='column.public_feeds_settings'
+                  defaultMessage='Public Feed Settings'
+                />
+              }
             >
               <FeedColumnSettings columnId={columnId} />
               {multiColumn && (

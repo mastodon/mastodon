@@ -1,7 +1,7 @@
 import type { ChangeEventHandler } from 'react';
 import { useCallback, useEffect } from 'react';
 
-import { defineMessages, useIntl } from 'react-intl';
+import { defineMessages, FormattedMessage, useIntl } from 'react-intl';
 
 import { List as ImmutableList } from 'immutable';
 
@@ -198,7 +198,12 @@ export const Directory: React.FC<{
         extraButtons={
           multiColumn && (
             <ColumnSettingsMenu
-              labelPrefix={intl.formatMessage(messages.title)}
+              label={
+                <FormattedMessage
+                  id='column.settings'
+                  defaultMessage='Column Settings'
+                />
+              }
             >
               <MultiColumnMenuItems
                 pinned={pinned}
