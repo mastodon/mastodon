@@ -841,10 +841,33 @@ body > [data-popover-placement] {
     }
   }
 
-  &__avatar-wrapper .account__avatar {
-    @container (width < 360px) {
-      width: 35px !important;
-      height: 35px !important;
+  &__avatar-wrapper {
+    position: relative;
+
+    .account__avatar {
+      @container (width < 360px) {
+        width: 35px !important;
+        height: 35px !important;
+      }
+    }
+  }
+
+  &__avatar-badge {
+    position: absolute;
+    top: 0;
+    inset-inline-end: calc(-1 * var(--space-1));
+    padding: var(--space-1);
+    z-index: 2;
+    background-color: var(--color-bg-primary);
+    border-radius: var(--radius-round);
+    border: var(--border-default);
+
+    // Increase specificity to override .admin-wrapper .icon styles
+    .icon.icon {
+      display: block;
+      width: 14px;
+      height: 14px;
+      margin: 0;
     }
   }
 
