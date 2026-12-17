@@ -1,7 +1,7 @@
 import { defineMessages, FormattedMessage, useIntl } from 'react-intl';
 
 import {
-  RssSimpleIcon,
+  StackIcon,
   BookmarkSimpleIcon,
   PlusIcon,
   InfoIcon,
@@ -187,7 +187,7 @@ const ExpandedNavigationPanel: React.FC<NavigationPanelProps> = ({
                 <NavigationLink
                   key={feed.id}
                   to={`/lists/${feed.id}`}
-                  icon={RssSimpleIcon}
+                  icon={StackIcon}
                 >
                   {feed.title}
                 </NavigationLink>
