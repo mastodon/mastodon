@@ -153,11 +153,38 @@ export const StatusHeaderAuthors: React.FC<
       {displayName}
       {/* Wrap the bullet with a span to not have the whitespace collapse */}
       <span aria-hidden='true'>&bull;</span>
-      <Link to={statusLink(status)} className={classes.date}>
-        <RelativeTimestamp timestamp={status.created_at} />
-      </Link>
+
+      <Tooltip
+        placement='top'
+        text={
+          <FormattedDateWrapper
+            value={status.created_at}
+            month='short'
+            day='2-digit'
+            hour='2-digit'
+            minute='2-digit'
+          />
+        }
+      >
+        {({ getTooltipProps }) => (
+          <Link
+            to={statusLink(status)}
+            className={classes.date}
+            {...getTooltipProps()}
+          >
+            <RelativeTimestamp withoutTitle timestamp={status.created_at} />
+            <span className='sr-only'>
+              <FormattedMessage
+                id='status.open'
+                defaultMessage='Expand this post'
+              />
+            </span>
+          </Link>
+        )}
+      </Tooltip>
       {!!status.edited_at && (
         <Tooltip
+          placement='top'
           text={
             <FormattedMessage
               id='status.edited'
