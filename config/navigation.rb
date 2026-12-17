@@ -85,6 +85,6 @@ SimpleNavigation::Configuration.run do |navigation|
 
     n.item :sidekiq, navigation_label('diamond', 'Sidekiq'), sidekiq_path, link_html: { target: 'sidekiq' }, if: -> { current_user.can?(:view_devops) }
     n.item :pghero, navigation_label('database', 'PgHero'), pghero_path, link_html: { target: 'pghero' }, if: -> { current_user.can?(:view_devops) }
-    n.item :logout, navigation_label('logout', t('auth.logout')), destroy_user_session_path, link_html: { 'data-method' => 'delete' }
+    n.item :logout, navigation_label('logout', t('auth.logout')), destroy_user_session_path, link_html: { 'data-method' => 'delete', 'data-confirm' => t('admin.accounts.are_you_sure') }
   end
 end

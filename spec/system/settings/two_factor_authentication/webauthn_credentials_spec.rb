@@ -56,7 +56,9 @@ RSpec.describe 'Settings TwoFactorAuthentication WebauthnCredentials', :js, :str
         .to have_text(I18n.t('webauthn_credentials.create.success'))
 
       visit settings_path
-      within('.sidebar') { click_on 'Logout' }
+      within('.sidebar') do
+        accept_confirm(with: I18n.t('admin.accounts.are_you_sure')) { click_on 'Logout' }
+      end
 
       fill_in 'user_email', with: user.email
       fill_in 'user_password', with: user.password
