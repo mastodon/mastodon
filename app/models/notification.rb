@@ -125,7 +125,7 @@ class Notification < ApplicationRecord
 
   with_options foreign_key: 'activity_id', optional: true do
     belongs_to :mention, inverse_of: :notification
-    belongs_to :status, inverse_of: :notification
+    belongs_to :status, inverse_of: :notifications
     belongs_to :follow, inverse_of: :notification
     belongs_to :follow_request, inverse_of: :notification
     belongs_to :favourite, inverse_of: :notification
