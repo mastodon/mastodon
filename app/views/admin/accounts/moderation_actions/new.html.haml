@@ -37,7 +37,7 @@
 
   - if @accounts_report_list.present?
     %h3= t('admin.reports.title')
-    %p= t('admin.reports.summary.reports_summary', count: reports_list_collection.count)
+    %p= t('admin.reports.summary.reports_summary', count: @accounts_report_list.count)
     .fields-group
     - reports_list_collection(@accounts_report_list).each do |id, label_text, category|
       .grouped-check-boxes
