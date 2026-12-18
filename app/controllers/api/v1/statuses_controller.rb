@@ -12,6 +12,9 @@ class Api::V1::StatusesController < Api::BaseController
   before_action :set_thread, only:           [:create]
   before_action :set_quoted_status, only:    [:create]
   before_action :check_statuses_limit, only: [:index]
+  before_action :set_current_account_status, only: [:update, :destroy]
+
+  after_action :destroy_cleanup, only: :destroy
 
   override_rate_limit_headers :create, family: :statuses
   override_rate_limit_headers :update, family: :statuses
@@ -53,7 +56,6 @@ class Api::V1::StatusesController < Api::BaseController
   end
 
   def update
-    @status = Status.where(account: current_account).find(params[:id])
     authorize @status, :update?
 
     update_options = {
@@ -74,23 +76,28 @@ class Api::V1::StatusesController < Api::BaseController
   end
 
   def destroy
-    @status = Status.where(account: current_account).find(params[:id])
     authorize @status, :destroy?
 
-    # JSON is generated before `discard_with_reblogs` in order to have the proper URL
-    # for media attachments, as it would otherwise redirect to the media proxy
-    json = render_to_body json: @status, serializer: REST::StatusSerializer, source_requested: true
-
-    @status.discard_with_reblogs
-    StatusPin.find_by(status: @status)&.destroy
-    @status.account.statuses_count = @status.account.statuses_count - 1
-
-    RemovalWorker.perform_async(@status.id, { 'redraft' => !truthy_param?(:delete_media) })
-
-    render json: json
+    with_account_stat_reduction(@status.account) do
+      render json: @status, serializer: REST::StatusSerializer, source_requested: true
+    end
   end
 
   private
+
+  def destroy_cleanup
+    @status.discard_with_reblogs
+    StatusPin.find_by(status: @status)&.destroy
+    RemovalWorker.perform_async(@status.id, { 'redraft' => !truthy_param?(:delete_media) })
+  end
+
+  def with_account_stat_reduction(account, &block)
+    account.with(statuses_count: account.statuses_count - 1, &block)
+  end
+
+  def set_current_account_status
+    @status = current_account.statuses.find(params[:id])
+  end
 
   def set_statuses
     @statuses = Status.permitted_statuses_from_ids(status_ids, current_account)
