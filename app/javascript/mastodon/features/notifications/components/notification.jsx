@@ -31,8 +31,7 @@ import Report from './report';
 import { StatusBoostIcon, StatusLikeIcon, StatusQuoteIcon } from '@/mastodon/components/status/icons';
 
 const messages = defineMessages({
-  favourite: { id: 'notification.favourite', defaultMessage: '{name} favorited your post' },
-  favourite_redesign: { id: 'notification.like', defaultMessage: '{name} liked your post' },
+  like: { id: 'notification.like', defaultMessage: '{name} liked your post' },
   follow: { id: 'notification.follow', defaultMessage: '{name} followed you' },
   ownPoll: { id: 'notification.own_poll', defaultMessage: 'Your poll has ended' },
   poll: { id: 'notification.poll', defaultMessage: 'A poll you voted in has ended' },
@@ -181,16 +180,14 @@ class Notification extends ImmutablePureComponent {
   renderFavourite (notification, link) {
     const { intl, unread } = this.props;
 
-    const likeMessage = messages.favourite_redesign;
-
     return (
       <Hotkeys handlers={this.getHandlers()}>
-        <div className={classNames('notification notification-favourite focusable', { unread })} tabIndex={0} aria-label={notificationForScreenReader(intl, intl.formatMessage(likeMessage, { name: notification.getIn(['account', 'acct']) }), notification.get('created_at'))}>
+        <div className={classNames('notification notification-favourite focusable', { unread })} tabIndex={0} aria-label={notificationForScreenReader(intl, intl.formatMessage(messages.like, { name: notification.getIn(['account', 'acct']) }), notification.get('created_at'))}>
           <div className='notification__message'>
             <Icon id='star' icon={StatusLikeIcon} className='star-icon' />
 
             <span title={notification.get('created_at')}>
-              <FormattedMessage {...likeMessage} values={{ name: link }} />
+              <FormattedMessage {...messages.like} values={{ name: link }} />
             </span>
           </div>
 

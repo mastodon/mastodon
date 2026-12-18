@@ -328,11 +328,6 @@ interface StatusIcon {
 const iconMessages = defineMessages({
   reply: { id: 'status.reply', defaultMessage: 'Reply' },
   replyAll: { id: 'status.replyAll', defaultMessage: 'Reply to thread' },
-  favourite: { id: 'status.favourite', defaultMessage: 'Favorite' },
-  removeFavourite: {
-    id: 'status.remove_favourite',
-    defaultMessage: 'Remove from favorites',
-  },
   like: { id: 'status.like', defaultMessage: 'Like' },
   removeLike: {
     id: 'status.unlike',
