@@ -10,6 +10,7 @@ on:
 
 env:
   RAILS_ENV: test
+  SECRET_KEY_BASE: 'gh-actions-secret-key-base'
 
 permissions:
   contents: read
