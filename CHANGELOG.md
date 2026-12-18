@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## [5.0.4] - 2026-12-18
+
+### Fixed
+
+- Fix images in media gallery grid are stacked vertically (#42435 by @diondiondion)
+- Fix bad contrast in highlighted search suggestions (#42442 by @diondiondion)
+- Fix missing back button on search page/column (#42438 by @diondiondion)
+- Fix column title focus ring shown in cases it should not (#42425 by @diondiondion)
+
 ## [5.0.3] - 2026-12-17
 
 ### Security
