@@ -61,7 +61,7 @@ const messages = defineMessages({
   statusTitleWithAttachments: {
     id: 'status.title.with_attachments',
     defaultMessage:
-      '{user} posted {attachmentCount, plural, one {an attachment} other {# attachments}}',
+      '{user} posted {attachmentCount, plural, =1 {an attachment} other {# attachments}}',
   },
   detailedStatus: {
     id: 'status.detailed_status',

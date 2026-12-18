@@ -16,7 +16,7 @@ export const Followers: React.FC<{
       <div className={styles.title}>
         <FormattedMessage
           id='annual_report.summary.followers.new_followers'
-          defaultMessage='{count, plural, one {new follower} other {new followers}}'
+          defaultMessage='{count, plural, =1 {new follower} other {new followers}}'
           values={{ count }}
         />
       </div>
