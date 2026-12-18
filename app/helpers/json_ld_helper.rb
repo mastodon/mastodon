@@ -191,16 +191,17 @@ module JsonLdHelper
   # @param allow_redirects [Boolean]
   # @param on_behalf_of [nil, Account]
   # @param raise_on_error [Symbol<:all, :temporary, :none>] See {#fetch_resource_without_id_validation} for possible values
-  def fetch_resource(uri, allow_redirects: false, on_behalf_of: nil, raise_on_error: :none, request_options: {})
+  # @param skip_content_type_check [Boolean]
+  def fetch_resource(uri, allow_redirects: false, on_behalf_of: nil, raise_on_error: :none, skip_content_type_check: false, request_options: {})
     if allow_redirects
-      json = fetch_resource_without_id_validation(uri, on_behalf_of: on_behalf_of, raise_on_error: raise_on_error)
+      json = fetch_resource_without_id_validation(uri, on_behalf_of:, raise_on_error:, skip_content_type_check:)
 
       return if !json.is_a?(Hash) || unsupported_uri_scheme?(json['id'])
 
       uri = json['id']
     end
 
-    json = fetch_resource_without_id_validation(uri, allow_redirects: false, on_behalf_of: on_behalf_of, raise_on_error: raise_on_error, request_options: request_options)
+    json = fetch_resource_without_id_validation(uri, allow_redirects: false, on_behalf_of:, raise_on_error:, skip_content_type_check:, request_options:)
     json.present? && json['id'] == uri ? json : nil
   end
 
@@ -222,7 +223,8 @@ module JsonLdHelper
   #   - +:temporary+ - raise if the response code is not an "unsalvageable error" like a 404
   #     (see {#response_error_unsalvageable} )
   #   - +:none+ - do not raise, return +nil+
-  def fetch_resource_without_id_validation(uri, allow_redirects: true, on_behalf_of: nil, raise_on_error: :none, request_options: {})
+  # @param skip_content_type_check [Boolean]
+  def fetch_resource_without_id_validation(uri, allow_redirects: true, on_behalf_of: nil, raise_on_error: :none, skip_content_type_check: false, body_limit: nil, request_options: {})
     on_behalf_of ||= Account.representative
 
     request_options = request_options.merge(follow: false) unless allow_redirects
@@ -233,7 +235,7 @@ module JsonLdHelper
         (!response_error_unsalvageable?(response) && raise_on_error == :temporary)
       )
 
-      body_to_json(response.body_with_limit) if response.code == 200 && valid_activitypub_content_type?(response) && (allow_redirects || response.uri.to_s == uri)
+      body_to_json(response.body_with_limit(*[body_limit].compact)) if response.code == 200 && (skip_content_type_check || valid_activitypub_content_type?(response)) && (allow_redirects || response.uri.to_s == uri)
     end
   end
 
@@ -254,11 +256,11 @@ module JsonLdHelper
   #   Sign the request on behalf of the Account, if not nil
   # @return [Array<Array<Hash>, Integer>, nil]
   #   The collection items and the number of pages fetched
-  def collection_items(collection_or_uri, max_pages: 1, max_items: nil, reference_uri: nil, on_behalf_of: nil)
-    collection = fetch_collection_page(collection_or_uri, reference_uri: reference_uri, on_behalf_of: on_behalf_of)
+  def collection_items(collection_or_uri, max_pages: 1, max_items: nil, reference_uri: nil, on_behalf_of: nil, skip_content_type_check: false, body_limit: nil)
+    collection = fetch_collection_page(collection_or_uri, reference_uri:, on_behalf_of:, skip_content_type_check:, body_limit:)
     return unless collection.is_a?(Hash)
 
-    collection = fetch_collection_page(collection['first'], reference_uri: reference_uri, on_behalf_of: on_behalf_of) if collection['first'].present?
+    collection = fetch_collection_page(collection['first'], reference_uri:, on_behalf_of:, skip_content_type_check:, body_limit:) if collection['first'].present?
     return unless collection.is_a?(Hash)
 
     items = []
@@ -269,7 +271,7 @@ module JsonLdHelper
       break if !max_items.nil? && items.size >= max_items
       break if !max_pages.nil? && n_pages >= max_pages
 
-      collection = collection['next'].present? ? fetch_collection_page(collection['next'], reference_uri: reference_uri, on_behalf_of: on_behalf_of) : nil
+      collection = collection['next'].present? ? fetch_collection_page(collection['next'], reference_uri:, on_behalf_of:, skip_content_type_check:, body_limit:) : nil
       n_pages += 1
     end
 
@@ -277,11 +279,12 @@ module JsonLdHelper
   end
 
   def collection_page_items(collection)
+    # Fun thing, `orderedItems` and `items` are actually the same identifier in JSON-LD
     case collection['type']
     when 'Collection', 'CollectionPage'
-      collection['items']
+      collection['items'] || collection['orderedItems']
     when 'OrderedCollection', 'OrderedCollectionPage'
-      collection['orderedItems']
+      collection['orderedItems'] || collection['items']
     end
   end
 
@@ -296,11 +299,11 @@ module JsonLdHelper
   # @param on_behalf_of [Account, nil]
   #   Sign the request on behalf of the Account, if not nil
   # @return [Hash, nil]
-  def fetch_collection_page(collection_or_uri, reference_uri: nil, on_behalf_of: nil)
+  def fetch_collection_page(collection_or_uri, reference_uri: nil, on_behalf_of: nil, skip_content_type_check: false, body_limit: nil)
     return collection_or_uri if collection_or_uri.is_a?(Hash)
     return if !reference_uri.nil? && non_matching_uri_hosts?(reference_uri, collection_or_uri)
 
-    fetch_resource_without_id_validation(collection_or_uri, on_behalf_of: on_behalf_of, raise_on_error: :temporary)
+    fetch_resource_without_id_validation(collection_or_uri, raise_on_error: :temporary, on_behalf_of:, skip_content_type_check:, body_limit:)
   end
 
   def valid_activitypub_content_type?(response)
