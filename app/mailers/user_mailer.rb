@@ -171,6 +171,15 @@ class UserMailer < Devise::Mailer
     end
   end
 
+  def report_action_notification(user, notification)
+    @resource = user
+    @notification = notification
+
+    I18n.with_locale(locale) do
+      mail subject: default_i18n_subject
+    end
+  end
+
   def appeal_approved(user, appeal)
     return if user.nil?
 

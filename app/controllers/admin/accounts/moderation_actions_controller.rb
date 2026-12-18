@@ -7,7 +7,7 @@ class Admin::Accounts::ModerationActionsController < Admin::BaseController
   def new
     authorize @target_account, :show?
 
-    @account_action  = Admin::AccountAction.new(type: get_param('type'), report_id: get_param('report_id'), send_email_notification: true, include_statuses: true)
+    @account_action  = Admin::AccountAction.new(type: get_param('type'), report_id: get_param('report_id'), send_email_notification: true, include_statuses: true, send_email_notification_to_reporter: get_param('send_email_notification_to_reporter'))
     @warning_presets = AccountWarningPreset.all
   end
 
@@ -58,10 +58,13 @@ class Admin::Accounts::ModerationActionsController < Admin::BaseController
       send_email_notification: get_param('send_email_notification'),
       report_id: get_param('report_id'),
       text: get_param('text'),
+      notification_text: get_param('notification_text'),
       type: action_from_params,
       include_statuses: get_param('include_statuses'),
       warning_preset_id: get_param('warning_preset_id'),
+      notification_preset_id: get_param('notification_preset_id'),
       include_rule_violations: get_param('include_rule_violations'),
+      send_email_notification_to_reporter: get_param('send_email_notification_to_reporter'),
     }
   end
 

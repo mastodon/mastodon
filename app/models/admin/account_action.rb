@@ -10,12 +10,16 @@ class Admin::AccountAction < Admin::BaseAction
   ).freeze
 
   attr_accessor :target_account,
-                :warning_preset_id
+                :warning_preset_id,
+                :notification_preset_id,
+                :notification_text
 
   attribute :include_statuses, :boolean, default: true
   attribute :include_rule_violations, :boolean, default: true
+  attribute :send_email_notification_to_reporter, :boolean, default: false
 
   alias include_statuses? include_statuses
+  alias send_email_notification_to_reporter? send_email_notification_to_reporter
 
   validates :target_account, presence: true
 
@@ -51,6 +55,7 @@ class Admin::AccountAction < Admin::BaseAction
       process_reports!
     end
 
+    process_reporter_notification!
     process_notification!
     process_queue!
   end
@@ -117,6 +122,10 @@ class Admin::AccountAction < Admin::BaseAction
     [warning_preset&.text, text].compact.join("\n\n")
   end
 
+  def text_for_reporter_notification
+    [reporter_notification_preset&.text, notification_text].compact.join("\n\n")
+  end
+
   def queue_suspension_worker!
     Admin::SuspensionWorker.perform_async(target_account.id)
   end
@@ -139,5 +148,23 @@ class Admin::AccountAction < Admin::BaseAction
 
   def warning_preset
     @warning_preset ||= AccountWarningPreset.find(warning_preset_id) if warning_preset_id.present?
+  end
+
+  def reporter_notification_preset
+    @reporter_notification_preset ||= AccountWarningPreset.find(notification_preset_id) if notification_preset_id.present?
+  end
+
+  def process_reporter_notification!
+    return unless send_email_notification_to_reporter?
+
+    report.update(reporter_notification_text: text_for_reporter_notification)
+    @report = report.reload
+
+    # accumulatie all reporters from all reports
+    # reports.each do |report|
+
+    UserMailer.report_action_notification(report.account.user, @report).deliver_later!
+    LocalNotificationWorker.perform_async(report.account.id, @report.id, 'Report', 'admin.report')
+    # end
   end
 end
