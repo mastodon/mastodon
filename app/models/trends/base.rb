@@ -15,6 +15,7 @@ class Trends::Base
   # @option options [ActiveSupport::Duration] :max_score_halflife How quickly a peak score decays
   def initialize(options = {})
     @options = self.class.default_options.merge(options)
+    @explicit_options = options.keys.freeze
   end
 
   def register(_status)
@@ -50,6 +51,15 @@ class Trends::Base
   def record_used_id(id, at_time = Time.now.utc)
     redis.sadd(used_key(at_time), id)
     redis.expire(used_key(at_time), 1.day.seconds)
+  end
+
+  def configured_integer(setting_key, fallback, min:, max:)
+    value = Integer(Setting.public_send(setting_key), exception: false)
+    value.nil? ? fallback : value.clamp(min, max)
+  end
+
+  def option_explicitly_configured?(key)
+    @explicit_options.include?(key)
   end
 
   private
