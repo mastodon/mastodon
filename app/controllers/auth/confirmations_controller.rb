@@ -38,13 +38,6 @@ class Auth::ConfirmationsController < Devise::ConfirmationsController
     show
   end
 
-  # Remove after 5.0
-  def redirect_to_app?
-    truthy_param?(:redirect_to_app)
-  end
-
-  helper_method :redirect_to_app?
-
   private
 
   def require_captcha_if_needed!
@@ -85,10 +78,8 @@ class Auth::ConfirmationsController < Devise::ConfirmationsController
     end
   end
 
-  def after_confirmation_path_for(_resource_name, user)
-    if user.created_by_application && redirect_to_app?
-      user.created_by_application.confirmation_redirect_uri
-    elsif user_signed_in?
+  def after_confirmation_path_for(_resource_name, _user)
+    if user_signed_in?
       web_url('start')
     else
       new_user_session_path
