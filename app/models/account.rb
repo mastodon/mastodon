@@ -178,6 +178,11 @@ class Account < ApplicationRecord
   scope :duplicate_uris, -> { select(:uri, Arel.star.count).group(:uri).having(Arel.star.count.gt(1)) }
 
   after_update_commit :trigger_update_webhooks
+  before_validation :prepare_contents, if: :local?
+  before_create :prepare_reach_filter, if: :local?
+  before_create :generate_keys
+  before_destroy :clean_feed_manager
+  after_commit :store_remote_media
 
   delegate :email,
            :email_domain,
@@ -532,11 +537,6 @@ class Account < ApplicationRecord
     @emojis ||= CustomEmoji.from_text(emojifiable_text, domain)
   end
 
-  before_validation :prepare_contents, if: :local?
-  before_create :prepare_reach_filter, if: :local?
-  before_create :generate_keys
-  before_destroy :clean_feed_manager
-
   def ensure_keys!
     return unless local? && public_key.blank? && keypairs.empty?
 
@@ -603,5 +603,15 @@ class Account < ApplicationRecord
   # NOTE: the `account.created` webhook is triggered by the `User` model, not `Account`.
   def trigger_update_webhooks
     TriggerWebhookWorker.perform_async('account.updated', 'Account', id) if local?
+  end
+
+  def store_remote_media
+    return unless remote?
+
+    changes = []
+    changes << avatar_remote_url if avatar_remote_url && saved_change_to_avatar_remote_url?
+    changes << header_remote_url if header_remote_url && saved_change_to_header_remote_url?
+
+    Fasp::RemotelyStoredMedium.request_storage(uri, changes) if changes.any?
   end
 end

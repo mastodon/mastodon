@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_10_182613) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_18_142842) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -570,12 +570,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_182613) do
   end
 
   create_table "fasp_capabilities", force: :cascade do |t|
-    t.datetime "created_at", null: false
+    t.string "name", null: false
+    t.string "version", null: false
     t.boolean "enabled", default: false, null: false
     t.bigint "fasp_provider_id", null: false
-    t.string "name", null: false
+    t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.string "version", null: false
+    t.jsonb "settings", default: {}, null: false
     t.index ["fasp_provider_id", "name", "version"], name: "idx_on_fasp_provider_id_name_version_68e2668987", unique: true
   end
 
@@ -614,6 +615,19 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_182613) do
     t.integer "state", default: 0, null: false
     t.string "registration_url"
     t.index ["base_url"], name: "index_fasp_providers_on_base_url", unique: true
+  end
+
+  create_table "fasp_remotely_stored_media", force: :cascade do |t|
+    t.bigint "fasp_provider_id", null: false
+    t.string "remote_identifier", null: false
+    t.string "url", null: false
+    t.string "content_type", null: false
+    t.integer "width"
+    t.integer "height"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["fasp_provider_id"], name: "index_fasp_remotely_stored_media_on_fasp_provider_id"
+    t.index ["url"], name: "index_fasp_remotely_stored_media_on_url"
   end
 
   create_table "fasp_subscriptions", force: :cascade do |t|
@@ -1635,6 +1649,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_182613) do
   add_foreign_key "fasp_debug_callbacks", "fasp_providers"
   add_foreign_key "fasp_follow_recommendations", "accounts", column: "recommended_account_id"
   add_foreign_key "fasp_follow_recommendations", "accounts", column: "requesting_account_id"
+  add_foreign_key "fasp_remotely_stored_media", "fasp_providers"
   add_foreign_key "fasp_subscriptions", "fasp_providers"
   add_foreign_key "favourites", "accounts", name: "fk_5eb6c2b873", on_delete: :cascade
   add_foreign_key "favourites", "statuses", name: "fk_b0e856845e", on_delete: :cascade
