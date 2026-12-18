@@ -27,6 +27,8 @@ module Account::Header
     remotable_attachment :header, HEADER_LIMIT, suppress_errors: false
 
     validates :header_description, length: { maximum: MAX_DESCRIPTION_LENGTH }, if: -> { local? && will_save_change_to_header_description? }
+
+    before_validation :clear_header_description, if: -> { will_save_change_to_header_file_name? && header_file_name.blank? }
   end
 
   def header_original_url
@@ -35,5 +37,11 @@ module Account::Header
 
   def header_static_url
     header_content_type == 'image/gif' ? header.url(:static) : header_original_url
+  end
+
+  private
+
+  def clear_header_description
+    self.header_description = ''
   end
 end
