@@ -104,6 +104,23 @@ RSpec.describe 'Interaction policies' do
       end
     end
 
+    context 'when an invalid quote approval policy param is provided' do
+      let(:status) { Fabricate(:status, account: user.account, visibility: :private) }
+      let(:params) { { quote_approval_policy: 'invalid_policy' } }
+
+      it 'returns invalid status' do
+        expect { subject }
+          .to_not(change { status.reload.quote_approval_policy }.from(0))
+
+        expect(response)
+          .to have_http_status(422)
+        expect(response.media_type)
+          .to eq('application/json')
+        expect(response.parsed_body)
+          .to include(error: /Invalid quote approval/i)
+      end
+    end
+
     context 'when trying to change the interaction policy of a private post' do
       let(:status) { Fabricate(:status, account: user.account, visibility: :private) }
       let(:params) { { quote_approval_policy: 'public' } }
