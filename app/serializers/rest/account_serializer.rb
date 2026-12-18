@@ -79,6 +79,10 @@ class REST::AccountSerializer < ActiveModel::Serializer
   end
 
   def avatar
+    if (remotely_stored_medium = url_on_rms(object.avatar_remote_url))
+      return remotely_stored_medium.url_on_provider
+    end
+
     full_asset_url(object.unavailable? ? object.avatar.default_url : object.avatar_original_url)
   end
 
@@ -91,6 +95,10 @@ class REST::AccountSerializer < ActiveModel::Serializer
   end
 
   def header
+    if (remotely_stored_medium = url_on_rms(object.header_remote_url))
+      return remotely_stored_medium.url_on_provider
+    end
+
     full_asset_url(object.unavailable? ? object.header.default_url : object.header_original_url)
   end
 
@@ -191,5 +199,11 @@ class REST::AccountSerializer < ActiveModel::Serializer
 
   def email_subscriptions
     object.user_can?(:manage_email_subscriptions) && object.user_email_subscriptions_enabled?
+  end
+
+  private
+
+  def url_on_rms(url)
+    Fasp::RemotelyStoredMedium.find_by(url:)
   end
 end
