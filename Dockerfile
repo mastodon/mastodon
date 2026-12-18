@@ -132,6 +132,7 @@ RUN \
   libwebp7 \
   libwebpdemux2 \
   libwebpmux3 \
+  libjxl0.11 \
   # ffmpeg components
   libdav1d7 \
   libmp3lame0 \
