@@ -193,6 +193,7 @@ RUN \
   libspng-dev \
   libtiff-dev \
   libwebp-dev \
+  libjxl-dev \
   # ffmpeg components
   libdav1d-dev \
   liblzma-dev \
