@@ -4,6 +4,8 @@ import classNames from 'classnames';
 import type { NavLinkProps } from 'react-router-dom';
 import { NavLink } from 'react-router-dom';
 
+import { useTabNavigation } from 'mastodon/hooks/useTabNavigation';
+
 import classes from './styles.module.scss';
 
 interface TabListProps {
@@ -24,6 +26,8 @@ export const TabList: FC<TabListProps & ComponentPropsWithoutRef<'div'>> = ({
   children,
   ...otherProps
 }) => {
+  const tabNavigationHandlers = useTabNavigation();
+
   return (
     <div
       {...otherProps}
@@ -32,6 +36,8 @@ export const TabList: FC<TabListProps & ComponentPropsWithoutRef<'div'>> = ({
         classes.tabList,
         !plain && classes.withSpaceAndBorder,
       )}
+      role='tablist'
+      {...tabNavigationHandlers}
     >
       {children}
     </div>

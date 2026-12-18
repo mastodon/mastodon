@@ -14,6 +14,7 @@ import { connectPublicStream, connectCommunityStream } from 'mastodon/actions/st
 import { expandPublicTimeline, expandCommunityTimeline } from 'mastodon/actions/timelines';
 import { Column } from '@/mastodon/components/column';
 import { DismissableBanner } from 'mastodon/components/dismissable_banner';
+import { useTabNavigation } from 'mastodon/hooks/useTabNavigation';
 import { localLiveFeedAccess, remoteLiveFeedAccess, domain } from 'mastodon/initial_state';
 import { canViewFeed } from 'mastodon/permissions';
 import { useAppDispatch, useAppSelector } from 'mastodon/store';
@@ -65,6 +66,7 @@ const Firehose = ({ feedType, multiColumn }) => {
   const dispatch = useAppDispatch();
   const intl = useIntl();
   const { signedIn, permissions } = useIdentity();
+  const tabNavigationHandlers = useTabNavigation();
 
   const onlyMedia = useAppSelector((state) => state.getIn(['settings', 'firehose', 'onlyMedia'], false));
   const hasUnread = useAppSelector((state) => state.getIn(['timelines', `${feedType}${onlyMedia ? ':media' : ''}`, 'unread'], 0) > 0);
@@ -196,7 +198,7 @@ const Firehose = ({ feedType, multiColumn }) => {
 
 
       {(canViewFeed(signedIn, permissions, localLiveFeedAccess) && canViewFeed(signedIn, permissions, remoteLiveFeedAccess)) && (
-        <div className='account__section-headline'>
+        <div className='account__section-headline' {...tabNavigationHandlers}>
           <NavLink exact to='/public/local'>
             <FormattedMessage tagName='div' id='firehose.local' defaultMessage='This server' />
           </NavLink>
