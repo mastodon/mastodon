@@ -137,12 +137,12 @@ oc:
         assigned_to_self_report: Assignar lo rapòrt
         confirm_user: Confirmar l’utilizaire
         create_account_warning: Crear un avertiment
-        create_announcement: Crear una anóncia
+        create_announcement: Crear un anonci
         create_custom_emoji: Crear un emoji personalizat
         create_ip_block: Crear una règla IP
         create_user_role: Crear un ròtle
         demote_user: Retrogradar l’utilizaire
-        destroy_announcement: Suprimir l’anóncia
+        destroy_announcement: Suprimir l’anonci
         destroy_custom_emoji: Suprimir l’emoji personalizat
         destroy_domain_block: Suprimir lo blocatge de domeni
         destroy_status: Suprimir l’estatut
@@ -161,7 +161,7 @@ oc:
         suspend_account: Suspendre lo compte
         unassigned_report: Desafectar lo rapòrt
         unsilence_account: Levar lo silenci del compte
-        update_announcement: Actualizar l’anóncia
+        update_announcement: Actualizar l’anonci
         update_custom_emoji: Actualizar l’emoji personalizat
         update_ip_block: Actualizar règla IP
         update_status: Actualizar l’estatut
@@ -171,22 +171,22 @@ oc:
       filter_by_user: Filtrar per utilizaire
       title: Audit dels jornals
     announcements:
-      destroyed_msg: Anóncia corrèctament tirada !
+      destroyed_msg: Anonci corrèctament tirat !
       edit:
-        title: Modificar l’anóncia
-      empty: Cap d’anóncia pas trobada.
+        title: Modificar l’anonci
+      empty: Cap d’anonci pas trobat.
       live: Dirèct
       new:
-        create: Crear una anóncia
-        title: Anóncia novèla
+        create: Crear un anonci
+        title: Anonci novèl
       publish: Publicar
-      published_msg: Anóncia corrèctament publicada !
+      published_msg: Anonci corrèctament publicat !
       scheduled_for: Programada per %{time}
-      scheduled_msg: Anóncia programada per publicacion !
-      title: Anóncias
+      scheduled_msg: Anonci programat per publicacion !
+      title: Anoncis
       unpublish: Despublicar
-      unpublished_msg: Anóncia corrèctament tirada !
-      updated_msg: Anóncia corrèctament actualizada !
+      unpublished_msg: Anonci corrèctament tirat !
+      updated_msg: Anonci corrèctament actualizat !
     custom_emojis:
       assign_category: Atribuir una categoria
       by_domain: Domeni
@@ -400,6 +400,10 @@ oc:
     tags:
       review: Repassar l’estatut
       updated_msg: Paramètres d’etiquetas corrèctament actualizats
+    terms_of_service:
+      draft: Borrolhon
+      live: En utilizacion
+      save_draft: Enregistrar lo borrolhon
     title: Administracion
     trends:
       statuses:
@@ -488,7 +492,7 @@ oc:
   date:
     formats:
       default: "%-d %B de %Y"
-      with_month_name: "%-d %B de %Y"
+      with_month_name: "%e %B %Y"
   datetime:
     distance_in_words:
       about_x_hours: "%{count} h"
@@ -655,6 +659,8 @@ oc:
       only_redirect_html: Autrament, podètz <a href="%{path}">solament definir una redireccion sus vòstre perfil</a>.
   moderation:
     title: Moderacion
+  navigation:
+    toggle_menu: Alternar lo menú
   notification_mailer:
     admin:
       sign_up:
@@ -869,8 +875,9 @@ oc:
   time:
     formats:
       default: Lo %-d %B de %Y a %Ho%M
-      month: "%B de %Y"
+      month: "%OB %Y"
       time: "%H'h'%M"
+      with_time_zone: "%e %B de %Y a %Hh%M %Z"
   two_factor_authentication:
     add: Ajustar
     disable: Desactivar

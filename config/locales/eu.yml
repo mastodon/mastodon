@@ -39,6 +39,17 @@ eu:
     account_actions:
       already_silenced: Kontu hau dagoeneko mugatua izan da.
       already_suspended: Kontu hau dagoeneko kanporatua izan da.
+      notification_title: Erabiltzailearen jakinarazpena eta mezua
+      text_box_title: Ekintza honen ondorioak
+      title: 'Egin moderazio-ekintza @%{acct} kontuaren gainean:'
+      types:
+        delete: Ezabatu bidalketak
+        disable: Desgaitu kontua
+        mark_as_sensitive: Markatu bidalketak hunkigarri gisa
+        none: Bidali abisu bat
+        sensitive: Markatu kontua hunkigarri gisa
+        silence: Mugatu kontua
+        suspend: Kanporatu kontua
     account_moderation_notes:
       create: Sortu oharra
       created_msg: Moderazio oharra ongi sortu da!
@@ -229,6 +240,7 @@ eu:
         destroy_account: Ezabatu kontuaren datuak
         destroy_announcement: Ezabatu iragarpena
         destroy_canonical_email_block: Ezabatu email blokeoa
+        destroy_collection: Ezabatu bilduma
         destroy_custom_emoji: Ezabatu emoji pertsonalizatua
         destroy_domain_allow: Ezabatu domeinu baimena
         destroy_domain_block: Ezabatu domeinu blokeoa
@@ -243,9 +255,11 @@ eu:
         disable_2fa_user: Desgaitu 2FA
         disable_custom_emoji: Desgaitu emoji pertsonalizatua
         disable_relay: Erreleboa desaktibatu
+        disable_sign_in_token_user: Desgaitu e-posta bidezko token autentifikazioa
         disable_user: Desgaitu erabiltzailea
         enable_custom_emoji: Gaitu emoji pertsonalizatua
         enable_relay: Gaitu errelea
+        enable_sign_in_token_user: Gaitu e-posta bidezko token autentifikazioa
         enable_user: Gaitu erabiltzailea
         memorialize_account: Bihurtu kontua oroigarri
         promote_user: Igo erabiltzailea mailaz
@@ -253,6 +267,7 @@ eu:
         reject_appeal: Baztertu apelazioa
         reject_user: Baztertu erabiltzailea
         remove_avatar_user: Kendu abatarra
+        remove_header_user: Kendu goiburua
         reopen_report: Berrireki txostena
         resend_user: Birbidali berrespen posta
         reset_password_user: Berrezarri pasahitza
@@ -266,11 +281,13 @@ eu:
         unsilence_account: Utzi kontua isilarazteari
         unsuspend_account: Atzera bota kontua kanporatzea
         update_announcement: Eguneratu iragarpena
+        update_collection: Eguneratu bilduma
         update_custom_emoji: Eguneratu emoji pertsonalizatua
         update_domain_block: Eguneratu domeinu-blokeoa
         update_ip_block: Eguneratu IP araua
         update_report: Txostena eguneratu
         update_status: Eguneratu bidalketa
+        update_tag: Eguneratu traola
         update_user_role: Eguneratu rola
         update_username_block: Eguneratu erabiltzaile-izenaren araua
       actions:
@@ -313,9 +330,11 @@ eu:
         disable_2fa_user_html: "%{name} erabiltzaileak %{target} erabiltzailearen bi faktoreko autentifikazioa desgaitu du"
         disable_custom_emoji_html: "%{name} erabiltzaileak %{target} emoji-a desgaitu du"
         disable_relay_html: "%{name} erabiltzaileak %{target} errelea desgaitu du"
+        disable_sign_in_token_user_html: "%{name} erabiltzaileak e-posta bidezko token autentifikazioa desgaitu du %{target} erabiltzailearentzat"
         disable_user_html: "%{name} erabiltzaileak %{target} erabiltzailearen saioa desgaitu du"
         enable_custom_emoji_html: "%{name} erabiltzaileak %{target} emoji-a gaitu du"
         enable_relay_html: "%{name} erabiltzaileak %{target} errelea gaitu du"
+        enable_sign_in_token_user_html: "%{name} erabiltzaileak e-posta bidezko token autentifikazioa gaitu du %{target} erabiltzailearentzat"
         enable_user_html: "%{name} erabiltzaileak %{target} erabiltzailearen saioa gaitu du"
         listable_tag_html: iradoki daiteke
         memorialize_account_html: "%{name} erabiltzaileak %{target} kontua memoriala bihurtu du"
@@ -327,6 +346,7 @@ eu:
         reject_appeal_html: "%{name} erabiltzaileak %{target} erabiltzailearen moderazio erabakiaren apelazioa baztertu du"
         reject_user_html: "%{name} erabiltzaileak %{target} erabiltzailearen izen-ematea baztertu du"
         remove_avatar_user_html: "%{name} erabiltzaileak %{target} erabiltzailearen abatarra kendu du"
+        remove_header_user_html: "%{name} erabiltzaileak %{target} erabiltzailearen goiburua kendu du"
         reopen_report_html: "%{name} erabiltzaileak %{target} txostena berrireki du"
         resend_user_html: "%{name} erabiltzaileak %{target} erabiltzailearen berrespen-mezua berriz bidali du"
         reset_password_user_html: "%{name} erabiltzaileak %{target} erabiltzailearen pasahitza berrezarri du"
@@ -451,6 +471,9 @@ eu:
       pending_reports_html:
         one: Txosten <strong>%{count}</strong> zain
         other: "<strong>%{count}</strong> txosten zain"
+      pending_server_checks_html:
+        one: Zerbitzariak arazo <strong>%{count}</strong> du zain. Joan <a href="%{url}">zerbitzariaren osasunaren orrira</a> xehetasun gehiago ikusteko.
+        other: Zerbitzariak <strong>%{count}</strong> arazo ditu zain. Joan <a href="%{url}">zerbitzariaren osasunaren orrira</a> xehetasun gehiago ikusteko.
       pending_tags_html:
         one: Traola <strong>%{count}</strong> zain
         other: "<strong>%{count}</strong> traola zain"
@@ -784,6 +807,7 @@ eu:
         '31556952': Urte 1
         '86400': Egun 1
         '94670856': 3 urte
+      format_error: Erabili IP helbide oso bat edo CIDR bloke bat.
       new:
         title: Sortu IP arau berria
       no_ip_block_selected: Ez da IP araurik aldatu, ez delako bat ere hautatu
@@ -880,12 +904,16 @@ eu:
       title: "%{acct}(e)ren erlazioak"
     relays:
       add_new: Gehitu hari errelea
+      bidirectional: Bi norabidekoa
+      broadcast: Hedapena
       delete: Ezabatu
       description_html: "<strong>Federazio errele</strong> bat zerbitzari tartekari bat da, bertara harpidetutako eta bertan argitaratzen duten zerbitzarien artean bidalketa publiko kopuru handiak banatzen ditu. <strong>Zerbitzari txiki eta ertainei Fedibertsoko edukia aurkitzen laguntzen die</strong>, bestela erabiltzaile lokalek eskuz jarraitu beharko lituzkete urruneko zerbitzarietako erabiltzaileak."
       disable: Desgaitu
       disabled: Desgaituta
       enable: Gaitu
       enabled: Gaituta
+      opt_in: Izena eman
+      opt_out: Baja eman
       pending: Erreleak onartzearen zain
       save_and_enable: Gorde eta gaitu
       setup: Ezarri errele konexio bat
@@ -911,6 +939,7 @@ eu:
         silence_description_html: Kontua lehendik jarraitzen diotenentzat edo eskuz bilatzen dutenentzat soilik izango da ikusgai, eta haren irismena asko mugatuko da. Hau beti desegin daiteke. Kontu honen aurkako salaketa guztiak ixten ditu.
         suspend_description_html: Kontua eta haren eduki guztia eskuraezin geratuko dira eta, azkenean, ezabatu egingo dira; ezin izango da harekin elkarreragin. Hau 30 egunen barruan desegin daiteke. Kontu honen aurkako salaketa guztiak ixten ditu.
         warn_description_html: Erabili hau erabiltzaileari abisu bat bidaltzeko, beste ekintzarik abiarazi gabe.
+      actions_description_html: Erabaki zein ekintza egin salaketa hau ebazteko. Salatutako kontuaren aurka zigor-ekintza bat hartzen baduzu, hari bidaliko zaion e-posta bidezko jakinarazpenean zer agertuko den hautatu ahal izango duzu, <strong>Spam</strong> kategoria hautatzen denean izan ezik.
       actions_description_remote_html: Hautatu txosten honi konponbidea aurkitzeko zein neurri hartu. Hau soilik <strong>zure</strong> zerbitzaria urruneko kontu honekin nola komunikatu eta bere edukia nola maneiatzeko da.
       actions_no_posts: Txosten honek ez du ezabatzeko lotutako argitalpenik
       add_to_report: Gehitu gehiago txostenera
@@ -963,14 +992,23 @@ eu:
       statuses: Bidalketak (%{count})
       statuses_description_html: Salatutako edukia salatutako kontuarekiko komunikazioan aipatuko da
       summary:
+        account_action_preamble_html:
+          one: <a href="%{report_path}">#%{report}</a> salaketatik, hautatutako bidalketa %{count}ekin
+          other: <a href="%{report_path}">#%{report}</a> salaketatik, hautatutako %{count} bidalketarekin
         action_preambles:
           delete_html: "<strong>@%{acct}</strong> kontuaren bidalketa guztiak <strong>ezabatzera</strong> zoaz. Honek hau suposatuko du:"
+          disable_html: "<strong>@%{acct}</strong> kontua <strong>desgaitzera</strong> zoaz. Honek hau egingo du:"
           mark_as_sensitive_html: "<strong>%{acct}</strong> kontuaren bidalketa guztiak <strong>hunkigarri</strong> gisa <strong>markatzera</strong> zoaz. Honek hau suposatuko du:"
+          none_html: "<strong>@%{acct}</strong> <strong>abisatzera</strong> zoaz. Honek hau egingo du:"
+          sensitive_html: "<strong>@%{acct}</strong> kontua <strong>hunkigarri</strong> gisa <strong>markatzera</strong> zoaz. Honek hau egingo du:"
           silence_html: "<strong>@%{acct}</strong> kontua <strong>mugatzera</strong> zoaz. Honek hau suposatuko du:"
           suspend_html: "<strong>@%{acct}</strong> kontua <strong>bertan behera uztera</strong> zoaz. Honek hau suposatuko du:"
         actions:
           delete_html: Bidalketa iraingarriak ezabatu
+          disable_html: Erabiltzaileari bere kontua erabiltzea eragotziko dio, baina ez du bere edukia ezabatuko ezta ezkutatuko ere
           mark_as_sensitive_html: Bidalketa iraingarrien media hunkigarri gisa markatu
+          none_html: Abisu bat bidaliko dio erabiltzaileari, beste ekintzarik abiarazi gabe
+          sensitive_html: Erabiltzaile honen multimedia-eranskin guztiak hunkigarri gisa markatzera behartuko du
           silence_html: "<strong>@%{acct}</strong> kontuaren irismena gogorki mugatu, beraren profila eta edukia soilik bere jarraitzaileentzat eta espresuki profila aurkitzen dutenentzat ikusgarri egiten direlarik"
           suspend_html: "<strong>@%{acct}</strong> kontua bertan behera utzi, bere profila eta edukia iritsezin eta elkarreragin ezina izango direlarik"
         close_report: "#%{id} txostena ebatzitako gisa markatu"
@@ -1493,7 +1531,9 @@ eu:
       delete: Ezabatu
       dropdown:
         all_actions: Ekintza guztiak
+        delete: Ezabatu
         disable: Desgaitu
+        mark_as_sensitive: Markatu hunkigarri gisa
         none: Abisua
         sensitive: Hunkigarria
         silence: Isilarazi
@@ -2249,9 +2289,11 @@ eu:
     privacy_hint_html: Kontrolatu besteen onurarako zenbat partekatu nahi duzun. Jendeak profil interesgarriak eta aplikazio apartak aurki ditzazke zuk nor jarraitzen duzun eta argitaratzeko darabilzun aplikazioak ikustean, baina baliteke ezkutuan mantentzea nahiago izatea.
     reach: Irismena
     reach_hint_html: Kontrolatu jende berriak zu jarrai eta aurki zaitzakeen. Zure mezuak Arakatu pantailan agertzea nahi duzu? Beste pertsona batzuek nor jarraitzeko gomendioetan zu ikus zaitzaten nahi duzu? Automatikoki onartu nahi dituzu jarraitzaile berri guztiak, edo bakoitzaren gainean erabaki?
+    relays_hint_html: Gainera, aurrez konfiguratutako erreleetan izena eman dezakezu, zure bidalketa publikoak fedibertsoan entzule are zabalago batera heda ditzaten.
     search: Bilatu
     search_hint_html: Kontrolatu nola aurki zaitzaketen. Nahi duzu jendeak publikoki argitaratu duzunagatik aurki zaitzala? Nahi duzu Mastodonetik kanpoko pertsonek weba arakatzean zure profila aurki dezatela? Kontuan izan bilaketa-motor guztien erabateko bazterketa ezin dela bermatu jendaurreko informaziorako.
     title: Pribatutasuna eta irismena
+    view_relays: Kudeatu zure erreleak
   privacy_policy:
     title: Pribatutasun politika
   reactions:
@@ -2282,6 +2324,11 @@ eu:
     remove_selected_followers: Kendu hautatutako jarraitzaileak
     remove_selected_follows: Utzi hautatutako erabiltzaileak jarraitzeari
     status: Kontuaren egoera
+  relay_preferences:
+    explanation_html: Hauek dira %{domain} zerbitzariak konekta ditzakeen erreleak. <strong>Fedibertsoko erreleek zure bidalketa publikoak entzule zabalago batengana iristen lagun dezakete.</strong> Errele batean izena ematen baduzu, zure bidalketa <strong>publikoak</strong> errelearekin partekatuko dira, eta hark aurrerago parteka ditzake. Beste bidalketa motak ez zaizkie inoiz erreleei bidaltzen.
+    opt_in: Eman izena partekatzeko
+    relay: Errelea
+    title: Erreleen hobespenak
   remote_follow:
     missing_resource: Ezin izan da zure konturako behar den birbideratze URL-a
   reports:

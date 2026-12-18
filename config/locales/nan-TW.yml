@@ -374,9 +374,11 @@ nan-TW:
         destroy_domain_block_html: 有自動取消封鎖域名 %{target}
         update_domain_block_html: 自動kā %{target} ê域名封鎖更新ah
       deleted_account: thâi掉ê口座
+      deleted_suggestion: " thâi掉ê予管理員ê內容："
       empty: Tshuē無log。
       filter_by_action: 照動作過濾
       filter_by_user: 照用者過濾
+      suggested_by_html: "%{subscription} 建議ê動作"
       title: 審查日誌
       unavailable_instance: "（域名bē當用）"
     announcements:
@@ -462,6 +464,8 @@ nan-TW:
         other: "<strong>%{count}</strong> ê投訴愛處理"
       pending_reports_html:
         other: "<strong>%{count}</strong> ê檢舉愛處理"
+      pending_server_checks_html:
+        other: Tsit臺服侍器有 <strong>%{count}</strong> ê等待ê議題。請行kàu <a href="%{url}">服侍器ê健康頁</a> 來看詳細。
       pending_tags_html:
         other: "<strong>%{count}</strong> ê hashtag愛處理"
       pending_users_html:
@@ -487,6 +491,11 @@ nan-TW:
       undo: 禁止kap tsit ê域名相連
     domain_blocks:
       add_new: 加添新ê封鎖域名
+      confirm_downgrade:
+        cancel: 取消
+        confirm: 降級
+        preamble_html: Lí teh-beh降級佇teh ê，對 <strong>%{domain}</strong> ê封鎖。
+        title: 確認kā %{domain} ê域名封鎖降級
       confirm_suspension:
         cancel: 取消
         confirm: 中止權限
@@ -643,6 +652,11 @@ nan-TW:
         title: 輸入域名封鎖
       no_file: Iáu bē揀檔案
     fasp:
+      capabilities:
+        activation_msg: 能力有成功啟用。
+        deactivation_msg: 能力有成功停止啟用。
+        disable: 停止使用
+        enable: 啟用
       debug:
         callbacks:
           created_at: 建立佇
@@ -654,6 +668,7 @@ nan-TW:
         active: 有效
         base_url: 基本URL
         callback: Callback
+        capabilities: 能力
         delete: Thâi掉
         edit: 編輯提供者
         finish_registration: 完成註冊
@@ -679,6 +694,8 @@ nan-TW:
       title: 跟tuè建議
       unsuppress: 恢復跟tuè建議
     instances:
+      advisories:
+        title: Uì為管理所訂ê來ê警告
       audit_log:
         title: 最近ê審核日誌
         view_all: 看完整ê審核日誌
@@ -700,6 +717,7 @@ nan-TW:
         comment: 內部ê筆記
         description_html: Lí ē當定義用tī所有tuì tsit ê域名kap伊ê子域名來ê口座ê內容政策。
         limited_federation_mode_description_html: Lí通選擇kám beh允准tsit ê域名加入聯邦。
+        moderation_subscription: 為管理所訂ê
         policies:
           reject_media: 拒絕媒體
           reject_reports: 拒絕檢舉
@@ -773,6 +791,7 @@ nan-TW:
         '31556952': 1 年
         '86400': 1 kang
         '94670856': 3 年
+      format_error: 用kui ê IP 地址á是CIDR角。
       new:
         title: 建立新ê IP規則
       no_ip_block_selected: 因為無揀任何IP規則，所以lóng無改變
@@ -780,10 +799,47 @@ nan-TW:
       search: Tshiau-tshuē
       title: IP規則
     moderation_subscriptions:
+      add_new: 加所訂ê
+      advisory_action: 行動：%{action}
+      advisory_actions:
+        accept: 允准
+        limit: 予tiām靜
+        reject: 中止權限
       apply_automatically: 自動應用警告
       apply_conditions:
         always: 一直
         never: 永永無愛
+        safely: 除非伊bē kā關係舞害。
+      apply_conditions_hint:
+        always: 一直自動應用建議ê行動。請kan-ta kā tsit ê選項用佇 lí完全相信ê列單。
+        never: 一直mài自動應用建議ê行動。反轉愛一直產出建議。
+        safely: 應用建議ê行動，除非伊ē kā佇leh ê，牽kha̍p本地ê用者ê跟tuè關係舞害。準講有tsit款案例，ē產出建議。
+      delete: Thâi掉
+      destroyed_msg: 成功thâi掉予管理員ê內容
+      empty: Iáu bē訂管理列單。
+      last_synced_at: 頂kái同步佇
+      list_action: 所訂ê ê種類
+      list_actions:
+        accept: 允准列單
+        default: 相lām（允准kap拒絕）
+        reject: 封鎖列單
+      list_actions_hint:
+        accept: 無指定行動ê項ē準做允准ê。封鎖ē受忽略。
+        default: 無指定行動ê項ē準做封鎖ê。封鎖kap允准lóng ē準做封鎖。
+        reject: 無指定行動ê項ē準做號封鎖ê。允准ē受忽略。
+      list_actions_short:
+        accept: 允准列單
+        default: 相lām
+        reject: 封鎖列單
+      name: 名
+      new:
+        create: 訂
+        title: 新ê為管理所訂ê
+      override_unattributed: Khàm掉手動封鎖
+      override_unattributed_hint: 允准tsit ê所訂ê，佇自動應用警告ê時，自動升級，á是接管佇teh ê手動封鎖。
+      policies:
+        apply_advisories: 自動應用警告
+        apply_advisories_safely: 自動應用bē kā關係舞害ê警告
       show:
         delete_confirm: Lí kám確定beh thâi掉tsit篇為管理所訂ê？
         edit: 編所訂ê
@@ -991,6 +1047,20 @@ nan-TW:
       translation: 翻譯
       translations: 翻譯
       translations_explanation: Lí ē當（但是無必要）加添tsiah-ê規則ê翻譯。若無翻譯版，預設ê值ē顯示。請一直確認任何提供ê翻譯kap預設ê同步。
+    server_checks:
+      checks:
+        database_schema:
+          pending:
+            title: 有等待ê資料庫遷suá
+          running:
+            title: Lí ê服侍器teh檢查資料庫ê綱目(schema)
+          unprocessed:
+            title: Lí ê服侍器iáu bē檢查資料庫ê綱目(schema)
+        elastic_search:
+          error:
+            title: 佇檢查Elasticsearch設定ê時陣出tshê
+          ok:
+            title: 設定Elasticsearch ê時無問題
     settings:
       about:
         manage_rules: 管理服侍器ê規則
@@ -1292,7 +1362,7 @@ nan-TW:
       body: 因為欠最近ê管理員活動，佇 %{instance} ê註冊已經自動切kàu需要手動審查，以免 %{instance} hōo 可能行ê pháinn 行為ê當做平臺。Lí不管時lóng通切轉去，開放註冊。
       subject: "%{instance} ê註冊已經自動切kàu需要允准"
     end_of_support_out_of_support_warning:
-      body: Lí ê服侍器leh用ê Mastodon版本已經無受支援ah。Guán建議汝盡量較緊更新！
+      body: Lí ê服侍器leh用ê Mastodon版本已經無受支援ah。Guán建議lí盡量較緊更新！
       subject: "%{instance} 用ê Mastodon %{branch} 分支tann無受支援ah！"
     end_of_support_three_months_warning:
       body: Lí ê服侍器leh紡ê Mastodon版本ē佇3個月了後停止支援。Lí可能想beh提早更新kàu較新ê分支。
@@ -2216,7 +2286,7 @@ nan-TW:
       action: 行kàu服侍器ê頭頁
       email_subscription:
         confirmation_html: Lí bē當koh收著對%{name}來ê phue。
-      title: 汝取消訂ah
+      title: Lí取消訂ah
       user:
         confirmation_html: Lí bē koh收著對 %{domain} ê Mastodon ê %{type}。
     notification_emails:
@@ -2228,7 +2298,7 @@ nan-TW:
     show:
       action: 取消訂
       email_subscription:
-        confirmation_html: 當tsit ê口座刊出新PO文ê時，汝bē koh收著電子phue。
+        confirmation_html: 當tsit ê口座刊出新PO文ê時，lí bē koh收著電子phue。
         title: Kám beh取消訂 %{name}？
       user:
         confirmation_html: Lí ē停止收著對 %{domain} 來ê Mastodon ê %{type}。
@@ -2257,7 +2327,7 @@ nan-TW:
     failed_2fa:
       details: 下kha是hit ê試登入ê詳細：
       explanation: 有lâng捌試登入lí ê口座，毋koh提供無效ê第二認證因素。
-      further_actions_html: Nā準tse毋是汝，guán建議汝連鞭 %{action}，因為伊凡勢hőng入侵ah。
+      further_actions_html: Nā準tse毋是lí，guán建議lí liâm-mi %{action}，因為伊凡勢hőng入侵ah。
       subject: 第二因素驗證失敗
       title: 第二因素驗證失敗
     suspicious_sign_in:
@@ -2288,7 +2358,7 @@ nan-TW:
         mark_statuses_as_sensitive: Lí ê一寡PO文有予 %{instance} ê管理員標做敏感ê。Tse意思是lâng佇kā圖先看覓進前愛tshi̍h媒體。Lí未來PO文ê時，家己通標媒體做敏感ê。
         sensitive: 對tann開始，lí所有傳起去ê媒體lóng會標做敏感ê，mā ē khàm佇愛點ê警告後壁。
         silence: Lí猶原通用lí ê口座，但是干焦已經綴lí ê lâng ē看著lí佇tsit臺服侍器ê PO文，koh lí可能對tsē-tsē探索功能排除。毋過，別lângē當手動跟tuè lí。
-        suspend: Lí bē當koh用lí ê口座，而且lí ê個人資料hām其他資料lóng bē當接近使用。Lí猶原ē當登入來要求汝資料ê備份，直到資料佇30 kang後總thâi掉，但是lán猶原ē保留一寡基本資料，防止規避中止權限。
+        suspend: Lí bē當koh用lí ê口座，而且lí ê個人資料hām其他資料lóng bē當接近使用。Lí猶原ē當登入來要求lí資料ê備份，直到資料佇30 kang後總thâi掉，但是lán猶原ē保留一寡基本資料，防止規避中止權限。
       reason: 原因：
       statuses: 引用ê PO文：
       subject:
