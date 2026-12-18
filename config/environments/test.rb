@@ -10,6 +10,9 @@ require 'active_support/core_ext/integer/time'
 Rails.application.configure do
   # Settings specified here will take precedence over those in config/application.rb.
 
+  # Keep test attachments separate from development files and other test workers.
+  config.x.file_storage_root_directory = "system/test/#{ENV.fetch('TEST_ENV_NUMBER', '0')}"
+
   # While tests run files are not watched, reloading is not necessary.
   config.enable_reloading = false
 
