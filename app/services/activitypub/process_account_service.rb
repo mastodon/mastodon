@@ -19,7 +19,7 @@ class ActivityPub::ProcessAccountService < BaseService
   class Error < StandardError; end
 
   # It is the caller's responsibility to check that `json` is indeed from the origin matching `json['id']`
-  def call(json, request_id: nil, only_key: false, signed_with_known_key: false, account: nil, suppress_errors: true)
+  def call(json, request_id: nil, only_key: false, account: nil, suppress_errors: true)
     raise Error, "Actor #{json['id']} has unsupported URI scheme" if unsupported_uri_scheme?(json['id'])
     raise Error, "Actor #{json['id']} has no inbox" if json['inbox'].blank?
     raise Error, "Actor #{json['id']} does not correspond to provided Account (#{account.uri})" if account.present? && account.uri != json['id']
@@ -79,7 +79,6 @@ class ActivityPub::ProcessAccountService < BaseService
     end
 
     after_protocol_change! if protocol_changed?
-    after_identity_change! if @uri_changed || (!signed_with_known_key && all_public_keys_changed?)
 
     # TODO: maybe tie tombstones to specific keys? i.e. we don't need to keep tombstones if all keys changed
     clear_tombstones! if all_public_keys_changed?
@@ -302,10 +301,6 @@ class ActivityPub::ProcessAccountService < BaseService
 
   def after_protocol_change!
     ActivityPub::PostUpgradeWorker.perform_async(@account.domain)
-  end
-
-  def after_identity_change!
-    RefollowWorker.perform_async(@account.id)
   end
 
   def after_suspension_change!
