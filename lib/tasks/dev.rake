@@ -476,6 +476,26 @@ namespace :dev do
         status_ids: [10_000_028, 10_000_027],
         action_taken_at: nil
       ).find_or_create_by!(account: showcase_sidekick_account, target_account: showcase_account, comment: 'very unique comment')
+
+      Report.create_with(
+        status_ids: [10_000_028, 10_000_027],
+        action_taken_at: nil
+      ).find_or_create_by!(account: showcase_sidekick_account, target_account: showcase_account, category: 1_500, comment: 'legal report')
+
+      Report.create_with(
+        status_ids: [10_000_031],
+        action_taken_at: nil
+      ).find_or_create_by!(account: showcase_sidekick_account, target_account: showcase_account, category: 1_500, comment: 'another legal report')
+
+      Report.create_with(
+        status_ids: [10_000_029],
+        action_taken_at: nil
+      ).find_or_create_by!(account: showcase_sidekick_account, target_account: showcase_account, category: 1_000, comment: 'spam report comment')
+
+      Report.create_with(
+        status_ids: [10_000_030],
+        action_taken_at: nil
+      ).find_or_create_by!(account: showcase_sidekick_account, target_account: showcase_account, category: 1_000, comment: 'anotehr spam report comment')
     end
   end
 end

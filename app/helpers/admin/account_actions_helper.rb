@@ -36,4 +36,8 @@ module Admin::AccountActionsHelper
             end
     types.map { |type| [type, type, { data: { button_label: I18n.t("admin.account_actions.types.#{type}"), strike_card: I18n.t("user_mailer.warning.explanation.#{key_map[type]}", instance: Rails.configuration.x.local_domain) } }] }
   end
+
+  def reports_list_collection(list)
+    list.map { |r| [r.id, t('admin.reports.report', id: r.id), r.category] }
+  end
 end

@@ -5,11 +5,7 @@ require 'rails_helper'
 RSpec.describe Admin::Accounts::ModerationActionsController do
   render_views
 
-  let(:user) { Fabricate(:admin_user) }
-
-  before do
-    sign_in user, scope: :user
-  end
+  before { sign_in Fabricate(:admin_user) }
 
   describe 'POST #preview' do
     let(:report) { Fabricate(:report) }

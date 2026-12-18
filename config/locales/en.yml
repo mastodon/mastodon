@@ -967,6 +967,11 @@ en:
       assigned: Assigned moderator
       by_target_domain: Domain of reported account
       cancel: Cancel
+      categories:
+        legal: legal
+        other: other
+        spam: spam
+        violation: violation
       category: Category
       category_description_html: The reason this account and/or content was reported will be cited in communication with the reported account
       collections: Collections (%{count})
@@ -975,6 +980,9 @@ en:
       comment_description_html: 'To provide more information, %{name} wrote:'
       confirm: Confirm
       confirm_action: Confirm moderation action against @%{acct}
+      count:
+        one: "%{count} report"
+        other: "%{count} reports"
       created_at: Reported
       delete_and_resolve: Delete content
       forwarded: Forwarded
@@ -1033,6 +1041,7 @@ en:
         delete_data_html: Delete <strong>@%{acct}</strong>'s profile and contents 30 days from now unless they get unsuspended in the meantime
         preview_preamble_html: "<strong>@%{acct}</strong> will receive a warning with the following contents:"
         record_strike_html: Record a strike against <strong>@%{acct}</strong> to help you escalate on future violations from this account
+        reports_summary: 'This action will close the following %{count} reports:'
         send_email_html: Send <strong>@%{acct}</strong> a warning email
         warning_placeholder: Optional additional reasoning for the moderation action.
       target_origin: Origin of reported account
