@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_10_182613) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_18_171321) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -1181,6 +1181,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_182613) do
     t.bigint "target_account_id", null: false
     t.datetime "updated_at", precision: nil, null: false
     t.string "uri"
+    t.text "reporter_notification_text"
     t.index ["account_id"], name: "index_reports_on_account_id"
     t.index ["action_taken_by_account_id"], name: "index_reports_on_action_taken_by_account_id", where: "(action_taken_by_account_id IS NOT NULL)"
     t.index ["assigned_account_id"], name: "index_reports_on_assigned_account_id", where: "(assigned_account_id IS NOT NULL)"

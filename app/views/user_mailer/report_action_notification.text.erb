@@ -1,0 +1,8 @@
+<%= t 'user_mailer.reporter_notification.title' %>
+
+===
+
+<% if @report.present? %>
+  <%= @report.reporter_notification_text %>
+
+<% end %>

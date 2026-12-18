@@ -9,6 +9,7 @@
 #  category                   :integer          default("other"), not null
 #  comment                    :text             default(""), not null
 #  forwarded                  :boolean
+#  reporter_notification_text :text
 #  rule_ids                   :bigint(8)        is an Array
 #  status_ids                 :bigint(8)        default([]), not null, is an Array
 #  uri                        :string
