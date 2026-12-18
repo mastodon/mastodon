@@ -1,4 +1,4 @@
-import { FormattedMessage } from 'react-intl';
+import { FormattedNumber } from 'react-intl';
 
 import classNames from 'classnames';
 
@@ -46,11 +46,7 @@ export const StatusHashtagBar: React.FC<{
       </div>
       {hiddenCount > 0 && !showOverflow && (
         <Button size='xs' onClick={onShowOverflow}>
-          <FormattedMessage
-            id='featured_tags.more_items'
-            defaultMessage='+{count}'
-            values={{ count: hiddenCount }}
-          />
+          <FormattedNumber value={hiddenCount} signDisplay='always' />
         </Button>
       )}
     </div>
