@@ -7,10 +7,10 @@ SimpleNavigation::Configuration.run do |navigation|
     n.item :web, navigation_label('chevron_left', t('settings.back')), root_path
 
     n.item :software_updates,
-           SoftwareUpdate.urgent_pending? ? navigation_label('report', t('admin.critical_update_pending')) : navigation_label('system_update_alt', t('admin.update_available')),
+           software_updates_navigation_label,
            admin_software_updates_path,
-           html: { class: SoftwareUpdate.urgent_pending? || SoftwareDeprecation.current&.unsupported? ? 'warning' : nil },
-           if: -> { Rails.configuration.x.mastodon.software_update_url.present? && current_user.can?(:view_devops) && SoftwareUpdate.pending? }
+           html: { class: software_updates_navigation_class },
+           if: -> { software_updates_navigation_visible? }
 
     n.item :profile, navigation_label('person', t('settings.profile')), settings_profile_path, if: -> { current_user.functional? && !self_destruct }, highlights_on: %r{/settings/profile|/settings/featured_tags|/settings/verification}
     n.item :privacy, navigation_label('globe', t('privacy.title')), settings_privacy_path, if: -> { current_user.functional? && !self_destruct }, highlights_on: %r{/settings/privacy|/settings/relay_preferences}
