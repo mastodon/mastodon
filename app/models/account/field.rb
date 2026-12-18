@@ -40,11 +40,16 @@ class Account::Field < ActiveModelSerializers::Model
 
     parsed_url = Addressable::URI.parse(value_for_verification)
 
-    ACCEPTED_SCHEMES.include?(parsed_url.scheme) &&
+    # Scheme and host are case-insensitive, so compare them in
+    # lower-case: a link entered as e.g. "HTTPS://EXAMPLE.COM" is
+    # just as verifiable as its lower-case form.  The IDN check is
+    # preserved, as the normalized (punycode) host of an IDN still
+    # differs from its merely downcased form.
+    ACCEPTED_SCHEMES.include?(parsed_url.scheme&.downcase) &&
       parsed_url.user.nil? &&
       parsed_url.password.nil? &&
       parsed_url.host.present? &&
-      parsed_url.normalized_host == parsed_url.host &&
+      parsed_url.normalized_host == parsed_url.host.downcase &&
       (parsed_url.path.empty? || parsed_url.path == parsed_url.normalized_path)
   rescue Addressable::URI::InvalidURIError, IDN::Idna::IdnaError
     false
