@@ -1,0 +1,33 @@
+.report-card__summary__item
+  .report-card__summary__item__reported-by
+    - if report.account.instance_actor?
+      = site_hostname
+    - elsif report.local?
+      = admin_account_link_to report.account
+    - else
+      = report.account.domain
+  .report-card__summary__item__content
+    = link_to admin_report_path(report) do
+      .one-line= report.comment.presence || t('admin.reports.comment.none')
+
+      %span.report-card__summary__item__content__icon{ title: t('admin.accounts.statuses') }
+        = material_symbol('comment')
+        = report.status_ids.size
+
+      %span.report-card__summary__item__content__icon{ title: t('admin.accounts.media_attachments') }
+        = material_symbol('photo_camera')
+        = report.media_attachments_count
+
+      %span.report-card__summary__item__content__icon{ title: t('admin.accounts.collections') }
+        = material_symbol('category')
+        = report.collections.size
+
+      - if report.forwarded?
+        ·
+        = t('admin.reports.forwarded_to', domain: report.target_account.domain)
+
+  .report-card__summary__item__assigned
+    - if report.assigned_account.present?
+      = admin_account_link_to report.assigned_account
+    - else
+      \-
