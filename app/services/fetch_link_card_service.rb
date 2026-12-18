@@ -131,6 +131,8 @@ class FetchLinkCardService < BaseService
       @card.width            = embed[:width].presence  || 0
       @card.height           = embed[:height].presence || 0
     when 'video'
+      return false if embed[:title].blank?
+
       @card.width            = embed[:width].presence  || 0
       @card.height           = embed[:height].presence || 0
       @card.html             = Sanitize.fragment(embed[:html], Sanitize::Config::MASTODON_OEMBED)
