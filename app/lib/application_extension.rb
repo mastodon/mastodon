@@ -33,6 +33,10 @@ module ApplicationExtension
     redirect_uri.split
   end
 
+  def uses_default_scopes?
+    scopes == Doorkeeper.config.default_scopes
+  end
+
   def close_streaming_sessions(resource_owner = nil)
     # TODO: #28793 Combine into a single topic
     payload = { event: :kill }.to_json
