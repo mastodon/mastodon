@@ -9,6 +9,9 @@ namespace :assets do
   desc 'Generate static pages'
   task generate_static_pages: :environment do
     render_static_page 'errors/500', layout: 'error', dest: Rails.public_path.join('assets', '500.html')
+    I18n.with_locale(I18n.default_locale) do
+      render_static_page 'errors/offline', layout: false, dest: Rails.public_path.join('offline.html')
+    end
   end
 end
 
