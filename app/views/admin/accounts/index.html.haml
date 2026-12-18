@@ -2,7 +2,7 @@
   = t('admin.accounts.title')
 
 = form_with url: admin_accounts_url, method: :get, class: :simple_form do |form|
-  .filters
+  .filters.filters--two-columns
     .filter-subset.filter-subset--with-select
       %strong= t('admin.accounts.location.title')
       .input.select.optional
