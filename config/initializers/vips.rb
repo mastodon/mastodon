@@ -17,6 +17,7 @@ Vips.block('VipsForeign', true)
   VipsForeignLoadJpeg
   VipsForeignLoadPng
   VipsForeignLoadWebp
+  VipsForeignLoadJxl
   VipsForeignSavePng
   VipsForeignSaveSpng
   VipsForeignSaveJpeg
