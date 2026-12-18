@@ -83,9 +83,8 @@
   align-items: center;
   gap: var(--space-2);
 
-  // Ensure that a header without buttons is as tall as one with buttons
-  min-height: 48px;
-  box-sizing: border-box;
+  // Ensure that a header without buttons is as tall as one with.
+  min-height: 32px; // height of column header buttons
   padding: var(--space-3);
   padding-bottom: var(--space-2);
   text-align: center;
