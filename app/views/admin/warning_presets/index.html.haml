@@ -1,16 +1,11 @@
 - content_for :page_title do
   = t('admin.warning_presets.title')
 
-- if can? :create, :account_warning_preset
-  = simple_form_for @warning_preset, url: admin_warning_presets_path do |form|
-    = render 'shared/error_messages', object: @warning_preset
+- content_for :heading_actions do
+  - if can? :create, :account_warning_preset
+    = link_to t('admin.warning_presets.add_new'), new_admin_warning_preset_path, class: 'button'
 
-    = render form
-
-    .actions
-      = form.button :button, t('admin.warning_presets.add_new'), type: :submit
-
-  %hr.spacer/
+%hr.spacer/
 
 - if @warning_presets.empty?
   .muted-hint.center-text
