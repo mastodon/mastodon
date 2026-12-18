@@ -32,6 +32,10 @@ html {
   scroll-padding-top: calc(var(--current-column-header-height));
   scrollbar-gutter: stable;
 
+  &:has(body.embed) {
+    scrollbar-gutter: auto;
+  }
+
   &:has(input:focus, textarea:focus) {
     scroll-padding-top: 0;
   }

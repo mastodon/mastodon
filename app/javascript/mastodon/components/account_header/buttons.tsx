@@ -8,6 +8,7 @@ import { openModal } from '@/mastodon/actions/modal';
 import { useBreakpoint } from '@/mastodon/features/ui/hooks/useBreakpoint';
 import { useAccount } from '@/mastodon/hooks/useAccount';
 import { useFollowReference } from '@/mastodon/hooks/useFollowReference';
+import { me } from '@/mastodon/initial_state';
 import { getAccountHidden } from '@/mastodon/selectors/accounts';
 import { useAppDispatch, useAppSelector } from '@/mastodon/store';
 
@@ -23,17 +24,14 @@ interface AccountButtonsProps {
   accountId: string;
   className?: string;
   noShare?: boolean;
-  forceMenu?: boolean;
 }
 
 export const AccountButtons: FC<AccountButtonsProps> = ({
   accountId,
   className,
   noShare,
-  forceMenu,
 }) => {
   const hidden = useAppSelector((state) => getAccountHidden(state, accountId));
-  const me = useAppSelector((state) => state.meta.get('me') as string);
   const isMobile = useBreakpoint('openable');
   const buttonSize = isMobile ? 'md' : 'sm';
 
@@ -46,9 +44,7 @@ export const AccountButtons: FC<AccountButtonsProps> = ({
           size={buttonSize}
         />
       )}
-      {(accountId !== me || forceMenu) && (
-        <AccountMenu accountId={accountId} size={buttonSize} />
-      )}
+      <AccountMenu accountId={accountId} size={buttonSize} />
     </div>
   );
 };
@@ -118,7 +114,7 @@ const AccountButtonsOther: FC<
           </Button>
         </>
       )}
-      {!noShare && (
+      {!noShare && accountId !== me && (
         <CopyIconButton value={account.url} size={size}>
           <FormattedMessage
             id='account.copy'

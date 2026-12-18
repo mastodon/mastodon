@@ -1,0 +1,89 @@
+@use '@/styles/mastodon/mixins';
+
+body {
+  &:global(.embed) {
+    overflow: initial;
+  }
+}
+
+.root {
+  --header-height-inner: 20px;
+  --header-height: calc(var(--header-height-inner) + var(--space-4) * 2);
+  --max-width: 600px;
+
+  height: 100vh;
+  background-color: var(--color-bg-primary);
+  max-width: var(--max-width);
+  margin: 0 auto;
+
+  &.noAccount {
+    --header-height: 0px;
+  }
+}
+
+.overlay {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  pointer-events: all;
+}
+
+.account {
+  @include mixins.elevation-1;
+
+  position: fixed;
+  inset-inline: 0;
+  inset-block-start: 0;
+  border: none;
+  border-block-end: var(--border-default);
+  z-index: 10;
+  background-color: var(--color-bg-primary);
+  padding: 0 var(--space-4);
+}
+
+.accountContents {
+  max-width: calc(var(--max-width) - var(--space-4) * 2);
+  margin: 0 auto;
+  padding: var(--space-4) 0;
+  height: var(--header-height-inner);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+
+  :global(.display-name) {
+    margin-inline-start: var(--space-1);
+  }
+}
+
+.nameWrapper {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.handle {
+  margin-inline-start: var(--space-2);
+  color: var(--color-text-secondary);
+
+  @media screen and (width <= 500px) {
+    flex-basis: 100%;
+    margin-inline-start: 0;
+  }
+}
+
+.logo {
+  color: var(--color-text-tertiary);
+  height: 20px;
+  width: auto;
+  margin-inline-start: auto;
+}
+
+.posts {
+  margin-block-start: var(--header-height);
+  max-height: calc(100vh - var(--header-height));
+}
+
+.post {
+  position: relative;
+  pointer-events: none;
+}

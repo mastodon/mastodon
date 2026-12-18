@@ -27,7 +27,10 @@ export const expandTimelineByKey = createAppThunk(
 );
 
 export const expandTimelineByParams = createAppThunk(
-  (params: TimelineParams & { maxId?: number }, { dispatch }) => {
+  (
+    params: TimelineParams & { maxId?: number; limit?: number },
+    { dispatch },
+  ) => {
     let url = '';
     const extra: Record<string, string | boolean> = {};
 
@@ -49,6 +52,9 @@ export const expandTimelineByParams = createAppThunk(
       }
       if (params.tagged) {
         extra.tagged = params.tagged;
+      }
+      if (params.limit) {
+        extra.limit = params.limit.toString();
       }
     } else if (params.type === 'public') {
       url = '/api/v1/timelines/public';

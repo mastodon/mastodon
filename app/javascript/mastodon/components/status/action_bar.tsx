@@ -46,6 +46,8 @@ interface StatusActionBarProps {
   reblogId: string | undefined;
   withDismiss?: boolean;
   withCounters?: boolean;
+  /** Disable secondary actions: share, bookmark, menu. Defaults to enabled. */
+  withSecondaryActions?: boolean;
 }
 
 export const StatusActionBar: React.FC<StatusActionBarProps> = ({
@@ -53,6 +55,7 @@ export const StatusActionBar: React.FC<StatusActionBarProps> = ({
   reblogId,
   withDismiss,
   withCounters,
+  withSecondaryActions = true,
 }) => {
   const status = useAccountStatus(statusId);
   const reblogStatus = useAccountStatus(reblogId);
@@ -123,7 +126,7 @@ export const StatusActionBar: React.FC<StatusActionBarProps> = ({
         {withCounters && <AnimatedNumber value={like.counter ?? 0} />}
       </ToggleButton>
 
-      {isPublic && (
+      {isPublic && withSecondaryActions && (
         <ShareIconButton
           size='sm'
           variant='ghost'
@@ -131,21 +134,25 @@ export const StatusActionBar: React.FC<StatusActionBarProps> = ({
         />
       )}
 
-      <ToggleIconButton
-        size='sm'
-        variant='ghost'
-        active={bookmark.active}
-        icon={bookmark.icon}
-        onClick={bookmark.action}
-      >
-        {bookmark.title}
-      </ToggleIconButton>
+      {withSecondaryActions && (
+        <ToggleIconButton
+          size='sm'
+          variant='ghost'
+          active={bookmark.active}
+          icon={bookmark.icon}
+          onClick={bookmark.action}
+        >
+          {bookmark.title}
+        </ToggleIconButton>
+      )}
 
-      <StatusActionMenu
-        status={status}
-        reblogStatus={reblogStatus}
-        withDismiss={withDismiss}
-      />
+      {withSecondaryActions && (
+        <StatusActionMenu
+          status={status}
+          reblogStatus={reblogStatus}
+          withDismiss={withDismiss}
+        />
+      )}
     </div>
   );
 };
