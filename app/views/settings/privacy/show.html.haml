@@ -49,7 +49,7 @@
       .body
         %p.title= t('edit_profile.redesign_title')
         %p= t('edit_profile.privacy_redesign_body')
-      = link_to t('edit_profile.redesign_button'), '/profile/edit'
+      = link_to t('edit_profile.redesign_button'), edit_profile_path
 
   - if Rails.application.config.x.email_subscriptions && Setting.email_subscriptions && current_user.can?(:manage_email_subscriptions)
     %h2= t('privacy.email_subscriptions')

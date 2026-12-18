@@ -56,8 +56,8 @@ module TestEndpoints
   # Should never be cached.
   REQUIRE_LOGIN = %w(
     /settings/preferences/appearance
-    /settings/profile
-    /settings/featured_tags
+    /settings/verification
+    /settings/attribution
     /settings/export
     /relationships
     /filters
@@ -65,6 +65,13 @@ module TestEndpoints
     /auth/edit
     /oauth/authorized_applications
     /admin/dashboard
+  ).freeze
+
+  # Legacy settings pages that redirect logged-in users to web app.
+  # Should never be cached.
+  REQUIRE_LOGIN_REDIRECTS = %w(
+    /settings/profile
+    /settings/featured_tags
   ).freeze
 
   # API endpoints only available to logged-in users.
@@ -238,7 +245,7 @@ RSpec.describe 'Caching behavior' do
       end
     end
 
-    (TestEndpoints::REQUIRE_SIGNATURE + TestEndpoints::REQUIRE_LOGIN + TestEndpoints::REQUIRE_TOKEN).each do |endpoint|
+    (TestEndpoints::REQUIRE_SIGNATURE + TestEndpoints::REQUIRE_LOGIN + TestEndpoints::REQUIRE_LOGIN_REDIRECTS + TestEndpoints::REQUIRE_TOKEN).each do |endpoint|
       describe endpoint do
         before { get endpoint }
 
@@ -313,6 +320,18 @@ RSpec.describe 'Caching behavior' do
         before { get endpoint }
 
         it_behaves_like 'non-cacheable response', http_success: true
+      end
+    end
+
+    TestEndpoints::REQUIRE_LOGIN_REDIRECTS.each do |endpoint|
+      describe endpoint do
+        before { get endpoint }
+
+        it_behaves_like 'non-cacheable response'
+
+        it 'redirects to the web app profile editor' do
+          expect(response).to redirect_to(edit_profile_path)
+        end
       end
     end
 
