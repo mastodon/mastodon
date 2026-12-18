@@ -5,6 +5,11 @@ module User::HasSettings
 
   included do
     serialize :settings, coder: UserSettingsSerializer
+
+    validates :setting_theme_color,
+              if: :setting_theme_color_changed?,
+              inclusion: { in: :available_theme_colors },
+              unless: -> { available_theme_colors.empty? }
   end
 
   def settings_attributes=(attributes)
@@ -169,5 +174,15 @@ module User::HasSettings
 
   def hide_all_media?
     settings['web.display_media'] == 'hide_all'
+  end
+
+  private
+
+  def available_theme_colors
+    Themes.instance.available_theme_colors(setting_theme)
+  end
+
+  def setting_theme_color_changed?
+    settings_in_database['web.theme_color'] != setting_theme_color
   end
 end
