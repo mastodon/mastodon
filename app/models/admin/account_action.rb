@@ -41,6 +41,14 @@ class Admin::AccountAction < Admin::BaseAction
     end
   end
 
+  def reports
+    @reports ||= if type == 'none'
+                   with_report? ? [report] : []
+                 else
+                   target_account.targeted_reports.unresolved
+                 end
+  end
+
   private
 
   def process_action!
@@ -127,14 +135,6 @@ class Admin::AccountAction < Admin::BaseAction
 
   def status_ids
     report.status_ids if with_report? && include_statuses?
-  end
-
-  def reports
-    @reports ||= if type == 'none'
-                   with_report? ? [report] : []
-                 else
-                   target_account.targeted_reports.unresolved
-                 end
   end
 
   def warning_preset

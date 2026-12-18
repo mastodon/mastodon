@@ -35,6 +35,16 @@
   #data-action-text-box
     = render partial: 'actions_text_box', locals: { account: @target_account, report: report }
 
+  - if @accounts_report_list.present?
+    %h3= t('admin.reports.title')
+    %p= t('admin.reports.summary.reports_summary', count: reports_list_collection.count)
+    .fields-group
+    - reports_list_collection(@accounts_report_list).each do |id, label_text, category|
+      .grouped-check-boxes
+        = check_box_tag :reports, id, true, disabled: true
+        = label_tag label_text
+        %span.information-badge.report-label= t("admin.reports.categories.#{category}")
+
   - if @target_account.local?
     %hr.spacer/
     %h3= t('admin.account_actions.notification_title')

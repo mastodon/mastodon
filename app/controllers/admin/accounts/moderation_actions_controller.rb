@@ -7,8 +7,10 @@ class Admin::Accounts::ModerationActionsController < Admin::BaseController
   def new
     authorize @target_account, :show?
 
-    @account_action  = Admin::AccountAction.new(type: get_param('type'), report_id: get_param('report_id'), send_email_notification: true, include_statuses: true)
+    @account_action  = Admin::AccountAction.new(type: get_param('type'), report_id: get_param('report_id'), target_account: @target_account, send_email_notification: true, include_statuses: true)
     @warning_presets = AccountWarningPreset.all
+
+    @accounts_report_list = @account_action.reports
   end
 
   def preview
@@ -22,6 +24,7 @@ class Admin::Accounts::ModerationActionsController < Admin::BaseController
     authorize @target_account, :show?
 
     @account_action = Admin::AccountAction.new(account_action_params)
+    @accounts_report_list = @account_action.reports
 
     case action_from_params
     when 'delete', 'mark_as_sensitive'
