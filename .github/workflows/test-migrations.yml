@@ -27,10 +27,11 @@ jobs:
 
       matrix:
         postgres:
-          - 14-alpine
           - 15-alpine
           - 16-alpine
           - 17-alpine
+          - 18-alpine
+          - 19-alpine
 
     services:
       postgres:
