@@ -8,13 +8,12 @@ RSpec.describe Webhook do
   describe 'Validations' do
     subject { Fabricate.build :webhook }
 
-    it { is_expected.to validate_length_of(:secret).is_at_least(described_class::SECRET_LENGTH_MIN) }
-
-    it { is_expected.to validate_presence_of(:events) }
-
-    it { is_expected.to_not allow_values([], %w(account.invalid)).for(:events) }
-
-    it { is_expected.to_not allow_values('{{account }').for(:template) }
+    specify(:aggregate_failures) do
+      expect(subject).to validate_length_of(:secret).is_at_least(described_class::SECRET_LENGTH_MIN)
+      expect(subject).to validate_presence_of(:events)
+      expect(subject).to_not allow_values([], %w(account.invalid)).for(:events)
+      expect(subject).to_not allow_values('{{account }').for(:template)
+    end
 
     context 'when current_account is assigned' do
       subject { Fabricate.build :webhook, current_account: account }

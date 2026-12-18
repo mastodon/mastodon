@@ -6,8 +6,10 @@ RSpec.describe Invite do
   it_behaves_like 'Expireable'
 
   describe 'Associations' do
-    it { is_expected.to belong_to(:user).inverse_of(:invites) }
-    it { is_expected.to have_many(:users).inverse_of(:invite) }
+    specify(:aggregate_failures) do
+      expect(subject).to belong_to(:user).inverse_of(:invites)
+      expect(subject).to have_many(:users).inverse_of(:invite)
+    end
   end
 
   describe 'Validations' do

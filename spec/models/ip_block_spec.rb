@@ -9,11 +9,11 @@ RSpec.describe IpBlock do
   describe 'Validations' do
     subject { Fabricate.build :ip_block }
 
-    it { is_expected.to validate_presence_of(:ip, :severity) }
-
-    it { is_expected.to validate_uniqueness_of(:ip) }
-
-    it { is_expected.to allow_values(:sign_up_requires_approval, :sign_up_block, :no_access).for(:severity) }
+    specify(:aggregate_failures) do
+      expect(subject).to validate_uniqueness_of(:ip)
+      expect(subject).to validate_presence_of(:ip, :severity)
+      expect(subject).to allow_values(:sign_up_requires_approval, :sign_up_block, :no_access).for(:severity)
+    end
   end
 
   describe '#to_log_human_identifier' do

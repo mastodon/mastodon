@@ -6,8 +6,10 @@ RSpec.describe List do
   describe 'Validations' do
     subject { Fabricate.build :list }
 
-    it { is_expected.to validate_length_of(:title).is_at_most(described_class::TITLE_LENGTH_LIMIT) }
-    it { is_expected.to validate_presence_of(:title) }
+    specify(:aggregate_failures) do
+      expect(subject).to validate_length_of(:title).is_at_most(described_class::TITLE_LENGTH_LIMIT)
+      expect(subject).to validate_presence_of(:title)
+    end
 
     context 'when account has hit max list limit' do
       let(:account) { Fabricate :account }

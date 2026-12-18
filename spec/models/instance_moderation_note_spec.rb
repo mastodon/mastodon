@@ -17,8 +17,10 @@ RSpec.describe InstanceModerationNote do
   describe 'Validations' do
     subject { Fabricate.build :instance_moderation_note }
 
-    it { is_expected.to allow_value('non-existent.example').for(:domain) }
-    it { is_expected.to validate_length_of(:content).is_at_most(described_class::CONTENT_SIZE_LIMIT) }
-    it { is_expected.to validate_presence_of(:content, :domain) }
+    specify(:aggregate_failures) do
+      expect(subject).to allow_value('non-existent.example').for(:domain)
+      expect(subject).to validate_length_of(:content).is_at_most(described_class::CONTENT_SIZE_LIMIT)
+      expect(subject).to validate_presence_of(:content, :domain)
+    end
   end
 end

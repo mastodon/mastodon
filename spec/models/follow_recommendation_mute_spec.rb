@@ -4,8 +4,10 @@ require 'rails_helper'
 
 RSpec.describe FollowRecommendationMute do
   describe 'Associations' do
-    it { is_expected.to belong_to(:account) }
-    it { is_expected.to belong_to(:target_account).class_name('Account') }
+    specify(:aggregate_failures) do
+      expect(subject).to belong_to(:account)
+      expect(subject).to belong_to(:target_account).class_name('Account')
+    end
   end
 
   describe 'Validations' do
