@@ -22,7 +22,8 @@ const unsubscribe = ({ registration, subscription }) =>
   subscription ? subscription.unsubscribe().then(() => registration) : registration;
 
 const sendSubscriptionToBackend = (subscription) => {
-  const params = { subscription: { ...subscription.toJSON(), standard: true } };
+  const server_key = (new Uint8Array(subscription.options.applicationServerKey)).toBase64({ alphabet: "base64url" });
+  const params = { subscription: { ...subscription.toJSON(), standard: true, server_key } };
 
   if (me) {
     const data = pushNotificationsSetting.get(me);
@@ -52,7 +53,7 @@ export function register () {
         .then(({ registration, subscription }) => {
           if (subscription !== null) {
             // We have a subscription, check if it is still valid
-            const currentServerKey = (new Uint8Array(subscription.options.applicationServerKey)).toBase64({ alphabet:  "base64url" });
+            const currentServerKey = (new Uint8Array(subscription.options.applicationServerKey)).toBase64({ alphabet: "base64url" });
             const subscriptionServerKey = getApplicationServerKey();
             const serverEndpoint = getState().getIn(['push_notifications', 'subscription', 'endpoint']);
 
