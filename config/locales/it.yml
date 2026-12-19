@@ -677,24 +677,30 @@ it:
           title: Debug Callbacks
       providers:
         active: Attivo
+        add_new: Aggiungi un fornitore
+        added: Il nuovo FASP è stato aggiunto con successo. Ora puoi abilitarlo.
+        adding_failed: Il server non risponde oppure non è un FASP. Si prega di verificare l'hostname.
+        already_exists: Non è stato possibile aggiungere FASP, poiché esiste già.
+        back_to_list: Torna alla panoramica FASP
         base_url: Url di base
         callback: Callback
         capabilities: Funzionalità
         delete: Cancella
         edit: Modifica Provider
-        finish_registration: Registrazione terminata
+        enable: Abilita
+        enable_provider: Abilita FASP
+        enabled: FASP è stato abilitato con successo.
+        enabling_failed: L'abilitazione del FASP non è riuscita. Potrebbe essere temporaneamente non disponibile.
+        manual_registration_required: FASP richiede una registrazione manuale prima di poter essere abilitato.
+        manual_registration_successful: La registrazione manuale con FASP è andata a buon fine. Ora può essere abilitato.
         name: Nome
         providers: Providers
-        public_key_fingerprint: Chiave pubblica fingerprint
-        registration_requested: Registrazione richiesta
-        registrations:
-          confirm: Conferma
-          description: Hai ricevuto una registrazione da un FASP. Rifiutala se non l'hai avviata tu. Se l'hai avviata tu, confronta attentamente nome e impronta della chiave prima di confermare la registrazione.
-          reject: Rifiuta
-          title: Conferma registrazione FASP
+        register: Registro
         sign_in: Connettiti
         status: Stato
         title: Fornitori di Servizi Ausiliari per il Fediverso
+        unused_providers: FASP inutilizzati
+        used_providers: FASP abilitati
       title: FASP
     follow_recommendations:
       description_html: "<strong>I consigli su chi seguire aiutano i nuovi utenti a trovare rapidamente dei contenuti interessanti</strong>. Quando un utente non ha interagito abbastanza con altri per avere dei consigli personalizzati, vengono consigliati questi account. Sono ricalcolati ogni giorno da un misto di account con le più alte interazioni recenti e con il maggior numero di follower locali per una data lingua."
@@ -831,6 +837,11 @@ it:
       delete: Elimina
       destroyed_msg: La sottoscrizione di moderazione è stata rimossa correttamente
       empty: Non è stata ancora sottoscritta alcuna lista di moderazione.
+      errors:
+        incompatible_format: Il documento all'URL fornito non è stato riconosciuto da Mastodon.
+        incompatible_json: Il documento JSON all'URL fornito non è compatibile con questa versione di Mastodon.
+        invalid_json: Il documento JSON all'URL fornito non è valido.
+        unable_to_fetch: Si è verificato un errore durante il tentativo di recuperare l'URL fornito.
       last_synced_at: Ultima sincronizzazione alle
       list_action: Tipo di sottoscrizione
       list_actions:
@@ -855,6 +866,8 @@ it:
         apply_advisories: Applica automaticamente gli avvisi
         apply_advisories_safely: Applica automaticamente gli avvisi che non interrompono le relazioni
         apply_retractions: Applica automaticamente le revoche
+      preflight:
+        continue: Continua
       priority: Priorità
       priority_hint: Le sottoscrizioni di moderazione vengono valutate in ordine di priorità; quelle con un numero inferiore hanno la precedenza su quelle con un numero superiore.
       retract_automatically: Revoca automaticamente gli avvisi
@@ -864,6 +877,11 @@ it:
         edit: Modifica la sottoscrizione
         empty: Questa sottoscrizione non ha ancora alcun avviso.
         title: 'Sottoscrizione di moderazione: %{name}'
+      subscription_type: Tipo di sottoscrizione
+      subscription_type_hint: Ciò definisce il formato e il protocollo da utilizzare per recuperare questa sottoscrizione. Di norma, tali parametri non dovrebbero cambiare durante l'intera durata di una sottoscrizione. Modificali solo se sai esattamente cosa stai facendo.
+      subscription_types:
+        csv_list: CSV
+        json: JSON
       tabs:
         logs: Registri
         subscriptions: Sottoscrizioni

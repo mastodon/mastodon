@@ -78,6 +78,9 @@ es-AR:
       email_domain_block:
         domain: Este puede ser el nombre de dominio que aparece en la dirección de correo electrónico o el registro MX que se use. Se revisarán al registrarse.
         with_dns_records: Se hará un intento de resolver los registros DNS del dominio dado y los resultados serán también bloqueados
+      fasp:
+        provider:
+          hostname: 'Ingresá la dirección completa del proveedor. Por ejemplo: proveedor.ejemplo.com.ar'
       featured_tag:
         name: 'Acá tenés algunas de las etiquetas que más usaste recientemente:'
       filters:
@@ -301,6 +304,9 @@ es-AR:
         whole_word: Palabra entera
       email_domain_block:
         with_dns_records: Incluir los registros MX y las direcciones IP del dominio
+      fasp:
+        provider:
+          hostname: Dirección del servidor
       featured_tag:
         name: Etiqueta
       filters:

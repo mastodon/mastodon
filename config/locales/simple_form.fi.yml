@@ -74,6 +74,9 @@ fi:
       email_domain_block:
         domain: Tämä voi olla verkkotunnus, joka näkyy sähköpostiosoitteessa tai sen käyttämässä MX-tietueessa. Ne tarkistetaan rekisteröitymisen yhteydessä.
         with_dns_records: Annetun verkkotunnuksen DNS-tietueet yritetään selvittää ja myös tulokset estetään
+      fasp:
+        provider:
+          hostname: Anna tarjoajan koko isäntänimi, kuten `provider.example.com`
       featured_tag:
         name: 'Tässä muutamia hiljattain käyttämiäsi aihetunnisteita:'
       filters:
@@ -284,6 +287,9 @@ fi:
         whole_word: Koko sana
       email_domain_block:
         with_dns_records: Sisällytä verkkotunnuksen MX-tietueet ja IP-osoitteet
+      fasp:
+        provider:
+          hostname: Isäntänimi
       featured_tag:
         name: Aihetunniste
       filters:

@@ -677,24 +677,30 @@ sv:
           title: Felsök återanrop
       providers:
         active: Aktiv
+        add_new: Lägg till leverantör
+        added: Den nya FASP-tjänsten har lagts till. Du kan nu aktivera den.
+        adding_failed: Servern svarar inte eller är inte en FASP-tjänst. Kontrollera värdnamnet.
+        already_exists: FASP-tjänsten kunde inte läggas till eftersom den redan finns.
+        back_to_list: Tillbaka till FASP-översikt
         base_url: Bas-URL
         callback: Återanrop
         capabilities: Funktioner
         delete: Ta bort
         edit: Redigera leverantör
-        finish_registration: Slutför registrering
+        enable: Aktivera
+        enable_provider: Aktivera FASP
+        enabled: FASP-tjänsten har aktiverats.
+        enabling_failed: Det gick inte att aktivera FASP-tjänsten. Den kan vara tillfälligt otillgänglig.
+        manual_registration_required: FASP-tjänsten måste registreras manuellt innan den kan aktiveras.
+        manual_registration_successful: Manuell registrering med FASP lyckades. Det kan nu aktiveras.
         name: Namn
         providers: Leverantörer
-        public_key_fingerprint: Fingeravtryck för offentlig nyckel
-        registration_requested: Registrering begärd
-        registrations:
-          confirm: Bekräfta
-          description: Du fick en registrering från en FASP. Avvisa den om du inte initierade detta. Om du initierat detta, jämför noggrant namn och nyckelns fingeravtryck innan du bekräftar registreringen.
-          reject: Avvisa
-          title: Bekräfta registrering av FASP
+        register: Registrera
         sign_in: Logga in
         status: Status
         title: Fediverse Auxiliary Service Providers
+        unused_providers: Oanvända FASP-tjänster
+        used_providers: Aktiverade FASP-tjänster
       title: FASP
     follow_recommendations:
       description_html: "<strong>Följrekommendationer hjälper nya användare att snabbt hitta intressant innehåll</strong>. När en användare inte har interagerat med andra tillräckligt mycket för att forma personliga följrekommendationer, rekommenderas istället dessa konton. De beräknas om varje dag från en mix av konton med nylig aktivitet och högst antal följare för ett givet språk."
@@ -831,6 +837,11 @@ sv:
       delete: Ta bort
       destroyed_msg: Tog bort modereringsprenumeration
       empty: Ingen modereringslista har prenumererats på ännu.
+      errors:
+        incompatible_format: Dokumentet i den angivna URL:en kändes inte igen av Mastodon.
+        incompatible_json: JSON-dokumentet i den angivna webbadressen är inte kompatibelt med denna version av Mastodon.
+        invalid_json: JSON-dokumentet i den angivna webbadressen är formaterat fel.
+        unable_to_fetch: Det gick inte att hämta den angivna webbadressen.
       last_synced_at: Senast synkad den
       list_action: Prenumerationstyp
       list_actions:
@@ -855,6 +866,8 @@ sv:
         apply_advisories: Tillämpar automatiskt bulletiner
         apply_advisories_safely: Tillämpar automatiskt bulletiner som inte bryter relationer
         apply_retractions: Tillämpar automatiskt tillbakadraganden
+      preflight:
+        continue: Fortsätt
       priority: Prioritet
       priority_hint: Modereringsprenumerationer utvärderas i prioritetsordning, prenumerationer med ett lägre antal åsidosätter prenumerationer med ett högre.
       retract_automatically: Dra tillbaka bulletiner automatiskt
@@ -864,6 +877,11 @@ sv:
         edit: Redigera prenumeration
         empty: Denna prenumeration har inga bulletiner än.
         title: 'Modereringsprenumeration: %{name}'
+      subscription_type: Prenumerationstyp
+      subscription_type_hint: Detta definierar vilket format och protokoll som ska användas för att hämta denna prenumeration. Detta bör normalt inte ändras under ett abonnemangs livstid. Ändra bara om du vet vad du gör.
+      subscription_types:
+        csv_list: CSV
+        json: JSON
       tabs:
         logs: Loggar
         subscriptions: Prenumerationer

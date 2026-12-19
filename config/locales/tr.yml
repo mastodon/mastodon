@@ -677,24 +677,30 @@ tr:
           title: Hata ayıklama geri çağrıları
       providers:
         active: Etkin
+        add_new: Sağlayıcı ekle
+        added: Yeni FASP başarıyla eklendi. Artık onu etkinleştirebilirsiniz.
+        adding_failed: Ya sunucu yanıt vermiyor ya da bir FASP değil. Lütfen sunucu adını kontrol edin.
+        already_exists: FASP zaten mevcut olduğu için eklenemedi.
+        back_to_list: FASP Genel Bakışına Dön
         base_url: Temel URL
         callback: Geri çağırma
         capabilities: Özellikler
         delete: Sil
         edit: Sağlayıcıyı Düzenle
-        finish_registration: Kaydı tamamla
+        enable: Etkinleştir
+        enable_provider: FASP'ı Etkinleştir
+        enabled: FASP başarıyla etkinleştirildi.
+        enabling_failed: FASP etkinleştirme başarısız oldu. Hizmet geçici olarak kullanılamıyor olabilir.
+        manual_registration_required: FASP etkinleştirmeden önce manuel kayıt gerektiriyor.
+        manual_registration_successful: FASP manuel kaydı başarılı oldu. Şimdi etkinleştirilebilir.
         name: Ad
         providers: Sağlayıcılar
-        public_key_fingerprint: Açık anahtar parmak izi
-        registration_requested: Kayıt istendi
-        registrations:
-          confirm: Onayla
-          description: FASP'tan bir kayıt aldınız. Eğer bunu siz başlatmadıysanız reddedin. Eğer siz başlattıysanız, kaydı onaylamadan önce ad ve anahtar parmak izini dikkatlice karşılaştırın.
-          reject: Reddet
-          title: FASP Kaydını Onayla
+        register: Kaydol
         sign_in: Oturum Aç
         status: Durum
         title: Fediverse Yardımcı Hizmet Sağlayıcıları (FASP)
+        unused_providers: Kullanılmayan FASP'lar
+        used_providers: Etkin FASP'lar
       title: FASP
     follow_recommendations:
       description_html: "<strong>Takip önerileri yeni kullanıcıların hızlı bir şekilde ilginç içerik bulmalarını sağlar</strong>. Eğer bir kullanıcı, kişisel takip önerileri almaya yetecek kadar başkalarıyla etkileşime girmediğinde, onun yerine bu hesaplar önerilir. Bu öneriler, verili bir dil için en yüksek takipçi sayısına ve en yüksek güncel meşguliyete sahip hesapların bir karışımdan günlük olarak hesaplanıyorlar."
@@ -855,6 +861,8 @@ tr:
         apply_advisories: Uyarıları otomatik olarak uygular
         apply_advisories_safely: İlişkileri bozmayan önerileri otomatik olarak uygular
         apply_retractions: Geri çekmeleri otomatik olarak uygular
+      preflight:
+        continue: Devam et
       priority: Öncelik
       priority_hint: Denetim abonelikleri öncelik sırasına göre değerlendirilir; daha düşük numaralı abonelikler, daha yüksek numaralı aboneliklere göre önceliklidir.
       retract_automatically: Uyarıları otomatik olarak geri çek
@@ -864,6 +872,10 @@ tr:
         edit: Aboneliği düzenle
         empty: Bu abonelik için henüz herhangi bir öneri yoktur.
         title: 'Denetim aboneliği: %{name}'
+      subscription_type: Abonelik türü
+      subscription_types:
+        csv_list: CSV
+        json: JSON
       tabs:
         logs: Günlükler
         subscriptions: Abonelikler

@@ -78,6 +78,9 @@ zh-TW:
       email_domain_block:
         domain: 這可以是顯示於電子郵件中的網域名稱，或是其使用的 MX 紀錄。其將於註冊時檢查。
         with_dns_records: Mastodon 會嘗試解析所提供之網域的 DNS 記錄，解析結果一致者將一併封鎖
+      fasp:
+        provider:
+          hostname: 請輸入完整主機名稱或提供者，如 `provider.example.com`
       featured_tag:
         name: 這些是您最近使用的一些主題標籤：
       filters:
@@ -300,6 +303,9 @@ zh-TW:
         whole_word: 完整詞彙
       email_domain_block:
         with_dns_records: 包括網域的 MX 記錄與 IP 位址
+      fasp:
+        provider:
+          hostname: 主機名稱
       featured_tag:
         name: "「#」主題標籤"
       filters:

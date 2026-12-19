@@ -677,24 +677,30 @@ fr:
           title: Rappels de débogage
       providers:
         active: Actif
+        add_new: Ajouter un fournisseur
+        added: Le nouveau FASP a été ajouté avec succès. Vous pouvez maintenant l'activer.
+        adding_failed: Le serveur ne répond pas ou n'est pas un FASP. Veuillez vérifier le nom d'hôte.
+        already_exists: Le FASP ne peut pas être ajouté car il existe déjà.
+        back_to_list: Retour à l'aperçu des FASP
         base_url: URL de base
         callback: Rappel
         capabilities: Capacités
         delete: Supprimer
         edit: Modifier un fournisseur
-        finish_registration: Terminer l'inscription
+        enable: Activer
+        enable_provider: Activer FASP
+        enabled: Le FASP a été activé avec succès.
+        enabling_failed: L'activation du FASP a échoué. Il peut être temporairement indisponible.
+        manual_registration_required: Les FASP nécessitent un enregistrement manuel avant de pouvoir l'activer.
+        manual_registration_successful: L'enregistrement manuel du FASP a réussi. Le fournisseur peut maintenant être activé.
         name: Nom
         providers: Fournisseur
-        public_key_fingerprint: Empreinte de la clé publique
-        registration_requested: Inscription demandée
-        registrations:
-          confirm: Confirmer
-          description: Vous avez reçu une souscription d'un FSAF. Rejetez-la si vous ne l'avez pas initiée. Si c'est bien votre intention, comparez le nom et l'empreinte de la clé avant de confirmer la souscription.
-          reject: Rejeter
-          title: Confirmer la souscription au FSAF
+        register: Enregistrer
         sign_in: Se connecter
         status: État
         title: Fournisseurs de Services Auxiliaire du Fedivers
+        unused_providers: FASP non utilisés
+        used_providers: FASP activés
       title: FASP
     follow_recommendations:
       description_html: "<strong>Les recommandations d'abonnement aident les nouvelles personnes à trouver rapidement du contenu intéressant</strong>. Si un·e utilisateur·rice n'a pas assez interagi avec les autres pour avoir des recommandations personnalisées, ces comptes sont alors recommandés. La sélection est mise à jour quotidiennement depuis un mélange de comptes ayant le plus d'interactions récentes et le plus grand nombre d'abonné·e·s locaux pour une langue donnée."
@@ -831,6 +837,11 @@ fr:
       delete: Supprimer
       destroyed_msg: Abonnement de modération supprimé avec succès
       empty: Aucun abonnement de modération pour le moment.
+      errors:
+        incompatible_format: Le document sis à l'adresse fournie n'a pas pu être reconnu par Mastodon.
+        incompatible_json: Le document JSON sis à l'adresse fournie n'est pas compatible avec cette version de Mastodon.
+        invalid_json: Le document JSON sis à l'adresse fournie est malformé.
+        unable_to_fetch: Une erreur s'est produite lors de la tentative de récupération de l'adresse fournie.
       last_synced_at: Dernière synchronisation le
       list_action: Type d'abonnement
       list_actions:
@@ -855,6 +866,8 @@ fr:
         apply_advisories: Appliquer automatiquement les recommandations
         apply_advisories_safely: Appliquer automatiquement les recommandations qui ne rompent aucunes relations
         apply_retractions: Appliquer automatiquement les rétractions
+      preflight:
+        continue: Continuer
       priority: Priorité
       priority_hint: Les abonnements de modération sont évalués par ordre de priorité, les abonnements avec un nombre inférieur surpassent ceux avec un nombre plus élevé.
       retract_automatically: Rétracter automatiquement les recommandations
@@ -864,6 +877,11 @@ fr:
         edit: Modifier l'abonnement
         empty: Cet abonnement n'a pas encore de recommandations.
         title: 'Abonnement de modération : %{name}'
+      subscription_type: Type d'abonnement
+      subscription_type_hint: Définit le format et le protocole à utiliser pour récupérer cet abonnement. Normalement, cela devrait rester inchangé pour un abonnement. Ne changez que si vous savez ce que vous faites.
+      subscription_types:
+        csv_list: CSV
+        json: JSON
       tabs:
         logs: Journaux
         subscriptions: Abonnements

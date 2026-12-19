@@ -677,24 +677,30 @@ es-AR:
           title: Depurar llamadas
       providers:
         active: Activo
+        add_new: Agregar proveedor
+        added: El nuevo proveedor de servicio auxiliar del Fediverso (FASP) fue agregado exitosamente. Ya podés habilitarlo.
+        adding_failed: O bien el servidor no está respondiendo, o bien no es un proveedor de servicio auxiliar del Fediverso (FASP). Por favor, revisá la dirección del servidor.
+        already_exists: El proveedor de servicio auxiliar del Fediverso (FASP) no se pudo agregar debido a que ya existe.
+        back_to_list: Volver a la vista general del proveedor de servicio auxiliar del Fediverso (FASP)
         base_url: Dirección web base
         callback: Depuraciones
         capabilities: Capacidades
         delete: Eliminar
         edit: Editar proveedor
-        finish_registration: Finalizar registro
+        enable: Habilitar
+        enable_provider: habilitar proveedor de servicio auxiliar del Fediverso (FASP)
+        enabled: El proveedor de servicio auxiliar del Fediverso (FASP) se habilitó exitosamente.
+        enabling_failed: Falló la habilitación del proveedor de servicio auxiliar del Fediverso (FASP). Podría no estar disponible temporalmente.
+        manual_registration_required: El proveedor de servicio auxiliar del Fediverso (FASP) requiere registro manual antes de poder ser habilitado.
+        manual_registration_successful: El registro manual del proveedor de servicio auxiliar del Fediverso (FASP) fue existoso. Ya podés habilitarlo.
         name: Nombre
         providers: Proveedores
-        public_key_fingerprint: Huella de clave pública
-        registration_requested: Registro solicitado
-        registrations:
-          confirm: Confirmar
-          description: Recibiste un registro de un FASP (Fediverse Auxiliary Service Providers; Proveedores de Servicio Auxiliares del Fediverso). Rechazalo si no iniciaste esto. Si, en cambio, iniciaste esto, compará cuidadosamente el nombre y la huella de la clave antes de confirmar el registro.
-          reject: Rechazar
-          title: Confirmar registro FASP
+        register: Registrat
         sign_in: Iniciar sesión
         status: Estado
         title: Proveedores de Servicios Auxiliares del Fediverso
+        unused_providers: Proveedores de servicio auxiliar del Fediverso (FASP) sin usar
+        used_providers: Proveedores de servicio auxiliar del Fediverso (FASP) habilitados
       title: FASP
     follow_recommendations:
       description_html: "<strong>Las recomendaciones de cuentas para seguir ayudan a los nuevos usuarios a encontrar rápidamente contenido interesante</strong>. Cuando un usuario no ha interactuado con otros lo suficiente como para formar recomendaciones personalizadas de seguimiento, se recomiendan estas cuentas, en su lugar. Se recalculan diariamente a partir de una mezcla de cuentas con las interacciones más recientes y el mayor número de seguidores para un idioma determinado."
@@ -831,6 +837,11 @@ es-AR:
       delete: Eliminar
       destroyed_msg: Se eliminó exitosamente la suscripción de moderación
       empty: Todavía no se suscribió a una lista de moderación.
+      errors:
+        incompatible_format: El documento en la dirección web ofrecida no pudo ser reconocido por Mastodon.
+        incompatible_json: El documento JSON en la dirección web ofrecida no es compatible con esta versión de Mastodon.
+        invalid_json: El documento JSON en la dirección web ofrecida está corrompido.
+        unable_to_fetch: Hubo un error al intentar obtener la dirección web ofrecida.
       last_synced_at: 'Última vez sincronizado:'
       list_action: Tipo de suscripción
       list_actions:
@@ -855,6 +866,8 @@ es-AR:
         apply_advisories: Aplicar avisos automáticamente
         apply_advisories_safely: Aplica avisos automáticamente que no rompan relaciones
         apply_retractions: Aplica retracciones automáticamente
+      preflight:
+        continue: Continuar
       priority: Prioridad
       priority_hint: Las suscripciones de moderación son evaliadas en orden de prioridad, las suscripciones con un número más bajo sobrescriben las suscripciones con uno mayor.
       retract_automatically: Retractar avisos automáticamente
@@ -864,6 +877,11 @@ es-AR:
         edit: Editar suscripción
         empty: Esta suscripción todavía no tiene avisos.
         title: 'Suscripción de moderación: %{name}'
+      subscription_type: Tipo de suscripción
+      subscription_type_hint: Esto define qué formato y protocolo usar para obtener esta suscripción. Esto normalmente no debería cambiar durante toda la vida de una suscripción. Solo cambiala si sabés lo que estás haciendo.
+      subscription_types:
+        csv_list: CSV
+        json: JSON
       tabs:
         logs: Registros
         subscriptions: Suscripciones

@@ -661,24 +661,30 @@ fi:
           title: Aloita takaisinkutsujen vianetsintä
       providers:
         active: Käytössä
+        add_new: Lisää tarjoaja
+        added: Uusi FASP lisättiin onnistuneesti. Voit nyt ottaa sen käyttöön.
+        adding_failed: Palvelin ei joko vastaa tai ei ole FASP. Tarkista isäntänimi.
+        already_exists: FASPia ei voi lisätä, koska se on jo olemassa.
+        back_to_list: Takaisin FASPin yleiskatsaukseen
         base_url: Perus-URL
         callback: Takaisinkutsu
         capabilities: Kyvykkyydet
         delete: Poista
         edit: Muokkaa palveluntarjoajaa
-        finish_registration: Viimeistele rekisteröinti
+        enable: Ota käyttöön
+        enable_provider: Ota FASP käyttöön
+        enabled: FASP otettiin käyttöön onnistuneesti.
+        enabling_failed: FASPin käyttöönotto epäonnistui. Se voi olla väliaikaisesti saavuttamattomissa.
+        manual_registration_required: FASP vaati manuaalisen rekisteröinnin ennen kuin sen voi ottaa käyttöön.
+        manual_registration_successful: Manuaalinen rekisteröinti FASPilla onnistui. Sen voi ottaa nyt käyttöön.
         name: Nimi
         providers: Palveluntarjoajat
-        public_key_fingerprint: Julkisen avaimen sormenjälki
-        registration_requested: Rekisteröintiä pyydetty
-        registrations:
-          confirm: Vahvista
-          description: Vastaanotit rekisteröintymisen FASP-palvelusta. Hylkää rekisteröintyminen, jos et aloittanut sitä. Jos aloitit sen, vertaile huolellisesti nimeä ja avaimen sormenjälkeä ennen kuin hyväksyt rekisteröintymisen.
-          reject: Hylkää
-          title: Vahvista FASP-rekisteröinti
+        register: Rekisteröi
         sign_in: Kirjaudu sisään
         status: Tila
         title: Fediversumin tukitoimintojen tarjoajat
+        unused_providers: Käyttämättömät FASPit
+        used_providers: Käytössä olevat FASPit
       title: FASP
     follow_recommendations:
       description_html: "<strong>Seurantasuositukset auttavat uusia käyttäjiä löytämään nopeasti kiinnostavaa sisältöä</strong>. Kun käyttäjä ei ole ollut tarpeeksi vuorovaikutuksessa muiden kanssa, jotta hänelle olisi muodostunut henkilökohtaisia seuraamissuosituksia, suositellaan niiden sijaan näitä tilejä. Ne lasketaan päivittäin uudelleen yhdistelmästä tilejä, jotka ovat viime aikoina olleet aktiivisimmin sitoutuneita ja joilla on suurimmat paikalliset seuraajamäärät tietyllä kielellä."
@@ -806,6 +812,11 @@ fi:
         never: Ei koskaan
         safely: Vain jos se ei katkaise suhteita
       delete: Poista
+      errors:
+        incompatible_format: Mastodon ei voinut tunnistaa annetussa URL-osoitteessa olevaa dokumenttia.
+        incompatible_json: Annetussa URL-osoitteessa oleva JSON-dokumentti ei ole yhteensopiva tämän Mastodon-version kanssa.
+        invalid_json: Annetussa URL-osoitteessa oleva JSON-dokumentti on virheellinen.
+        unable_to_fetch: Tapahtui virhe yritettäessä noutaa annettua URL-osoitetta.
       last_synced_at: Synkronoitu viimeksi
       list_action: Tilauksen tyyppi
       list_actions:
@@ -823,10 +834,17 @@ fi:
       new:
         create: Tilaa
         title: Uusi moderointitilaus
+      preflight:
+        continue: Jatka
       show:
         delete_confirm: Haluatko varmasti poistaa tämän moderointitilauksen?
         edit: Muokkaa tilausta
         title: 'Moderointitilaus: %{name}'
+      subscription_type: Tilaustyyppi
+      subscription_type_hint: Tämä määrittelee, mitä muotoa ja protokollaa käytetään tämän tilauksen noutamiseen. Tämän ei pitäisi tavallisesti muuttua tilauksen elinkaaren aikana. Muuta valintaa vain, jos tiedät, mitä olet tekemässä.
+      subscription_types:
+        csv_list: CSV
+        json: JSON
       tabs:
         logs: Lokit
         subscriptions: Tilaukset
