@@ -646,22 +646,27 @@ sq:
           request_body: Lëndë kërkese
       providers:
         active: Aktivë
+        add_new: Shtoni shërbim
+        added: FShNF u shtua me sukses. Tani mund ta aktivizoni.
+        adding_failed: Shërbyesi ose s’po përgjigjet, ose s’është një FShNF. Ju lutemi, kontrolloni strehëemrin.
+        already_exists: FShNF s’u shtua dot, ngaqë ekziston tashmë.
+        back_to_list: Mbrapsht te përmbledhje FShNF
         capabilities: Aftësi
         delete: Fshije
         edit: Përpunoni Shërbim
-        finish_registration: Përfundoje regjistrimin
+        enable: Aktivizoje
+        enable_provider: Aktivizo FShNF
+        enabled: FShNF u aktivizua me sukses.
+        enabling_failed: Aktivizimi i FShNF dështoi. Mund të jetë përkohësisht i papërdorshëm.
+        manual_registration_required: FShNF kërkoi regjistrim dorazi, para se të mund të aktivizohej.
+        manual_registration_successful: Regjistrimi dorazi me FShNF doli me sukses. Tani mund të aktivizohet.
         name: Emër
         providers: Shërbime
-        public_key_fingerprint: Shenja gishtash kyçi publik
-        registration_requested: Lyp regjistrim
-        registrations:
-          confirm: Ripohojeni
-          description: Morët një regjistrim nga një FASP. Nëse s’e filluat ju, hidheni tej. Nëse e filluat ju, krahasoni me kujdes emrin dhe shenjat e gishtave, para se të ripohoni regjistrimin.
-          reject: Hidhe tej
-          title: Ripohoni Regjistrim në FASP
         sign_in: Hyni
         status: Gjendje
         title: Shërbyes Shërbimesh Ndihmëse Fediversi
+        unused_providers: FShNF të papërdorur
+        used_providers: FShNF të aktivizuar
       title: FASP
     follow_recommendations:
       description_html: "<strong>Rekomandimet për ndjekje ndihmojnë përdoruesit e rinj të gjejnë shpejt lëndë me interes</strong>. Kur një përdorues nuk ka ndërvepruar mjaftueshëm me të tjerët, që të formohen rekomandime të personalizuara ndjekjeje, rekomandohen këto llogari. Ato përzgjidhen çdo ditë, prej një përzierje llogarish me shkallën më të lartë të angazhimit dhe numrin më të lartë të ndjekësve vendorë për një gjuhë të dhënë."
@@ -787,6 +792,11 @@ sq:
         never: Kurrë
         safely: Vetëm nëse s’dëmton marrëdhënie
       delete: Fshije
+      errors:
+        incompatible_format: Dokumenti te URL-ja e dhënë s’u njoh dot nga Mastodon-i.
+        incompatible_json: Dokumenti JSON te URL-ja e dhënë s’është i përputhshëm me këtë version të Mastodon-it.
+        invalid_json: Dokumenti JSON te URL-ja e dhënë është e keqformuar.
+        unable_to_fetch: Pati një gabim teksa provohej të sillej URL-ja e dhënë.
       last_synced_at: Njëkohësuar së fundi më
       list_action: Lloj pajtimi
       list_actions:
@@ -797,9 +807,16 @@ sq:
       name: Emër
       new:
         create: Pajtohuni
+      preflight:
+        continue: Vazhdo
       priority: Përparësi
       show:
         edit: Përpunoni pajtim
+      subscription_type: Lloj pajtimi
+      subscription_type_hint: Kjo përcakton cili format dhe protokoll të përdoret për të sjellë këtë pajtim. Kjo normalisht s’duhet të ndryshojë përgjatë kohëzgjatjes së një pajtimi. Ndryshojeni vetëm nëse e dini se ç’bëni.
+      subscription_types:
+        csv_list: CSV
+        json: JSON
       tabs:
         logs: Regjistra
         subscriptions: Pajtime

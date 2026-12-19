@@ -677,24 +677,30 @@ hu:
           title: Hibakeresési visszahívások
       providers:
         active: Aktív
+        add_new: Szolgáltató hozzáadása
+        added: Új FASP sikeresen hozzáadva. Most már engedélyezheted.
+        adding_failed: A kiszolgáló nem válaszol vagy nem egy FASP. Ellenőrizd a kiszolgálónevet.
+        already_exists: A FASP hozzáadása nem sikerült, mert már létezik.
+        back_to_list: Vissza a FASP áttekintéshez
         base_url: Alapwebcím
         callback: Visszahívás
         capabilities: Képességek
         delete: Törlés
         edit: Szolgáltató szerkesztése
-        finish_registration: Regisztráció befejezése
+        enable: Engedélyezés
+        enable_provider: FASP engedélyezése
+        enabled: A FASP sikeresen engedélyezve lett.
+        enabling_failed: Nem sikerült a FASP engedélyezése. Lehet, hogy ideiglenesen nem érhető el.
+        manual_registration_required: A FASP engedélyezés előtt kézi regisztrációt igényel.
+        manual_registration_successful: A FASP kézi regisztrációja sikerült. Most már engedélyezhető.
         name: Név
         providers: Szolgáltatók
-        public_key_fingerprint: Nyilvános kulcs ujjlenyomata
-        registration_requested: Regisztráció kérve
-        registrations:
-          confirm: Megerősítés
-          description: Regisztrációt kaptál egy FASP-től. Ha nem te kérted, utasítsd el. Ha te kérted, akkor a regisztráció megerősítése előtt figyelmesen hasonlítsd össze a nevét és a kulcsának ujjlenyomatát.
-          reject: Elutasítás
-          title: FASP regisztráció megerősítése
+        register: Regisztráció
         sign_in: Bejelentkezés
         status: Állapot
         title: A Födiverzum segédszolgáltatói
+        unused_providers: Nem használt FASP szolgáltatók
+        used_providers: Engedélyezett FASP szolgáltatók
       title: FASP
     follow_recommendations:
       description_html: "<strong>A követési ajánlatok segítik az új felhasználókat az érdekes tartalmak gyors megtalálásában</strong>. Ha egy felhasználó még nem érintkezett eleget másokkal ahhoz, hogy személyre szabott ajánlatokat kapjon, ezeket a fiókokat ajánljuk helyette. Ezeket naponta újraszámítjuk a nemrég legtöbb embert foglalkoztató, illetve legtöbb helyi követővel rendelkező fiókok alapján."
@@ -831,6 +837,11 @@ hu:
       delete: Törlés
       destroyed_msg: A moderációs feliratkozás sikeresen törölve
       empty: Még nem iratkoztál fel moderációs listára.
+      errors:
+        incompatible_format: A megadott webcímen lévő dokumentumot a Mastodon nem ismeri fel.
+        incompatible_json: A megadott webcímen lévő JSON-dokumentum nem kompatibilis a Mastodon ezen verziójával.
+        invalid_json: A megadott webcímen lévő JSON-dokumentum hibásan formázott.
+        unable_to_fetch: Hiba történt a megadott webcím lekérésekor.
       last_synced_at: 'Utolsó szinkronizálás:'
       list_action: Feliratkozás típusa
       list_actions:
@@ -855,6 +866,8 @@ hu:
         apply_advisories: Automatikusan alkalmazza az értesítőket
         apply_advisories_safely: Automatikusan alkalmazza a kapcsolatokat el nem rontó értesítőket
         apply_retractions: Automatikusan alkalmazza a visszavonásokat
+      preflight:
+        continue: Folytatás
       priority: Prioritás
       priority_hint: A moderációs feliratkozások prioritásos sorrendben lesznek kiértékelve, ahol a kisebb számú feliratkozások felülbírálják a nagyobbakat.
       retract_automatically: Értesítők automatikus visszavonása
@@ -864,6 +877,11 @@ hu:
         edit: Feliratkozás szerkesztése
         empty: Ennek a feliratkozásnak még nincs értesítője.
         title: 'Moderációs feliratkozás: %{name}'
+      subscription_type: Feliratkozás típusa
+      subscription_type_hint: Ez meghatározza a feliratkozás lekérési formátumát és protokollját. Ez általában nem változik egy feliratkozás élettartama során. Csak akkor változtasd meg, ha tudod, hogy mit csinálsz.
+      subscription_types:
+        csv_list: CSV
+        json: JSON
       tabs:
         logs: Naplók
         subscriptions: Feliratkozások
@@ -2452,6 +2470,7 @@ hu:
     edited_at_html: 'Szerkesztve: %{date}'
     errors:
       in_reply_not_found: Már nem létezik az a bejegyzés, melyre válaszolni szeretnél.
+      quoted_status_not_allowed: A bejegyzés, amelyből idézni szeretnél, nem engedélyezi azt.
       quoted_status_not_found: Már nem létezik az a bejegyzés, amelyből idézni szeretnél.
       quoted_user_not_mentioned: Nem idézhet meg nem említett felhasználót egy privát említési bejegyzésben.
     over_character_limit: túllépted a maximális %{max} karakteres keretet

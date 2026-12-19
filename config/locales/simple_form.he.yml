@@ -80,6 +80,9 @@ he:
       email_domain_block:
         domain: זה יכול להיות שם הדומיין המופיע בכתובת הדוא"ל או רשומת ה-MX בה הוא משתמש. הם ייבדקו בהרשמה.
         with_dns_records: ייעשה נסיון למצוא את רשומות ה-DNS של דומיין נתון והתוצאות ייחסמו גם הן
+      fasp:
+        provider:
+          hostname: הזן את שם השרת המלא של הספק, למשל `provider.example.com`
       featured_tag:
         name: 'הנה כמה מהתגיות שהשתמשת בהן לאחרונה:'
       filters:
@@ -304,6 +307,9 @@ he:
         whole_word: מילה שלמה
       email_domain_block:
         with_dns_records: לכלול רשומות MX וכתובות IP של הדומיין
+      fasp:
+        provider:
+          hostname: שם שרת
       featured_tag:
         name: תגית
       filters:

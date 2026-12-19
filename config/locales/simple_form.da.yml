@@ -78,6 +78,9 @@ da:
       email_domain_block:
         domain: Dette kan være domænenavnet vist i den benyttede i e-mailadresse eller MX-post. Begge tjekkes under tilmelding.
         with_dns_records: Et forsøg på at opløse det givne domænes DNS-poster foretages, og resultaterne blokeres ligeledes
+      fasp:
+        provider:
+          hostname: Indtast det fulde værtsnavn for udbyderen, f.eks. `provider.example.com`
       featured_tag:
         name: 'Her er nogle af dine hyppigst brugte hashtags:'
       filters:
@@ -301,6 +304,9 @@ da:
         whole_word: Helt ord
       email_domain_block:
         with_dns_records: Inkludér domænets MX-poster og IP'er
+      fasp:
+        provider:
+          hostname: Værtsnavn
       featured_tag:
         name: Hashtag
       filters:

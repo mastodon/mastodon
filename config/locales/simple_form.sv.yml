@@ -78,6 +78,9 @@ sv:
       email_domain_block:
         domain: Detta kan vara domännamnet som dyker upp i e-postadressen eller MX-posten som används. De kommer kontrolleras vid registrering.
         with_dns_records: Ett försök att slå upp den angivna domänens DNS-poster kommer att göras och resultaten kommer också att blockeras
+      fasp:
+        provider:
+          hostname: Ange leverantörens fullständiga värdnamn, t.ex. `provider.exempel.se`
       featured_tag:
         name: 'Här är några av de hashtaggar du använt nyligen:'
       filters:
@@ -301,6 +304,9 @@ sv:
         whole_word: Hela ord
       email_domain_block:
         with_dns_records: Inkludera MX-poster och IP-adresser för domänen
+      fasp:
+        provider:
+          hostname: Värdnamn
       featured_tag:
         name: Hashtag
       filters:

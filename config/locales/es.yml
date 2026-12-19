@@ -679,24 +679,30 @@ es:
           title: Depurar devoluciones de llamada
       providers:
         active: Activo
+        add_new: Añadir proveedor
+        added: Se ha añadido correctamente el nuevo proveedor. Ahora puedes habilitarlo.
+        adding_failed: El servidor no está respondiendo o no es un proveedor de servicios auxiliares del Fediverso. Por favor, compruebe el nombre del servidor.
+        already_exists: El proveedor de servicios auxiliares del Fediverso no pudo ser añadido, porque ya existe.
+        back_to_list: Volver al resumen de proveedores
         base_url: URL base
         callback: Devolución de llamada
         capabilities: Capacidades
         delete: Eliminar
         edit: Editar proveedor
-        finish_registration: Terminar el registro
+        enable: Activar
+        enable_provider: Activar proveedor
+        enabled: El proveedor se ha activado correctamente.
+        enabling_failed: Falló la activación del proveedor. Puede que no esté disponible temporalmente.
+        manual_registration_required: El proveedor requiere un registro manual antes de que pueda ser activado.
+        manual_registration_successful: Se completó con éxito el registro manual con el proveedor. Ahora puedes activarlo.
         name: Nombre
         providers: Proveedores
-        public_key_fingerprint: Huella digital de clave pública
-        registration_requested: Se solicitó el registro
-        registrations:
-          confirm: Confirmar
-          description: Has recibido un registro de un FASP. Recházalo si no lo iniciaste tú. Si lo iniciaste tú, compara cuidadosamente el nombre y la huella de la clave antes de confirmar el registro.
-          reject: Rechazar
-          title: Confirmar registro FASP
+        register: Registrar
         sign_in: Iniciar sesión
         status: Estado
         title: Fediverse Auxiliary Service Providers (Proveedores de Servicio Auxiliares del Fediverso)
+        unused_providers: Proveedores de servicios auxiliares del Fediverso sin uso
+        used_providers: Proveedores de servicios auxiliares del Fediverso activos
       title: FASP
     follow_recommendations:
       description_html: "<strong>Las recomendaciones de cuentas a las que seguir ayudan a los nuevos usuarios a encontrar rápidamente contenido interesante</strong>. Cuando un usuario no ha interactuado con otros lo suficiente como para formar recomendaciones personalizadas de seguimiento, estas cuentas se recomiendan en su lugar. Se recalculan diariamente a partir de una mezcla de cuentas con las interacciones más recientes y el mayor número de seguidores para un idioma determinado."
@@ -833,6 +839,11 @@ es:
       delete: Eliminar
       destroyed_msg: Se eliminó la suscripción de moderación correctamente
       empty: Aún no se ha suscrito ninguna lista de moderación.
+      errors:
+        incompatible_format: El documento en la URL proporcionada no pudo ser reconocido por Mastodon.
+        incompatible_json: El documento JSON en la URL proporcionada no es compatible con esta versión de Mastodon.
+        invalid_json: El documento JSON en la URL proporcionada es incorrecto.
+        unable_to_fetch: Hubo un error tratando de obtener la URL proporcionada.
       last_synced_at: Última sincronización el
       list_action: Tipo de suscripción
       list_actions:
@@ -857,6 +868,8 @@ es:
         apply_advisories: Aplica automáticamente los avisos
         apply_advisories_safely: Aplica automáticamente los avisos que no rompan las relaciones
         apply_retractions: Aplica automáticamente retracciones
+      preflight:
+        continue: Continuar
       priority: Prioridad
       priority_hint: Las suscripciones de moderación se evalúan por orden de prioridad, las suscripciones con un número más bajo anulan las suscripciones con uno más alto.
       retract_automatically: Retractar avisos automáticamente
@@ -866,6 +879,11 @@ es:
         edit: Editar suscripción
         empty: Esta suscripción no tiene ningún aviso todavía.
         title: 'Suscripción de moderación: %{name}'
+      subscription_type: Tipo de suscripción
+      subscription_type_hint: Define qué formato y protocolo usar para obtener esta suscripción. Esto normalmente no debe cambiar durante toda la vida de una suscripción. Cámbialo solo si sabes lo que estás haciendo.
+      subscription_types:
+        csv_list: CSV
+        json: JSON
       tabs:
         logs: Registros
         subscriptions: Suscripciones

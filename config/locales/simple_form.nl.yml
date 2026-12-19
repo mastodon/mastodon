@@ -78,6 +78,9 @@ nl:
       email_domain_block:
         domain: Dit kan de domeinnaam zijn die wordt weergegeven in het e-mailadres of in het MX-record dat het gebruikt. Ze worden gecontroleerd tijdens de registratie.
         with_dns_records: Er wordt een poging gewaagd om de desbetreffende DNS-records op te zoeken, waarna de resultaten ook worden geblokkeerd
+      fasp:
+        provider:
+          hostname: Voer de volledige hostnaam van de provider in, bijv. `provider.example.com`
       featured_tag:
         name: 'Hier zijn enkele van de hashtags die je onlangs hebt gebruikt:'
       filters:
@@ -301,6 +304,9 @@ nl:
         whole_word: Heel woord
       email_domain_block:
         with_dns_records: MX-records en IP-adressen van het domein toevoegen
+      fasp:
+        provider:
+          hostname: Hostnaam
       featured_tag:
         name: Hashtag
       filters:
