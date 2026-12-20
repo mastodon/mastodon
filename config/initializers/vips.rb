@@ -22,6 +22,7 @@ Vips.block('VipsForeign', true)
   VipsForeignSaveSpng
   VipsForeignSaveJpeg
   VipsForeignSaveWebp
+  VipsForeignSaveJxl
 ).each do |operation|
   Vips.block(operation, false)
 end
