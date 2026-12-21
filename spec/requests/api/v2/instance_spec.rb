@@ -58,7 +58,7 @@ RSpec.describe 'Instances' do
 
         expect(response.parsed_body)
           .to be_present
-          .and include(wrapstodon: '2025')
+          .and include(wrapstodon: 2025)
       end
     end
 

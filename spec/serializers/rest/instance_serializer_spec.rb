@@ -40,7 +40,7 @@ RSpec.describe REST::InstanceSerializer do
         travel_to('2026-12-12')
       end
 
-      it { is_expected.to include(wrapstodon: be_a(String).and(eq('2026'))) }
+      it { is_expected.to include(wrapstodon: be_a(Integer).and(eq(2026))) }
     end
 
     context 'with disabled wrap' do
