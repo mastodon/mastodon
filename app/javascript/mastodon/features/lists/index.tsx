@@ -26,15 +26,13 @@ import { getOrderedLists } from 'mastodon/selectors/lists';
 import { useAppSelector, useAppDispatch } from 'mastodon/store';
 
 const messages = defineMessages({
-  heading: { id: 'column.lists', defaultMessage: 'Lists' },
-  heading_redesign: {
+  heading: {
     id: 'column.custom_feeds',
     defaultMessage: 'Custom Feeds',
   },
-  create: { id: 'lists.create_list', defaultMessage: 'Create list' },
-  create_redesign: { id: 'custom_feeds.create', defaultMessage: 'Create' },
-  edit: { id: 'lists.edit', defaultMessage: 'Edit list' },
-  delete: { id: 'lists.delete', defaultMessage: 'Delete list' },
+  create: { id: 'custom_feeds.create', defaultMessage: 'Create' },
+  edit: { id: 'custom_feed.edit', defaultMessage: 'Edit feed' },
+  delete: { id: 'custom_feed.delete', defaultMessage: 'Delete feed' },
   more: { id: 'status.more', defaultMessage: 'More' },
 });
 
@@ -114,7 +112,7 @@ const Lists: React.FC<{
     </>
   );
 
-  const title = intl.formatMessage(messages.heading_redesign);
+  const title = intl.formatMessage(messages.heading);
 
   return (
     <Column bindToDocument={!multiColumn} label={title}>
@@ -130,7 +128,7 @@ const Lists: React.FC<{
             as='link'
             to='/lists/new'
           >
-            {intl.formatMessage(messages.create_redesign)}
+            {intl.formatMessage(messages.create)}
           </ColumnHeaderButton>
         }
       />

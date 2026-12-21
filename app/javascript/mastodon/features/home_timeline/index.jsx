@@ -20,7 +20,7 @@ import StatusListContainer from '../ui/containers/status_list_container';
 import { CriticalUpdateBanner } from './components/critical_update_banner';
 import { AnnualReportTimeline } from '../annual_report/timeline';
 import { ColumnHeader } from '@/mastodon/components/column_header';
-import { HomeColumnSettings } from './components/column_settings_redesign';
+import { HomeColumnSettings } from './components/column_settings';
 import { MultiColumnMenuItems } from '@/mastodon/components/column_header/multicolumn_settings';
 
 const messages = defineMessages({

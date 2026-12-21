@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import { PureComponent } from 'react';
 
-import { defineMessages, FormattedMessage } from 'react-intl';
+import { FormattedMessage } from 'react-intl';
 
 import { Helmet } from '@unhead/react/helmet';
 
@@ -22,11 +22,6 @@ import StatusListContainer from '../ui/containers/status_list_container';
 import { ColumnHeader, ColumnSettingsMenu } from '@/mastodon/components/column_header';
 import { FeedColumnSettings } from '../public_timeline/components/feed_column_settings';
 import { MultiColumnMenuItems } from '@/mastodon/components/column_header/multicolumn_settings';
-
-const messages = defineMessages({
-  title: { id: 'column.community', defaultMessage: 'Local timeline' },
-  title_redesign: { id: 'column.this_server', defaultMessage: 'This Server' },
-});
 
 const mapStateToProps = (state, { columnId }) => {
   const uuid = columnId;
@@ -130,29 +125,34 @@ class CommunityTimeline extends PureComponent {
       />
     );
 
-    const title = intl.formatMessage(messages.title_redesign)
+    const title = intl.formatMessage({ id: 'column.this_server', defaultMessage: 'This Server' });
 
     return (
       <Column bindToDocument={!multiColumn} label={title}>
-          <ColumnHeader
-            title={title}
-            withUnreadMarker={hasUnread}
-            extraButtons={
-              <ColumnSettingsMenu
-                labelPrefix={title}
-              >
-                <FeedColumnSettings localOnly columnId={columnId} />
-                {multiColumn && (
-                  <MultiColumnMenuItems
-                    withDivider
-                    pinned={pinned}
-                    onPin={this.handlePin}
-                    onMove={this.handleMove}
-                  />
-                )}
-              </ColumnSettingsMenu>
-            }
-          />
+        <ColumnHeader
+          title={title}
+          withUnreadMarker={hasUnread}
+          extraButtons={
+            <ColumnSettingsMenu
+              label={
+                <FormattedMessage
+                  id='column.public_feeds_settings'
+                  defaultMessage='Public Feed Settings'
+                />
+              }
+            >
+              <FeedColumnSettings localOnly columnId={columnId} />
+              {multiColumn && (
+                <MultiColumnMenuItems
+                  withDivider
+                  pinned={pinned}
+                  onPin={this.handlePin}
+                  onMove={this.handleMove}
+                />
+              )}
+            </ColumnSettingsMenu>
+          }
+        />
 
         <StatusListContainer
           prepend={<DismissableBanner id='community_timeline'><FormattedMessage id='dismissable_banner.community_timeline' defaultMessage='These are the most recent public posts from people whose accounts are hosted by {domain}.' values={{ domain }} /></DismissableBanner>}
@@ -165,7 +165,7 @@ class CommunityTimeline extends PureComponent {
         />
 
         <Helmet>
-          <title>{intl.formatMessage(messages.title)}</title>
+          <title>{title}</title>
           <meta name='robots' content='noindex' />
         </Helmet>
       </Column>
