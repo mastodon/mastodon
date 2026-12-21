@@ -531,13 +531,6 @@ body > [data-popover-placement] {
   color: var(--color-text-secondary);
 }
 
-.notification__relative_time {
-  color: var(--color-text-tertiary);
-  float: right;
-  font-size: 14px;
-  padding-bottom: 1px;
-}
-
 .status__visibility-icon {
   padding: 0 4px;
 
@@ -1227,10 +1220,6 @@ a.account__display-name {
   color: var(--color-text-favourite-highlight);
 }
 
-.icon-button.bookmark-icon.active {
-  color: var(--color-text-bookmark-highlight);
-}
-
 .no-reduce-motion .icon-button.star-icon {
   &.activate {
     & > .icon {
@@ -1370,11 +1359,6 @@ a.account__display-name {
   display: inline-block;
 }
 
-.dropdown__content {
-  display: none;
-  position: absolute;
-}
-
 .dropdown-menu__separator {
   border-bottom: 1px solid var(--color-border-primary);
   margin: 5px 0;
@@ -1389,32 +1373,6 @@ a.account__display-name {
   border-radius: 4px;
   box-shadow: var(--dropdown-shadow);
   z-index: 9999;
-
-  &__text-button {
-    display: inline-flex;
-    align-items: center;
-    color: inherit;
-    background: transparent;
-    border: 0;
-    margin: 0;
-    padding: 0;
-    font-family: inherit;
-    font-size: inherit;
-    line-height: inherit;
-
-    &:focus-visible {
-      outline: 1px dotted;
-    }
-
-    &:hover {
-      text-decoration: underline;
-    }
-
-    .icon {
-      width: 15px;
-      height: 15px;
-    }
-  }
 
   &__container {
     &__header {
@@ -1546,19 +1504,6 @@ a.account__display-name {
 
   strong {
     font-weight: 600;
-  }
-}
-
-.tabs-bar__wrapper {
-  background: var(--color-bg-primary);
-  backdrop-filter: $backdrop-blur-filter;
-  position: sticky;
-  top: 0;
-  z-index: 2;
-  border-top: 0;
-
-  @media screen and (min-width: $no-gap-breakpoint) {
-    border-top: 10px solid var(--color-bg-primary);
   }
 }
 
@@ -2042,11 +1987,6 @@ a.account__display-name {
     outline: var(--outline-focus-default);
     outline-offset: -2px;
     background: var(--color-bg-brand-softest);
-  }
-
-  &--logo {
-    padding: 10px;
-    padding-inline-start: 14px;
   }
 }
 
@@ -3338,12 +3278,6 @@ a.status-card {
   & > div:last-child .status {
     border-bottom: 0;
   }
-}
-
-.search-results__info {
-  padding: 20px;
-  color: var(--color-text-secondary);
-  text-align: center;
 }
 
 .modal-root {
@@ -5583,15 +5517,6 @@ noscript {
     cursor: pointer;
   }
 
-  &__unread {
-    display: inline-block;
-    background: var(--color-text-brand);
-    border-radius: 50%;
-    width: 0.625rem;
-    height: 0.625rem;
-    margin: -0.1ex 0.15em 0.1ex;
-  }
-
   &__content {
     flex: 1 1 auto;
     padding: 10px 5px;
@@ -5693,10 +5618,6 @@ noscript {
 
 .layout-multiple-columns .announcements__mastodon {
   display: none;
-}
-
-.layout-multiple-columns .announcements__container {
-  width: 100%;
 }
 
 .reactions-bar {
@@ -6052,10 +5973,6 @@ noscript {
       top: 0;
       inset-inline-start: 0;
       z-index: 0;
-
-      &--hidden {
-        display: none;
-      }
     }
   }
 
