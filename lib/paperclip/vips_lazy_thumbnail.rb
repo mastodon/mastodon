@@ -110,8 +110,9 @@ module Paperclip
     end
 
     def save_options
-      # TODO: libvips wraps JXL output in a container unless the ICC profile is kept,
-      # FastImage cannot read the dimensions of container JXL files
+      # libvips wraps JXL output in a container unless the ICC profile is kept,
+      # FastImage cannot read the dimensions of container jxlp codestream boxes.
+      # https://github.com/sdsykes/fastimage/pull/171
       return { keep: :icc } if @format.blank? && @current_format == '.jxl'
 
       case @format
