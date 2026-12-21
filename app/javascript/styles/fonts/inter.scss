@@ -5,6 +5,9 @@
   font-weight: 400;
   font-style: normal;
   font-display: swap;
+  font-feature-settings:
+    'ss02' 1,
+    'ss03' 1;
 }
 
 // Italic
@@ -14,6 +17,9 @@
   font-weight: 400;
   font-style: italic;
   font-display: swap;
+  font-feature-settings:
+    'ss02' 1,
+    'ss03' 1;
 }
 
 // Medium (native 600, mapped to 700 so that `font-weight: bold` uses it)
@@ -23,6 +29,9 @@
   font-weight: 700;
   font-style: normal;
   font-display: swap;
+  font-feature-settings:
+    'ss02' 1,
+    'ss03' 1;
 }
 
 // Medium Italic (native 600, mapped to 700 so that `font-weight: bold` uses it)
@@ -32,4 +41,7 @@
   font-weight: 700;
   font-style: italic;
   font-display: swap;
+  font-feature-settings:
+    'ss02' 1,
+    'ss03' 1;
 }
