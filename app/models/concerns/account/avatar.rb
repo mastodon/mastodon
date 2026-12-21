@@ -27,6 +27,8 @@ module Account::Avatar
     remotable_attachment :avatar, AVATAR_LIMIT, suppress_errors: false
 
     validates :avatar_description, length: { maximum: MAX_DESCRIPTION_LENGTH }, if: -> { local? && will_save_change_to_avatar_description? }
+
+    before_validation :clear_avatar_description, if: -> { will_save_change_to_avatar_file_name? && avatar_file_name.blank? }
   end
 
   def avatar_original_url
@@ -35,5 +37,11 @@ module Account::Avatar
 
   def avatar_static_url
     avatar_content_type == 'image/gif' ? avatar.url(:static) : avatar_original_url
+  end
+
+  private
+
+  def clear_avatar_description
+    self.avatar_description = ''
   end
 end

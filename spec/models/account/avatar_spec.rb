@@ -3,6 +3,15 @@
 require 'rails_helper'
 
 RSpec.describe Account::Avatar do
+  describe 'removing the avatar' do
+    let(:account) { Fabricate(:account, avatar: attachment_fixture('avatar.gif'), avatar_description: 'A sheep') }
+
+    it 'clears the avatar description' do
+      expect { account.update!(avatar: nil) }
+        .to change { account.reload.avatar_description }.from('A sheep').to('')
+    end
+  end
+
   describe 'static avatars', :attachment_processing do
     describe 'with a square GIF' do
       it 'creates a png static style' do

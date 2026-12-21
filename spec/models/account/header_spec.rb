@@ -3,6 +3,15 @@
 require 'rails_helper'
 
 RSpec.describe Account::Header do
+  describe 'removing the header' do
+    let(:account) { Fabricate(:account, header: attachment_fixture('attachment.jpg'), header_description: 'A sunset') }
+
+    it 'clears the header description' do
+      expect { account.update!(header: nil) }
+        .to change { account.reload.header_description }.from('A sunset').to('')
+    end
+  end
+
   describe 'base64-encoded files', :attachment_processing do
     let(:base64_attachment) { "data:image/jpeg;base64,#{Base64.encode64(attachment_fixture('attachment.jpg').read)}" }
     let(:account) { Fabricate(:account, header: base64_attachment) }
