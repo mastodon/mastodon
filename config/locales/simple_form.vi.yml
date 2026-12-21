@@ -78,6 +78,9 @@ vi:
       email_domain_block:
         domain: Phân tích tên miền thành các tên miền MX sau, các tên miền này chịu trách nhiệm cuối cùng trong chấp nhận email. Giá trị MX sẽ chặn đăng ký từ bất kỳ địa chỉ email nào sử dụng cùng một giá trị MX, ngay cả khi tên miền hiển thị là khác.
         with_dns_records: Nếu DNS có vấn đề, nó sẽ bị đưa vào danh sách cấm
+      fasp:
+        provider:
+          hostname: 'Nhập tên máy chủ đầy đủ của nhà cung cấp, ví dụ: `provider.example.com`'
       featured_tag:
         name: 'Các hashtag mà bạn đã sử dụng gần đây:'
       filters:
@@ -300,6 +303,9 @@ vi:
         whole_word: Cả từ
       email_domain_block:
         with_dns_records: Bao gồm bản ghi MX và địa chỉ IP của máy chủ
+      fasp:
+        provider:
+          hostname: Tên máy chủ
       featured_tag:
         name: Hashtag
       filters:

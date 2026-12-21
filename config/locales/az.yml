@@ -70,8 +70,10 @@ az:
       software: Yazılım
     domain_allows:
       export: Xaricə köçür
+      import: Daxilə köçür
     domain_blocks:
       export: Xaricə köçür
+      import: Daxilə köçür
       private_comment: Məxfi şərh
       private_comment_hint: Bu domen məhdudiyyəti barədə şərh, moderatorlar tərəfindən daxili istifadə üçündür.
       public_comment: Hər kəsə açıq şərh
@@ -309,6 +311,9 @@ az:
         privacy_html: E-poçtlar, Mastodon tərəfindən dəstəklənən %{domain} serverindən göndərilir. Bu serverin fərdi verilərinizi necə emal etdiyini anlamaq üçün <a href="%{privacy_policy_path}">Məxfilik Siyasətinə</a> baxın.
   errors:
     '403': Bu səhifəyə baxmaq üçün izniniz yoxdur.
+    '422':
+      content: Təhlükəsizlik doğrulaması uğursuz oldu. Çərəzləri əngəlləyirsiniz?
+      title: Təhlükəsizlik doğrulaması uğursuz oldu
   exports:
     archive_takeout:
       hint_html: "<strong>Göndərişlərinizin və yüklədiyiniz medianın</strong> bir arxivini tələb edə bilərsiniz. Xaricə köçürülmüş verilər, istənilən uyumlu yazılım tərəfindən oxuna bilən ActivityPub formatında olacaq. Hər 7 gündə bir dəfə arxiv tələb edə bilərsiniz."
@@ -338,8 +343,18 @@ az:
     errors:
       incompatible_type: Seçilmiş daxilə köçürmə növü ilə uyumlu deyil
       no_data: Bu fayl, verilmiş daxilə köçürmə növü ilə uyuşan heç bir verini ehtiva etmir
+    imported: Daxilə köçürüldü
     preface: Başqa serverdən xaricə köçürdüyünüz veriləri (məsələn, izlədiyiniz və ya əngəllədiyiniz insanların siyahısını) daxilə köçürə bilərsiniz.
+    recent_imports: Son daxilə köçürmələr
     success: Veriləriniz uğurla yüklənib və zamanla emal olunacaq
+    titles:
+      blocking: Əngəllənən hesablar daxilə köçürülür
+      bookmarks: Əlfəcinlər daxilə köçürülür
+      domain_blocking: Əngəllənən domenlər daxilə köçürülür
+      following: İzlənilən hesablar daxilə köçürülür
+      lists: Siyahılar daxilə köçürülür
+      muting: Səssizə alınmış hesablar daxilə köçürülür
+    type: Daxilə köçürmə növü
     type_groups:
       constructive: İzlənilənlər və Əlfəcinlər
   invites:
@@ -417,6 +432,7 @@ az:
     appearance: Görünüş
     development: Gəlişdirmə
     export: Xaricə köçür
+    import: Daxilə köçür
     import_and_export: Daxilə və xaricə köçürmə
     notifications: E-poçt bildirişləri
     relationships: İzlənilənlər və izləyicilər
@@ -496,3 +512,6 @@ az:
     go_to_sso_account_settings: Kimlik provayderinizin hesab ayarlarına gedin
     otp_lost_help_html: Hər ikisinə də erişə bilmirsinizsə, %{email} ilə əlaqə saxlayın
     seamless_external_login: Xarici bir server üzərindən giriş etdiyiniz üçün parol və e-poçt ayarları mövcud deyil.
+  verification:
+    verification: Doğrulama
+    website_verification: Veb-sayt doğrulaması

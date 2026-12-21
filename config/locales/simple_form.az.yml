@@ -40,38 +40,85 @@ az:
     labels:
       account:
         show_collections: Profildə izlənilənləri və izləyiciləri göstər
+      announcement:
+        starts_at: Tədbirin başlanğıcı
+        text: Elan
       defaults:
         autofollow: Hesabınızı izləməyə dəvət edin
+        avatar: Profil şəkli
+        bot: Bu bir avtomatlaşdırılmış hesabdır
+        chosen_languages: Dilləri filtrlə
         confirm_new_password: Yeni parolu təsdiqlə
         confirm_password: Parolu təsdiqlə
         context: Kontektsləri filtrlə
         current_password: Hazırkı parol
         data: Veri
         display_name: Ekran adı
+        email: E-poçt ünvanı
+        expires_in: Bitmə tarixi
+        fields: Əlavə xanalar
+        filter_action: Əməliyyatı filtrlə
         header: Örtük şəkli
+        honeypot: "%{label} (doldurmayın)"
         locale: İnterfeys dili
         max_uses: Maksimum istifadə sayı
         new_password: Yeni parol
+        note: Bioqrafiya
+        otp_attempt: İki faktorlu kod
         password: Parol
+        phrase: Açar söz və ya ifadə
         setting_advanced_layout: Qabaqcıl veb interfeysini fəallaşdır
         setting_aggregate_reblogs: Zaman xəttindəki TP-ları qruplaşdır
         setting_always_send_emails: E-poçt göndərişlərini həmişə göndər
         setting_auto_play_gif: Animasiyalı GIF-ləri avto-oxut
+        setting_color_scheme: Rejim
+        setting_contrast: Kontrast
+        setting_default_language: Göndəriş dili
+        setting_default_quote_policy: Kimlər sitat gətirə bilər
         setting_default_sensitive: Medianı həmişə həssas olaraq işarələ
+        setting_delete_modal: Bir göndərişi silməzdən əvvəl məni xəbərdar et
         setting_disable_hover_cards: Üzərinə gəldikdə profil önizləməsini sıradan çıxart
         setting_disable_swiping: Sürüşdürmə hərəkətlərini sıradan çıxart
         setting_display_media: Medianın nümayişi
+        setting_display_media_default: İlkin
+        setting_display_media_hide_all: Hamısını gizlət
+        setting_display_media_show_all: Hamısını göstər
+        setting_emoji_style: Emoji tərzi
         setting_expand_spoilers: Məzmun xəbərdarlığı ilə işarələnmiş göndərişləri həmişə genişləndir
+        setting_hide_network: Sosial qrafiki gizlət
+        setting_missing_alt_text_modal: Alternativ mətnsiz medianı paylaşmazdan əvvəl məni xəbərdar et
         setting_reduce_motion: Animasiyalarda hərəkəti azalt
         setting_system_font_ui: Sistemin ilkin şriftini istifadə et
         setting_system_scrollbars_ui: Sistemin ilkin sürüşdürmə çubuğunu istifadə et
+        setting_theme: Sayt teması
+        setting_theme_color: Tema rəngi
         setting_use_blurhash: Gizli media üçün rəngli meyilləri göstər
         setting_use_pending_items: Yavaş rejim
+        sign_in_token_attempt: Təhlükəsizlik kodu
+        sign_in_token_resend: Təhlükəsizlik kodunu təkrar göndər
+        title: Başlıq
+        type: Daxilə köçürmə növü
+        username: İstifadəçi adı
+        username_or_email: istifadəçi adı və ya e-poçt
+        whole_word: Bütöv söz
+      featured_tag:
+        name: Mövzu etiketi
+      filters:
+        actions:
+          hide: Tamamilə gizlət
+          warn: Xəbərdarlıqla gizlət
       form_admin_settings:
         app_icon: Tətbiq simgəsi
         favicon: Favicon
         show_domain_blocks: Əngəllənən domenləri göstər
+        site_contact_email: Əlaqə e-poçtu
+        site_contact_username: Əlaqə istifadəçi adı
+        site_extended_description: Geniş açıqlama
+        site_short_description: Server açıqlaması
         site_terms: Məxfilik Siyasəti
+        site_title: Server adı
+        status_page_url: Status səhifəsinin URL-si
+        theme: İlkin tema
       form_email_subscriptions_confirmation:
         agreement_privacy_and_terms: Məxfilik Siyasəti və Xidmət Şərtlərini güncəllədim.
       invite:
@@ -90,7 +137,28 @@ az:
         reblog: Kimsə göndərişinizi təkrar paylaşdı
       rule:
         hint: Əlavə bilgi
+      terms_of_service_generator:
+        domain: Domen
+        jurisdiction: Hüquqi yurisdiksiya
+        min_age: Minimum yaş
+      user:
+        date_of_birth_1i: İl
+        date_of_birth_2i: Ay
+        date_of_birth_3i: Gün
+        role: Rolu
+        time_zone: Saat qurşağı
       user_role:
+        color: Nişan rəngi
+        highlighted: Rolu, istifadəçi profilində nişan olaraq nümayiş etdir
+        name: Ad
         permissions_as_keys: İzinlər
+        position: Prioritet
+        require_2fa: İki faktorlu kimlik doğrulamanı tələb et
       username_block:
+        allow_with_approval: Təsdiq ilə qeydiyyata icazə ver
+        comparison: Müqayisə üsulu
         username: Uyuşacaq söz
+      webhook:
+        events: Fəal tədbirlər
+    'no': Xeyr
+    not_recommended: Tövsiyə olunmur

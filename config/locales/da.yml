@@ -677,24 +677,30 @@ da:
           title: Fejlfindingstilbagekald
       providers:
         active: Aktiv
+        add_new: Tilføj udbyder
+        added: Den nye FASP blev tilføjet. Du kan nu aktivere den.
+        adding_failed: Serveren svarer enten ikke eller er ikke en FASP. Tjek værtsnavnet.
+        already_exists: FASP kunne ikke tilføjes, da den allerede eksisterer.
+        back_to_list: Tilbage til FASP-oversigt
         base_url: Basis-URL
         callback: Tilbagekald
         capabilities: Kapaciteter
         delete: Slet
         edit: Redigér udbyder
-        finish_registration: Færdiggør registrering
+        enable: Aktivér
+        enable_provider: Aktiver FASP
+        enabled: FASP blev aktiveret.
+        enabling_failed: Aktivering af FASP mislykkedes. Det kan være midlertidigt utilgængeligt.
+        manual_registration_required: FASP kræves manuel registrering, før det kan aktiveres.
+        manual_registration_successful: Manuel registrering med FASP lykkedes. Det kan nu aktiveres.
         name: Navn
         providers: Udbydere
-        public_key_fingerprint: Offentlig nøgle-fingeraftryk
-        registration_requested: Registrering kræves
-        registrations:
-          confirm: Bekræft
-          description: Er en registrering er modtaget fra en FASP, så afvis den, hvis man ikke startede pocessen. Startede man processen, tjek omhyggeligt navn og nøglefingeraftryk, før registreringen bekræftes.
-          reject: Afvis
-          title: Bekræft FASP-registrering
+        register: Registrer
         sign_in: Log ind
         status: Status
         title: Udbydere af Fediverse-hjælpetjenester
+        unused_providers: Ubrugte FASP'er
+        used_providers: Aktiverede FASP'er
       title: FASP
     follow_recommendations:
       description_html: "<strong>Følg-anbefalinger hjælpe nye brugere til hurtigt at finde interessant indhold</strong>. Når en bruger ikke har interageret nok med andre til at generere personlige følg-anbefalinger, anbefales disse konti i stedet. De revurderes dagligt baseret på en blanding af konti med de flest nylige engagementer og fleste lokale følger-antal for et givet sprog."
@@ -855,6 +861,8 @@ da:
         apply_advisories: Anvender automatisk anbefalinger
         apply_advisories_safely: Anvender automatisk anbefalinger, der ikke bryder relationer
         apply_retractions: Anvender automatisk tilbagekaldelser
+      preflight:
+        continue: Fortsæt
       priority: Prioritet
       priority_hint: Moderationsabonnementer vurderes efter prioritet, og abonnementer med et lavere nummer har forrang for abonnementer med et højere nummer.
       retract_automatically: Tilbagekald anbefalinger automatisk
@@ -864,6 +872,10 @@ da:
         edit: Rediger abonnement
         empty: Dette abonnement har endnu ingen anbefaling.
         title: 'Moderationsabonnement: %{name}'
+      subscription_type: Abonnementstype
+      subscription_types:
+        csv_list: CSV
+        json: JSON
       tabs:
         logs: Logs
         subscriptions: Abonnementer

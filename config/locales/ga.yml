@@ -710,24 +710,30 @@ ga:
           title: Glaonna Dífhabhtaithe
       providers:
         active: Gníomhach
+        add_new: Cuir soláthraí leis
+        added: Cuireadh an FASP nua leis go rathúil. Is féidir leat é a chumasú anois.
+        adding_failed: Níl an freastalaí ag freagairt, nó ní FASP é. Seiceáil ainm an óstaigh, le do thoil.
+        already_exists: Níorbh fhéidir FASP a chur leis mar tá sé ann cheana féin.
+        back_to_list: Ar ais chuig forbhreathnú FASP
         base_url: Bun-URL
         callback: Glao ar ais
         capabilities: Cumais
         delete: Scrios
         edit: Cuir Soláthraí in Eagar
-        finish_registration: Críochnaigh clárú
+        enable: Cumasaigh
+        enable_provider: Cumasaigh FASP
+        enabled: Cuireadh FASP i ngníomh go rathúil.
+        enabling_failed: Theip ar chumasú an FASP. D’fhéadfadh sé a bheith do-rochtana go sealadach.
+        manual_registration_required: Teastaíonn clárú láimhe le haghaidh FASP sular féidir é a chumasú.
+        manual_registration_successful: D’éirigh leis an gclárú láimhe le FASP. Is féidir é a chumasú anois.
         name: Ainm
         providers: Soláthraithe
-        public_key_fingerprint: Méarloirg eochair phoiblí
-        registration_requested: Clárú iarrtha
-        registrations:
-          confirm: Deimhnigh
-          description: Fuair ​​tú clárú ó FASP. Diúltaigh é murar chuir tú tús leis seo. Má thionscain tú é seo, déan comparáid chúramach idir an t-ainm agus an eochair-mhéarlorg sula ndearbhaítear an clárúchán.
-          reject: Diúltaigh
-          title: Deimhnigh Clárú FASP
+        register: Cláraigh
         sign_in: Sínigh Isteach
         status: Stádas
         title: Soláthraithe Seirbhíse Cúnta Fediverse
+        unused_providers: FASPanna nár úsáideadh
+        used_providers: FASPanna cumasaithe
       title: FASP
     follow_recommendations:
       description_html: "<strong>Lean na moltaí cabhraíonn sé le húsáideoirí nua ábhar suimiúil a aimsiú go tapa</strong>. Nuair nach mbíonn go leor idirghníomhaithe ag úsáideoir le daoine eile chun moltaí pearsantaithe a leanúint, moltar na cuntais seo ina ionad sin. Déantar iad a athríomh ar bhonn laethúil ó mheascán de chuntais a bhfuil na rannpháirtíochtaí is airde acu le déanaí agus na háirimh áitiúla is airde leanúna do theanga ar leith."
@@ -873,6 +879,11 @@ ga:
       delete: Scrios
       destroyed_msg: Scriosadh an síntiús measarthachta go rathúil
       empty: Níl liosta measarthachta ar bith síntiúsaithe leis go fóill.
+      errors:
+        incompatible_format: Níorbh fhéidir le Mastodon an doiciméad ag an URL a soláthraíodh a aithint.
+        incompatible_json: Níl an doiciméad JSON ag an URL a soláthraíodh comhoiriúnach leis an leagan seo de Mastodon.
+        invalid_json: Tá an doiciméad JSON ag an URL a soláthraíodh mífhoirmithe.
+        unable_to_fetch: Tharla earráid agus iarracht á déanamh an URL a soláthraíodh a fháil.
       last_synced_at: Sioncronaithe go deireanach ag
       list_action: Cineál síntiúis
       list_actions:
@@ -897,6 +908,8 @@ ga:
         apply_advisories: Cuireann sé comhairle i bhfeidhm go huathoibríoch
         apply_advisories_safely: Cuireann sé comhairlí i bhfeidhm go huathoibríoch nach mbriseann caidrimh
         apply_retractions: Cuireann sé tarraingt siar i bhfeidhm go huathoibríoch
+      preflight:
+        continue: Lean ar aghaidh
       priority: Tosaíocht
       priority_hint: Déantar measúnú ar shíntiúis mhodhnóireachta de réir ord tosaíochta; bíonn tosaíocht ag síntiúis a bhfuil uimhir níos ísle acu thar shíntiúis a bhfuil uimhir níos airde acu.
       retract_automatically: Tarraing siar comhairliúcháin go huathoibríoch
@@ -906,6 +919,11 @@ ga:
         edit: Cuir an síntiús in eagar
         empty: Níl aon chomhairle ag an síntiús seo go fóill.
         title: 'Síntiús modhnóireachta: %{name}'
+      subscription_type: Cineál síntiúis
+      subscription_type_hint: Socraíonn sé seo cén fhormáid agus cén prótacal ar cheart a úsáid chun an síntiús seo a fháil. De ghnáth, níor cheart go n-athródh sé seo le linn ré an tsíntiúis. Ná déan athrú air ach amháin má tá a fhios agat go díreach cad atá á dhéanamh agat.
+      subscription_types:
+        csv_list: CSV
+        json: JSON
       tabs:
         logs: Logaí
         subscriptions: Síntiúis

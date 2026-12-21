@@ -9,6 +9,7 @@ pt-BR:
     title: Sobre
   accounts:
     api_errors:
+      2fa_required: Sua conta não pode ser usada sem configurar um segundo fator de autenticação
       account_deleted: Sua conta foi deletada
       account_suspended: Sua conta foi suspensa
       login_disabled: Sua conta está atualmente desativada
@@ -38,6 +39,17 @@ pt-BR:
     account_actions:
       already_silenced: Esta conta já foi limitada.
       already_suspended: Esta conta já foi suspensa.
+      notification_title: Notificação de Usuário e Mensagem
+      text_box_title: Consequências desta ação
+      title: 'Realizar ação de moderação em @%{acct}:'
+      types:
+        delete: Apagar publicações
+        disable: Congelar conta
+        mark_as_sensitive: Marcar publicações como sensíveis
+        none: Enviar uma advertência
+        sensitive: Marcar conta como sensível
+        silence: Limitar conta
+        suspend: Suspender conta
     account_moderation_notes:
       create: Deixar nota
       created_msg: Nota de moderação criada!
@@ -74,10 +86,13 @@ pt-BR:
       demote: Rebaixar
       destroyed_msg: Os dados de %{username} estão na fila para serem excluídos em breve
       disable: Congelar
+      disable_sign_in_token: Desativar temporariamente a soliticação de código de segurança
       disable_sign_in_token_auth: Desativar token de autenticação por e-mail
       disable_two_factor_authentication: Desativar autenticação de dois fatores
       disabled: Desativada
       discoverable:
+        disabled: O autor optou por não constar de ferramentas de descoberta
+        enabled: O autor optou por constar em ferramentas de descoberta
         title: Visível
       display_name: Nome de exibição
       domain: Domínio
@@ -85,11 +100,14 @@ pt-BR:
       email: E-mail
       email_status: Estado do e-mail
       enable: Descongelar
+      enable_sign_in_token: Ativar solicitação de código de segurança
       enable_sign_in_token_auth: Ativar token de autenticação por e-mail
+      enable_unconfirmed: Permitir e-mail de confirmação
       enabled: Ativado
       enabled_msg: A conta de %{username} foi descongelada
       follow_recommendations:
         allowed: Permitido
+        suppress: Suprimir qualquer recomendação de seguir
       followers: Seguidores
       follows: Seguindo
       header: Capa
@@ -630,16 +648,8 @@ pt-BR:
         callback: Callback
         delete: Excluir
         edit: Editar provedor
-        finish_registration: Finalizar o cadastro
         name: Nome
         providers: Provedores
-        public_key_fingerprint: Impressão digital de chave pública
-        registration_requested: Cadastro solicitado
-        registrations:
-          confirm: Confirmar
-          description: Você recebeu um registro de um FASP. Rejeite se você não tiver iniciado isso. Se você iniciou isso, compare cuidadosamente o nome e a impressão digital da chave antes de confirmar o registro.
-          reject: Rejeitar
-          title: Confirmar o registro FASP
         sign_in: Entrar
         status: Estado
         title: Provedores de serviços auxiliares do Fediverso

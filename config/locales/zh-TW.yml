@@ -668,24 +668,30 @@ zh-TW:
           title: 除錯 callback
       providers:
         active: 生效
+        add_new: 新增提供者
+        added: 已成功新增 FASP。您現在可以啟用。
+        adding_failed: 此伺服器無回應或並非 FASP。請檢查主機名稱。
+        already_exists: 該 FASP 無法被新增，因其已存在。
+        back_to_list: 回到 FASP 總覽
         base_url: Base URL
         callback: Callback
         capabilities: 功能
         delete: 刪除
         edit: 編輯提供商
-        finish_registration: 完成註冊
+        enable: 啟用
+        enable_provider: 啟用 FASP
+        enabled: 已成功啟用 FASP。
+        enabling_failed: FASP 啟用失敗。可能暫時無法使用。
+        manual_registration_required: FASP 被啟用前需手動註冊。
+        manual_registration_successful: 已成功手動註冊 FASP。您現在可以啟用。
         name: 名稱
         providers: 提供商
-        public_key_fingerprint: 公鑰指紋
-        registration_requested: 已請求註冊
-        registrations:
-          confirm: 確認
-          description: 您收到 FASP的註冊。若您未發起此請求，請拒絕它。若您發起了此請求，請仔細比較名稱與金鑰指紋再確認註冊。
-          reject: 拒絕
-          title: 確認 FASP 註冊
+        register: 註冊
         sign_in: 登入
         status: 狀態
         title: 聯邦宇宙輔助服務提供商（Fediverse Auxiliary Service Providers）
+        unused_providers: 未使用之 FASP
+        used_providers: 已啟用之 FASP
       title: FASP
     follow_recommendations:
       description_html: "<strong>跟隨建議幫助新使用者們快速找到有趣的內容</strong>。當使用者沒有與其他帳號有足夠多的互動以建立個人化跟隨建議時，這些帳號將會被推薦。這些帳號將基於某選定語言之高互動與高本地跟隨者數量帳號而每日重新更新。"
@@ -819,6 +825,11 @@ zh-TW:
       delete: 刪除
       destroyed_msg: 成功刪除管理訂閱
       empty: 尚未訂閱任何管理清單。
+      errors:
+        incompatible_format: 位於所提供之 URL 的檔案無法被 Mastodon 識別。
+        incompatible_json: 位於所提供之 URL 的 JSON 檔案與此版本之 Mastodon 不相容。
+        invalid_json: 位於所提供之 URL 的 JSON 檔案格式錯誤。
+        unable_to_fetch: 嘗試存取所提供之 URL 內容時發生錯誤。
       last_synced_at: 上次同步時間
       list_action: 訂閱類型
       list_actions:
@@ -843,6 +854,8 @@ zh-TW:
         apply_advisories: 自動套用通知
         apply_advisories_safely: 當不破壞關係時自動套用通知
         apply_retractions: 自動套用撤回
+      preflight:
+        continue: 繼續
       priority: 優先權
       priority_hint: 管理訂閱將依優先權評估，編號較小之訂閱將優先於編號較大之訂閱。
       retract_automatically: 自動撤回通知
@@ -852,6 +865,11 @@ zh-TW:
         edit: 編輯訂閱
         empty: 此訂閱尚無通知。
         title: 管理訂閱：%{name}
+      subscription_type: 訂閱類型
+      subscription_type_hint: 此定義用於存取此訂閱之格式與協定。通常於訂閱整個生命周期中不應更動。請僅於您充分瞭解的情況下才進行更改。
+      subscription_types:
+        csv_list: CSV
+        json: JSON
       tabs:
         logs: 日誌
         subscriptions: 訂閱

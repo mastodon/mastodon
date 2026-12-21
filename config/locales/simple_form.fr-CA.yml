@@ -78,6 +78,9 @@ fr-CA:
       email_domain_block:
         domain: Cela peut être le nom de domaine qui apparaît dans l'adresse courriel ou l'enregistrement MX qu'il utilise. Une vérification sera faite à l'inscription.
         with_dns_records: Une tentative de résolution des enregistrements DNS du domaine donné sera effectuée et les résultats seront également mis sur liste noire
+      fasp:
+        provider:
+          hostname: Entrez le nom d'hôte complet du fournisseur, par exemple `fournisseur.exemple.com`
       featured_tag:
         name: 'Voici quelques hashtags que vous avez utilisés récemment :'
       filters:
@@ -301,6 +304,9 @@ fr-CA:
         whole_word: Mot entier
       email_domain_block:
         with_dns_records: Inclure les enregistrements MX et IP du domaine
+      fasp:
+        provider:
+          hostname: Nom d'hôte
       featured_tag:
         name: Mot-clic
       filters:
