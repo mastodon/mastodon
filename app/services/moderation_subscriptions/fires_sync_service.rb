@@ -41,7 +41,10 @@ class ModerationSubscriptions::FiresSyncService < BaseService
 
     advisories = []
 
-    collection_items(@metadata['endpoints']['snapshot'], max_pages: nil, skip_content_type_check: true, body_limit: FIRES_SIZE_LIMIT).first.each do |item|
+    snapshot_collection = fetch_resource_without_id_validation(@metadata['endpoints']['snapshot'], skip_content_type_check: true, body_limit: FIRES_SIZE_LIMIT)
+    changes_url = snapshot_collection['changes']
+
+    collection_items(snapshot_collection, max_pages: nil, skip_content_type_check: true, body_limit: FIRES_SIZE_LIMIT).first.each do |item|
       entry = process_entry(item)
       next if entry.nil?
 
@@ -51,6 +54,8 @@ class ModerationSubscriptions::FiresSyncService < BaseService
     end
 
     synchronize_advisories(@subscription, advisories)
+
+    @subscription.update(next_changes_url: changes_url) if changes_url
 
     true
   rescue *Mastodon::HTTP_CONNECTION_ERRORS => e
