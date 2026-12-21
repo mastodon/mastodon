@@ -30,4 +30,23 @@ RSpec.describe REST::InstanceSerializer do
         )
     end
   end
+
+  describe '#wrapstodon' do
+    subject { serialization.deep_symbolize_keys }
+
+    context 'with enabled wrap' do
+      before do
+        Setting.wrapstodon = true
+        travel_to('2026-12-12')
+      end
+
+      it { is_expected.to include(wrapstodon: be_a(Integer).and(eq(2026))) }
+    end
+
+    context 'with disabled wrap' do
+      before { Setting.wrapstodon = false }
+
+      it { is_expected.to include(wrapstodon: be_nil) }
+    end
+  end
 end
