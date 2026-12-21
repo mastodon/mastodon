@@ -464,18 +464,43 @@ namespace :dev do
         discoverable: true
       ).find_or_create_by!(id: 10_000_032)
 
+      reporting_account = Account.create_with(username: 'reporitng_account').find_or_create_by!(id: 10_000_003)
+      reporting_user = User.create_with(
+        account_id: reporting_account.id,
+        agreement: true,
+        password: SecureRandom.hex,
+        email: 'reporting@joinmastodon.org',
+        confirmed_at: Time.now.utc,
+        approved: true,
+        bypass_registration_checks: true
+      ).find_or_create_by!(id: 10_000_003)
+      reporting_user.mark_email_as_confirmed!
+      reporting_user.approve!
+      reporting_account.reload
+
+      test_reporting_account = Account.create_with(username: 'reporitng_account').find_or_create_by!(id: 10_000_004)
+      test_reporting_user = User.create_with(
+        account_id: test_reporting_account.id,
+        agreement: true,
+        password: SecureRandom.hex,
+        email: 'test_reporting_account@joinmastodon.org',
+        confirmed_at: Time.now.utc,
+        approved: true,
+        bypass_registration_checks: true
+      ).find_or_create_by!(id: 10_000_005)
+      test_reporting_user.mark_email_as_confirmed!
+      test_reporting_user.approve!
+      test_reporting_account.reload
+
       report = Report.create_with(
         action_taken_at: nil
-      ).find_or_create_by!(account: showcase_sidekick_account, target_account: showcase_account, comment: 'not very nice')
-
+      ).find_or_create_by!(account: reporting_account, target_account: showcase_account, comment: 'not very nice')
       CollectionReport.find_or_create_by!(collection: showcase_collection, report: report)
-
       CollectionReport.find_or_create_by!(collection: another_collection, report: report)
-
       Report.create_with(
-        status_ids: [10_000_028, 10_000_027],
+        status_ids: [10_000_029],
         action_taken_at: nil
-      ).find_or_create_by!(account: showcase_sidekick_account, target_account: showcase_account, comment: 'very unique comment')
+      ).find_or_create_by!(account: test_reporting_account, target_account: showcase_account, comment: 'very unique comment')
     end
   end
 end
