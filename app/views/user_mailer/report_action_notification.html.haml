@@ -7,9 +7,5 @@
     %td.email-body-padding-td
       %table.email-inner-card-table{ cellspacing: 0, cellpadding: 0, border: 0, role: 'presentation' }
         %tr
-          %td.email-inner-card-td-without-padding
-            %table.email-w-full{ cellspacing: 0, cellpadding: 0, border: 0, role: 'presentation' }
-              %tr
-                %td.email-prose.email-padding-24
-                  - if @report.present?
-                    = linkify(@report.reporter_notification_text)
+          %td.email-inner-card-td.email-prose
+            = linkify(@report.reporter_notification_text)

@@ -164,7 +164,7 @@ class Admin::AccountAction < Admin::BaseAction
     # reports.each do |report|
 
     UserMailer.report_action_notification(report.account.user, @report).deliver_later!
-    LocalNotificationWorker.perform_async(report.account.id, @report.id, 'Report', 'admin.report')
+    # LocalNotificationWorker.perform_async(report.account.id, @report.id, 'Report', '')
     # end
   end
 end
