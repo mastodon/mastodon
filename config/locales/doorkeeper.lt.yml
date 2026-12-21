@@ -63,6 +63,9 @@ lt:
         prompt_html: "%{client_name} norėtų gauti leidimą pasiekti tavo paskyrą. <strong>Patvirtink šį prašymą tik tada, jei atpažįsti šį šaltinį ir juo pasitiki.</strong>"
         review_permissions: Peržiūrėti leidimus
         title: Privalomas leidimas
+      require_reauth:
+        log_out_and_continue: Atsijunkite ir tęskite
+        prompt_html: Šiuo metu esate prisijungęs kaip <strong>%{handle}</strong>; tačiau norėdami tęsti, turėsite atsijungti.
       show:
         title: Nukopijuok šį leidimo kodą ir įklijuok jį į programą.
     authorized_applications:

@@ -39,6 +39,12 @@ et:
     account_actions:
       already_silenced: See konto on juba piiratud.
       already_suspended: See konto on juba peatatud.
+      types:
+        delete: Kustuta postitused
+        disable: Lukusta kasutajakonto
+        mark_as_sensitive: Märgi postitused delikaatseteks
+        none: Saada hoiatus
+        sensitive: Märgi kasutajakonto delikaatseks
     account_moderation_notes:
       create: Jäta teade
       created_msg: Modereerimisteade edukalt koostatud!
@@ -75,6 +81,7 @@ et:
       demote: Vähenda õigusi
       destroyed_msg: Kasutaja %{username} andmed on nüüd lõpliku kustutamise ootel
       disable: Lukusta
+      disable_sign_in_token: Lülita turvakoodi kasutamine ajutiselt välja
       disable_sign_in_token_auth: E-posti võtme abil autentimise väljalülitamine
       disable_two_factor_authentication: Keela 2FA
       disabled: Keelatud
@@ -88,6 +95,7 @@ et:
       email: E-posti aadress
       email_status: E-posti aadressi olek
       enable: Luba
+      enable_sign_in_token: Lülita turvakoodi kasutamine sisse
       enable_sign_in_token_auth: Luba e-posti võtme abil autentimine
       enabled: Lubatud
       enabled_msg: Kasutaja %{username} konto taastatud
@@ -637,16 +645,8 @@ et:
         callback: Pöördliiklus
         delete: Kustuta
         edit: Muuda teenusepakkujat
-        finish_registration: Lõpeta registreerimine
         name: Nimi
         providers: Teenusepakkujad
-        public_key_fingerprint: Avaliku võtme sõrmejälg
-        registration_requested: Registreerimispäring
-        registrations:
-          confirm: Kinnita
-          description: Sa oled saanud FASP-i registreerimispäringu. Kui sa seda ise ei algatanud, siis keeldu. Kui algatasid, siis enne kinnitamist kontrolli nime ja võtme sõrmejälge.
-          reject: Keeldu
-          title: Kinnita FASP-i registreerimine
         sign_in: Logi sisse
         status: Olek
         title: Täiendavad teenusepakkujad Födiversumis (FASP - Fediverse Auxiliary Service Providers)
@@ -881,6 +881,7 @@ et:
       summary:
         action_preambles:
           delete_html: 'Oled <strong>eemaldamas</strong> mõnesid <strong>@%{acct}</strong> postitusi. Selle tulemusena:'
+          disable_html: 'Oled <strong>lukustamas</strong> kasutajakontot <strong>@%{acct}</strong>. Selle tulemusena:'
           mark_as_sensitive_html: 'Oled <strong>märkimas</strong> mõnesid <strong>@%{acct}</strong> postitusi <strong>tundlikuks</strong>. Selle tulemusena:'
           silence_html: 'Oled <strong>määramas piirangut</strong> kontole <strong>@%{acct}</strong>. Selle tulemusena:'
           suspend_html: 'Oled <strong>peatamas</strong> kontot <strong>@%{acct}</strong>. Selle tulemusena:'
@@ -1491,11 +1492,16 @@ et:
     security: Turvalisus
     set_new_password: Sisesta uus salasõna
     setup:
+      correct_email: Korrektne aadress
       email_below_hint_html: Kontrolli rämpsposti kausta või palu uue kirja saatmist. Kui sinu e-posti aadress on vale, siis saad seda parandada.
       email_settings_hint_html: Klõpsa aadressile %{email} saadetud linki, et alustada Mastodoni kasutamist. Me oleme ootel.
+      email_settings_hint_wait_html: Sinu päring on parasjagu ülevaatamisel. Peagi peaksid saama kirja aadressile %{email}. Kui oled selle kätte saanud, klõpsa lingil, et hakata Mastodoni kasutama. Ootame sind siin.
       link_not_received: Kas ei saanud linki?
       new_confirmation_instructions_sent: Saad mõne minuti pärast uue kinnituslingiga e-kirja!
       title: Kontrolli sisendkasti
+      title_wait: Vaata oma saabuvaid e-kirju
+      wrong_email: Kas tegemist oli vale e-posti aadressiga?
+      wrong_email_below_hint_html: Ära satu paanikasse! Saad oma e-posti aadressi allpool parandada.
     sign_in:
       preamble_html: Logi sisse oma kasutajakontoga serverisse <strong>%{domain}</strong>. Kui konto asub teises serveris, siis sa ei saa siin sisse logida.
       title: Logi sisse serverisse %{domain}
@@ -2381,6 +2387,7 @@ et:
       title: Viga kaheastmelisel autentimisel
     sign_in_token:
       change_password: muuda oma salasõna
+      explanation: 'Tuvastasime katse pärast pikka vaikelu sisse logida sisse sinu kasutajakontoga. Kui see oled sina, sisesta palun allpool olev turvakood sisselogimise kinnituslehele:'
       further_actions: 'Kui see polnud sina, siis palun muuda oma salasõna ja võta konto juures kasutusele kaheastmeline autentimine. Sa võid teha seda siin:'
     suspicious_sign_in:
       change_password: muuta oma salasõna
@@ -2472,7 +2479,10 @@ et:
   users:
     follow_limit_reached: Ei saa jälgida rohkem kui %{limit} inimest
     go_to_sso_account_settings: Mine oma idenditeedipakkuja kontosätetesse
+    inactive_sign_in_confirmation: Sinu viimasest sisselogimisest on möödunud õige palju aega ja seeda saadame sinu e-posti aadressile turvakoodi, mis võimaldab kinnitada, et tegemist on ikka sinuga.
+    inactive_sign_in_title: Palun kinnita turvakood
     invalid_otp_token: Vale kaheastmeline võti
+    invalid_sign_in_token: Vigane turvakood
     otp_lost_help_html: Kui kaotasid ligipääsu mõlemale, saad võtta ühendust %{email}-iga
     rate_limited: Liiga palju autentimise katseid, proovi hiljem uuesti.
     seamless_external_login: Oled sisse logitud välise teenuse kaudu. Nii pole salasõna ja e-posti seadistused saadaval.

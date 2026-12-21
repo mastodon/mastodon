@@ -78,6 +78,9 @@ tr:
       email_domain_block:
         domain: Bu e-posta adresinde görünen veya kullanılan MX kaydındaki alan adı olabilir. Kayıt sırasında denetleneceklerdir.
         with_dns_records: Belirli bir alanın DNS kayıtlarını çözmeyi deneyecek ve sonuçlar kara listeye eklenecek
+      fasp:
+        provider:
+          hostname: Sağlayıcının tam sunucu adını girin, örneğin `provider.example.com`
       featured_tag:
         name: 'Son zamanlarda sıkça kullandığınız etiketlerin bazıları:'
       filters:
@@ -301,6 +304,9 @@ tr:
         whole_word: Tam sözcük
       email_domain_block:
         with_dns_records: Alan adının MX kayıtlarını ve IP'lerini ekleyin
+      fasp:
+        provider:
+          hostname: Sunucu adı
       featured_tag:
         name: Etiket
       filters:

@@ -675,24 +675,30 @@ de:
           title: Callback testen
       providers:
         active: Aktiv
+        add_new: Provider hinzufügen
+        added: Der neue FASP wurde erfolgreich hinzugefügt. Du kannst ihn nun aktivieren.
+        adding_failed: Entweder reagiert der Server nicht oder er ist kein FASP. Bitte überprüfe den Host.
+        already_exists: FASP konnte nicht hinzugefügt werden, da er bereits vorhanden ist.
+        back_to_list: Zurück zur FASP-Übersicht
         base_url: Basis-URL
         callback: Callback
         capabilities: Funktionen
         delete: Entfernen
         edit: Anbieter bearbeiten
-        finish_registration: Registrierung abschließen
+        enable: Aktivieren
+        enable_provider: FASP aktivieren
+        enabled: FASP wurde erfolgreich aktiviert.
+        enabling_failed: FASP konnte nicht aktiviert werden. Er ist möglicherweise temporär nicht verfügbar.
+        manual_registration_required: FASP erfordert ein manuelles Registrieren, bevor er aktiviert werden kann.
+        manual_registration_successful: Der FASP wurde erfolgreich registriert. Er kann nun aktiviert werden.
         name: Name
         providers: Anbieter
-        public_key_fingerprint: Fingerabdruck des öffentlichen Schlüssels
-        registration_requested: Registrierung angefordert
-        registrations:
-          confirm: Bestätigen
-          description: Sie haben eine Registrierung von einer FASP erhalten. Lehnen Sie ab, wenn Sie dies nicht initiiert haben. Wenn Sie dies initiiert haben, vergleichen Sie Namen und Fingerabdruck vor der Bestätigung der Registrierung.
-          reject: Ablehnen
-          title: FASP-Registrierung bestätigen
+        register: Registrieren
         sign_in: Anmelden
         status: Status
         title: Fediverse Auxiliary Service Providers
+        unused_providers: Ungenutzte FASPs
+        used_providers: Aktivierte FASPs
       title: FASP
     follow_recommendations:
       description_html: "<strong>Follower-Empfehlungen helfen neuen Nutzer*innen, interessante Inhalte schnell zu finden</strong>. Wenn ein*e Nutzer*in noch nicht genug mit anderen interagiert hat, um personalisierte Follower-Empfehlungen zu erhalten, werden stattdessen diese Profile vorgeschlagen. Sie werden täglich, basierend auf einer Mischung aus am meisten interagierenden Konten und jenen mit den meisten Followern für eine bestimmte Sprache neu berechnet."
@@ -823,6 +829,11 @@ de:
       delete: Entfernen
       destroyed_msg: Abonnierbare Liste erfolgreich gelöscht
       empty: Keine abonnierten Listen vorhanden.
+      errors:
+        incompatible_format: Das unter der URL bereitgestellte Dokument konnte von Mastodon nicht erkannt werden.
+        incompatible_json: Das unter der URL bereitgestellte JSON-Dokument ist nicht mit dieser Mastodon-Version kompatibel.
+        invalid_json: Das unter der URL bereitgestellte JSON-Dokument ist fehlerhaft.
+        unable_to_fetch: Fehler beim Abrufen der URL.
       last_synced_at: Zuletzt synchronisiert am
       list_action: Art des Abonnements
       list_actions:
@@ -841,6 +852,8 @@ de:
       new:
         create: Abonnieren
         title: Neue abonnierbare Liste
+      preflight:
+        continue: Fortfahren
       priority: Priorität
       priority_hint: Abonnierbare Listen werden in der Reihenfolge ihrer Priorität ausgewertet. Abonnements mit einem niedrigeren Wert überschreiben höhere Werte.
       show:
@@ -848,6 +861,11 @@ de:
         edit: Abonnement bearbeiten
         empty: Dieses Abonnement hat noch keine Bemerkungen.
         title: 'Abonnierbare Liste: %{name}'
+      subscription_type: Art des Abonnements
+      subscription_type_hint: Dadurch werden das Format sowie Protokoll bestimmt, die zum Abrufen des Abonnements verwendet werden. Im Regelfall ändert sich diese Option nicht für das Abonnement. Verändere sie nur, wenn du weißt, was du tust.
+      subscription_types:
+        csv_list: CSV
+        json: JSON
       tabs:
         logs: Protokolle
         subscriptions: Abonnements
@@ -1501,10 +1519,10 @@ de:
         sensitive: Inhaltswarnung
         silence: Stummschalten
         suspend: Sperren
-      edit_preset: Vorgefertigte Antwort bearbeiten
-      empty: Du hast noch keine vorgefertigten Antworten erstellt.
-      navigation_title: Vorgefertigte Antworten
-      title: Vorgefertigte Antworten für die Moderation
+      edit_preset: Moderationsvorlage bearbeiten
+      empty: Du hast noch keine Moderationsvorlagen erstellt.
+      navigation_title: Moderationsvorlagen
+      title: Moderationsvorlagen
     webhooks:
       add_new: Endpunkt hinzufügen
       delete: Löschen
@@ -1591,9 +1609,9 @@ de:
     boosting_preferences: Teilen
     boosting_preferences_info_html: "<strong>Tipp:</strong> <kbd>Umschalttaste</kbd> + <kbd>Klick</kbd> beim Teilen-Symbol %{icon} wird den Beitrag immer sofort teilen."
     localization:
-      body: Mastodon wird von Freiwilligen übersetzt.
+      body: Mastodon wird von Ehrenamtlichen in die deutsche Sprache übersetzt.
       guide_link: https://de.crowdin.com/project/mastodon/de
-      guide_link_text: Alle können mitmachen und etwas dazu beitragen.
+      guide_link_text: Auch du kannst mitmachen und unterstützen.
     sensitive_content: Inhaltswarnung
   application_mailer:
     notification_preferences: E-Mail-Einstellungen ändern
@@ -2467,9 +2485,9 @@ de:
       '63113904': 2 Jahre
       '7889238': 3 Monate
     min_age_label: Altersgrenze
-    min_favs: Behalte Beiträge, die häufiger favorisiert wurden als …
+    min_favs: Beiträge behalten, die häufiger favorisiert wurden als …
     min_favs_hint: Löscht keine Beiträge, die mindestens so oft favorisiert worden sind. Lass das Feld leer, um alle Beiträge – unabhängig der Anzahl an Favoriten – zu löschen
-    min_reblogs: Behalte Beiträge, die häufiger geteilt wurden als …
+    min_reblogs: Beiträge behalten, die häufiger geteilt wurden als …
     min_reblogs_hint: Löscht keine Beiträge, die mindestens so oft geteilt worden sind. Lass das Feld leer, um alle Beiträge – unabhängig der Anzahl an geteilten Beiträgen – zu löschen
   stream_entries:
     sensitive_content: Inhaltswarnung

@@ -32,7 +32,7 @@ de:
           silence: Verhindert, dass dieses Profil öffentlich sichtbare Beiträge verfassen kann, und verbirgt alle Beiträge und Benachrichtigungen vor Personen, die diesem Profil nicht folgen. Alle Meldungen zu diesem Konto werden geschlossen.
           suspend: Verhindert jegliche Interaktion von oder zu diesem Konto und löscht dessen Inhalt. Dies kann innerhalb von 30 Tagen rückgängig gemacht werden. Alle Meldungen zu diesem Konto werden geschlossen.
         warning_preset: "(Optional) Ein individueller Text kann am Ende der Vorlage hinzugefügt werden"
-        warning_preset_explanation: Du hast noch keine vorgefertigten Antworten gespeichert. Du kannst vorgefertigte Antworten bei deinen Meldungen wiederverwenden.
+        warning_preset_explanation: Du hast noch keine Moderationsvorlagen erstellt. Du kannst sie für deine künftigen Meldungen als Moderator*in nutzen.
       announcement:
         all_day: Falls aktiviert, werden nur der Tag bzw. die Tage innerhalb des Zeitraums angezeigt
         ends_at: "(Optional) Die Ankündigung wird zu diesem Zeitpunkt automatisch zurückgezogen"
@@ -78,6 +78,9 @@ de:
       email_domain_block:
         domain: Das kann die Domain aus einer E-Mail-Adresse oder einem MX-Eintrag sein. Bei der Registrierung eines neuen Profils wird beides überprüft.
         with_dns_records: Ein Versuch, die DNS-Einträge der Domain aufzulösen, wurde unternommen, und diese Ergebnisse werden unter anderem auch blockiert
+      fasp:
+        provider:
+          hostname: 'Gib den vollständigen Host ein, zum Beispiel: „provider.example.com“'
       featured_tag:
         name: 'Hier sind ein paar Hashtags, die du in letzter Zeit am häufigsten genutzt hast:'
       filters:
@@ -201,7 +204,7 @@ de:
         text: Antworttext
         title: Titel
       admin_account_action:
-        canned_response_back_link: Vorgefertigte Antworten verwalten
+        canned_response_back_link: Moderationsvorlagen verwalten
         include_rule_violatins: Verletzte Serverregel(n) der E-Mail hinzufügen
         include_statuses: Gemeldete Beiträge der E-Mail beifügen
         send_email_notification: Benachrichtigung per E-Mail
@@ -261,7 +264,7 @@ de:
         setting_default_quote_policy: Wer darf mich zitieren?
         setting_default_sensitive: Medien immer mit einer Inhaltswarnung versehen
         setting_delete_modal: Löschen von Beiträgen gesondert bestätigen
-        setting_disable_hover_cards: Profilvorschau deaktivieren, wenn die Maus über das Profil bewegt wird
+        setting_disable_hover_cards: Keine Profilvorschau anzeigen, wenn die Maus über einen Profilnamen bewegt wird
         setting_disable_swiping: Wischgesten deaktivieren
         setting_display_media: Darstellung
         setting_display_media_default: Standard
@@ -294,6 +297,9 @@ de:
         whole_word: Exakte Zeichenfolge
       email_domain_block:
         with_dns_records: MX-Einträge und IP-Adressen der Domain einbeziehen
+      fasp:
+        provider:
+          hostname: Hostname
       featured_tag:
         name: Hashtag
       filters:

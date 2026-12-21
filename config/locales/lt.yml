@@ -547,6 +547,9 @@ lt:
       no_ip_block_selected: IP taisyklės nebuvo pakeistos, nes nė viena nebuvo pasirinkta
       reset: Išvalyti
       title: IP taisyklės
+    moderation_subscriptions:
+      preflight:
+        continue: Tęsti
     relays:
       add_new: Pridėti naują pamainą
       bidirectional: Dvikryptis
@@ -608,15 +611,22 @@ lt:
       privileges:
         invite_users: Kviesti naudotojus
         invite_users_description: Leidžia naudotojams pakviesti naujus žmones į serverį.
+        manage_appeals_description: Suteikia vartotojams galimybę peržiūrėti apeliacijas dėl moderatorių veiksmų
         manage_invites: Tvarkyti kvietimus
         manage_invites_description: Leidžia naudotojams naršyti ir deaktyvuoti kvietimų nuorodas.
+        manage_reports_description: Suteikia vartotojams galimybę peržiūrėti ataskaitas ir moderavimo veiksmus, nukreiptus prieš juos
         manage_rules_description: Leidžia vartotojams keisti serverio taisykles
         manage_taxonomies_description: Leidžia naudotojams peržiūrėti tendencingą turinį ir atnaujinti grotažymių nustatymus
         manage_user_access_description: Leidžia vartotojams išjungti kitų vartotojų dviejų veiksnių autentifikavimą, pakeisti jų el. pašto adresą ir atkurti jų slaptažodį
     rules:
+      add_new: Pridėti taisyklę
+      add_translation: Pridėti vertimą
       description_html: Nors dauguma teigia, kad perskaitė paslaugų teikimo sąlygas ir su jomis sutinka, paprastai žmonės jas perskaito tik tada, kai kyla problema. <strong>Padarykite, kad jūsų serverio taisykles būtų lengviau peržvelgti iš pirmo žvilgsnio, pateikdami jas paprastu sąrašu su punkteliais.</strong> Stenkitės, kad atskiros taisyklės būtų trumpos ir paprastos, tačiau taip pat stenkitės jų neskaidyti į daug atskirų punktų.
+      translations_explanation: Jei norite, galite pridėti taisyklių vertimus. Jei vertimo nėra, bus rodoma numatytoji reikšmė. Visada užtikrinkite, kad pateiktas vertimas atitiktų numatytąją reikšmę.
     settings:
       about:
+        manage_rules: Tvarkyti serverio taisykles
+        preamble: Pateikite išsamią informaciją apie tai, kaip serveris valdomas, moderuojamas ir finansuojamas.
         title: Apie
       appearance:
         preamble: Keisti „Mastodon“ žiniatinklio sąsają.
@@ -652,6 +662,7 @@ lt:
         authorized_fetch: Reikalauti tapatybės nustatymo iš federacinių serverių
         authorized_fetch_overridden_hint: Šiuo metu negali pakeisti šio nustatymo, nes jį pakeičia aplinkos kintamasis.
         federation_authentication: Federacijos tapatybės nustatymo vykdymas
+      title: Serverio nustatymai
     software_updates:
       documentation_link: Sužinoti daugiau
       release_notes: Leidimo informacija
@@ -953,7 +964,9 @@ lt:
     then_instructions: Tada toliau esančiame lauke įrašykite leidinio domeno vardą.
     title: Autoriaus (-ės) atribucija
   challenge:
+    confirm: Tęsti
     hint_html: "<strong>Patarimas:</strong> artimiausią valandą daugiau neprašysime tavo slaptažodžio."
+    prompt: Patvirtink slaptažodį, kad tęstumei
   datetime:
     distance_in_words:
       about_x_hours: "%{count} val"
@@ -988,11 +1001,21 @@ lt:
   email_subscription_mailer:
     confirmation:
       action: Patvirtinkite el. pašto adresą
+    notification:
+      footer:
+        privacy_html: El. laiškai siunčiami iš %{domain} – serverio, kurį valdo „Mastodon“. Norėdami sužinoti, kaip šis serveris tvarko jūsų asmens duomenis, susipažinkite su <a href="%{privacy_policy_path}">Privatumo politika</a>.
+  email_subscriptions:
+    confirmations:
+      show:
+        changed_your_mind: Persigalvojote?
+        success_html: Nuo šiol gausite el. laiškus, kai %{name} paskelbs naujus įrašus. Įtraukite %{sender} į savo kontaktų sąrašą, kad šie įrašai nepatektų į jūsų šlamšto aplanką.
+        title: Jūs užsisakėte
   emoji_styles:
     auto: Automatinis
     native: Vietiniai
     twemoji: Tvejaustukai
   errors:
+    '400': Jūsų pateiktas užklausimas buvo neteisingas arba netinkamai suformuluotas.
     '403': Jūs neturie prieigos matyti šiam puslapiui.
     '404': Puslapis nerastas.
     '410': Puslapis neegzistuoja.
@@ -1041,6 +1064,9 @@ lt:
       title: Filtrai
     new:
       title: Pridėti naują filtrą
+    statuses:
+      index:
+        hint: Šis filtras taikomas atrinktiems atskiriems įrašams, neatsižvelgiant į kitus kriterijus. Per žiniatinklio sąsają galite pridėti daugiau įrašų į šį filtrą.
   generic:
     all: Visi
     changes_saved_msg: Pakeitimai sėkmingai išsaugoti!
@@ -1094,6 +1120,8 @@ lt:
     title: Kviesti žmones
   link_preview:
     potentially_sensitive_content:
+      action: Spustelk, kad pamatytum
+      confirm_visit: Ar tikrai norite atidaryti šią nuorodą?
       hide_button: Slėpti
       label: Galimai jautrus turinys
   login_activities:
@@ -1145,6 +1173,8 @@ lt:
       body: 'Tavo įrašą dalinosi %{name}:'
       subject: "%{name} dalinosi tavo įrašu"
       title: Naujas dalinimasis
+    update:
+      subject: "%{name} redagavo įrašą"
   notifications:
     administration_emails: Administratoriaus el. laiško pranešimai
     email_events: Įvykiai, skirti el. laiško pranešimams
@@ -1209,6 +1239,8 @@ lt:
       tag: 'Vieši įrašai su grotažymėmis #%{hashtag}'
   scheduled_statuses:
     too_soon: data turi būti ateityje.
+  self_destruct:
+    lead_html: Deja, <strong>%{domain}</strong> visam laikui uždaromas. Jei ten turėjote paskyrą, jos toliau naudoti nebegalėsite, tačiau vis dar galite paprašyti, kad jums būtų pateikta jūsų duomenų atsarginė kopija.
   sessions:
     activity: Paskutinė veikla
     browser: Naršyklė
@@ -1278,6 +1310,7 @@ lt:
         other: "%{count} vaizdų"
     boosted_from_html: Dalintasi iš %{acct_link}
     content_warning: 'Turinio įspėjimas: %{warning}'
+    edited_at_html: Redaguota %{date}
     errors:
       quoted_status_not_found: Įrašas, kurį bandote cituoti, atrodo, neegzistuoja.
       quoted_user_not_mentioned: Privačiame paminėjime negalima cituoti citatoje nepaminėto vartotojo.
@@ -1362,6 +1395,8 @@ lt:
     warning:
       categories:
         spam: Šlamštas
+      explanation:
+        sensitive: Nuo šiol visi jūsų įkelti medijos failai bus pažymėti kaip konfidencialūs ir paslėpti už įspėjimo, kurį reikia patvirtinti paspaudimu.
       subject:
         disable: Jūsų paskyra %{acct} buvo užšaldyta
         none: Įspėjmas vartotojui %{acct}

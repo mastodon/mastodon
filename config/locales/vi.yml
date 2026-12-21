@@ -666,24 +666,30 @@ vi:
           title: Debug Callback
       providers:
         active: Hoạt động
+        add_new: Thêm nhà cung cấp
+        added: FASP mới đã được thêm thành công. Giờ đây, bạn có thể bật nó.
+        adding_failed: Máy chủ không phản hồi hoặc không phải là FASP. Vui lòng kiểm tra tên máy chủ.
+        already_exists: Không thể thêm FASP vì nó đã tồn tại.
+        back_to_list: Quay lại tổng quan về FASP
         base_url: URL cơ sở
         callback: Callback
         capabilities: Khả năng
         delete: Xóa
         edit: Chỉnh sửa nhà cung cấp
-        finish_registration: Hoàn tất đăng ký
+        enable: Bật
+        enable_provider: Bật FASP
+        enabled: FASP đã được bật thành công.
+        enabling_failed: Việc bật FASP không thành công. Có thể tính năng này đang tạm thời không khả dụng.
+        manual_registration_required: FASP yêu cầu phải đăng ký thủ công trước khi có thể bật.
+        manual_registration_successful: Việc đăng ký thủ công với FASP đã hoàn tất thành công. Giờ đây, tính năng này có thể được bật.
         name: Tên
         providers: Nhà cung cấp
-        public_key_fingerprint: Public key fingerprint
-        registration_requested: Yêu cầu đăng ký
-        registrations:
-          confirm: Xác nhận
-          description: Bạn đã nhận được đăng ký từ FASP. Hãy từ chối nếu bạn không phải là người khởi tạo. Nếu bạn đã khởi tạo, hãy so sánh cẩn thận tên và dấu vân tay khóa trước khi xác nhận đăng ký.
-          reject: Từ chối
-          title: Xác nhận đăng ký FASP
+        register: Đăng ký
         sign_in: Đăng nhập
         status: Trạng thái
         title: Fediverse Auxiliary Service Providers
+        unused_providers: Các FASP chưa sử dụng
+        used_providers: Các FASP đã bật
       title: FASP
     follow_recommendations:
       description_html: "<strong>Gợi ý theo dõi giúp những người mới nhanh chóng tìm thấy những nội dung thú vị</strong>. Khi một người chưa đủ tương tác với những người khác để hình thành các đề xuất theo dõi được cá nhân hóa, thì những người này sẽ được đề xuất. Nó bao gồm những người có số lượt tương tác gần đây cao nhất và số lượng người theo dõi cao nhất cho một ngôn ngữ nhất định trong máy chủ."
@@ -817,6 +823,11 @@ vi:
       delete: Xóa bỏ
       destroyed_msg: Đã xóa thành công gói đăng ký kiểm duyệt
       empty: Chưa đăng ký theo dõi danh sách kiểm duyệt nào.
+      errors:
+        incompatible_format: Mastodon không thể nhận diện tài liệu tại URL được cung cấp.
+        incompatible_json: Tài liệu JSON tại URL được cung cấp không tương thích với phiên bản Mastodon này.
+        invalid_json: Tài liệu JSON tại URL được cung cấp bị lỗi định dạng.
+        unable_to_fetch: Đã xảy ra lỗi khi cố gắng truy xuất URL được cung cấp.
       last_synced_at: Đồng bộ lần cuối lúc
       list_action: Kiểu đăng ký
       list_actions:
@@ -841,6 +852,8 @@ vi:
         apply_advisories: Tự động áp dụng các khuyến nghị
         apply_advisories_safely: Tự động áp dụng các khuyến nghị không làm đứt gãy các mối liên hệ
         apply_retractions: Tự động áp dụng các đính chính
+      preflight:
+        continue: Tiếp tục
       priority: Ưu tiên
       priority_hint: Các đăng ký kiểm duyệt được đánh giá theo thứ tự ưu tiên; các đăng ký có số thứ tự thấp hơn sẽ được ưu tiên áp dụng thay cho các đăng ký có số thứ tự cao hơn.
       retract_automatically: Tự động thu hồi các thông báo
@@ -850,6 +863,11 @@ vi:
         edit: Sửa đăng ký
         empty: Gói đăng ký này chưa có tư vấn nào.
         title: 'Đăng ký kiểm duyệt: %{name}'
+      subscription_type: Kiểu đăng ký
+      subscription_type_hint: Phần này xác định định dạng và giao thức sẽ được sử dụng để truy xuất gói đăng ký này. Thông thường, các thiết lập này không nên thay đổi trong suốt vòng đời của một gói đăng ký. Chỉ thực hiện thay đổi nếu bạn thực sự hiểu rõ mình đang làm gì.
+      subscription_types:
+        csv_list: CSV
+        json: JSON
       tabs:
         logs: Nhật ký
         subscriptions: Lượt đăng ký

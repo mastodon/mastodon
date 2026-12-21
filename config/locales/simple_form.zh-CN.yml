@@ -78,6 +78,9 @@ zh-CN:
       email_domain_block:
         domain: 这可以是邮箱地址的域名或它使用的 MX 记录所指向的域名。用户注册时，系统会对此执行检查。
         with_dns_records: Mastodon 会尝试解析所给域名的 DNS 记录，然后把解析结果一并封禁
+      fasp:
+        provider:
+          hostname: 请输入提供商的完整主机名，例如 `provider.example.com`
       featured_tag:
         name: 以下是你最近使用过的标签：
       filters:
@@ -300,6 +303,9 @@ zh-CN:
         whole_word: 整个词条
       email_domain_block:
         with_dns_records: 包括该域名的 MX 记录和 IP 地址
+      fasp:
+        provider:
+          hostname: 主机名
       featured_tag:
         name: 话题
       filters:

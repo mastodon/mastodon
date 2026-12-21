@@ -677,24 +677,30 @@ nl:
           title: Callbacks debuggen
       providers:
         active: Ingeschakeld
+        add_new: Provider toevoegen
+        added: De nieuwe FASP is toegevoegd. Je kunt het nu inschakelen.
+        adding_failed: De server reageert niet of is geen FASP. Controleer de hostnaam.
+        already_exists: FASP kon niet worden toegevoegd, omdat het al bestaat.
+        back_to_list: Terug naar FASP-overzicht
         base_url: Basis-URL
         callback: Callback
         capabilities: Functies
         delete: Verwijderen
         edit: Aanbieder bewerken
-        finish_registration: Registratie voltooien
+        enable: Inschakelen
+        enable_provider: FASP inschakelen
+        enabled: FASP is succesvol ingeschakeld.
+        enabling_failed: Het inschakelen van de FASP is mislukt. Het kan tijdelijk niet beschikbaar zijn.
+        manual_registration_required: FASP vereist handmatige registratie voordat deze kan worden ingeschakeld.
+        manual_registration_successful: Handmatige registratie met FASP was succesvol. Het kan nu worden ingeschakeld.
         name: Naam
         providers: Aanbieders
-        public_key_fingerprint: Vingerafdruk van publieke sleutel
-        registration_requested: Registratie aangevraagd
-        registrations:
-          confirm: Bevestigen
-          description: Je hebt een registratie ontvangen van een FASP. Weiger deze als je dit niet hebt aangevraagd. Heb je dit wel aangevraagd, vergelijk dan zorgvuldig de naam en de vingerafdruk van de sleutel voordat je de registratie bevestigt.
-          reject: Afwijzen
-          title: FASP-registratie bevestigen
+        register: Registreren
         sign_in: Inloggen
         status: Status
         title: Fediverse Auxiliary Service Providers
+        unused_providers: Ongebruikte FASPs
+        used_providers: Ingeschakelde FASPs
       title: FASP
     follow_recommendations:
       description_html: "<strong>Deze aanbevolen accounts helpen nieuwe gebruikers snel interessante inhoud</strong>te vinden. Wanneer een gebruiker niet met andere gebruikers genoeg interactie heeft gehad om gepersonaliseerde aanbevelingen te krijgen, worden in plaats daarvan deze accounts aanbevolen. Deze accounts worden dagelijks opnieuw berekend met behulp van accounts met het hoogste aantal recente interacties en het hoogste aantal lokale volgers in een bepaalde taal."
@@ -831,6 +837,11 @@ nl:
       delete: Verwijderen
       destroyed_msg: Moderatie-abonnement succesvol verwijderd
       empty: Er is nog niet op een moderatielijst geabonneerd.
+      errors:
+        incompatible_format: Het document op de opgegeven URL kon niet door Mastodon worden herkend.
+        incompatible_json: Het JSON-document op de opgegeven URL is niet compatibel met deze versie van Mastodon.
+        invalid_json: Het JSON-document op de opgegeven URL is ongeldig.
+        unable_to_fetch: Er is een fout opgetreden bij het ophalen van de opgegeven URL.
       last_synced_at: Laatst gesynchroniseerd op
       list_action: Abonnementstype
       list_actions:
@@ -855,6 +866,8 @@ nl:
         apply_advisories: Automatisch adviezen toepassen
         apply_advisories_safely: Past automatisch adviezen toe die geen relaties verbreken
         apply_retractions: Automatisch intrekkingen toepassen
+      preflight:
+        continue: Doorgaan
       priority: Prioriteit
       priority_hint: Moderatie-abonnementen worden beoordeeld op volgorde van prioriteit; abonnementen met een lager nummer hebben voorrang boven abonnementen met een hoger nummer.
       retract_automatically: Adviezen automatisch intrekken
@@ -864,6 +877,11 @@ nl:
         edit: Abonnement bewerken
         empty: Dit abonnement heeft nog geen advies.
         title: 'Moderatie-abonnement: %{name}'
+      subscription_type: Abonnementstype
+      subscription_type_hint: Dit definieert het formaat en protocol om dit abonnement op te halen. Dit moet normaal gesproken niet veranderen na een abonnement. Alleen wijzigen als je weet wat je doet.
+      subscription_types:
+        csv_list: CSV
+        json: JSON
       tabs:
         logs: Logs
         subscriptions: Abonnementen

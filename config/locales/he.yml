@@ -688,24 +688,30 @@ he:
           title: ניפוי תקלות ב חוזרות
       providers:
         active: פעילים
+        add_new: הוסף ספק
+        added: ה-FASP החדש נוסף בהצלחה. עכשיו ניתן לאפשר אותו.
+        adding_failed: השרת אינו מגיב או שאיננו FASP. יש לבדוק את שם השרת.
+        already_exists: ה-FASP כבר קיים ולא ניתן להוסיפו פעמיים.
+        back_to_list: חזרה לסקירה כללית של FASP
         base_url: קישור בסיס
         callback: קריאה חוזרת
         capabilities: יכולות
         delete: מחיקה
         edit: עריכת ספק
-        finish_registration: סיום הרשמה
+        enable: לאפשר
+        enable_provider: לאפשר FASP
+        enabled: אופשר FASP בהצלחה.
+        enabling_failed: אפשור FASP נכשל. קיימת אפשרות שהוא אינו זמין זמנית.
+        manual_registration_required: נדרשת הרשמה ידנית ל-FASP לפני שתוכלו לאפשר אותו.
+        manual_registration_successful: המינוי הידני על FASP זה הצליח. עכשיו ניתן להפעיל אותו.
         name: שם
         providers: ספקים
-        public_key_fingerprint: טביעת האצבע של המפתח הציבורי
-        registration_requested: נדרשת הרשמה
-        registrations:
-          confirm: אישור
-          description: קיבלת הרשמה דרך FASP. יש לדחות אותה אם לא ביקשת את ההרשמה הזו מיוזמתך. אם זו בקשה מיוזמתך, יש להשוות בהקפדה אם השם וטביעת האצבע של המפתח הציבורי תואמים לפני אישור הרישום.
-          reject: דחיה
-          title: אישור הרשמת FASP
+        register: להירשם
         sign_in: כניסה
         status: מצב
         title: ספקי משנה לפדיוורס
+        unused_providers: שרותי FASP שאינם בשימוש
+        used_providers: שירותי FASP מאופשרים
       title: פרוטוקול FASP
     follow_recommendations:
       description_html: "<strong>עקבו אחר ההמלצות על מנת לעזור למשתמשים חדשים למצוא תוכן מעניין</strong>. במידה ומשתמש לא תקשר מספיק עם משתמשים אחרים כדי ליצור המלצות מעקב, חשבונות אלה יומלצו במקום. הם מחושבים מחדש על בסיסי יומיומי מתערובת של החשבונות הפעילים ביותר עם החשבונות הנעקבים ביותר עבור שפה נתונה."
@@ -845,6 +851,11 @@ he:
       delete: מחק
       destroyed_msg: הרשמה לשרות פיקוח התכנים נמחקה בהצלחה
       empty: עוד לא נרשמת לאף רשימת פיקוח תוכן.
+      errors:
+        incompatible_format: המסמך בכתובת האתר שסופק לא ניתן היה לזיהוי על ידי Mastodon.
+        incompatible_json: מסמך JSON בכתובת האתר שסופק אינו תואמת לגרסה זו של Mastodon.
+        invalid_json: מסמך JSON בכתובת ה-URL המסופקת אינו בפורמט הנכון.
+        unable_to_fetch: הייתה שגיאה בניסיון למשוך את כתובת ה-URL שסופקה.
       last_synced_at: זמן סינכרון אחרון
       list_action: סוג הרשמה
       list_actions:
@@ -869,6 +880,8 @@ he:
         apply_advisories: בצע המלצות אוטומטית
         apply_advisories_safely: בצע אוטומטית המלצות שלא שוברות יחסים
         apply_retractions: בצע משיכות אוטומטית
+      preflight:
+        continue: המשך
       priority: קדימות
       priority_hint: הרשמות לשירותי פיקוח תוכן נבחנות לפי סדר קדימות, הרשמות עם מספר קדימות נמוך יותר גוברות על הרשמות עם מספר גבוה.
       retract_automatically: משוך המלצות אוטומטית
@@ -878,6 +891,11 @@ he:
         edit: ערוך מינוי
         empty: הרשמה זו לא מכילה עדיין המלצות.
         title: 'הרשמה לשירות פיקוח תוכן: %{name}'
+      subscription_type: סוג מינוי
+      subscription_type_hint: זה מגדיר באיזה פורמט ופרוטוקול להשתמש כדי להוסיף מנוי זה. התוכן בדרך כלל לא צריך להשתנות לאורך כל החיים של מנוי. שנו רק אם אתם יודעים מה אתם עושים.
+      subscription_types:
+        csv_list: CSV
+        json: JSON
       tabs:
         logs: לוגים
         subscriptions: מנויים
@@ -2508,6 +2526,7 @@ he:
     edited_at_html: נערך ב-%{date}
     errors:
       in_reply_not_found: נראה שההודעה שנסית להגיב לה לא קיימת.
+      quoted_status_not_allowed: נראה שההודעה שאת/ה מנסה לצטט לא מתירה ציטוטים.
       quoted_status_not_found: נראה שההודעה שאת/ה מנסה להגיב לה לא קיימת.
       quoted_user_not_mentioned: לא ניתן לצטט משתמש שאיננו מאוזכר בהודעה פרטית.
     over_character_limit: חריגה מגבול התווים של %{max}

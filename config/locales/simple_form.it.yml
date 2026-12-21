@@ -78,6 +78,9 @@ it:
       email_domain_block:
         domain: Questo può essere il nome di dominio che appare nell'indirizzo e-mail o nel record MX che utilizza. Verranno controllati al momento dell'iscrizione.
         with_dns_records: Sarà effettuato un tentativo di risolvere i record DNS del dominio in questione e i risultati saranno inseriti anche nella blacklist
+      fasp:
+        provider:
+          hostname: Inserisci l'hostname completo del fornitore, ad es. "provider.example.com"
       featured_tag:
         name: 'Ecco alcuni degli hashtag che hai usato di più recentemente:'
       filters:
@@ -304,6 +307,9 @@ it:
         whole_word: Parola intera
       email_domain_block:
         with_dns_records: Includi record MX e indirizzi IP del dominio
+      fasp:
+        provider:
+          hostname: Hostname
       featured_tag:
         name: Etichetta
       filters:
