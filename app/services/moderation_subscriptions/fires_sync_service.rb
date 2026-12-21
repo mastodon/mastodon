@@ -21,10 +21,10 @@ class ModerationSubscriptions::FiresSyncService < BaseService
   # https://fires.fedimod.org/reference/protocol/data-model/datasets.html
   def fetch_dataset
     Request.new(:get, @subscription.url).add_headers('Accept' => 'application/json').perform do |res|
-      return false unless res.code == 200
+      return nil unless res.code == 200
 
       data = JSON.parse(res.body_with_limit)
-      return false unless data.is_a?(Hash)
+      return nil unless data.is_a?(Hash)
 
       # TODO: sanity check context?
 
