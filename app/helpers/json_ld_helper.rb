@@ -265,8 +265,10 @@ module JsonLdHelper
 
     items = []
     n_pages = 1
+    resume_uri = nil
     while collection.is_a?(Hash)
       items.concat(as_array(collection_page_items(collection)))
+      resume_uri = collection['next'].presence || collection['last'].presence
 
       break if !max_items.nil? && items.size >= max_items
       break if !max_pages.nil? && n_pages >= max_pages
@@ -275,7 +277,7 @@ module JsonLdHelper
       n_pages += 1
     end
 
-    [items, n_pages]
+    [items, n_pages, resume_uri]
   end
 
   def collection_page_items(collection)

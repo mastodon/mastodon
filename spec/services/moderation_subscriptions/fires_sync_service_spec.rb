@@ -79,7 +79,7 @@ RSpec.describe ModerationSubscriptions::FiresSyncService do
           .to_return(status: 200, headers: { 'Content-Type': 'application/json' }, body: snapshot_item)
       end
 
-      it 'discards obsolete advisories and correctly creates the expected advisories' do
+      it 'discards obsolete advisories, correctly creates the expected advisories and updates the metadata' do
         expect(subject.call(moderation_subscription))
           .to be(true)
 
@@ -100,6 +100,9 @@ RSpec.describe ModerationSubscriptions::FiresSyncService do
             action: 'reject'
           )
         )
+
+        expect(moderation_subscription.next_changes_url)
+          .to eq 'https://fires.example/datasets/3102b05b-55e0-4f79-9672-fa7bf8bfd7e9/changes?since=1234'
       end
     end
   end

@@ -13,6 +13,7 @@ class ModerationSubscriptions::FiresSyncService < BaseService
     return false if @metadata.nil?
 
     # TODO: handle resuming from known changeset
+    # not supported for now because of https://codeberg.org/oliphant/pelago/issues/51
     process_snapshot!
   end
 
@@ -42,7 +43,9 @@ class ModerationSubscriptions::FiresSyncService < BaseService
     advisories = []
 
     snapshot_collection = fetch_resource_without_id_validation(@metadata['endpoints']['snapshot'], skip_content_type_check: true, body_limit: FIRES_SIZE_LIMIT)
-    changes_url = snapshot_collection['changes']
+    return false if snapshot_collection.blank?
+
+    next_changes_url = snapshot_collection['changes']
 
     collection_items(snapshot_collection, max_pages: nil, skip_content_type_check: true, body_limit: FIRES_SIZE_LIMIT).first.each do |item|
       entry = process_entry(item)
@@ -55,11 +58,52 @@ class ModerationSubscriptions::FiresSyncService < BaseService
 
     synchronize_advisories(@subscription, advisories)
 
-    @subscription.update(next_changes_url: changes_url) if changes_url
+    @subscription.update(next_changes_url:) if next_changes_url
 
     true
   rescue *Mastodon::HTTP_CONNECTION_ERRORS => e
     Rails.logger.warn "Failed syncing from FIRES snapshot #{@subscription.url}: #{e}"
+
+    false
+  end
+
+  def process_changes!
+    items, _, next_changes_url = collection_items(@subscription.next_changes_url, max_pages: nil, skip_content_type_check: true, body_limit: FIRES_SIZE_LIMIT)
+
+    retractions = []
+    advisories = {}
+
+    items.each do |item|
+      entry = process_entry(item)
+      next if entry.nil?
+
+      target = [entry[:target_type], entry[:target_key]]
+
+      if entry[:type] == 'retraction'
+        retractions << entry unless advisories.delete(target)
+      elsif compatible_action?(entry[:action])
+        advisories[target] = entry
+      end
+    end
+
+    # Remove retracted advisories
+    retractions.group_by { |advisory| advisory[:target_type] }.each do |target_type, retractions|
+      @subscription.advisories.where(target_type:).where(target_key: retractions.pluck(:target_key)).delete_all
+    end
+
+    # Add new advisories
+    ModerationSubscriptionAdvisory.upsert_all(
+      advisories.values,
+      unique_by: [:target_type, :target_key, :moderation_subscription_id]
+    )
+
+    @subscription.touch(:last_synced_at)
+
+    @subscription.update(next_changes_url:) if next_changes_url
+
+    true
+  rescue *Mastodon::HTTP_CONNECTION_ERRORS => e
+    Rails.logger.warn "Failed syncing from FIRES changes #{@subscription.url}: #{e}"
 
     false
   end
