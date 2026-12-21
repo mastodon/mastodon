@@ -1,16 +1,16 @@
 GIT
   remote: https://github.com/mastodon/webpush.git
-  revision: 9631ac63045cfabddacc69fc06e919b4c13eb913
-  ref: 9631ac63045cfabddacc69fc06e919b4c13eb913
+  revision: 9810fb5877495d4f999aac3d4e4cb15c14ca9bff
+  ref: 9810fb5877495d4f999aac3d4e4cb15c14ca9bff
   specs:
     webpush (1.1.0)
       hkdf (~> 0.2)
-      jwt (~> 2.0)
+      jwt (~> 3.0)
 
 GEM
   remote: https://rubygems.org/
   specs:
-    action_text-trix (2.1.19)
+    action_text-trix (2.1.21)
       railties
     actioncable (8.1.4.1)
       actionpack (= 8.1.4.1)
@@ -181,7 +181,7 @@ GEM
     crack (1.0.1)
       bigdecimal
       rexml
-    crass (1.0.9)
+    crass (1.0.10)
     css_parser (3.4.0)
       addressable
       base64
@@ -380,7 +380,7 @@ GEM
       addressable (~> 2.8)
       bigdecimal (>= 3.1, < 5)
     jsonapi-renderer (0.2.2)
-    jwt (2.10.3)
+    jwt (3.5.0)
       base64
     kaminari (1.3.3)
       activesupport (>= 4.1.0)
@@ -618,7 +618,7 @@ GEM
       mime-types (>= 3.0)
     pp (0.6.4)
       prettyprint
-    premailer (1.33.0)
+    premailer (1.35.0)
       addressable
       css_parser (>= 3.1.0)
     premailer-rails (1.12.0)
