@@ -29,6 +29,7 @@ Vips.block_untrusted(true)
 
 # libvips flags the JXL loader and saver as untrusted, so they have to be
 # allowed again after block_untrusted.
+# https://github.com/libvips/libvips/discussions/5410
 %w(
   VipsForeignLoadJxl
   VipsForeignSaveJxl
