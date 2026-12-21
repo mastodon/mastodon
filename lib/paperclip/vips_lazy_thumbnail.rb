@@ -110,6 +110,10 @@ module Paperclip
     end
 
     def save_options
+      # libvips wraps JXL output in a container unless only the ICC profile is kept,
+      # and FastImage cannot read the dimensions of container JXL files
+      return { keep: :icc } if @format.blank? && @current_format == '.jxl'
+
       case @format
       when 'jpg'
         { Q: 90, interlace: true }

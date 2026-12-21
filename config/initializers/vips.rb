@@ -17,17 +17,24 @@ Vips.block('VipsForeign', true)
   VipsForeignLoadJpeg
   VipsForeignLoadPng
   VipsForeignLoadWebp
-  VipsForeignLoadJxl
   VipsForeignSavePng
   VipsForeignSaveSpng
   VipsForeignSaveJpeg
   VipsForeignSaveWebp
-  VipsForeignSaveJxl
 ).each do |operation|
   Vips.block(operation, false)
 end
 
 Vips.block_untrusted(true)
+
+# libvips flags the JXL loader and saver as untrusted, so they have to be
+# allowed again after untrusted operations are blocked.
+%w(
+  VipsForeignLoadJxl
+  VipsForeignSaveJxl
+).each do |operation|
+  Vips.block(operation, false)
+end
 
 # In some places of the code, we rescue this exception, but we don't always
 # load libvips, so it may be an undefined constant:
