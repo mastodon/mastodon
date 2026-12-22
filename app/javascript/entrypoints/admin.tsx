@@ -322,12 +322,28 @@ const onChangeGroupedCheckBoxes = (target: HTMLSelectElement) => {
   const checkBoxGroup = document.querySelector<HTMLElement>(
     '#grouped-check-boxes',
   );
+  const groupedCheckBoxChild = document.querySelector<HTMLElement>(
+    '#grouped-check-boxes .grouped-check-boxes.group',
+  );
+  const singleCheckBoxChild = document.querySelector<HTMLElement>(
+    '#grouped-check-boxes .grouped-check-boxes.single',
+  );
 
-  if (checkBoxGroup) {
-    if (accountAction === 'none') {
+  if (singleCheckBoxChild && groupedCheckBoxChild) {
+    if (accountAction === 'none' && checkBoxGroup) {
       checkBoxGroup.hidden = true;
-    } else {
+    } else if (accountAction === 'delete' && checkBoxGroup) {
       checkBoxGroup.hidden = false;
+      groupedCheckBoxChild.hidden = true;
+      singleCheckBoxChild.hidden = false;
+    } else if (accountAction === 'mark_as_sensitive' && checkBoxGroup) {
+      checkBoxGroup.hidden = false;
+      groupedCheckBoxChild.hidden = true;
+      singleCheckBoxChild.hidden = false;
+    } else if (checkBoxGroup) {
+      checkBoxGroup.hidden = false;
+      groupedCheckBoxChild.hidden = false;
+      singleCheckBoxChild.hidden = true;
     }
   }
 };

@@ -38,13 +38,19 @@
   - if @accounts_report_list.present?
     #grouped-check-boxes
       %h3= t('admin.reports.title')
-      %p= t('admin.reports.summary.reports_summary', count: @accounts_report_list.count)
       .fields-group
-      - reports_list_collection(@accounts_report_list).each do |id, label_text, category|
-        .grouped-check-boxes
-          = check_box_tag :reports, id, true, disabled: true
-          = label_tag label_text
-          %span.information-badge.report-label= t("admin.reports.categories.#{category}")
+        .grouped-check-boxes.group
+          %p= t('admin.reports.summary.reports_summary', count: @accounts_report_list.count)
+          - reports_list_collection(@accounts_report_list).each do |id, label_text, category|
+            .div
+              = check_box_tag :reports, id, true, disabled: true
+              = label_tag label_text
+              %span.information-badge.report-label= t("admin.reports.categories.#{category}")
+        .grouped-check-boxes.single
+          %p= t('admin.reports.summary.reports_summary_singular')
+          = check_box_tag :reports, :report_id, true, disabled: true
+          = label_tag t('admin.reports.report', id: report_id)
+          %span.information-badge.report-label= t("admin.reports.categories.#{report.category}")
 
   - if @target_account.local?
     %hr.spacer/
