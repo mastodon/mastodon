@@ -24,7 +24,7 @@ const CUSTOM_TRANSLATIONS = {
 };
 
 const KEEP_KEYS = [
-  'notification.favourite',
+  'notification.like',
   'notification.follow',
   'notification.follow_request',
   'notification.mention',
@@ -35,7 +35,7 @@ const KEEP_KEYS = [
   'notification.admin.sign_up',
   'status.show_more',
   'status.reblog',
-  'status.favourite',
+  'status.like',
   'notifications.group',
 ];
 

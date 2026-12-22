@@ -86,7 +86,9 @@ export const handlePush = (event) => {
     fetchFromApi(`/api/v1/notifications/${notification_id}`, 'get', access_token).then(notification => {
       const options = {};
 
-      options.title     = formatMessage(`notification.${notification.type}`, preferred_locale, { name: notification.account.display_name.length > 0 ? notification.account.display_name : notification.account.username });
+      const type = notification.type === 'favourite' ? 'like' : notification.type;
+
+      options.title     = formatMessage(`notification.${type}`, preferred_locale, { name: notification.account.display_name.length > 0 ? notification.account.display_name : notification.account.username });
       options.body      = notification.status && htmlToPlainText(notification.status.content);
       options.icon      = notification.account.avatar_static;
       options.timestamp = notification.created_at && new Date(notification.created_at);
@@ -145,7 +147,7 @@ const actionReblog = preferred_locale => ({
 const actionFavourite = preferred_locale => ({
   action: 'favourite',
   icon: '/web-push-icon_favourite.png',
-  title: formatMessage('status.favourite', preferred_locale),
+  title: formatMessage('status.like', preferred_locale),
 });
 
 const findBestClient = clients => {
