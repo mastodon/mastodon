@@ -12,6 +12,7 @@ class AfterBlockDomainFromAccountService < BaseService
     @domain_block_event = nil
 
     clear_notifications!
+    clear_notification_requests!
     clear_notification_permissions!
     remove_follows!
     reject_existing_followers!
@@ -30,6 +31,10 @@ class AfterBlockDomainFromAccountService < BaseService
 
   def clear_notifications!
     Notification.where(account: @account).where(from_account: Account.where(domain: @domain)).in_batches.delete_all
+  end
+
+  def clear_notification_requests!
+    NotificationRequest.where(account: @account, from_account: Account.where(domain: @domain)).in_batches.delete_all
   end
 
   def clear_notification_permissions!
