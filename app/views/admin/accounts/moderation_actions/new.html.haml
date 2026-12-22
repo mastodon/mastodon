@@ -118,6 +118,12 @@
     #reporter-mail-content
       %h2.spacer
 
+      -# TODO: add count of other reports when first PR can be merged
+      %p.hint= t('admin.reports.summary.preview_reporter_preamble_html', acct: report.account.pretty_acct)
+      .strike-card.preview
+        %p= t 'user_mailer.reporter_notification.explanation', acct: @target_account.pretty_acct
+      %hr.spacer/
+
       - if @warning_presets.empty?
         .filters
           .input.with_block_label

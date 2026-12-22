@@ -1033,6 +1033,7 @@ en:
         close_reports_html: Mark <strong>all</strong> reports against <strong>@%{acct}</strong> as resolved
         delete_data_html: Delete <strong>@%{acct}</strong>'s profile and contents 30 days from now unless they get unsuspended in the meantime
         preview_preamble_html: "<strong>@%{acct}</strong> will receive a warning with the following contents:"
+        preview_reporter_preamble_html: "<strong>@%{acct}</strong> and others, which also reported this account will receive a report processed notice with the following contents:"
         record_strike_html: Record a strike against <strong>@%{acct}</strong> to help you escalate on future violations from this account
         send_email_html: Send <strong>@%{acct}</strong> a warning email
         warning_placeholder: Optional additional reasoning for the moderation action.
@@ -2628,6 +2629,7 @@ en:
     reporter_notification:
       subject: Your report on %{acct} has been processed
       title: Your report has been processed
+      explanation: Following your report an action has been taken against @%{acct}
     sign_in_token:
       change_password: change your password
       details: 'Here are details of the attempt:'
