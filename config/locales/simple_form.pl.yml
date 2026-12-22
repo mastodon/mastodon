@@ -78,6 +78,9 @@ pl:
       email_domain_block:
         domain: To może być nazwa domeny, która pojawia się w adresie e-mail lub rekordzie MX, którego używa. Zostaną one sprawdzone przy rejestracji.
         with_dns_records: Zostanie wykonana próba rozwiązania rekordów DNS podanej domeny, a wyniki również zostaną dodane na czarną listę
+      fasp:
+        provider:
+          hostname: Wprowadź pełną nazwę hosta dostawcy, np. `provider.example.com`
       featured_tag:
         name: 'Oto niektóre hasztagi, których były ostatnio przez ciebie użyte:'
       filters:
@@ -303,6 +306,9 @@ pl:
         whole_word: Całe słowo
       email_domain_block:
         with_dns_records: Uwzględnij rekordy MX i adresy IP domeny
+      fasp:
+        provider:
+          hostname: Nazwa hosta
       featured_tag:
         name: Hasztag
       filters:
