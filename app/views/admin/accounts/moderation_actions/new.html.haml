@@ -107,10 +107,10 @@
                 %span.strike-card__rules__text= rule.text
         %hr.spacer/
 
-    %hr.spacer/
-    %h3= t('admin.account_actions.reporter_notification_title')
-
     - if report_id.present?
+      %hr.spacer/
+      %h3= t('admin.account_actions.reporter_notification_title')
+
       .fields-group
         = f.input :send_email_notification_to_reporter,
                   as: :boolean,
