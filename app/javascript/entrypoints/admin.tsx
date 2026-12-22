@@ -315,10 +315,28 @@ const onChangeAccountActionTextBox = (target: HTMLSelectElement) => {
   });
 };
 
+const onChangeGroupedCheckBoxes = (target: HTMLSelectElement) => {
+  const accountAction = target.value;
+  if (!target.value) return;
+
+  const checkBoxGroup = document.querySelector<HTMLElement>(
+    '#grouped-check-boxes',
+  );
+
+  if (checkBoxGroup) {
+    if (accountAction === 'none') {
+      checkBoxGroup.hidden = true;
+    } else {
+      checkBoxGroup.hidden = false;
+    }
+  }
+};
+
 on('input', 'select[name="admin_account_action[type]"]', ({ target }) => {
   if (target instanceof HTMLSelectElement) {
     onChangeAccountActionSelection(target);
     onChangeAccountActionTextBox(target);
+    onChangeGroupedCheckBoxes(target);
   }
 });
 
@@ -486,6 +504,12 @@ ready(() => {
     'select#admin_account_action_type',
   );
   if (accountActionTextBox) onChangeAccountActionTextBox(accountActionTextBox);
+
+  const accountActionCheckBoxes = document.querySelector<HTMLSelectElement>(
+    'select#admin_account_action_type',
+  );
+  if (accountActionCheckBoxes)
+    onChangeGroupedCheckBoxes(accountActionCheckBoxes);
 
   const inviteUsersPermissionChecbkox =
     document.querySelector<HTMLInputElement>(
