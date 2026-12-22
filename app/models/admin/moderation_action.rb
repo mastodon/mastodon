@@ -169,7 +169,7 @@ class Admin::ModerationAction < Admin::BaseAction
     # accumulate all reporters from all reports
     reporting_accounts = @collect_all_reporters
     reporting_accounts.each do |account|
-      UserMailer.report_action_notification(account.user, @report).deliver_later!
+      UserMailer.report_action_notification(account.user, @report, target_account.pretty_acct).deliver_later!
       # how do notifications work? how can I test them?
       # LocalNotificationWorker.perform_async(report.account.id, @report.id, 'Report', '')
     end

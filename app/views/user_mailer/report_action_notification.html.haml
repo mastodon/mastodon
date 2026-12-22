@@ -8,4 +8,6 @@
       %table.email-inner-card-table{ cellspacing: 0, cellpadding: 0, border: 0, role: 'presentation' }
         %tr
           %td.email-inner-card-td.email-prose
+            %p= t 'user_mailer.reporter_notification.explanation', acct: @target_account_name
+
             = linkify(@report.reporter_notification_text)
