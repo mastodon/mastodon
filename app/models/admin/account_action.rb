@@ -48,8 +48,6 @@ class Admin::AccountAction < Admin::BaseAction
   private
 
   def process_action!
-    collect_all_reporters
-
     ApplicationRecord.transaction do
       handle_type!
       process_strike!
@@ -156,20 +154,13 @@ class Admin::AccountAction < Admin::BaseAction
     @reporter_notification_preset ||= AccountWarningPreset.find(notification_preset_id) if notification_preset_id.present?
   end
 
-  def collect_all_reporters
-    @collect_all_reporters = reports.map(&:account).uniq
-  end
-
   def process_reporter_notification!
     return unless send_email_notification_to_reporter?
 
-    report.update(reporter_notification_text: text_for_reporter_notification)
-
     # accumulate all reporters from all reports
-    reporting_accounts = @collect_all_reporters
-    reporting_accounts.each do |account|
-      UserMailer.report_action_notification(account.user, @report, target_account.pretty_acct).deliver_later!
-      # LocalNotificationWorker.perform_async(report.account.id, @report.id, 'Report', '')
+    User.where(account_id: reports.pluck(:account_id)).find_each do |user|
+      UserMailer.report_action_notification(user, @report, target_account.pretty_acct).deliver_later!
     end
+    report.update(reporter_notification_text: text_for_reporter_notification)
   end
 end
