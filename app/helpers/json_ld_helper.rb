@@ -267,7 +267,11 @@ module JsonLdHelper
     n_pages = 1
     resume_uri = nil
     while collection.is_a?(Hash)
-      items.concat(as_array(collection_page_items(collection)))
+      page_items = as_array(collection_page_items(collection))
+      page_items = yield page_items if block_given?
+
+      items.concat(page_items) if page_items
+
       resume_uri = collection['next'].presence || collection['last'].presence
 
       break if !max_items.nil? && items.size >= max_items
