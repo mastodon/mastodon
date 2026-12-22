@@ -47,13 +47,17 @@ class ModerationSubscriptions::FiresSyncService < BaseService
 
     next_changes_url = snapshot_collection['changes']
 
-    collection_items(snapshot_collection, max_pages: nil, skip_content_type_check: true, body_limit: FIRES_SIZE_LIMIT).first.each do |item|
-      entry = process_entry(item)
-      next if entry.nil?
+    collection_items(snapshot_collection, max_pages: nil, skip_content_type_check: true, body_limit: FIRES_SIZE_LIMIT) do |items|
+      items.each do |item|
+        entry = process_entry(item)
+        next if entry.nil?
 
-      # As a snapshot has only one item per entity, a `retraction` does not mean much and can be ignored,
-      # but that is not the case for the `changes` endpoint
-      advisories << entry if entry[:type] != 'retraction' && compatible_action?(entry[:action])
+        # As a snapshot has only one item per entity, a `retraction` does not mean much and can be ignored,
+        # but that is not the case for the `changes` endpoint
+        advisories << entry if entry[:type] != 'retraction' && compatible_action?(entry[:action])
+      end
+
+      nil
     end
 
     synchronize_advisories(@subscription, advisories)
@@ -68,8 +72,21 @@ class ModerationSubscriptions::FiresSyncService < BaseService
   end
 
   def process_changes!
-    items, _, next_changes_url = collection_items(@subscription.next_changes_url, max_pages: nil, skip_content_type_check: true, body_limit: FIRES_SIZE_LIMIT)
+    _, _, next_changes_url = collection_items(@subscription.next_changes_url, max_pages: nil, skip_content_type_check: true, body_limit: FIRES_SIZE_LIMIT) do |items|
+      process_changes_batch!(items)
+      nil
+    end
 
+    @subscription.update(next_changes_url:) if next_changes_url
+
+    true
+  rescue *Mastodon::HTTP_CONNECTION_ERRORS => e
+    Rails.logger.warn "Failed syncing from FIRES changes #{@subscription.url}: #{e}"
+
+    false
+  end
+
+  def process_changes_batch!(items)
     retractions = []
     advisories = {}
 
@@ -98,14 +115,6 @@ class ModerationSubscriptions::FiresSyncService < BaseService
     )
 
     @subscription.touch(:last_synced_at)
-
-    @subscription.update(next_changes_url:) if next_changes_url
-
-    true
-  rescue *Mastodon::HTTP_CONNECTION_ERRORS => e
-    Rails.logger.warn "Failed syncing from FIRES changes #{@subscription.url}: #{e}"
-
-    false
   end
 
   def process_entry(json)
