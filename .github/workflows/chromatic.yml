@@ -55,7 +55,7 @@ jobs:
         run: yarn build-storybook
 
       - name: Run Chromatic
-        uses: chromaui/action@9aca33c55a08693ae01e4242ffb6b4c9dea27cbd # v19
+        uses: chromaui/action@b89b03bdfe16d94ac5117dde8d322d02d278d9ff # v19
         with:
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
           zip: true
