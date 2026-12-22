@@ -245,18 +245,6 @@ on(
 );
 
 const onChangeEmailNotificationToReporter = (target: HTMLInputElement) => {
-  //   const emailText = document.querySelectorAll<HTMLLIElement>(
-  //     '#reporter-mail-content .email',
-  //   );
-  //
-  //   emailText.forEach((element) => {
-  //     if (!target.checked) {
-  //       element.style.display = 'none';
-  //     } else {
-  //       element.style.display = 'list-item';
-  //     }
-  //   });
-
   const mailContent = document.getElementById(
     'reporter-mail-content',
   ) as HTMLElement;
