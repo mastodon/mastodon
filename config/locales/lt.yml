@@ -33,8 +33,8 @@ lt:
       already_suspended: Ši paskyra jau sustabdyta.
     account_moderation_notes:
       create: Palikti pastabą
-      created_msg: Prižiūrėjimo pastaba sėkmingai sukurta!
-      destroyed_msg: Prižiūrėjimo pastaba sėkmingai sunaikinta!
+      created_msg: Moderavimo žinutė sėkimngai sukurta!
+      destroyed_msg: Moderacijos žinutė sėkmingai ištrinta!
     accounts:
       add_email_domain_block: Blokuoti el. pašto domeną
       approve: Patvirtinti
@@ -54,7 +54,7 @@ lt:
         edit_roles: Tvarkyti naudotojų vaidmenis
         label: Keisti vaidmenį
         no_role: Jokios vaidmenį
-        title: Keisti teises vartotojui %{username}
+        title: Pakeisti %{username} rolę
       confirm: Patvirtinti
       confirmed: Patvirtinta
       confirming: Patvirtinama
@@ -91,7 +91,7 @@ lt:
         remote: Nuotolinis
         title: Vieta
       login_status: Prisijungimo būsena
-      media_attachments: Medijos priedai
+      media_attachments: Medijos failų
       memorialize: Paversti į memorialinį
       memorialized: Memorializuota
       memorialized_msg: Sėkmingai %{username} paskyra paversta į memorialinę
@@ -102,8 +102,8 @@ lt:
         pending: Laukiama
         silenced: Ribotas
         suspended: Užrakintas
-        title: Prižiūrėjimas
-      moderation_notes: Prižiūrėjimo pastabos
+        title: Moderacija
+      moderation_notes: Moderavimo pastabos
       most_recent_activity: Naujausia veikla
       most_recent_ip: Naujausias IP
       no_account_selected: Nebuvo pakeistos jokios paskyros, nes nebuvo pasirinkta nė viena.
@@ -133,7 +133,7 @@ lt:
       removed_avatar_msg: Sėkmingai pašalintas %{username} avataro vaizdas
       removed_header_msg: Sėkmingai pašalintas %{username} antraštės paveikslėlis
       resend_confirmation:
-        already_confirmed: Šis naudotojas jau patvirtintas.
+        already_confirmed: Šis naudotojas jau patvirtintas
         send: Iš naujo siųsti patvirtinimo nuorodą
         success: Patvirtinimo nuoroda sėkmingai išsiųsta.
       reset: Nustatyti iš naujo
@@ -184,7 +184,7 @@ lt:
         approve_appeal: Patvirtinti apeliaciją
         approve_user: Patvirtinti naudotoją
         assigned_to_self_report: Priskirti ataskaitą
-        change_email_user: Keisti el. paštą vartotjui
+        change_email_user: Keisti el. paštą naudotojui
         change_role_user: Keisti naudotojo vaidmenį
         confirm_user: Patvirtinti naudotoją
         create_account_warning: Kurti įspėjimą
@@ -200,6 +200,7 @@ lt:
         create_user_role: Kurti vaidmenį
         create_username_block: Kurti naudotojo vardo taisyklę
         demote_user: Pažeminti naudotoją
+        destroy_account: Ištrinti Paskyros Duomenis
         destroy_announcement: Ištrinti skelbimą
         destroy_canonical_email_block: Ištrinti el. pašto blokavimą
         destroy_collection: Ištrinti kolekciją
@@ -246,6 +247,7 @@ lt:
         update_ip_block: Atnaujinti IP taisyklę
         update_report: Atnaujinti ataskaitą
         update_status: Atnaujinti įrašą
+        update_tag: Atnaujinti grotažymę
         update_user_role: Atnaujinti vaidmenį
         update_username_block: Atnaujinti naudotojo vardo taisyklę
       actions:
@@ -283,6 +285,9 @@ lt:
         enable_relay_html: "%{name} įjungė perdavimą %{target}"
         enable_user_html: "%{name} įjungė prisijungimą naudotojui %{target}"
         memorialize_account_html: "%{name} pavertė %{target} paskyrą į atminimo puslapį"
+        not_listable_tag_html: nebus siūloma
+        not_trendable_tag_html: nebus rodomas tarp tendencijų
+        not_usable_tag_html: negali būti panaudota
         promote_user_html: "%{name} paaukštino naudotoją %{target}"
         publish_terms_of_service_html: "%{name} publikavo paslaugų sąlygų naujinimus"
         reject_appeal_html: "%{name} atmetė prižiūjimo veiksmo apeliaciją iš %{target}"
@@ -290,17 +295,20 @@ lt:
         remove_avatar_user_html: "%{name} pašalino %{target} avatarą"
         remove_header_user_html: "%{name} pašalino %{target} antraštę"
         reopen_report_html: "%{name} atidarė ataskaitą %{target}"
+        resend_user_html: "%{name} iš naujo išsiuntė patvirtinimo el. laišką %{target}"
         reset_password_user_html: "%{name} iš naujo nustatė naudotojo slaptažodį %{target}"
         resolve_report_html: "%{name} išsprendė ataskaitą %{target}"
         sensitive_account_html: "%{name} pažymėjo %{target} mediją kaip jautrią"
         silence_account_html: "%{name} apribojo %{target} paskyrą"
         suspend_account_html: "%{name} pristabdė %{target} paskyrą"
+        trendable_tag_html: gali pasirodyti tendencijose
         unassigned_report_html: "%{name} panaikino priskyrimą ataskaitui %{target}"
         unblock_email_account_html: "%{name} atblokavo %{target} el. pašto adresą"
         unsensitive_account_html: "%{name} panaikino %{target} medijos žymėjimą kaip jautrią"
         unsilence_account_html: "%{name} panaikino %{target} paskyros ribojimą"
         unsuspend_account_html: "%{name} atšaukė %{target} paskyros pristabdymą"
         update_announcement_html: "%{name} atnaujino skelbimą %{target}"
+        update_collection_html: "%{name} atnaujino kolekciją, kurią sukūrė %{target}"
         update_custom_emoji_html: "%{name} atnaujino jaustuką %{target}"
         update_domain_block_html: "%{name} atnaujino domeno bloką %{target}"
         update_ip_block_html: "%{name} pakeitė taisyklę IP %{target}"
@@ -309,10 +317,19 @@ lt:
         update_tag_html: "%{name} pakeitė %{target} nustatymus: "
         update_user_role_html: "%{name} pakeitė %{target} vaidmenį"
         update_username_block_html: "%{name} atnaujino taisyklę naudotojo vardams, turintiems %{target}"
+        usable_tag_html: negali būti panaudota;
+      automated_actions:
+        create_domain_allow_html: Automatiškai leista federacija su domenu %{target}
+        create_domain_block_html: Automatiškai užblokuotas domenas %{target}
+        destroy_domain_allow_html: Automatiškai uždrausta federacija su domenu %{target}
+        destroy_domain_block_html: Domenas %{target} automatiškai atblokuotas
+        update_domain_block_html: Automatiškai atnaujinamas domeno blokas, skirtas %{target}
       deleted_account: ištrinta paskyra
-      empty: Žurnalų nerasta.
+      deleted_suggestion: ištrinta moderavimo prenumerata
+      empty: Įrašų nerasta.
       filter_by_action: Filtruoti pagal veiksmą
       filter_by_user: Filtruoti pagal naudotoją
+      suggested_by_html: "%{subscription} pasiūlytas veiksmas"
       title: Audito žurnalas
       unavailable_instance: "(domeno pavadinimas neprieinamas)"
     announcements:
@@ -435,7 +452,7 @@ lt:
       import: Importuoti
       new:
         create: Sukurti bloką
-        hint: Domeno blokas netrukdys kurti paskyrų įrašų duomenų bazėje, bet atgaline data ir automatiškai taikys tam tikrus tų paskyrų prižiūrėjimo būdus.
+        hint: Domeno blokavimas nesustabdys vartotojų paskyrų sukūrimo duomenų sistemoje, tačiau automatiškai pritaikys atitinkamus moderavimo metodus šioms paskyroms.
         severity:
           desc_html: "<strong>Ribojimas</strong> padarys šio domeno paskyrų įrašus nematomus visiems, kurie jų neseka. <strong>Pristabdymas</strong> iš tavo serverio pašalins visą šio domeno paskyrų turinį, mediją ir profilio duomenis. Naudok <strong>Nieko</strong>, jei nori tik atmesti medijos failus."
           noop: Nieko
@@ -522,7 +539,7 @@ lt:
       moderation:
         all: Visi
         limited: Limituotas
-        title: Prižiūrėjimas
+        title: Moderacija
       public_comment: Viešas komentaras
       title: Federacija
       total_blocked_by_us: Mes užblokavome
@@ -550,6 +567,10 @@ lt:
     moderation_subscriptions:
       preflight:
         continue: Tęsti
+      tabs:
+        logs: Įvykių žurnalas
+    moderation_subscriptions_logs:
+      title: Prenumeratų moderavimo įrašai
     relays:
       add_new: Pridėti naują pamainą
       bidirectional: Dvikryptis
@@ -589,7 +610,7 @@ lt:
         create_and_unresolve: Atidaryti su rašteliu
         delete: Ištrinti
         placeholder: Apibūdink, kokių veiksmų imtasi arba kitokie atnaujinimai..
-      notes_description_html: Peržiūrėk ir palik pastabas kitiems prižiūrėtojams ir savo būsimam aš
+      notes_description_html: Peržiūrėk ir palik pastabas kitiems moderatoriams
       reopen: Atidaryti skundą
       report: 'Skundas #%{id}'
       reported_account: Reportuota paskyra
@@ -614,15 +635,22 @@ lt:
         manage_appeals_description: Suteikia vartotojams galimybę peržiūrėti apeliacijas dėl moderatorių veiksmų
         manage_invites: Tvarkyti kvietimus
         manage_invites_description: Leidžia naudotojams naršyti ir deaktyvuoti kvietimų nuorodas.
-        manage_reports_description: Suteikia vartotojams galimybę peržiūrėti ataskaitas ir moderavimo veiksmus, nukreiptus prieš juos
-        manage_rules_description: Leidžia vartotojams keisti serverio taisykles
+        manage_reports_description: Suteikia naudotojams galimybę peržiūrėti ataskaitas ir moderavimo veiksmus, nukreiptus prieš juos
+        manage_rules_description: Leidžia naudotojams keisti serverio taisykles
         manage_taxonomies_description: Leidžia naudotojams peržiūrėti tendencingą turinį ir atnaujinti grotažymių nustatymus
-        manage_user_access_description: Leidžia vartotojams išjungti kitų vartotojų dviejų veiksnių autentifikavimą, pakeisti jų el. pašto adresą ir atkurti jų slaptažodį
+        manage_user_access_description: Leidžia naudotojams išjungti kitų naudotojų dvigubo tapatybės nustatymą, pakeisti el. pašto adresą ir iš naujo nustatyti slaptažodį
     rules:
       add_new: Pridėti taisyklę
       add_translation: Pridėti vertimą
       description_html: Nors dauguma teigia, kad perskaitė paslaugų teikimo sąlygas ir su jomis sutinka, paprastai žmonės jas perskaito tik tada, kai kyla problema. <strong>Padarykite, kad jūsų serverio taisykles būtų lengviau peržvelgti iš pirmo žvilgsnio, pateikdami jas paprastu sąrašu su punkteliais.</strong> Stenkitės, kad atskiros taisyklės būtų trumpos ir paprastos, tačiau taip pat stenkitės jų neskaidyti į daug atskirų punktų.
       translations_explanation: Jei norite, galite pridėti taisyklių vertimus. Jei vertimo nėra, bus rodoma numatytoji reikšmė. Visada užtikrinkite, kad pateiktas vertimas atitiktų numatytąją reikšmę.
+    server_checks:
+      checks:
+        elastic_search:
+          pending:
+            lead:
+              analysis_index_mismatch_html: "„Elasticsearch“ indekso analizatoriaus nustatymai yra pasenę. Prašome paleisti komandą <code>tootctl search deploy --only-mapping --only=%{mismatched_specifications_indexes_str}</code>"
+              index_mismatch_html: "„Elasticsearch“ indeksų atvaizdavimai yra pasenę. Prašome paleisti komandą <code>tootctl search deploy --only=%{mismatched_indexes_str}</code>"
     settings:
       about:
         manage_rules: Tvarkyti serverio taisykles
@@ -653,11 +681,11 @@ lt:
         hints:
           about_html: Puslapis, kuriame pateikiamas šio serverio aprašymas, kontaktinė informacija, taisyklės ir kita informacija.
       registrations:
-        moderation_recommandation: Prieš atidarant registraciją visiems, įsitikink, kad turi tinkamą ir reaguojančią prižiūrėjimo komandą!
+        moderation_recommandation: Prieš atidarant registraciją visiems, įsitikink, kad turi tinkamą ir reaguojančią moderatorių komandą!
       registrations_mode:
         modes:
           approved: Registracijai privalomas patvirtinimas
-        warning_hint: Rekomenduojame naudoti „Registracijai privalomas patvirtinimas“, nebent esi tikras (-a), kad tavo prižiūrėjimo komanda gali laiku apdoroti šlamštus ir kenkėjiškas registracijas.
+        warning_hint: Rekomenduojame naudoti „Registracijai privalomas patvirtinimas“, nebent esi tikras, kad tavo moderatorių komanda gali laiku apdoroti spamą ir kenkėjiškas registracijas.
       security:
         authorized_fetch: Reikalauti tapatybės nustatymo iš federacinių serverių
         authorized_fetch_overridden_hint: Šiuo metu negali pakeisti šio nustatymo, nes jį pakeičia aplinkos kintamasis.
@@ -685,7 +713,7 @@ lt:
       deleted: Ištrinta
       favourites: Mėgstami
       history: Versijų istorija
-      in_reply_to: Atsakydant į
+      in_reply_to: Atsakant į
       language: Kalba
       media:
         title: Medija
@@ -932,8 +960,8 @@ lt:
       accept: Priimti
       back: Grįžti
       invited_by: 'Gali prisijungti prie %{domain} pagal kvietimą, kurį gavai iš:'
-      preamble: Tai nustatė ir taiko %{domain} prižiūrėtojai.
-      preamble_invited: Prieš tęsiant, atsižvelk į pagrindines taisykles, kurias nustatė %{domain} prižiūrėtojai.
+      preamble: Šias taisykles nustato ir užtikrina %{domain} moderatoriai.
+      preamble_invited: Prieš tęsiant, atsižvelk į pagrindines taisykles, kurias nustatė %{domain} moderatoriai.
       title: Kelios pagrindinės taisyklės.
       title_invited: Esi pakviestas.
     security: Apsauga
@@ -967,6 +995,8 @@ lt:
     confirm: Tęsti
     hint_html: "<strong>Patarimas:</strong> artimiausią valandą daugiau neprašysime tavo slaptažodžio."
     prompt: Patvirtink slaptažodį, kad tęstumei
+  color_theme:
+    pink: Rožinė
   datetime:
     distance_in_words:
       about_x_hours: "%{count} val"
@@ -1143,7 +1173,7 @@ lt:
       disabled_account: Po to tavo dabartine paskyra nebus galima naudotis visiškai. Tačiau turėsi prieigą prie duomenų eksporto ir pakartotinio aktyvavimo.
       redirect: Jūsų dabartinės paskyros profilis bus atnaujintas, įtraukiant pranešimą apie nukreipimą, ir bus pašalintas iš paieškos rezultatų
   moderation:
-    title: Prižiūrėjimas
+    title: Moderacija
   notification_mailer:
     favourite:
       body: 'Tavo įrašą pamėgo %{name}:'
@@ -1198,6 +1228,8 @@ lt:
     prev: Ankstesnis
   polls:
     errors:
+      duration_too_long: per toli ateityje
+      duration_too_short: per anksti
       over_character_limit: negali būti ilgesnis nei %{max} simbolių
   preferences:
     other: Kita
@@ -1219,7 +1251,10 @@ lt:
     title: Palieki %{instance}
   relationships:
     activity: Paskyros aktyvumas
+    confirm_follow_selected_followers: Ar tikrai norite sekti pasirinktus sekėjus?
+    confirm_remove_selected_followers: Ar tikrai norite pašalinti pasirinktus sekėjus?
     dormant: Neaktyvus
+    follow_selected_followers: Sekti pasirinktus sekėjus
     followers: Sekėjai
     following: Sekama
     invited: Pakviestas
@@ -1229,6 +1264,8 @@ lt:
     mutual: Bendri
     primary: Pirminis
     relationship: Sąryšis
+    remove_selected_domains: Pašalinti visus sekėjus iš pasirinktų domenų
+    remove_selected_followers: Pašalinti pasirinktus sekėjus
     status: Paskyros būsena
   relay_preferences:
     relay: Perdavimas
@@ -1293,7 +1330,7 @@ lt:
   severed_relationships:
     download: Atsisiųsti (%{count})
     lost_followers: Prarasti sekėjai
-    preamble: Užblokavus domeną arba prižiūrėtojams nusprendus pristabdyti nuotolinio serverio veiklą, gali prarasti sekimus ir sekėjus. Kai taip atsitiks, galėsi atsisiųsti nutrauktų sąryšių sąrašus, kad juos patikrinti ir galbūt importuoti į kitą serverį.
+    preamble: Užblokavus domeną arba moderatoriams nusprendus suspenduoti nuotolinio serverio veiklą, gali prarasti sekimus ir sekėjus. Kai taip atsitiks, galėsi atsisiųsti nutrauktų ryšių sąrašus, kad juos patikrinti ir galbūt importuoti į kitą serverį.
     type: Įvykis
   statuses:
     attached:
@@ -1316,8 +1353,9 @@ lt:
       quoted_user_not_mentioned: Privačiame paminėjime negalima cituoti citatoje nepaminėto vartotojo.
     over_character_limit: pasiektas %{max} simbolių limitas
     pin_errors:
+      direct: Įrašų, kuriuos mato tik paminėti vartotojai, negalima prisegti
       limit: Jūs jau prisegėte maksimalų toot'ų skaičų
-      ownership: Kitų vartotojų toot'ai negali būti prisegti
+      ownership: Kito vartotojo įrašo negalima prisegti
       reblog: Žinutės, kuriomis pasidalinta, negali būti papildomai prisegtos
     quote_error:
       not_available: Įrašas nepasiekiamas
@@ -1338,6 +1376,8 @@ lt:
     explanation: Automatinis ištrynimas atliekamas su žemu prioritetu. Gali būti vėlavimas tarp amžiaus ribos pasiekimo ir ištrynimo.
     ignore_reblogs: Ignoruoti pasidalinimus
     interaction_exceptions_explanation: Įrašai, kurie laikinai viršija mėgstamų ar pasidalinimų ribą, gali būti išsaugomi net jei vėliau jie sumažėja.
+    keep_pinned: Palikti prisegtus įrašus
+    keep_pinned_hint: Neištrina nė vieno iš jūsų prisegtų įrašų
     keep_polls_hint: Neištrina jokių tavo apklausų
     keep_self_bookmark: Laikyti įrašus, kuriuos pažymėjai su žyma
     keep_self_bookmark_hint: Neištrina tavo pačių įrašų, jei esi juos pažymėjęs (-usi)
@@ -1399,7 +1439,7 @@ lt:
         sensitive: Nuo šiol visi jūsų įkelti medijos failai bus pažymėti kaip konfidencialūs ir paslėpti už įspėjimo, kurį reikia patvirtinti paspaudimu.
       subject:
         disable: Jūsų paskyra %{acct} buvo užšaldyta
-        none: Įspėjmas vartotojui %{acct}
+        none: Įspėjmas naudotojui %{acct}
         silence: Jūsų paskyra %{acct} buvo limituota
         suspend: Jūsų paskyra %{acct} buvo užrakinta
       title:
@@ -1426,7 +1466,7 @@ lt:
       feature_creativity: Mastodon palaiko garso, vaizdo įrašus ir paveikslėlių įrašus, prieinamumus aprašymus, apklausas, turinio įspėjimus, animuotus avatarus, pasirinktinius jaustukus, miniatiūrų apkarpymo valdymą ir dar daugiau, kad galėtum išreikšti save internete. Nesvarbu, ar publikuoji savo kūrybą, muziką, ar tinklalaidę, Mastodon tau padės.
       feature_creativity_title: Neprilygstamas kūrybiškumas
       feature_moderation: Mastodon grąžina sprendimų priėmimą į tavo rankas. Kiekvienas serveris kuria savo taisykles ir nuostatus, kurie yra įgyvendinami vietoje, o ne iš viršaus į apačią, kaip įmonių socialinėje medijoje, todėl ši sistema lanksčiausiai reaguoja į skirtingų žmonių grupių poreikius. Prisijunk prie serverio su taisyklėmis, su kuriomis sutinki, arba talpink savo serverį.
-      feature_moderation_title: Prižiūrėjimas taip, kaip turėtų būti
+      feature_moderation_title: Moderavimas - toks, koks turėtų būti
       follow_action: Sekti
       follow_step: Sekti įdomius žmones – tai, kas yra Mastodon.
       follow_title: Suasmenink savo pagrindinį srautą

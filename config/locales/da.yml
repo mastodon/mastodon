@@ -837,6 +837,11 @@ da:
       delete: Slet
       destroyed_msg: Slettede moderationsabonnement
       empty: Der er endnu ikke abonneret på nogen moderationsliste.
+      errors:
+        incompatible_format: Mastodon kunne ikke genkende dokumentet på den angivne URL.
+        incompatible_json: JSON-dokumentet på den angivne URL er ikke kompatibelt med denne version af Mastodon.
+        invalid_json: JSON-dokumentet på den angivne URL er fejlformateret.
+        unable_to_fetch: Der opstod en fejl under forsøget på at hente den angivne URL.
       last_synced_at: Sidst synkroniseret
       list_action: Abonnementstype
       list_actions:
@@ -873,6 +878,7 @@ da:
         empty: Dette abonnement har endnu ingen anbefaling.
         title: 'Moderationsabonnement: %{name}'
       subscription_type: Abonnementstype
+      subscription_type_hint: Her angives, hvilket format og hvilken protokol der skal bruges til at hente dette abonnement. Dette bør normalt ikke ændres i løbet af et abonnements gyldighedsperiode. Du bør kun ændre det, hvis du ved, hvad du gør.
       subscription_types:
         csv_list: CSV
         json: JSON

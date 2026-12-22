@@ -677,13 +677,19 @@ is:
           title: Villuleita bakrakningar (callbacks)
       providers:
         active: Virkt
+        add_new: Bæta við veitu
         base_url: Grunnslóð
         callback: Bakrakning (callback)
         capabilities: Réttindi
         delete: Eyða
         edit: Breyta þjónustuaðila
+        enable: Virkja
+        enable_provider: Virkja FASP
+        enabled: Það tókst að virkja FASP.
+        enabling_failed: Það mistókst að virkja FASP. Það gæti verið ótiltækt tímabundið.
         name: Nafn
         providers: Þjónustuaðilar
+        register: Skrá
         sign_in: Skrá inn
         status: Staða
         title: Fediverse Auxiliary Service Providers þjónustuaðilar
@@ -847,6 +853,8 @@ is:
         apply_advisories: Virkjar ráðleggingar sjálfvirkt
         apply_advisories_safely: Virkjar sjálfvirkt ráðleggingar sem ekki rjúfa vensl
         apply_retractions: Virkjar afturkallanir sjálfvirkt
+      preflight:
+        continue: Halda áfram
       priority: Forgangur
       priority_hint: Umsjónaráskriftir eru metnar í forgangsröð, áskriftir með lægra númeri fara fram fyrir áskriftir með hærra númer.
       retract_automatically: Afturkalla ráðleggingar sjálfkrafa
@@ -856,6 +864,10 @@ is:
         edit: Breyta áskrift
         empty: Þessi áskrift er enn ekki með neinar ráðleggingar.
         title: 'Umsjónaráskrift: %{name}'
+      subscription_type: Tegund áskriftar
+      subscription_types:
+        csv_list: CSV
+        json: JSON
       tabs:
         logs: Atvikaskrár
         subscriptions: Áskriftir
