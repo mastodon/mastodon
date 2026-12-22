@@ -119,6 +119,15 @@ RSpec.describe DeleteAccountService do
         end
       end
     end
+
+    context 'with attribution domains' do
+      let(:account) { Fabricate(:account, attribution_domains: ['example.com']) }
+
+      it 'clears the attribution domains of the retained account' do
+        expect { described_class.new.call(account, reserve_username: true) }
+          .to change { account.reload.attribution_domains }.from(['example.com']).to([])
+      end
+    end
   end
 
   describe '#call on remote account', :inline_jobs do
