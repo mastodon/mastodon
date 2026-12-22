@@ -17,6 +17,8 @@ module RecommendedComponent
         safe_join([raw_label_text, ' ', text(options[:recommended])])
       }
     end
+
+    nil
   end
 
   def text(value)
