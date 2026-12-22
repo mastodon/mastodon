@@ -244,6 +244,40 @@ on(
   },
 );
 
+const onChangeEmailNotificationToReporter = (target: HTMLInputElement) => {
+  //   const emailText = document.querySelectorAll<HTMLLIElement>(
+  //     '#reporter-mail-content .email',
+  //   );
+  //
+  //   emailText.forEach((element) => {
+  //     if (!target.checked) {
+  //       element.style.display = 'none';
+  //     } else {
+  //       element.style.display = 'list-item';
+  //     }
+  //   });
+
+  const mailContent = document.getElementById(
+    'reporter-mail-content',
+  ) as HTMLElement;
+
+  if (!target.checked) {
+    mailContent.hidden = true;
+  } else {
+    mailContent.hidden = false;
+  }
+};
+
+on(
+  'change',
+  'input#admin_account_action_send_email_notification_to_reporter',
+  ({ target }) => {
+    if (target instanceof HTMLInputElement) {
+      onChangeEmailNotificationToReporter(target);
+    }
+  },
+);
+
 const onChangeAccountActionSelection = (target: HTMLSelectElement) => {
   const accountAction = target.value;
   if (!target.value) return;
