@@ -40,7 +40,11 @@ export const ComposeUpload: React.FC<
 
   const handleAltEdit = useCallback(() => {
     dispatch(
-      openModal({ modalType: 'FOCAL_POINT', modalProps: { mediaId: id } }),
+      openModal({
+        modalType: 'FOCAL_POINT',
+        modalProps: { mediaId: id },
+        ignoreFocus: true,
+      }),
     );
   }, [dispatch, id]);
 
@@ -162,7 +166,11 @@ export const ComposeAudioUpload: React.FC<{
 
   const handleAltEdit = useCallback(() => {
     dispatch(
-      openModal({ modalType: 'FOCAL_POINT', modalProps: { mediaId: id } }),
+      openModal({
+        modalType: 'FOCAL_POINT',
+        modalProps: { mediaId: id },
+        ignoreFocus: true,
+      }),
     );
   }, [dispatch, id]);
 
