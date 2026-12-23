@@ -94,7 +94,7 @@ gem 'tty-prompt', '~> 0.23', require: false
 gem 'tzinfo-data', '~> 1.2023'
 gem 'uts58', '~> 0.2.6'
 gem 'webauthn', '~> 3.0'
-gem 'webpush', github: 'mastodon/webpush', ref: '9810fb5877495d4f999aac3d4e4cb15c14ca9bff'
+gem 'webpush', github: 'mastodon/webpush', ref: '347a19c1d0c24484aa2bada3593dafaed0a2eb89'
 
 gem 'json', '< 3'
 gem 'json-canonicalization', '~> 1.0'
