@@ -678,6 +678,10 @@ is:
       providers:
         active: Virkt
         add_new: Bæta við veitu
+        added: Það tókst að bæta FASP við. Nú er hægt að virkja það.
+        adding_failed: Annað hvort svarar þjónninn ekki eða hann er ekki FASP. Athugaðu heiti þjónsins.
+        already_exists: Ekki er hægt að bæta FASP við því það er þegar til staðar.
+        back_to_list: Til baka í FASP-yfirlit
         base_url: Grunnslóð
         callback: Bakrakning (callback)
         capabilities: Réttindi
@@ -687,12 +691,16 @@ is:
         enable_provider: Virkja FASP
         enabled: Það tókst að virkja FASP.
         enabling_failed: Það mistókst að virkja FASP. Það gæti verið ótiltækt tímabundið.
+        manual_registration_required: FASP krefst handvirkrar skráningar áður en hægt er að virkja það.
+        manual_registration_successful: Handvirk skráning með FASP tókst. Nú er hægt að virkja það.
         name: Nafn
         providers: Þjónustuaðilar
         register: Skrá
         sign_in: Skrá inn
         status: Staða
         title: Fediverse Auxiliary Service Providers þjónustuaðilar
+        unused_providers: Ónotuð FASP
+        used_providers: Virkjuð FASP
       title: FASP
     follow_recommendations:
       description_html: "<strong>Að fylgja meðmælum hjálpar nýjum notendum að finna áhugavert efni á einfaldan máta</strong>. Þegar notandi hefur ekki átt í nægilegum samskiptum við aðra til að vera farinn að móta sér skoðanir á hverju hann vill fylgjast með, er mælt með að fylgjast með þessum aðgöngum. Þeir eru endurreiknaðir daglega út frá blöndu þeirra aðganga sem eru með hvað mestri þáttöku í umræðum og mesta fylgjendafjölda út frá hverju tungumáli."
@@ -829,6 +837,11 @@ is:
       delete: Eyða
       destroyed_msg: Tókst að eyða umsjónaráskrift
       empty: Ekki er enn búið að skrá neina áskrift að umsjónarlistum.
+      errors:
+        incompatible_format: Mastodon þekkir ekki JSON-skjalið á uppgefinni slóð.
+        incompatible_json: JSON-skjalið á uppgefinni slóð er ekki samhæft við þessa útgáfu af Mastodon.
+        invalid_json: JSON-skjalið á uppgefinni slóð er gallað.
+        unable_to_fetch: Villa kom upp við að sækja á uppgefna slóð.
       last_synced_at: Síðast samstillt
       list_action: Tegund áskriftar
       list_actions:
