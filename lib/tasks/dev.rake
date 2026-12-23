@@ -467,13 +467,10 @@ namespace :dev do
       report = Report.create_with(
         action_taken_at: nil
       ).find_or_create_by!(account: showcase_sidekick_account, target_account: showcase_account, comment: 'not very nice')
-
       CollectionReport.find_or_create_by!(collection: showcase_collection, report: report)
-
       CollectionReport.find_or_create_by!(collection: another_collection, report: report)
-
       Report.create_with(
-        status_ids: [10_000_028, 10_000_027],
+        status_ids: [10_000_029],
         action_taken_at: nil
       ).find_or_create_by!(account: showcase_sidekick_account, target_account: showcase_account, comment: 'very unique comment')
     end

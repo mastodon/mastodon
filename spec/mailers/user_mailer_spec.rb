@@ -235,6 +235,18 @@ RSpec.describe UserMailer do
     end
   end
 
+  describe '#report_action_notification' do
+    let(:report) { Fabricate(:report, account: receiver.account) }
+    let(:mail) { described_class.report_action_notification(receiver, report, report.target_account.pretty_acct) }
+
+    it 'renders report notification' do
+      receiver.update!(locale: nil)
+
+      expect { mail.deliver }.to send_email(subject: I18n.t('user_mailer.reporter_notification.subject', acct: "@#{report.target_account.local_username_and_domain}"))
+      expect(mail.text_part.body).to match(I18n.t('user_mailer.reporter_notification.title'))
+    end
+  end
+
   describe '#two_factor_enabled' do
     let(:mail) { described_class.two_factor_enabled(receiver) }
 

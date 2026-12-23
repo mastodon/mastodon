@@ -107,6 +107,56 @@
                 %span.strike-card__rules__text= rule.text
         %hr.spacer/
 
+    - if report_id.present?
+      %hr.spacer/
+      %h3= t('admin.account_actions.reporter_notification_title')
+
+      .fields-group
+        = f.input :send_email_notification_to_reporter,
+                  as: :boolean,
+                  wrapper: :with_label
+
+      #reporter-mail-content{ hidden: true }
+        %h2.spacer
+
+        -# TODO: add count of other reports when first PR can be merged
+        %p.hint= t('admin.reports.summary.preview_reporter_preamble_html', acct: report.account.pretty_acct)
+        .strike-card.preview
+          %p= t 'user_mailer.reporter_notification.explanation', acct: @target_account.pretty_acct
+        %hr.spacer/
+
+        - if @warning_presets.empty?
+          .filters
+            .input.with_block_label
+              %label= t('simple_form.labels.admin_account_action.warning_preset_id')
+            .back-link
+              = link_to admin_warning_presets_path do
+                = t('simple_form.labels.admin_account_action.canned_response_back_link')
+              = material_symbol 'chevron_right'
+          %span.hint= t('simple_form.hints.admin_account_action.warning_preset_explanation')
+          %hr.spacer
+
+        - else
+          .filters
+            .input.with_block_label
+              %label= t('simple_form.labels.admin_account_action.warning_preset_id')
+            .back-link
+              = link_to admin_warning_presets_path do
+                = t('simple_form.labels.admin_account_action.canned_response_back_link')
+              = material_symbol 'chevron_right'
+          .input.with_block_label
+            %span.hint= t('simple_form.hints.admin_account_action.warning_preset')
+
+          .fields-group
+            = f.input :notification_preset_id,
+                      collection: account_action_label_and_categories_collection(@warning_presets)
+
+        .fields-group
+          = f.input :notification_text,
+                    as: :text,
+                    wrapper: :with_block_label,
+                    hint: t('simple_form.hints.admin_account_action.text')
+
   .actions
     - if report_id.present?
       = link_to t('admin.reports.cancel'), admin_report_path(report_id), class: 'button button-secondary'

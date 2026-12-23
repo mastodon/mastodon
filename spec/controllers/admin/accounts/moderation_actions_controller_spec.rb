@@ -8,7 +8,7 @@ RSpec.describe Admin::Accounts::ModerationActionsController do
   let(:user) { Fabricate(:admin_user) }
 
   before do
-    sign_in user, scope: :user
+    sign_in user
   end
 
   describe 'POST #preview' do
@@ -166,6 +166,28 @@ RSpec.describe Admin::Accounts::ModerationActionsController do
       subject { post :create, params: common_params.merge({ action => '' }) }
 
       it_behaves_like 'all action types'
+    end
+
+    context 'with multiple reports' do
+      subject { post :create, params: common_params.merge({ action => action }) }
+
+      let(:common_params) { { admin_account_action: { report_id: report.id, type: action, include_statuses: true, send_email_notification: true, send_email_notification_to_reporter: true, text: '', notification_text: 'this goes out to all mods' }, account_id: target_account_id } }
+      let(:action) { 'disable' }
+      let(:statuses) { [Fabricate(:status, account: target_account), Fabricate(:status, account: target_account)] }
+      let(:target_account_id) { target_account.id }
+      let!(:report) { Fabricate(:report, action_taken_at: nil, target_account: target_account, status_ids: statuses.map(&:id)) }
+      let!(:second_report) { Fabricate(:report, target_account: target_account, comment: 'very serious') }
+      let!(:third_report) { Fabricate(:report, target_account: target_account, comment: 'but why?') }
+
+      it 'notifies all 3 reporters about the action taken', :inline_jobs do
+        report
+        second_report
+        third_report
+        emails = capture_emails { subject }
+
+        expect(emails.size)
+          .to eq(3)
+      end
     end
   end
 end

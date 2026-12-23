@@ -8,13 +8,18 @@ class Admin::ModerationAction < Admin::BaseAction
 
   validates :report_id, presence: true
 
-  attr_accessor :warning_preset_id
+  attr_accessor :warning_preset_id,
+                :notification_preset_id,
+                :notification_text
 
   attribute :include_rule_violations, :boolean, default: true
+  attribute :send_email_notification_to_reporter, :boolean, default: false
 
   # Whether to include statuses in the strike sent to the user
   attribute :include_statuses, :boolean, default: true
   alias include_statuses? include_statuses
+
+  alias send_email_notification_to_reporter? send_email_notification_to_reporter
 
   private
 
@@ -42,6 +47,7 @@ class Admin::ModerationAction < Admin::BaseAction
   def handle_delete!
     statuses.each { |status| authorize([:admin, status], :destroy?) }
     collections.each { |collection| authorize([:admin, collection], :destroy?) }
+    reporter_ids
 
     ApplicationRecord.transaction do
       delete_statuses!
@@ -54,12 +60,14 @@ class Admin::ModerationAction < Admin::BaseAction
     end
 
     process_notification!
+    process_reporter_notification!
 
     RemovalWorker.push_bulk(status_ids) { |status_id| [status_id, { 'preserve' => target_account.local?, 'immediate' => !target_account.local? }] }
   end
 
   def handle_mark_as_sensitive!
     collections.each { |collection| authorize([:admin, collection], :update?) }
+    reporter_ids
 
     # Can't use a transaction here because UpdateStatusService queues
     # Sidekiq jobs
@@ -69,6 +77,7 @@ class Admin::ModerationAction < Admin::BaseAction
     resolve_report!
     process_strike!(:mark_statuses_as_sensitive)
     process_notification!
+    process_reporter_notification!
   end
 
   def delete_statuses!
@@ -128,7 +137,38 @@ class Admin::ModerationAction < Admin::BaseAction
     [warning_preset&.text, text].compact.join("\n\n")
   end
 
+  def text_for_reporter_notification
+    [reporter_notification_preset&.text, notification_text].compact.join("\n\n")
+  end
+
   def warning_preset
     @warning_preset ||= AccountWarningPreset.find(warning_preset_id) if warning_preset_id.present?
+  end
+
+  def reporter_notification_preset
+    @reporter_notification_preset ||= AccountWarningPreset.find(notification_preset_id) if notification_preset_id.present?
+  end
+
+  def reports
+    @reports ||= if type == 'none'
+                   with_report? ? [report] : []
+                 else
+                   target_account.targeted_reports.unresolved
+                 end
+  end
+
+  def reporter_ids
+    @reporter_ids = reports.pluck(:account_id)
+  end
+
+  def process_reporter_notification!
+    return unless send_email_notification_to_reporter?
+
+    report.update(reporter_notification_text: text_for_reporter_notification)
+
+    # accumulate all reporters from all reports
+    User.where(account_id: @reporter_ids).find_each do |user|
+      UserMailer.report_action_notification(user, @report, target_account.pretty_acct).deliver_later!
+    end
   end
 end
