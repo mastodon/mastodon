@@ -34,24 +34,12 @@ class Tag < ApplicationRecord
 
   has_one :trend, class_name: 'TagTrend', inverse_of: :tag, dependent: :destroy
 
-  HASHTAG_SEPARATORS = "_\u00B7\u30FB\u200c"
-  HASHTAG_FIRST_SEQUENCE_CHUNK_ONE = "[[:word:]_][[:word:]#{HASHTAG_SEPARATORS}]*[[:alpha:]#{HASHTAG_SEPARATORS}]".freeze
-  HASHTAG_FIRST_SEQUENCE_CHUNK_TWO = "[[:word:]#{HASHTAG_SEPARATORS}]*[[:word:]_]".freeze
-  HASHTAG_FIRST_SEQUENCE = "(#{HASHTAG_FIRST_SEQUENCE_CHUNK_ONE}#{HASHTAG_FIRST_SEQUENCE_CHUNK_TWO})".freeze
-  HASHTAG_LAST_SEQUENCE = '([[:word:]_]*[[:alpha:]][[:word:]_]*)'
-  HASHTAG_NAME_PAT = "#{HASHTAG_FIRST_SEQUENCE}|#{HASHTAG_LAST_SEQUENCE}".freeze
-  HASHTAG_LENGTH_LIMIT = 512
-
-  HASHTAG_RE = /(?<=^|[[:space:]])[#＃](#{HASHTAG_NAME_PAT})/
-  HASHTAG_NAME_RE = /\A(#{HASHTAG_NAME_PAT})\z/i
-  HASHTAG_INVALID_CHARS_RE = /[^[:alnum:]\u0E47-\u0E4E#{HASHTAG_SEPARATORS}]/
-
   RECENT_STATUS_LIMIT = 1000
   RECENT_STATUS_MAX_AGE = 1.year
 
-  validates :name, length: { maximum: HASHTAG_LENGTH_LIMIT }, on: :create
-  validates :name, presence: true, format: { with: HASHTAG_NAME_RE }
-  validates :display_name, format: { with: HASHTAG_NAME_RE }
+  validates :name, length: { maximum: Hashtag::LENGTH_LIMIT }, on: :create
+  validates :name, presence: true, format: { with: Hashtag::NAME_RE }
+  validates :display_name, format: { with: Hashtag::NAME_RE }
   validate :validate_name_change, on: :update, if: :name_changed?
   validate :validate_display_name_change, on: :update, if: :display_name_changed?
 
@@ -70,10 +58,10 @@ class Tag < ApplicationRecord
                         }
   scope :matches_name, ->(term) { where(arel_table[:name].lower.matches(arel_table.lower("#{sanitize_sql_like(normalize_value_for(:name, term))}%"), nil, true)) } # Search with case-sensitive to use B-tree index
   scope :by_name_length, -> { order(Arel.sql('LENGTH(name)').asc, name: :asc) }
-  scope :indexable, -> { where(Arel.sql('LENGTH(name)').lteq(HASHTAG_LENGTH_LIMIT)) }
+  scope :indexable, -> { where(Arel.sql('LENGTH(name)').lteq(Hashtag::LENGTH_LIMIT)) }
 
-  normalizes :name, with: ->(value) { HashtagNormalizer.new.normalize(value) }
-  normalizes :display_name, with: ->(value) { value.gsub(HASHTAG_INVALID_CHARS_RE, '') }
+  normalizes :name, with: ->(value) { Hashtag.normalize(value) }
+  normalizes :display_name, with: ->(value) { value.gsub(Hashtag::INVALID_CHARS_RE, '') }
 
   update_index('tags', :self)
 
