@@ -86,7 +86,7 @@ class UserMailerPreview < ActionMailer::Preview
 
   # Preview this email at http://localhost:3000/rails/mailers/user_mailer/report_action_notification
   def report_action_notification
-    UserMailer.report_action_notification(User.first, Report.last)
+    UserMailer.report_action_notification(User.first, Report.last, Report.last.target_account)
   end
 
   # Preview this email at http://localhost:3000/rails/mailers/user_mailer/appeal_approved

@@ -165,10 +165,9 @@ class Admin::ModerationAction < Admin::BaseAction
     return unless send_email_notification_to_reporter?
 
     report.update(reporter_notification_text: text_for_reporter_notification)
-
     # accumulate all reporters from all reports
     User.where(account_id: @reporter_ids).find_each do |user|
-      UserMailer.report_action_notification(user, @report, target_account.pretty_acct).deliver_later!
+      UserMailer.report_action_notification(user, @report, target_account).deliver_later!
     end
   end
 end

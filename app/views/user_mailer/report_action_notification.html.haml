@@ -8,6 +8,16 @@
       %table.email-inner-card-table{ cellspacing: 0, cellpadding: 0, border: 0, role: 'presentation' }
         %tr
           %td.email-inner-card-td.email-prose
-            %p= t 'user_mailer.reporter_notification.explanation', acct: @target_account_name
+            %p
+              %strong= t('user_mailer.reporter_notification.mail.decision')
+              = t('user_mailer.reporter_notification.mail.action_taken')
+              %br/
+              %strong= t('user_mailer.reporter_notification.mail.account')
+              @#{@target_account.local_username_and_domain}
+              %br/
+              %strong= t('user_mailer.reporter_notification.mail.date')
+              = @report.action_taken_at.to_s
+
+            %p= t 'user_mailer.reporter_notification.explanation', acct: @target_account.pretty_acct
 
             = linkify(@report.reporter_notification_text)

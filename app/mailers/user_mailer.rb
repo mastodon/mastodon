@@ -171,13 +171,13 @@ class UserMailer < Devise::Mailer
     end
   end
 
-  def report_action_notification(user, report, target_account_name)
+  def report_action_notification(user, report, target_account)
     @resource = user
     @report = report
-    @target_account_name = target_account_name
+    @target_account = target_account
 
     I18n.with_locale(locale) do
-      mail subject: I18n.t('user_mailer.reporter_notification.subject', acct: "@#{report.target_account.local_username_and_domain}")
+      mail subject: I18n.t('user_mailer.reporter_notification.subject', acct: "@#{target_account.local_username_and_domain}")
     end
   end
 
