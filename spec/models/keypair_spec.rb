@@ -78,4 +78,45 @@ RSpec.describe Keypair do
       end
     end
   end
+
+  describe '#public_to_multibase' do
+    subject { keypair.public_to_multibase }
+
+    context 'with a RSA key' do
+      let(:keypair) { Fabricate(:keypair) }
+
+      it 'decodes correctly' do
+        type, pem = Multibase.decode_key_to_pem(subject)
+
+        expect(type.to_s).to eq keypair.type
+        expect(pem).to eq keypair.keypair.public_to_pem
+      end
+    end
+
+    context 'with a Ed25519 key' do
+      let(:keypair) do
+        Fabricate(:keypair, type: :ed25519, public_key: SigningKeysHelpers::PUBLIC_ED25519_TEST_KEY, private_key: SigningKeysHelpers::PRIVATE_ED25519_TEST_KEY)
+      end
+
+      it 'decodes correctly' do
+        type, pem = Multibase.decode_key_to_pem(subject)
+
+        expect(type.to_s).to eq keypair.type
+        expect(pem).to eq keypair.keypair.public_to_pem
+      end
+    end
+
+    context 'with a ML-DSA-44 key' do
+      let(:keypair) do
+        Fabricate(:keypair, type: :'ml-dsa-44', public_key: SigningKeysHelpers::PUBLIC_MLDSA44_TEST_KEY, private_key: SigningKeysHelpers::PRIVATE_MLDSA44_TEST_KEY)
+      end
+
+      it 'decodes correctly' do
+        type, pem = Multibase.decode_key_to_pem(subject)
+
+        expect(type.to_s).to eq keypair.type
+        expect(pem).to eq keypair.keypair.public_to_pem
+      end
+    end
+  end
 end
