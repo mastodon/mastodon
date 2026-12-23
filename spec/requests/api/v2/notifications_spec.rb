@@ -439,6 +439,7 @@ RSpec.describe 'Notifications' do
 
     before do
       Fabricate(:notification, account: user.account)
+      Fabricate(:notification_request, account: user.account)
     end
 
     it_behaves_like 'forbidden for wrong scope', 'read read:notifications'
@@ -447,6 +448,7 @@ RSpec.describe 'Notifications' do
       subject
 
       expect(user.account.reload.notifications).to be_empty
+      expect(user.account.notification_requests).to be_empty
       expect(response).to have_http_status(200)
       expect(response.content_type)
         .to start_with('application/json')

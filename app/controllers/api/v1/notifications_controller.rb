@@ -34,6 +34,7 @@ class Api::V1::NotificationsController < Api::BaseController
 
   def clear
     current_account.notifications.delete_all
+    current_account.notification_requests.delete_all
     render_empty
   end
 
