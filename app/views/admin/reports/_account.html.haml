@@ -1,0 +1,18 @@
+.report-card
+  .report-card__profile
+    = render 'application/account_link', account:, path: admin_account_path(account.id)
+    .report-card__profile__stats
+      = link_to t('admin.reports.account.notes', count: account.targeted_moderation_notes.count), admin_account_path(account.id)
+      %br/
+      - if account.suspended?
+        %span.red= t('admin.accounts.suspended')
+      - elsif account.deleted?
+        %span.red= t('admin.accounts.deleted')
+      - elsif account.silenced?
+        %span.red= t('admin.accounts.silenced')
+      - elsif account.user_disabled?
+        %span.red= t('admin.accounts.disabled')
+      - else
+        %span.neutral= t('admin.accounts.no_limits_imposed')
+  .report-card__summary
+    = render partial: 'report', collection: reports
