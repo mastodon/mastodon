@@ -33,6 +33,7 @@ import { useAppSelector, useAppDispatch } from 'mastodon/store';
 import { assetHost } from 'mastodon/utils/config';
 
 import { InfoButton } from './components/info_button';
+import { getOcrLanguage } from './ocr_language';
 
 const messages = defineMessages({
   placeholderVisual: {
@@ -357,7 +358,8 @@ export const AltTextModal = forwardRef<ModalRef, Props & Partial<RestoreProps>>(
             // eslint-disable-next-line import/no-extraneous-dependencies
             import('tesseract.js-core/tesseract-core.wasm.js?url'),
           ]);
-          const worker = await createWorker('eng', 1, {
+          const language = getOcrLanguage(lang);
+          const worker = await createWorker(language, 1, {
             workerPath: tesseractWorkerPath.default,
             corePath: tesseractCorePath.default,
             langPath: `${assetHost}/ocr/lang-data`,
@@ -377,7 +379,7 @@ export const AltTextModal = forwardRef<ModalRef, Props & Partial<RestoreProps>>(
         .catch(() => {
           setIsDetecting(false);
         });
-    }, [setDescription, setIsDetecting, media]);
+    }, [setDescription, setIsDetecting, media, lang]);
 
     useImperativeHandle(
       ref,
