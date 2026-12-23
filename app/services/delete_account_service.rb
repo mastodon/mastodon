@@ -249,6 +249,7 @@ class DeleteAccountService < BaseService
     @account.display_name        = ''
     @account.note                = ''
     @account.fields              = []
+    @account.attribution_domains = []
     @account.statuses_count      = 0
     @account.followers_count     = 0
     @account.following_count     = 0
