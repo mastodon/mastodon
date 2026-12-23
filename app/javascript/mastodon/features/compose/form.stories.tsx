@@ -23,6 +23,7 @@ const meta = {
           'image/png',
           'image/gif',
           'image/webp',
+          'image/jxl',
           'video/mp4',
           'video/quicktime',
           'video/ogg',
