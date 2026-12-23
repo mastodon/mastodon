@@ -108,6 +108,9 @@ pt-BR:
       follow_recommendations:
         allowed: Permitido
         suppress: Suprimir qualquer recomendação de seguir
+        suppressed: Suprimida
+        title: Recomendações de contas
+        unsuppress: Restaurar recomendação de contas
       followers: Seguidores
       follows: Seguindo
       header: Capa
@@ -153,6 +156,7 @@ pt-BR:
       push_subscription_expires: Inscrição PuSH expira
       redownload: Atualizar perfil
       redownloaded_msg: O perfil de %{username} foi atualizado a partir da origem
+      registration_app: Aplicativo utilizado para registro
       reject: Rejeitar
       rejected_msg: O pedido de registro de %{username} foi rejeitado
       remote_suspension_irreversible: Os dados desta conta foram excluídos de forma irreversível.
@@ -236,6 +240,7 @@ pt-BR:
         destroy_account: Excluir dados da conta
         destroy_announcement: Excluir anúncio
         destroy_canonical_email_block: Excluir bloqueio de e-mail
+        destroy_collection: Excluir Coleção
         destroy_custom_emoji: Excluir emoji personalizado
         destroy_domain_allow: Excluir permissão de domínio
         destroy_domain_block: Excluir bloqueio de domínio
@@ -250,9 +255,11 @@ pt-BR:
         disable_2fa_user: Desativar autenticação de dois fatores
         disable_custom_emoji: Desativar emoji personalizado
         disable_relay: Desativar Retransmissão
+        disable_sign_in_token_user: Desabilitar autenticação por token de Email
         disable_user: Desativar usuário
         enable_custom_emoji: Ativar emoji personalizado
         enable_relay: Ativar Retransmissão
+        enable_sign_in_token_user: Habilitar autenticação por token de Email
         enable_user: Ativar usuário
         memorialize_account: Converter conta em memorial
         promote_user: Promover usuário
@@ -260,6 +267,7 @@ pt-BR:
         reject_appeal: Rejeitar recurso
         reject_user: Rejeitar usuário
         remove_avatar_user: Remover imagem de perfil
+        remove_header_user: Remover cabeçalho
         reopen_report: Reabrir denúncia
         resend_user: Reenviar o e-mail de confirmação
         reset_password_user: Redefinir a senha
@@ -273,11 +281,13 @@ pt-BR:
         unsilence_account: Desfazer silenciar conta
         unsuspend_account: Remover suspensão de conta
         update_announcement: Editar anúncio
+        update_collection: Atualizar Coleção
         update_custom_emoji: Editar Emoji Personalizado
         update_domain_block: Atualizar bloqueio de domínio
         update_ip_block: Atualizar regra de IP
         update_report: Atualizar denúncia
         update_status: Editar publicação
+        update_tag: Atualizar Hashtag
         update_user_role: Atualizar cargo
         update_username_block: Atualizar regra de usuário
       actions:
@@ -295,6 +305,7 @@ pt-BR:
         create_domain_block_html: "%{name} bloqueou o domínio %{target}"
         create_email_domain_block_html: "%{name} bloqueou o domínio de e-mail %{target}"
         create_ip_block_html: "%{name} criou a regra para o IP %{target}"
+        create_moderation_subscription_html: "%{name} criou a assinatura de moderação %{target}"
         create_relay_html: "%{name} criou uma retransmissão %{target}"
         create_unavailable_domain_html: "%{name} parou a entrega ao domínio %{target}"
         create_user_role_html: "%{name} criou o cargo %{target}"
@@ -310,6 +321,7 @@ pt-BR:
         destroy_email_domain_block_html: "%{name} desbloqueou o domínio de e-mail %{target}"
         destroy_instance_html: "%{name} purgou o domínio %{target}"
         destroy_ip_block_html: "%{name} excluiu a regra para o IP %{target}"
+        destroy_moderation_subscription_html: "%{name} excluiu a assinatura de moderação %{target}"
         destroy_relay_html: "%{name} excluiu uma retransmissão %{target}"
         destroy_status_html: "%{name} removeu a publicação de %{target}"
         destroy_unavailable_domain_html: "%{name} retomou a entrega ao domínio %{target}"
@@ -318,9 +330,11 @@ pt-BR:
         disable_2fa_user_html: "%{name} desativou a exigência da autenticação de dois fatores para o usuário %{target}"
         disable_custom_emoji_html: "%{name} desativou o emoji %{target}"
         disable_relay_html: "%{name} desativou uma retransmissão %{target}"
+        disable_sign_in_token_user_html: "%{name} desativou a autenticação por token de Email para %{target}"
         disable_user_html: "%{name} desativou o login para %{target}"
         enable_custom_emoji_html: "%{name} ativou o emoji %{target}"
         enable_relay_html: "%{name} ativou uma retransmissão %{target}"
+        enable_sign_in_token_user_html: "%{name} ativou a autenticação por token de Email para %{target}"
         enable_user_html: "%{name} ativou o login para %{target}"
         listable_tag_html: pode ser sugerido
         memorialize_account_html: "%{name} transformou a conta de %{target} em um memorial"
@@ -332,6 +346,7 @@ pt-BR:
         reject_appeal_html: "%{name} rejeitou a revisão da decisão da moderação em %{target}"
         reject_user_html: "%{name} rejeitou a inscrição de %{target}"
         remove_avatar_user_html: "%{name} removeu a imagem de perfil de %{target}"
+        remove_header_user_html: "%{name} removeu o cabeçalho do perfil de %{target}"
         reopen_report_html: "%{name} reabriu a denúncia %{target}"
         resend_user_html: "%{name} reenviou um e-mail de confirmação para %{target}"
         reset_password_user_html: "%{name} redefiniu a senha de %{target}"
@@ -356,10 +371,18 @@ pt-BR:
         update_user_role_html: "%{name} alterou o cargo %{target}"
         update_username_block_html: "%{name} Atualizou a regra para nomes de usuários contendo %{target}"
         usable_tag_html: pode ser usado;
+      automated_actions:
+        create_domain_allow_html: Federação com domínio %{target} permitida automaticamente
+        create_domain_block_html: Domínio %{target} automaticamente bloqueado
+        destroy_domain_allow_html: Federação com domínio %{target} automaticamente bloqueada
+        destroy_domain_block_html: Domínio %{target} automaticamente desbloqueado
+        update_domain_block_html: Bloqueio do domínio %{target} automaticamente atualizado
       deleted_account: conta excluída
+      deleted_suggestion: uma inscrição de moderação excluída
       empty: Nenhum registro encontrado.
       filter_by_action: Filtrar por ação
       filter_by_user: Filtrar por usuário
+      suggested_by_html: Ação sugerida por %{subscription}
       title: Auditar histórico
       unavailable_instance: "(nome de domínio indisponível)"
     announcements:
@@ -448,6 +471,9 @@ pt-BR:
       pending_reports_html:
         one: "<strong>%{count}</strong> denúncia pendente"
         other: "<strong>%{count}</strong> denúncias pendentes"
+      pending_server_checks_html:
+        one: Há <strong>%{count}</strong> questão pendente no servidor. Consulte a <a href="%{url}">página de Saúde do Servidor</a> para mais detalhes.
+        other: Há <strong>%{count}</strong> questões pendentes no servidor. Consulte a <a href="%{url}">página de Saúde do Servidor</a> para mais detalhes.
       pending_tags_html:
         one: "<strong>%{count}</strong> hashtag pendente"
         other: "<strong>%{count}</strong> hashtags pendentes"
@@ -475,6 +501,11 @@ pt-BR:
       undo: Bloquear federação com domínio
     domain_blocks:
       add_new: Adicionar novo bloqueio de domínio
+      confirm_downgrade:
+        cancel: Cancelar
+        confirm: Reduzir severidade
+        preamble_html: Você está prestes a reduzir a severidade do bloqueio existente de <strong>%{domain}</strong> e seus subdomíninos.
+        title: Confirmar redução de severidade do bloqueio do domínio %{domain}
       confirm_suspension:
         cancel: Cancelar
         confirm: Suspender
@@ -588,7 +619,7 @@ pt-BR:
           hint: Exclui permanentemente todos os emails em todas as listas de envio
           title: Excluir todos os dados
         title: Zona de perigo
-      disabled_msg: Assinaturas de email foram desativadas com sucesso.
+      disabled_msg: Inscrições de email foram desativadas com sucesso.
       index:
         disabled:
           cannot_be_enabled: Seu provedor técnico não ativou este recurso para seu servidor.
@@ -613,7 +644,7 @@ pt-BR:
           important_information: Informações importantes
           list:
             1_permission_explanation: Assim que este recurso for ativado, as contas com as permissões designadas podem adicionar um formulário de coleção de e-mails em seus perfis.
-            2_feature_explanation: Quando os visitantes registrarem no perfil da conta e confirmarem a assinatura, eles receberam atualizações por e-mail caso a conta publique.
+            2_feature_explanation: Quando os visitantes registrarem no perfil da conta e confirmarem a inscrição, eles receberam atualizações por e-mail caso a conta publique.
             3_privacy_policy_warning: Admins do servidor terão acesso aos PII (e-mails) coletados. Como tal, a política de privacidade e termos de serviço do servidor deve ser atualizada antes de usar este recurso.
             4_cost_warning: Os e-mails talvez sofram uma taxa dependendo da hospedagem. Entre em contato com o hóspede antes de ativá-lo, já que este recurso talvez aumente drasticamente a quantidade de e-mails enviados ao servidor.
     export_domain_allows:
@@ -633,6 +664,8 @@ pt-BR:
       no_file: Nenhum arquivo selecionado
     fasp:
       capabilities:
+        activation_msg: Capacidade ativada com sucesso.
+        deactivation_msg: Capacidade desativada com sucesso.
         disable: Desativar
         enable: Ativar
       debug:
@@ -644,15 +677,30 @@ pt-BR:
           title: Depurar Callbacks
       providers:
         active: Ativo
+        add_new: Incluir provedor
+        added: O novo FASP foi incluído com sucesso. Você já pode ativá-lo.
+        adding_failed: O servidor não está respondendo ou não é um FASP. Por favor verifique o endereço.
+        already_exists: FASP não pode ser incluído porque já existe.
+        back_to_list: Voltar à visão geral de FASP
         base_url: URL Base
         callback: Callback
+        capabilities: Capacidades
         delete: Excluir
         edit: Editar provedor
+        enable: Ativar
+        enable_provider: Ativar FASP
+        enabled: FASP foi ativado com sucesso.
+        enabling_failed: Falha ao ativar FASP. Pode estar temporariamente indisponível.
+        manual_registration_required: FASP exigiu registro manual antes de poder ser ativado.
+        manual_registration_successful: Registro manual com FASP bem sucedido. Já pode ser ativado.
         name: Nome
         providers: Provedores
+        register: Registrar
         sign_in: Entrar
         status: Estado
         title: Provedores de serviços auxiliares do Fediverso
+        unused_providers: FASPs não usados
+        used_providers: FASPs ativados
       title: FASP
     follow_recommendations:
       description_html: "<strong>A recomendação de contas ajuda os novos usuários a encontrar rapidamente conteúdo interessante</strong>. Quando um usuário ainda não tiver interagido o suficiente para gerar recomendações de contas, essas contas serão recomendadas. Essas recomendações são recalculadas diariamente a partir de uma lista de contas com alto engajamento e maior número de seguidores locais em uma dada língua."
@@ -663,6 +711,8 @@ pt-BR:
       title: Recomendações de contas
       unsuppress: Restaurar recomendação de contas
     instances:
+      advisories:
+        title: Recomendações de inscrições de moderação
       audit_log:
         title: Registros de auditoria recentes
         view_all: Ver todos os registros de auditoria
@@ -686,6 +736,7 @@ pt-BR:
         comment: Nota interna
         description_html: Você pode definir políticas de conteúdo que serão aplicadas a todas as contas deste domínio e a qualquer um dos seus subdomínios.
         limited_federation_mode_description_html: Você pode escolher se deseja permitir a associação com este domínio.
+        moderation_subscription: Inscrições de moderação
         policies:
           reject_media: Rejeitar mídia
           reject_reports: Rejeitar denúncias
@@ -760,22 +811,125 @@ pt-BR:
         '31556952': 1 ano
         '86400': 1 dia
         '94670856': 3 anos
+      format_error: Utilize um endereço de IP ou um bloco CIDR completos.
       new:
         title: Criar nova regra de IP
       no_ip_block_selected: Nenhuma regra de IP foi alterada pois nenhuma foi selecionada
       reset: Redefinir
       search: Buscar
       title: Regras de IP
+    moderation_subscriptions:
+      add_new: Incluir inscrição
+      advisory_action: 'Ação: %{action}'
+      advisory_actions:
+        accept: permitir
+        limit: silenciar
+        reject: suspender
+      apply_automatically: Aplicar recomendaçãoes automaticamente
+      apply_conditions:
+        always: Sempre
+        never: Nunca
+        safely: Somente se não quebrar relacionamentos
+      apply_conditions_hint:
+        always: Sempre aplicar automaticamente ações recomendadas. Use esta opção somente para listas em que você confie completamente.
+        never: Nunca aplicar automaticamente ações recomendadas. Em vez disso, sempre gerar sugestões.
+        safely: Aplicar ações recomendadas a não ser que quebrem relações de seguidores com usuários locais. Nesses casos será gerada uma sugestão.
+      delete: Excluir
+      destroyed_msg: Inscrição de moderação excluída com sucesso
+      empty: Não há nenhuma lista de moderação sendo assinada.
+      errors:
+        incompatible_format: O documento na URL fornecida não foi reconhecido pelo mastodon.
+        incompatible_json: O documento JSON na URL fornecida não é compatível com esta versão do Mastodon.
+        invalid_json: O documento JSON na URL fornecida está mal formado.
+        unable_to_fetch: Houve um erro ao tentar buscar a URL fornecida.
+      last_synced_at: Última sincronização às
+      list_action: Tipo de inscrição
+      list_actions:
+        accept: Lista de permissões
+        default: Misto (Permitir e rejeitar)
+        reject: Lista de bloqueio
+      list_actions_hint:
+        accept: Itens sem ação específica serão tratados como permitidos. Bloqueios serão ignorados.
+        default: Itens sem ação específica serão tratados como bloqueios. Bloqueios e permissões serão ambos tratados como tal.
+        reject: Itens sem ação especĩfica serão tradados como bloqueios. Permissões serão ignoradas.
+      list_actions_short:
+        accept: Lista de permissões
+        default: Misto
+        reject: Lista de bloqueios
+      name: Nome
+      new:
+        create: Assinar
+        title: Nova inscrição de moderação
+      override_unattributed: Substituir bloqueios manuais
+      override_unattributed_hint: Permitir que esta inscrição automaticamente atualize ou controle bloqueios manuais existentes ao aplicar automaticamente suas sugestões.
+      policies:
+        apply_advisories: Aplicar sugestões automaticamente
+        apply_advisories_safely: Aplica automaticamente sugestões que não rompam relacionamentos
+        apply_retractions: Aplicar revogações automaticamente
+      preflight:
+        continue: Continuar
+      priority: Prioridade
+      priority_hint: Inscrições de moderação são consideradas em ordem de prioridade, ações de inscrições com um número menor substituem aquelas de número maior.
+      retract_automatically: Revogar recomendações automaticamente
+      retract_automatically_hint: Permitir revogar ou reduzir a severidade de políticas quando a inscrição remove um item correspondente. Quando a revogação automãtica está ativada e uma recomendação equivalente existe em uma lista de prioridade mais baixa, esta será adotada. Quando a revogação automática está desativada, será gerada uma sugestão em vez disso.
+      show:
+        delete_confirm: Tem certeza que deseja excluir esta inscrição de moderação?
+        edit: Editar inscrição
+        empty: Esta inscrição não possui recomendações ainda.
+        title: 'Inscrição de moderação: %{name}'
+      subscription_type: Tipo de inscrição
+      subscription_type_hint: Isto define que formato e protocolo utilizar para buscar esta assinatura. Isto normalmente não deve mudar durante a existência da assinatura. Altere somente se você souber o que está fazendo.
+      subscription_types:
+        csv_list: CSV
+        json: JSON
+      tabs:
+        logs: Registros
+        subscriptions: Inscrições
+        suggestions: Sugestões
+      title: Inscrições de moderação
+      type: Tipo
+      types:
+        csv_list: Lista CSV
+      url: URL
+    moderation_subscriptions_logs:
+      title: Registros de inscrição de moderação
+    moderation_suggestions:
+      actions:
+        accept: Permitir
+        limit: Limitar
+        reject: Suspender
+        retract: Revogar política atual
+      applied_msg: Sugestão para %{target_key} aplicada com sucesso
+      apply_accept: Permitir
+      apply_limit: Limitar
+      apply_reject: Suspender
+      apply_retract: Revogar
+      current_states:
+        accept: atualmente permitido
+        limit: atualmente limitado
+        reject: atualmente suspenso
+      description: Abaixo estão sugestões de suas inscrições de moderação, ordenadas por prioridade.
+      destroyed_msg: Sugestão para %{target_key} descartada com sucesso
+      dismiss: Descartar sugestões
+      empty: Não há sugestões de moderação por enquanto.
+      retracted_msg: Política para %{target_key} revogada com sucesso
+      suggested_from_html: Sugerido por %{link}
+      title: Sugestões de moderação
+      unable_to_apply_msg: Não foi possível aplicar a sugestão para %{target_key}
     relationships:
       title: Relações de %{acct}
     relays:
       add_new: Adicionar novo repetidor
+      bidirectional: Bidirecional
+      broadcast: Difusão
       delete: Excluir
       description_html: Um <strong>repetidor de federação</strong> é um servidor intermediário que troca um grande volume de publicações públicas entre servidores que se inscrevem e publicam nele. <strong>Ele pode ser usado para ajudar os servidores pequenos e médios a descobrir o conteúdo pelo fediverso</strong>, que normalmente precisariam que usuários locais manualmente seguissem outras pessoas em servidores remotas.
       disable: Desativar
       disabled: Desativado
       enable: Ativar
       enabled: Ativado
+      opt_in: Inclusão voluntária
+      opt_out: Exclusão voluntária
       pending: Esperando pela aprovação do repetidor
       save_and_enable: Salvar e ativar
       setup: Configurar uma conexão de repetidor
@@ -794,8 +948,14 @@ pt-BR:
       action_taken_by: Atitude tomada por
       actions:
         delete_description_html: As publicações e/ou coleções denunciadas serão excluídas e um aviso será registrado para ajudá-lo a escalar futuras infrações pela mesma conta.
+        disable_description_html: Impedir o usuário de utilziar sua conta, mas não excluir ou ocultar seu conteúdo. Esta ação pode ser revertida. Isto encerra todas as denúncias contra esta conta.
+        force_sensitive_descption_html: Forçar todos os anexos de mídia deste usuário a serem marcados como sensíveis. Esta ação pode ser revertida. Isto encerra todas as denúncias contra esta conta.
         mark_as_sensitive_description_html: Os conteúdos de mídia em publicações denunciadas serão marcados como sensíveis e um aviso de violação será mantido para te informar sobre o agravamento caso essa mesma conta comenta infrações no futuro.
         resolve_description_html: Nenhuma ação será tomada contra a conta denunciada, nenhuma violação será guardada e a denúncia será encerrada.
+        silence_description_html: Esta conta será visível apenas para aqueles que já a seguem ou que manualmente procurarem por ela, limitando severamente seu alcance. Esta ação pode sempre ser revertida. Insto encerra todas as denúncias contra esta conta.
+        suspend_description_html: Esta conta e todo seu conteúdo ficará inacessível e será removido. Interagir com o conteúdo será impossível. Esta ação é reversível dentro de 30 dias. Insto encerra todas as denúncias contra esta conta.
+        warn_description_html: Utilize isto para enviar um alerta ao usuário, sem disparar nenhuma outra ação.
+      actions_description_html: Decidir que ação tomar para resolver esta denúncia. Se você tomar uma ação punitiva contra a conta denunciada, você poderá selecionar o que aparecerá na notificação por email que lhe será enviada, exceto se a categoria <strong>Spam</strong> estiver selecionada.
       actions_description_remote_html: Decida quais medidas tomará para resolver esta denúncia. Isso só afetará como <strong>seu servidor</strong> se comunica com esta conta remota e manipula seu conteúdo.
       actions_no_posts: Essa denúncia não tem nenhuma publicação associada para excluir
       add_to_report: Adicionar mais à denúncia
@@ -848,14 +1008,24 @@ pt-BR:
       statuses: Publicações (%{count})
       statuses_description_html: Conteúdo ofensivo será citado em comunicação com a conta denunciada
       summary:
+        account_action_preamble_html:
+          one: Da denúncia <a href="%{report_path}">#%{report}</a> com %{count} publicação selecionada
+          other: Da denúncia <a href="%{report_path}">#%{report}</a> com %{count} publicações selecionadas
+          zero: Da denúncia <a href="%{report_path}">#%{report}</a> sem nenhuma publicação selecionada
         action_preambles:
           delete_html: 'Você está prestes a <strong>remover</strong> algumas das publicações de <strong>@%{acct}</strong>. Isso irá:'
+          disable_html: 'Você está prestes a <strong>congelar</strong> a conta de <strong>@%{acct}</strong>. Isto irá:'
           mark_as_sensitive_html: 'Você está prestes a <strong>marcar</strong> algumas das publicações de <strong>@%{acct}</strong> como <strong>sensíveis</strong>. Isso irá:'
+          none_html: 'Você está prestes a <strong>alertar</strong> a conta de <strong>@%{acct}</strong>. Isto irá:'
+          sensitive_html: 'Você está prestes a <strong>marcar</strong> a conta de <strong>@%{acct}</strong> como <strong>sensível</strong>. Isto irá:'
           silence_html: 'Você está prestes a <strong>limitar</strong> <strong>a conta de @%{acct}</strong>. Isso irá:'
           suspend_html: 'Você está prestes a <strong>suspender</strong> <strong>a conta de @%{acct}</strong>. Isso irá:'
         actions:
           delete_html: Remover as publicações ofensivas
+          disable_html: Impedir o usuário de utilizar sua conta, mas não excluirá nem ocuntará seu conteúdo
           mark_as_sensitive_html: Marcar a mídia de posts ofensivos como sensível
+          none_html: Enviar um alerta para o usuário, sem disparar nenhuma outra ação
+          sensitive_html: Forçar todos os anexos de mídia do usuário a serem marcadas como sensíveis
           silence_html: Limitar firmemente o alcance de <strong>@%{acct}</strong>, tornando seus perfis e conteúdos apenas visíveis para pessoas que já os estão seguindo ou olhando manualmente o perfil
           suspend_html: Suspender <strong>@%{acct}</strong>, tornando seu perfil e conteúdo inacessíveis, impossibilitando a interação
         close_report: 'Marcar denúncia #%{id} como resolvida'
@@ -954,6 +1124,22 @@ pt-BR:
       translation: Tradução
       translations: Traduções
       translations_explanation: Você pode opcionalmente adicionar traduções para as regras. O valor padrão será mostrado se nenhuma versão traduzida estiver disponível. Por favor, sempre se certifique de que qualquer tradução fornecida está em sincronia com o valor padrão.
+    server_checks:
+      categories:
+        completed:
+          title: Completados
+        critical:
+          title: Críticos
+        error:
+          title: Erros
+        ignored:
+          title: Ignorados
+        suggestion:
+          title: Sugestões
+        unprocessed:
+          title: Não processados
+        warning:
+          title: Alertas
     settings:
       about:
         manage_rules: Gerenciar regras do servidor

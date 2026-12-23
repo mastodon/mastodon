@@ -572,7 +572,7 @@ lt:
     moderation_subscriptions_logs:
       title: Prenumeratų moderavimo įrašai
     relays:
-      add_new: Pridėti naują pamainą
+      add_new: Pridėti naują perdavimą
       bidirectional: Dvikryptis
       delete: Ištrinti
       description_html: "<strong>Federacijos perdavimas</strong> – tai tarpinis serveris, kuris keičiasi dideliais viešų įrašų kiekiais tarp jį prenumeruojančių ir skelbiančių serverių. <strong>Jis gali padėti mažiems ir vidutiniams serveriams atrasti fediverse esantį turinį</strong>, nes priešingu atveju vietiniams naudotojams reikėtų rankiniu būdu sekti kitus žmones iš nutolusių serverių."
@@ -894,6 +894,8 @@ lt:
       new_trending_tags:
         title: Populiarios grotažymės
       subject: Naujos tendencijos peržiūrimos %{instance}
+  aliases:
+    hint_html: Jei norite perkelti paskyrą iš kitos paskyros į šią, čia galite sukurti savo vardą, kuris yra būtinas, kad galėtumėte tęsti sekėjų perkėlimą iš senosios paskyros į šią. Šis veiksmas savaime yra <strong>nekenksmingas ir atšaukiamas</strong>. <strong>Paskyros perkėlimas pradedamas iš senosios paskyros</strong>.
   appearance:
     animations_and_accessibility: Animacijos ir pritaikymas neįgaliesiems
     boosting_preferences: Pasidalinimo nustatymai
@@ -1169,8 +1171,13 @@ lt:
   migrations:
     acct: Perkelta į
     cancel: Atšaukti nukreipimą
+    cancel_explanation: Atšaukus nukreipimą, jūsų dabartinė paskyra vėl bus aktyvuota, tačiau į ją perkelti sekėjai nebus sugrąžinti.
+    followers_count: Sekėjų skaičius perkėlimo metu
+    moved_msg: Jūsų paskyra dabar nukreipiama į %{acct}, o jūsų sekėjai yra perkeliami.
+    proceed_with_move: Perkelti sekėjus
     warning:
       disabled_account: Po to tavo dabartine paskyra nebus galima naudotis visiškai. Tačiau turėsi prieigą prie duomenų eksporto ir pakartotinio aktyvavimo.
+      followers: Šis veiksmas perkels visus sekėjus iš dabartinės paskyros į naująją paskyrą
       redirect: Jūsų dabartinės paskyros profilis bus atnaujintas, įtraukiant pranešimą apie nukreipimą, ir bus pašalintas iš paieškos rezultatų
   moderation:
     title: Moderacija
@@ -1283,6 +1290,7 @@ lt:
     browser: Naršyklė
     browsers:
       generic: Nežinoma naršyklė
+      ie: Internet Explorer
     current_session: Dabartinis seansas
     date: Data
     description: "„%{browser}“ per „%{platform}“"
