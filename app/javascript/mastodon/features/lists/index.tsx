@@ -4,7 +4,7 @@ import { defineMessages, useIntl, FormattedMessage } from 'react-intl';
 
 import { Link } from 'react-router-dom';
 
-import { PlusIcon } from '@phosphor-icons/react';
+import { PlusIcon, StackIcon } from '@phosphor-icons/react';
 import { Helmet } from '@unhead/react/helmet';
 
 import { Column } from '@/mastodon/components/column';
@@ -14,7 +14,6 @@ import {
 } from '@/mastodon/components/column_header';
 import { NotSignedInIndicator } from '@/mastodon/components/not_signed_in_indicator';
 import { useIdentity } from '@/mastodon/identity_context';
-import ListAltIcon from '@/material-icons/400-24px/list_alt.svg?react';
 import MoreHorizIcon from '@/material-icons/400-24px/more_horiz.svg?react';
 import SquigglyArrow from '@/svg-icons/squiggly_arrow.svg?react';
 import { fetchLists } from 'mastodon/actions/lists';
@@ -65,7 +64,7 @@ const ListItem: React.FC<{
   return (
     <div className='lists__item'>
       <Link to={`/lists/${id}`} className='lists__item__title'>
-        <Icon id='list-ul' icon={ListAltIcon} />
+        <Icon id='list-ul' icon={StackIcon} />
         <span>{title}</span>
       </Link>
 
