@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 require 'rails_helper'
-require 'mastodon/migration_warning'
 
 RSpec.describe Mastodon::MigrationWarning do
   describe 'migration_duration_warning' do

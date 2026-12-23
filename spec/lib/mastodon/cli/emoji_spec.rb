@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 require 'rails_helper'
-require 'mastodon/cli/emoji'
 
 RSpec.describe Mastodon::CLI::Emoji do
   subject { cli.invoke(action, arguments, options) }

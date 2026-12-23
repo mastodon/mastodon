@@ -64,8 +64,26 @@ module Mastodon
     # not contain `.rb` files, or that should not be reloaded or eager loaded.
     # Common ones are `templates`, `generators`, or `middleware`, for example.
     # config.autoload_lib(ignore: %w(assets tasks templates generators))
-    # TODO: We should enable this eventually, but for now there are many things
-    # in the wrong path from the perspective of zeitwerk.
+    # TODO: Migrate these to zeitwerk-compatible when possible
+    config.autoload_lib(
+      ignore: %w(
+        action_dispatch
+        active_record
+        assets
+        exceptions.rb
+        generators
+        json-canonicalization
+        json-ld
+        linter
+        mastodon/middleware/prometheus_queue_time.rb
+        mastodon/prometheus_exporter
+        paperclip/url_generator_extensions.rb
+        paperclip/vips_lazy_thumbnail.rb
+        sanitize_ext
+        tasks
+        templates
+      )
+    )
 
     # Configuration for the application, engines, and railties goes here.
     #
