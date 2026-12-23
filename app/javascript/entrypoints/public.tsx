@@ -399,12 +399,12 @@ const setInputHint = (
   }
 };
 
-on('change', '#account_statuses_cleanup_policy_enabled', ({ target }) => {
+on('change', '[data-cleanup-policy-toggle]', ({ target }) => {
   if (!(target instanceof HTMLInputElement) || !target.form) return;
 
   target.form
     .querySelectorAll<HTMLInputElement | HTMLSelectElement>(
-      'input:not([type=hidden], #account_statuses_cleanup_policy_enabled), select',
+      'input:not([type=hidden], [data-cleanup-policy-toggle]), select',
     )
     .forEach((input) => {
       setInputDisabled(input, !target.checked);
