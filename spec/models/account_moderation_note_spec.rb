@@ -19,8 +19,10 @@ RSpec.describe AccountModerationNote do
     subject { Fabricate.build :account_moderation_note }
 
     describe 'content' do
-      it { is_expected.to_not allow_value('').for(:content) }
-      it { is_expected.to validate_length_of(:content).is_at_most(described_class::CONTENT_SIZE_LIMIT) }
+      specify(:aggregate_failures) do
+        expect(subject).to_not allow_value('').for(:content)
+        expect(subject).to validate_length_of(:content).is_at_most(described_class::CONTENT_SIZE_LIMIT)
+      end
     end
   end
 end

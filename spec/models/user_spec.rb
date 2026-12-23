@@ -23,11 +23,13 @@ RSpec.describe User do
   end
 
   describe 'Associations' do
-    it { is_expected.to belong_to(:account).required }
-    it { is_expected.to belong_to(:invite).optional }
-    it { is_expected.to have_many(:invites).inverse_of(:user).dependent(false) }
-    it { is_expected.to have_many(:login_activities) }
-    it { is_expected.to have_one(:invite_request).inverse_of(:user).dependent(:destroy).class_name(UserInviteRequest) }
+    specify(:aggregate_failures) do
+      expect(subject).to belong_to(:account).required
+      expect(subject).to belong_to(:invite).optional
+      expect(subject).to have_many(:invites).inverse_of(:user).dependent(false)
+      expect(subject).to have_many(:login_activities)
+      expect(subject).to have_one(:invite_request).inverse_of(:user).dependent(:destroy).class_name(UserInviteRequest)
+    end
 
     describe 'invite' do
       let(:invite) { Fabricate(:invite) }
@@ -43,7 +45,10 @@ RSpec.describe User do
   end
 
   describe 'Validations' do
-    it { is_expected.to_not allow_value('john@').for(:email) }
+    it 'allows a local email address and rejects an incomplete address' do
+      expect(subject).to allow_value('admin@localhost').for(:email)
+      expect(subject).to_not allow_value('john@').for(:email)
+    end
 
     it 'is valid with an invalid e-mail that has already been saved' do
       user = Fabricate.build(:user, email: 'invalid-email')
@@ -51,15 +56,15 @@ RSpec.describe User do
       expect(user.valid?).to be true
     end
 
-    it { is_expected.to allow_value('admin@localhost').for(:email) }
-
     context 'when registration form time is present' do
       subject { Fabricate.build :user }
 
       before { stub_const 'RegistrationFormTimeValidator::REGISTRATION_FORM_MIN_TIME', 3.seconds }
 
-      it { is_expected.to allow_value(10.seconds.ago).for(:registration_form_time) }
-      it { is_expected.to_not allow_value(1.second.ago).for(:registration_form_time).against(:base) }
+      it 'allows sufficient form completion time and rejects submissions that are too fast' do
+        expect(subject).to allow_value(10.seconds.ago).for(:registration_form_time)
+        expect(subject).to_not allow_value(1.second.ago).for(:registration_form_time).against(:base)
+      end
     end
 
     context 'when invite request is required by settings' do
@@ -77,18 +82,24 @@ RSpec.describe User do
 
   describe 'Normalizations' do
     describe 'locale' do
-      it { is_expected.to_not normalize(:locale).from('en') }
-      it { is_expected.to normalize(:locale).from('toto').to(nil) }
+      specify(:aggregate_failures) do
+        expect(subject).to_not normalize(:locale).from('en')
+        expect(subject).to normalize(:locale).from('toto').to(nil)
+      end
     end
 
     describe 'time_zone' do
-      it { is_expected.to_not normalize(:time_zone).from('UTC') }
-      it { is_expected.to normalize(:time_zone).from('toto').to(nil) }
+      specify(:aggregate_failures) do
+        expect(subject).to_not normalize(:time_zone).from('UTC')
+        expect(subject).to normalize(:time_zone).from('toto').to(nil)
+      end
     end
 
     describe 'chosen_languages' do
-      it { is_expected.to normalize(:chosen_languages).from(['en', 'fr', '']).to(%w(en fr)) }
-      it { is_expected.to normalize(:chosen_languages).from(['']).to(nil) }
+      specify(:aggregate_failures) do
+        expect(subject).to normalize(:chosen_languages).from(['en', 'fr', '']).to(%w(en fr))
+        expect(subject).to normalize(:chosen_languages).from(['']).to(nil)
+      end
     end
   end
 

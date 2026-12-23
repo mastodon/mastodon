@@ -2,9 +2,11 @@
 
 RSpec.describe AccountRelationshipSeveranceEvent do
   describe 'Associations' do
-    it { is_expected.to belong_to(:account) }
-    it { is_expected.to belong_to(:relationship_severance_event) }
-    it { is_expected.to have_many(:severed_relationships).through(:relationship_severance_event) }
+    specify(:aggregate_failures) do
+      expect(subject).to belong_to(:account)
+      expect(subject).to belong_to(:relationship_severance_event)
+      expect(subject).to have_many(:severed_relationships).through(:relationship_severance_event)
+    end
   end
 
   describe '#identifier' do

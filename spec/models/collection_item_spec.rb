@@ -6,9 +6,10 @@ RSpec.describe CollectionItem do
   describe 'Validations' do
     subject { Fabricate.build(:collection_item) }
 
-    it { is_expected.to define_enum_for(:state) }
-
-    it { is_expected.to validate_numericality_of(:position).only_integer.is_greater_than(0) }
+    specify(:aggregate_failures) do
+      expect(subject).to define_enum_for(:state)
+      expect(subject).to validate_numericality_of(:position).only_integer.is_greater_than(0)
+    end
 
     context 'when account inclusion is accepted' do
       subject { Fabricate.build(:collection_item, state: :accepted) }

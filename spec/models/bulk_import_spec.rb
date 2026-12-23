@@ -4,8 +4,10 @@ require 'rails_helper'
 
 RSpec.describe BulkImport do
   describe 'Associations' do
-    it { is_expected.to belong_to(:account).required }
-    it { is_expected.to have_many(:rows).class_name('BulkImportRow').inverse_of(:bulk_import).dependent(:delete_all) }
+    specify(:aggregate_failures) do
+      expect(subject).to belong_to(:account).required
+      expect(subject).to have_many(:rows).class_name('BulkImportRow').inverse_of(:bulk_import).dependent(:delete_all)
+    end
   end
 
   describe 'Validations' do
