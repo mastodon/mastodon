@@ -315,10 +315,44 @@ const onChangeAccountActionTextBox = (target: HTMLSelectElement) => {
   });
 };
 
+const onChangeGroupedCheckBoxes = (target: HTMLSelectElement) => {
+  const accountAction = target.value;
+  if (!target.value) return;
+
+  const checkBoxGroup = document.querySelector<HTMLElement>(
+    '#grouped-check-boxes',
+  );
+  const groupedCheckBoxChild = document.querySelector<HTMLElement>(
+    '#grouped-check-boxes .grouped-check-boxes.group',
+  );
+  const singleCheckBoxChild = document.querySelector<HTMLElement>(
+    '#grouped-check-boxes .grouped-check-boxes.single',
+  );
+
+  if (singleCheckBoxChild && groupedCheckBoxChild) {
+    if (accountAction === 'none' && checkBoxGroup) {
+      checkBoxGroup.hidden = true;
+    } else if (accountAction === 'delete' && checkBoxGroup) {
+      checkBoxGroup.hidden = false;
+      groupedCheckBoxChild.hidden = true;
+      singleCheckBoxChild.hidden = false;
+    } else if (accountAction === 'mark_as_sensitive' && checkBoxGroup) {
+      checkBoxGroup.hidden = false;
+      groupedCheckBoxChild.hidden = true;
+      singleCheckBoxChild.hidden = false;
+    } else if (checkBoxGroup) {
+      checkBoxGroup.hidden = false;
+      groupedCheckBoxChild.hidden = false;
+      singleCheckBoxChild.hidden = true;
+    }
+  }
+};
+
 on('input', 'select[name="admin_account_action[type]"]', ({ target }) => {
   if (target instanceof HTMLSelectElement) {
     onChangeAccountActionSelection(target);
     onChangeAccountActionTextBox(target);
+    onChangeGroupedCheckBoxes(target);
   }
 });
 
@@ -486,6 +520,12 @@ ready(() => {
     'select#admin_account_action_type',
   );
   if (accountActionTextBox) onChangeAccountActionTextBox(accountActionTextBox);
+
+  const accountActionCheckBoxes = document.querySelector<HTMLSelectElement>(
+    'select#admin_account_action_type',
+  );
+  if (accountActionCheckBoxes)
+    onChangeGroupedCheckBoxes(accountActionCheckBoxes);
 
   const inviteUsersPermissionChecbkox =
     document.querySelector<HTMLInputElement>(

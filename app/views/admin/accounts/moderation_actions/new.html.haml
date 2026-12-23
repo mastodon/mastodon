@@ -35,6 +35,24 @@
   #data-action-text-box
     = render partial: 'actions_text_box', locals: { account: @target_account, report: report }
 
+  - if @accounts_report_list.present?
+    #grouped-check-boxes{ hidden: (true if type == 'none') }
+      %h3= t('admin.reports.title')
+      .fields-group
+        .grouped-check-boxes.group{ hidden: (true if type == 'delete' || 'mark_as_sensitive') }
+          %p= t('admin.reports.summary.reports_summary', count: @accounts_report_list.count)
+          - reports_list_collection(@accounts_report_list).each do |id, label_text, category|
+            .div
+              = check_box_tag :reports, id, true, disabled: true
+              = label_tag label_text
+              %span.information-badge.report-label= t("admin.reports.categories.#{category}")
+        - if report_id.present?
+          .grouped-check-boxes.single{ hidden: (true unless type == 'delete' || 'mark_as_sensitive') }
+            %p= t('admin.reports.summary.reports_summary_singular')
+            = check_box_tag :reports, :report_id, true, disabled: true
+            = label_tag t('admin.reports.report', id: report_id)
+            %span.information-badge.report-label= t("admin.reports.categories.#{report.category}")
+
   - if @target_account.local?
     %hr.spacer/
     %h3= t('admin.account_actions.notification_title')

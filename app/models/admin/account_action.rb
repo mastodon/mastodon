@@ -41,6 +41,10 @@ class Admin::AccountAction < Admin::BaseAction
     end
   end
 
+  def all_reports
+    @all_reports ||= target_account.targeted_reports.unresolved
+  end
+
   private
 
   def process_action!
@@ -133,7 +137,7 @@ class Admin::AccountAction < Admin::BaseAction
     @reports ||= if type == 'none'
                    with_report? ? [report] : []
                  else
-                   target_account.targeted_reports.unresolved
+                   all_reports
                  end
   end
 
