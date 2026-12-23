@@ -12,7 +12,7 @@ SimpleNavigation::Configuration.run do |navigation|
            html: { class: SoftwareUpdate.urgent_pending? || SoftwareDeprecation.current&.unsupported? ? 'warning' : nil },
            if: -> { Rails.configuration.x.mastodon.software_update_url.present? && current_user.can?(:view_devops) && SoftwareUpdate.pending? }
 
-    n.item :profile, navigation_label('person', t('settings.profile')), settings_profile_path, if: -> { current_user.functional? && !self_destruct }, highlights_on: %r{/settings/profile|/settings/featured_tags|/settings/verification}
+    n.item :profile, navigation_label('person', t('settings.profile')), settings_verification_path, if: -> { current_user.functional? && !self_destruct }, highlights_on: %r{/settings/verification|/settings/attribution}
     n.item :privacy, navigation_label('globe', t('privacy.title')), settings_privacy_path, if: -> { current_user.functional? && !self_destruct }, highlights_on: %r{/settings/privacy|/settings/relay_preferences}
 
     n.item :preferences, navigation_label('settings', t('settings.preferences')), settings_preferences_path, if: -> { current_user.functional? && !self_destruct } do |s|
