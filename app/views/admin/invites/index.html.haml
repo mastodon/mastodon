@@ -9,16 +9,6 @@
       %li= filter_link_to t('admin.invites.filter.available'), available: 1, expired: nil
       %li= filter_link_to t('admin.invites.filter.expired'), available: nil, expired: 1
 
-%hr.spacer/
-
-- if policy(:invite).create?
-  %p= t('invites.prompt')
-
-  = simple_form_for [:admin, @invite] do |form|
-    = render partial: 'invites/form', object: form
-
-  %hr.spacer/
-
 .table-wrapper.simple_form
   %table.table.table--invites
     %thead
