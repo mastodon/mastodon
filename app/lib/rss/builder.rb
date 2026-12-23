@@ -14,7 +14,7 @@ class RSS::Builder
   end
 
   def to_xml
-    Ox.dump(wrap_in_document, effort: :tolerant).force_encoding('UTF-8')
+    Ox.dump(wrap_in_document, effort: :tolerant, invalid_replace: '').force_encoding('UTF-8')
   end
 
   private
