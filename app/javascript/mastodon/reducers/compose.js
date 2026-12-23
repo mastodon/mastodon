@@ -511,7 +511,7 @@ export const composeReducer = (state = initialState, action) => {
   case COMPOSE_SUBMIT_FAIL:
     return state.set('is_submitting', false);
   case COMPOSE_UPLOAD_REQUEST:
-    return state.set('is_uploading', true).update('pending_media_attachments', n => n + 1);
+    return state.set('is_uploading', true).update('pending_media_attachments', n => n + (action.count ?? 1));
   case COMPOSE_UPLOAD_PROCESSING:
     return state.set('is_processing', true);
   case COMPOSE_UPLOAD_SUCCESS:
