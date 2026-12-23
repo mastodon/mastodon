@@ -227,7 +227,7 @@ const AccountAnniversaryImage: FC<{ anniversary: number | null }> = ({
       {anniversary > 0 && (
         <FormattedMessage
           id='account.join_modal.years'
-          defaultMessage='{number, plural, one {year} other {years}}'
+          defaultMessage='{number, plural, =1 {year} other {years}}'
           values={{ number: anniversary }}
           tagName='h3'
         />

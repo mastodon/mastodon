@@ -55,7 +55,7 @@ export const NotificationAdminReport: React.FC<{
       message = (
         <FormattedMessage
           id='notification.admin.report_account_other'
-          defaultMessage='{name} reported {count, plural, one {one post} other {# posts}} from {target}'
+          defaultMessage='{name} reported {count, plural, =1 {one post} other {# posts}} from {target}'
           values={{ name, count, target }}
         />
       );
@@ -63,7 +63,7 @@ export const NotificationAdminReport: React.FC<{
       message = (
         <FormattedMessage
           id='notification.admin.report_account'
-          defaultMessage='{name} reported {count, plural, one {one post} other {# posts}} from {target} for {category}'
+          defaultMessage='{name} reported {count, plural, =1 {one post} other {# posts}} from {target} for {category}'
           values={{ name, count, target, category }}
         />
       );

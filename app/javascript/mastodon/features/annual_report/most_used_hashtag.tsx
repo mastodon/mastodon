@@ -30,14 +30,14 @@ export const MostUsedHashtag: React.FC<{
         {context === 'modal' && (
           <FormattedMessage
             id='annual_report.summary.most_used_hashtag.used_count'
-            defaultMessage='You included this hashtag in {count, plural, one {one post} other {# posts}}.'
+            defaultMessage='You included this hashtag in {count, plural, =1 {one post} other {# posts}}.'
             values={{ count: hashtag.count }}
           />
         )}
         {context !== 'modal' && account && (
           <FormattedMessage
             id='annual_report.summary.most_used_hashtag.used_count_public'
-            defaultMessage='{name} included this hashtag in {count, plural, one {one post} other {# posts}}.'
+            defaultMessage='{name} included this hashtag in {count, plural, =1 {one post} other {# posts}}.'
             values={{
               count: hashtag.count,
               name: <DisplayName variant='simple' account={account} />,
