@@ -102,6 +102,8 @@ class Trends::Links < Trends::Base
   private
 
   def calculate_scores(preview_cards, at_time)
+    threshold = effective_threshold
+
     items = preview_cards.map do |preview_card|
       expected  = preview_card.history.get(at_time - 1.day).accounts.to_f
       expected  = 1.0 if expected.zero?
@@ -110,7 +112,7 @@ class Trends::Links < Trends::Base
       max_score = preview_card.max_score
       max_score = 0 if max_time.nil? || max_time < (at_time - options[:max_score_cooldown])
 
-      score = if expected > observed || observed < options[:threshold]
+      score = if expected > observed || observed < threshold
                 0
               else
                 ((observed - expected)**2) / expected
@@ -138,5 +140,11 @@ class Trends::Links < Trends::Base
 
     PreviewCardTrend.upsert_all(to_insert.map { |(score, preview_card)| { preview_card_id: preview_card.id, score: score, language: preview_card.language, allowed: preview_card.trendable? || false } }, unique_by: :preview_card_id) if to_insert.any?
     PreviewCardTrend.where(preview_card_id: to_delete.map { |(_, preview_card)| preview_card.id }).delete_all if to_delete.any?
+  end
+
+  def effective_threshold
+    return options[:threshold] if option_explicitly_configured?(:threshold)
+
+    configured_integer(:trends_links_threshold, options[:threshold], min: 1, max: 100)
   end
 end
