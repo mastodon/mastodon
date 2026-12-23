@@ -35,7 +35,11 @@ module Mastodon
         end
 
         # Override the default CSP header set by the CSP middleware
-        headers['content-security-policy'] = "default-src 'none'; form-action 'none'" if request.path.start_with?(paperclip_root_url)
+        if request.path == '/offline.html'
+          headers['content-security-policy'] = "default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+        elsif request.path.start_with?(paperclip_root_url)
+          headers['content-security-policy'] = "default-src 'none'; form-action 'none'"
+        end
 
         headers['x-content-type-options'] = 'nosniff'
 

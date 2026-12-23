@@ -5,6 +5,16 @@ import { DAY } from '../utils/time';
 
 const CACHE_NAME_PREFIX = 'mastodon-';
 const CACHE_HEADER_TTL = 'x-timestamp';
+const OFFLINE_PAGE = '/offline.html';
+
+export async function cacheOfflinePage() {
+  const cache = await openWebCache();
+  await cache.add(
+    new Request(new URL(OFFLINE_PAGE, self.location.origin), {
+      cache: 'reload',
+    }),
+  );
+}
 
 export async function cacheRoot() {
   const cache = await openWebCache();
@@ -24,12 +34,33 @@ export function handleFetch(event: FetchEvent) {
 
   if (url.pathname === '/auth/sign_out') {
     event.respondWith(handleLogout(event));
+  } else if (
+    event.request.method === 'GET' &&
+    event.request.mode === 'navigate' &&
+    url.origin === self.location.origin
+  ) {
+    event.respondWith(networkWithOfflineFallback(event.request));
   } else if (/intl\/.*\.js$/.test(url.pathname)) {
     event.respondWith(cacheFirst({ event, name: 'locales' }));
   } else if (event.request.destination === 'font') {
     event.respondWith(cacheFirst({ event, name: 'fonts' }));
   } else if (event.request.destination === 'image') {
     event.respondWith(cacheFirst({ event, name: 'images', ttl: DAY * 7 }));
+  }
+}
+
+async function networkWithOfflineFallback(request: Request) {
+  try {
+    return await fetch(request);
+  } catch (error) {
+    const cache = await openWebCache();
+    const response = await cache.match(OFFLINE_PAGE);
+
+    if (response) {
+      return response;
+    }
+
+    throw error;
   }
 }
 

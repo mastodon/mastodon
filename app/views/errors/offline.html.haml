@@ -1,0 +1,163 @@
+!!!
+%html{ lang: I18n.locale, dir: locale_direction }
+  %head
+    %meta{ charset: 'utf-8' }/
+    %meta{ name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' }/
+    %meta{ name: 'color-scheme', content: 'light dark' }/
+    %title= t('errors.offline.title')
+    %style
+      :plain
+        :root {
+          --page-background: #fff;
+          font-family: system-ui, sans-serif;
+          color: #1f232b;
+          background: var(--page-background);
+        }
+
+        body {
+          display: grid;
+          min-height: 100svh;
+          margin: 0;
+          place-items: center;
+          isolation: isolate;
+        }
+
+        main {
+          position: relative;
+          z-index: 1;
+          max-width: 32rem;
+          padding: 2rem;
+          text-align: center;
+        }
+
+        .logo-definitions {
+          position: absolute;
+          width: 0;
+          height: 0;
+          overflow: hidden;
+        }
+
+        .background-logos {
+          position: fixed;
+          inset: 0;
+          overflow: hidden;
+          color: #6364ff;
+          opacity: 0.18;
+          pointer-events: none;
+        }
+
+        .bouncing-logo {
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: calc(var(--size) * 2.5);
+          height: calc(var(--size) * 2.5);
+          animation: logo-bounce-x var(--x-duration) linear var(--delay) infinite alternate;
+        }
+
+        .bouncing-logo__vertical {
+          display: grid;
+          width: 100%;
+          height: 100%;
+          place-items: center;
+          animation: logo-bounce-y var(--y-duration) linear var(--delay) infinite alternate;
+        }
+
+        .bouncing-logo__vertical > svg {
+          display: block;
+          width: 40%;
+          height: 40%;
+          overflow: visible;
+          animation: logo-background-pulse 1.1s cubic-bezier(0.34, 1.56, 0.64, 1) var(--delay) infinite;
+        }
+
+        .bouncing-logo use {
+          transform-box: fill-box;
+          transform-origin: center;
+          animation: logo-offline-spin 5s linear var(--delay) infinite;
+        }
+
+        .bouncing-logo:nth-child(even) use {
+          animation-direction: reverse;
+        }
+
+        h1 {
+          font-size: 1.75rem;
+        }
+
+        p {
+          line-height: 1.6;
+        }
+
+        a {
+          display: inline-block;
+          margin-top: 1rem;
+          border-radius: 0.5rem;
+          padding: 0.75rem 1.5rem;
+          color: #fff;
+          background: #6364ff;
+          font-weight: 600;
+          text-decoration: none;
+        }
+
+        a:hover {
+          background: #563acc;
+        }
+
+        a:focus-visible {
+          outline: 2px solid currentColor;
+          outline-offset: 4px;
+        }
+
+        @keyframes logo-offline-spin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
+        }
+
+        @keyframes logo-bounce-x {
+          from { transform: translateX(0); }
+          to { transform: translateX(calc(100vw - var(--size) * 2.5)); }
+        }
+
+        @keyframes logo-bounce-y {
+          from { transform: translateY(0); }
+          to { transform: translateY(calc(100svh - var(--size) * 2.5)); }
+        }
+
+        @keyframes logo-background-pulse {
+          0%, 100% { transform: scale(0.8); }
+          25% { transform: scale(1.6); }
+          45% { transform: scale(0.95); }
+          65% { transform: scale(1.35); }
+          80% { transform: scale(0.9); }
+        }
+
+        @media (prefers-color-scheme: dark) {
+          :root {
+            --page-background: #181821;
+            color: #fff;
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .background-logos {
+            display: none;
+          }
+        }
+      - offline_logo_styles.each.with_index(1) do |styles, index|
+        :plain
+          .bouncing-logo:nth-child(#{index}) { #{styles} }
+  %body
+    %svg.logo-definitions{ xmlns: 'http://www.w3.org/2000/svg', 'aria-hidden': 'true', focusable: 'false' }
+      %defs
+        = inline_svg_tag 'logo-symbol-icon.svg', id: 'mastodon-logo', width: 79, height: 75
+    .background-logos{ 'aria-hidden': 'true' }
+      - offline_logo_styles.each do
+        .bouncing-logo
+          .bouncing-logo__vertical
+            %svg{ viewBox: '0 0 79 75', focusable: 'false' }
+              %use{ href: '#mastodon-logo' }
+    %main
+      %h1= t('errors.offline.heading')
+      %p= t('errors.offline.content')
+      %a{ href: '' }= t('errors.offline.retry')
