@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 
 import { fetchAccount } from '../actions/accounts';
+import { selectPlainAccount } from '../selectors/accounts';
 import { createAppSelector, useAppDispatch, useAppSelector } from '../store';
 
 export const accountSelector = createAppSelector(
@@ -13,6 +14,22 @@ export const accountSelector = createAppSelector(
 
 export function useAccount(accountId: string | null | undefined) {
   const account = useAppSelector((state) => accountSelector(state, accountId));
+
+  const dispatch = useAppDispatch();
+  const accountInStore = !!account;
+  useEffect(() => {
+    if (accountId && !accountInStore) {
+      dispatch(fetchAccount(accountId));
+    }
+  }, [accountId, accountInStore, dispatch]);
+
+  return account;
+}
+
+export function usePlainAccount(accountId: string | null | undefined) {
+  const account = useAppSelector((state) =>
+    selectPlainAccount(state, accountId),
+  );
 
   const dispatch = useAppDispatch();
   const accountInStore = !!account;

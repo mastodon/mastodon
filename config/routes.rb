@@ -111,6 +111,9 @@ Rails.application.routes.draw do
     end
   end
 
+  get '/@:username/embed', to: 'accounts#embed',
+                           as: :embed_short_account, defaults: { format: 'html' }
+
   resources :accounts, path: 'users', only: [:show], param: :username, concerns: :account_resources do
     resources :statuses, only: [:show] do
       member do

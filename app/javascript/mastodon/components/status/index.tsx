@@ -272,6 +272,7 @@ export const Status: React.FC<StatusProps> = ({
                   reblogId={parent?.id}
                   withDismiss={withDismiss}
                   withCounters={withCounters}
+                  withSecondaryActions={contextType !== 'embed'}
                 />
               )}
 

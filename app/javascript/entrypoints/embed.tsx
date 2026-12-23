@@ -2,20 +2,31 @@ import { createRoot } from 'react-dom/client';
 
 import { afterInitialRender } from 'mastodon/hooks/useRenderSignal';
 
-import { EmbedRoot } from '../mastodon/features/standalone/status';
 import { loadPolyfills } from '../mastodon/polyfills';
 import ready from '../mastodon/ready';
 
-function loaded() {
-  const mountNode = document.getElementById('mastodon-status');
+async function loaded() {
+  const accountNode = document.getElementById('mastodon-account');
+  const statusNode = document.getElementById('mastodon-status');
+
+  const isAccount = !!accountNode;
+  const mountNode = isAccount ? accountNode : statusNode;
 
   if (mountNode) {
     const attr = mountNode.getAttribute('data-props');
 
     if (!attr) return;
 
-    const props = JSON.parse(attr) as { id: string; locale: string };
+    const props = JSON.parse(attr) as {
+      id: string;
+      show_account?: boolean;
+      num_posts?: number;
+    };
     const root = createRoot(mountNode);
+
+    const { EmbedRoot } = !isAccount
+      ? await import('../mastodon/features/standalone/status')
+      : await import('../mastodon/features/standalone/timeline');
 
     root.render(<EmbedRoot {...props} />);
   }

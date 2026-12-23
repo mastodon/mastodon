@@ -17,7 +17,8 @@ export type StatusContextType =
   | 'notifications'
   | 'public'
   | 'search'
-  | 'thread';
+  | 'thread'
+  | 'embed';
 
 export type StatusVariant = 'feed' | 'thread' | 'page';
 

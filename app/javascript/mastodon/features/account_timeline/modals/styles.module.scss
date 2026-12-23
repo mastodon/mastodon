@@ -1,5 +1,12 @@
 @use '@/styles/mastodon/variables' as *;
 
+.embedIframe {
+  height: 200px;
+  border-radius: var(--radius-2);
+  overflow: hidden;
+  background-color: var(--color-bg-highlight);
+}
+
 .noteCallout {
   margin-bottom: 16px;
 }

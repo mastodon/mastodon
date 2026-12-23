@@ -15,6 +15,10 @@ class AccountsController < ApplicationController
   skip_around_action :set_locale, if: -> { [:json, :rss].include?(request.format&.to_sym) }
   skip_before_action :require_functional!, unless: :limited_federation_mode?
 
+  content_security_policy only: :embed do |policy|
+    policy.frame_ancestors(false)
+  end
+
   def show
     respond_to do |format|
       format.html do
@@ -39,6 +43,24 @@ class AccountsController < ApplicationController
         render_with_cache json: @account, content_type: 'application/activity+json', serializer: ActivityPub::ActorSerializer, adapter: ActivityPub::Adapter
       end
     end
+  end
+
+  def embed
+    show_account = params.fetch(:show_account, 'true')
+    num_posts = params.fetch(:num_posts, '5')
+
+    raise ActionController::BadRequest unless %w(true false).include?(show_account)
+    raise ActionController::BadRequest unless num_posts.is_a?(String) &&
+      num_posts.match?(/\A\d{1,2}\z/) &&
+      num_posts.to_i.positive? &&
+      num_posts.to_i <= 20
+
+    @embed_props = { show_account: show_account == 'true', num_posts: num_posts.to_i }
+
+    expires_in 180, public: true
+    response.headers.delete('X-Frame-Options')
+
+    render layout: 'embedded'
   end
 
   private
