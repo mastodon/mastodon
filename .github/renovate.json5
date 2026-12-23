@@ -161,32 +161,6 @@
       matchUpdateTypes: ['patch', 'minor'],
       groupName: 'Playwright',
     },
-    {
-      // Update devDependencies with one grouped PR
-      matchManagers: ['npm'],
-      matchDepTypes: ['devDependencies'],
-      matchUpdateTypes: ['patch', 'minor'],
-      // Keep these exclusions synchronized with the dedicated groups above
-      matchPackageNames: [
-        '!@eslint/*',
-        '!@vitest/*',
-        '!@storybook/*',
-        '!@types/*',
-        '!@typescript/typescript6',
-        '!chromatic',
-        '!eslint-*',
-        '!eslint',
-        '!vitest',
-        '!globals',
-        '!msw-storybook-addon',
-        '!msw',
-        '!playwright',
-        '!storybook',
-        '!typescript-eslint',
-        '!typescript',
-      ],
-      groupName: 'devDependencies (non-major)',
-    },
 
     // Add labels depending on package manager
     { matchManagers: ['npm', 'nvm'], addLabels: ['javascript'] },
