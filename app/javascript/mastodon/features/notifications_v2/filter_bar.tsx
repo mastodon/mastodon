@@ -14,6 +14,7 @@ import InsertChartIcon from '@/material-icons/400-24px/insert_chart.svg?react';
 import PersonAddIcon from '@/material-icons/400-24px/person_add.svg?react';
 import { setNotificationsFilter } from 'mastodon/actions/notification_groups';
 import { Icon } from 'mastodon/components/icon';
+import { useTabNavigation } from 'mastodon/hooks/useTabNavigation';
 import {
   selectSettingsNotificationsQuickFilterActive,
   selectSettingsNotificationsQuickFilterAdvanced,
@@ -66,6 +67,7 @@ const BarButton: React.FC<
 
 export const FilterBar: React.FC = () => {
   const intl = useIntl();
+  const tabNavigationHandlers = useTabNavigation();
 
   const selectedFilter = useAppSelector(
     selectSettingsNotificationsQuickFilterActive,
@@ -76,7 +78,11 @@ export const FilterBar: React.FC = () => {
 
   if (advancedMode)
     return (
-      <div className='notification__filter-bar'>
+      <div
+        className='notification__filter-bar'
+        role='tablist'
+        {...tabNavigationHandlers}
+      >
         <BarButton selectedFilter={selectedFilter} type='all' key='all'>
           <FormattedMessage
             id='notifications.filter.all'
@@ -143,7 +149,11 @@ export const FilterBar: React.FC = () => {
     );
   else
     return (
-      <div className='notification__filter-bar'>
+      <div
+        className='notification__filter-bar'
+        role='tablist'
+        {...tabNavigationHandlers}
+      >
         <BarButton selectedFilter={selectedFilter} type='all' key='all'>
           <FormattedMessage
             id='notifications.filter.all'

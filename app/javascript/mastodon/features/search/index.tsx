@@ -21,6 +21,7 @@ import { Icon } from 'mastodon/components/icon';
 import ScrollableList from 'mastodon/components/scrollable_list';
 import { Status } from 'mastodon/components/status';
 import { useSearchParam } from 'mastodon/hooks/useSearchParam';
+import { useTabNavigation } from 'mastodon/hooks/useTabNavigation';
 import type { Hashtag as HashtagType } from 'mastodon/models/tags';
 import { useAppDispatch, useAppSelector } from 'mastodon/store';
 
@@ -81,6 +82,7 @@ export const SearchResults: React.FC<{ multiColumn: boolean }> = ({
   const isLoading = useAppSelector((state) => state.search.loading);
   const results = useAppSelector((state) => state.search.results);
   const dispatch = useAppDispatch();
+  const tabNavigationHandlers = useTabNavigation();
   const mappedType = typeFromParam(type);
   const trimmedValue = q?.trim() ?? '';
 
@@ -249,7 +251,11 @@ export const SearchResults: React.FC<{ multiColumn: boolean }> = ({
         />
       </div>
 
-      <div className='account__section-headline'>
+      <div
+        className='account__section-headline'
+        role='tablist'
+        {...tabNavigationHandlers}
+      >
         <button
           onClick={handleSelectAll}
           className={mappedType === 'all' ? 'active' : undefined}
