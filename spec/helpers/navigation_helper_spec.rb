@@ -22,4 +22,59 @@ RSpec.describe NavigationHelper do
         .and be_html_safe
     end
   end
+
+  describe '#navigation_self_destruct?' do
+    subject { helper.navigation_self_destruct? }
+
+    context 'with self-destruct enabled' do
+      before { allow(SelfDestructHelper).to receive(:self_destruct?).and_return(true) }
+
+      it { is_expected.to be true }
+    end
+
+    context 'with self-destruct disabled' do
+      before { allow(SelfDestructHelper).to receive(:self_destruct?).and_return(false) }
+
+      it { is_expected.to be false }
+    end
+  end
+
+  describe '#settings_navigation_available?' do
+    subject { helper.settings_navigation_available? }
+
+    let(:user) { instance_double(User, functional?: true) }
+
+    before do
+      helper.extend(Module.new { attr_accessor :current_user })
+      helper.current_user = user
+    end
+
+    context 'with self-destruct disabled' do
+      before { allow(SelfDestructHelper).to receive(:self_destruct?).and_return(false) }
+
+      context 'with a functional user' do
+        it { is_expected.to be true }
+      end
+
+      context 'without a functional user' do
+        before { allow(user).to receive(:functional?).and_return(false) }
+
+        it { is_expected.to be false }
+      end
+    end
+
+    context 'with self-destruct enabled' do
+      before { allow(SelfDestructHelper).to receive(:self_destruct?).and_return(true) }
+
+      context 'with a functional user' do
+        it { is_expected.to be false }
+      end
+
+      context 'without a functional user' do
+        before { allow(user).to receive(:functional?).and_return(false) }
+
+        it { is_expected.to be false }
+      end
+    end
+  end
 end
