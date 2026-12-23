@@ -78,11 +78,12 @@ module ApplicationHelper
   end
 
   def html_title
-    safe_join(
-      [content_for(:page_title), title]
-      .compact_blank,
-      ' - '
-    )
+    page_title = content_for(:page_title)&.dup&.tap do |string|
+      string.slice!(/\A\s+/)
+      string.slice!(/\s+\z/)
+    end
+
+    safe_join([page_title, title].compact_blank, ' - ')
   end
 
   def title
