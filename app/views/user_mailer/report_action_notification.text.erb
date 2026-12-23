@@ -2,6 +2,9 @@
 
 ===
 
+<%= t 'user_mailer.reporter_notification.mail.decision' %><%= t 'user_mailer.reporter_notification.mail.action_taken' %>
+<%= t 'user_mailer.reporter_notification.mail.account' %><%= "@#{@target_account.local_username_and_domain}" %>
+<%= t 'user_mailer.reporter_notification.mail.date' %><%= "#{@report.action_taken_at}" %>
 <%= t 'user_mailer.reporter_notification.explanation', acct: @target_account_name %>
 
 <%= @report.reporter_notification_text %>

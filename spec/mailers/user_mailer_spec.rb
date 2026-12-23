@@ -237,7 +237,7 @@ RSpec.describe UserMailer do
 
   describe '#report_action_notification' do
     let(:report) { Fabricate(:report, account: receiver.account) }
-    let(:mail) { described_class.report_action_notification(receiver, report, report.target_account.pretty_acct) }
+    let(:mail) { described_class.report_action_notification(receiver, report, report.target_account) }
 
     it 'renders report notification' do
       receiver.update!(locale: nil)
