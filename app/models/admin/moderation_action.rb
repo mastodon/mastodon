@@ -47,6 +47,7 @@ class Admin::ModerationAction < Admin::BaseAction
   def handle_delete!
     statuses.each { |status| authorize([:admin, status], :destroy?) }
     collections.each { |collection| authorize([:admin, collection], :destroy?) }
+    reporter_ids
 
     ApplicationRecord.transaction do
       delete_statuses!
@@ -66,6 +67,7 @@ class Admin::ModerationAction < Admin::BaseAction
 
   def handle_mark_as_sensitive!
     collections.each { |collection| authorize([:admin, collection], :update?) }
+    reporter_ids
 
     # Can't use a transaction here because UpdateStatusService queues
     # Sidekiq jobs
@@ -155,13 +157,18 @@ class Admin::ModerationAction < Admin::BaseAction
                  end
   end
 
+  def reporter_ids
+    @reporter_ids = reports.pluck(:account_id)
+  end
+
   def process_reporter_notification!
     return unless send_email_notification_to_reporter?
 
+    report.update(reporter_notification_text: text_for_reporter_notification)
+
     # accumulate all reporters from all reports
-    User.where(account_id: reports.pluck(:account_id)).find_each do |user|
+    User.where(account_id: @reporter_ids).find_each do |user|
       UserMailer.report_action_notification(user, @report, target_account.pretty_acct).deliver_later!
     end
-    report.update(reporter_notification_text: text_for_reporter_notification)
   end
 end
