@@ -68,6 +68,14 @@ RSpec.describe Account::Field do
         end
       end
 
+      context 'with a URL with an upper-case scheme and host' do
+        let(:value) { 'HTTPS://EXAMPLE.COM' }
+
+        it 'returns true' do
+          expect(subject.verifiable?).to be true
+        end
+      end
+
       context 'with an IDN URL' do
         let(:value) { 'https://twitter.com∕dougallj∕status∕1590357240443437057.ê.cc/twitter.html' }
 
