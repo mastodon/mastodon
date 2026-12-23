@@ -77,6 +77,49 @@ RSpec.describe UserSettings do
     end
   end
 
+  describe 'setting a web theme color' do
+    subject { Fabricate.build :user }
+
+    context 'when the theme color is available for the selected theme' do
+      before { subject.settings.update(theme: 'default', 'web.theme_color': 'indigo') }
+
+      it { is_expected.to be_valid }
+    end
+
+    context 'when the theme color is not available for the selected theme' do
+      before { subject.settings.update(theme: 'default', 'web.theme_color': 'invalid') }
+
+      it { is_expected.to_not be_valid }
+    end
+
+    context 'when the selected theme has no color options' do
+      before do
+        allow(Themes.instance).to receive(:available_theme_colors).with('default').and_return([])
+        subject.settings.update(theme: 'default', 'web.theme_color': 'invalid')
+      end
+
+      it { is_expected.to be_valid }
+    end
+
+    context 'when a saved color is no longer available for the selected theme' do
+      before do
+        subject.settings.update(theme: 'default', 'web.theme_color': 'indigo')
+        subject.save!
+        subject.reload
+
+        allow(Themes.instance).to receive(:available_theme_colors).with('default').and_return(%w(lime pink))
+      end
+
+      it { is_expected.to be_valid }
+
+      context 'when another setting changes' do
+        before { subject.settings.update('web.reduce_motion': true) }
+
+        it { is_expected.to be_valid }
+      end
+    end
+  end
+
   describe '#as_json' do
     let(:json) { { default_language: 'fr' } }
 
