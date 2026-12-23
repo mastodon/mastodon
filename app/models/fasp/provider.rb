@@ -146,6 +146,10 @@ class Fasp::Provider < ApplicationRecord
     url.to_s
   end
 
+  def rms_namespace
+    fasp_capabilities.find { |c| c.name == 'rms' }&.settings&.fetch('namespace', '')
+  end
+
   private
 
   def set_name

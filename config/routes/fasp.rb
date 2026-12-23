@@ -20,6 +20,14 @@ namespace :api, format: false do
       end
     end
 
+    namespace :rms do
+      namespace :v0 do
+        namespace :hooks do
+          resource :create, only: [:create]
+        end
+      end
+    end
+
     namespace :registration do
       resource :completion, only: [:show]
     end
