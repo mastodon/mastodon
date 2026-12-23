@@ -38,6 +38,17 @@ class Multibase
     end
   end
 
+  def self.encode(string, base: 'z')
+    case base
+    when 'u'
+      "u#{Base64.urlsafe_encode64(string)}"
+    when 'z'
+      "z#{Base58.binary_to_base58(string, :bitcoin)}"
+    else
+      raise Error, 'Invalid Multibase base'
+    end
+  end
+
   def self.decode_multicodec(string)
     binary = decode(string)
 
