@@ -346,7 +346,7 @@ export function uploadCompose(files) {
       return;
     }
 
-    dispatch(uploadComposeRequest());
+    dispatch(uploadComposeRequest(files.length));
 
     for (const [i, file] of Array.from(files).entries()) {
       if (media.size + i > (maxMediaAttachments - 1)) break;
@@ -465,9 +465,10 @@ export function onChangeMediaFocus(focusX, focusY) {
   };
 }
 
-export function uploadComposeRequest() {
+export function uploadComposeRequest(count = 1) {
   return {
     type: COMPOSE_UPLOAD_REQUEST,
+    count,
     skipLoading: true,
   };
 }
