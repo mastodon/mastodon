@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_10_182613) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_21_155550) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -878,6 +878,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_182613) do
     t.integer "type", null: false
     t.datetime "updated_at", null: false
     t.string "url", null: false
+    t.jsonb "metadata"
   end
 
   create_table "moderation_suggestions", force: :cascade do |t|
