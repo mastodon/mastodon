@@ -19,7 +19,12 @@ RSpec.describe 'API V1 Announcements' do
     end
 
     context 'with token' do
+      let!(:unread_announcement) { Fabricate(:announcement) }
+
       before do
+        Fabricate(:announcement_mute, announcement: announcement, account: user.account)
+        Fabricate(:announcement_mute, announcement: unread_announcement)
+
         get '/api/v1/announcements', headers: headers
       end
 
@@ -27,6 +32,13 @@ RSpec.describe 'API V1 Announcements' do
         expect(response).to have_http_status(200)
         expect(response.content_type)
           .to start_with('application/json')
+      end
+
+      it 'returns read state for the current account' do
+        expect(response.parsed_body).to contain_exactly(
+          a_hash_including('id' => announcement.id.to_s, 'read' => true),
+          a_hash_including('id' => unread_announcement.id.to_s, 'read' => false)
+        )
       end
     end
   end
