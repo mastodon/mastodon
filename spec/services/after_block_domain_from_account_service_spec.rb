@@ -11,15 +11,17 @@ RSpec.describe AfterBlockDomainFromAccountService do
 
   before do
     NotificationPermission.create!(account: alice, from_account: wolf)
+    Fabricate(:notification_request, account: alice, from_account: wolf)
 
     wolf.follow!(alice)
     alice.follow!(dog)
   end
 
-  it 'purge followers from blocked domain, remove notification permissions, sends `Reject->Follow`, and records severed relationships', :aggregate_failures do
+  it 'purge followers from blocked domain, remove notification permissions and requests, sends `Reject->Follow`, and records severed relationships', :aggregate_failures do
     expect { subject.call(alice, 'evil.org') }
       .to change { wolf.following?(alice) }.from(true).to(false)
       .and change { NotificationPermission.exists?(account: alice, from_account: wolf) }.from(true).to(false)
+      .and change { NotificationRequest.exists?(account: alice, from_account: wolf) }.from(true).to(false)
 
     expect(ActivityPub::DeliveryWorker.jobs.pluck('args')).to contain_exactly(
       [a_string_including('"type":"Reject"'), alice.id, wolf.inbox_url],
