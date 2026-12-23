@@ -18,6 +18,78 @@ RSpec.describe Doorkeeper::Application do
     it { is_expected.to validate_length_of(:website).is_at_most(described_class::APP_WEBSITE_LIMIT) }
   end
 
+  describe '#uses_default_scopes?' do
+    subject { Fabricate.build(:application, scopes:).uses_default_scopes? }
+
+    let(:scopes) { Doorkeeper.config.default_scopes.to_s }
+
+    context 'with the configured defaults' do
+      it { is_expected.to be true }
+    end
+
+    it 'matches the configured defaults after reloading a saved application' do
+      application = Fabricate(:application, scopes:)
+
+      expect(application.reload.uses_default_scopes?).to be true
+    end
+
+    context 'when multiple default scopes are configured' do
+      before do
+        allow(Doorkeeper.config)
+          .to receive(:default_scopes)
+          .and_return(Doorkeeper::OAuth::Scopes.from_string('read write'))
+      end
+
+      context 'with matching scopes' do
+        let(:scopes) { 'read write' }
+
+        it { is_expected.to be true }
+      end
+
+      context 'with matching scopes in a different order' do
+        let(:scopes) { 'write read' }
+
+        it { is_expected.to be true }
+      end
+
+      context 'with duplicate scopes' do
+        let(:scopes) { 'read write read' }
+
+        it { is_expected.to be true }
+      end
+
+      context 'with missing scopes' do
+        let(:scopes) { 'read' }
+
+        it { is_expected.to be false }
+      end
+
+      context 'with additional scopes' do
+        let(:scopes) { 'read write follow' }
+
+        it { is_expected.to be false }
+      end
+
+      context 'with different scopes' do
+        let(:scopes) { 'profile' }
+
+        it { is_expected.to be false }
+      end
+
+      context 'with no scopes' do
+        let(:scopes) { '' }
+
+        it { is_expected.to be false }
+      end
+
+      context 'with nil scopes' do
+        let(:scopes) { nil }
+
+        it { is_expected.to be false }
+      end
+    end
+  end
+
   describe '#redirect_uris' do
     subject { Fabricate.build(:application, redirect_uri:).redirect_uris }
 
