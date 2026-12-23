@@ -2,13 +2,17 @@
 
 module Admin
   class WarningPresetsController < BaseController
-    before_action :set_warning_preset, except: [:index, :create]
+    before_action :set_warning_preset, except: [:index, :new, :create]
 
     def index
       authorize :account_warning_preset, :index?
 
       @warning_presets = AccountWarningPreset.alphabetic
-      @warning_preset  = AccountWarningPreset.new
+    end
+
+    def new
+      authorize :account_warning_preset, :create?
+      @warning_preset = AccountWarningPreset.new
     end
 
     def edit
@@ -23,8 +27,7 @@ module Admin
       if @warning_preset.save
         redirect_to admin_warning_presets_path
       else
-        @warning_presets = AccountWarningPreset.alphabetic
-        render :index
+        render :new
       end
     end
 

@@ -15,12 +15,17 @@ RSpec.describe 'Admin Warning Presets' do
         expect(page)
           .to have_text(I18n.t('admin.warning_presets.title'))
           .and have_text(account_warning_preset.text)
+          .and have_link(I18n.t('admin.warning_presets.add_new'), href: new_admin_warning_preset_path)
       end
     end
 
     describe 'Creating a new account warning preset' do
       it 'creates new record with valid attributes' do
         visit admin_warning_presets_path
+
+        click_on I18n.t('admin.warning_presets.add_new')
+        expect(page)
+          .to have_current_path(new_admin_warning_preset_path)
 
         # Invalid submission
         fill_in 'account_warning_preset_text', with: ''
@@ -29,6 +34,7 @@ RSpec.describe 'Admin Warning Presets' do
           .to_not change(AccountWarningPreset, :count)
         expect(page)
           .to have_text(/error below/)
+          .and have_title(I18n.t('admin.warning_presets.add_new'))
 
         # Valid submission
         fill_in 'account_warning_preset_text', with: 'You cant do that here'
