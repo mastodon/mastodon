@@ -111,7 +111,7 @@ class Status < ApplicationRecord
 
   has_one :preview_cards_status, inverse_of: :status, dependent: :delete
 
-  has_one :notification, as: :activity, dependent: :destroy
+  has_many :notifications, as: :activity, dependent: :destroy
   has_one :status_stat, inverse_of: :status, dependent: nil
   has_one :poll, inverse_of: :status, dependent: :destroy
   has_one :trend, class_name: 'StatusTrend', inverse_of: :status, dependent: nil

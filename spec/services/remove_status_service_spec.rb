@@ -79,6 +79,19 @@ RSpec.describe RemoveStatusService, :inline_jobs do
     end
   end
 
+  context 'when removed status notified several subscribers' do
+    let(:subscribers) { Fabricate.times(2, :account) }
+    let!(:status) do
+      subscribers.each { |subscriber| subscriber.follow!(alice, notify: true) }
+      PostStatusService.new.call(alice, text: 'Hello')
+    end
+
+    it 'removes the notifications of all subscribers' do
+      expect { subject.call(status) }
+        .to change { Notification.where(activity_type: 'Status', activity_id: status.id).count }.from(2).to(0)
+    end
+  end
+
   context 'when removed status is a private self-reblog' do
     let!(:original_status) { Fabricate(:status, account: alice, text: 'Hello ThisIsASecret', visibility: :private) }
     let!(:status) { ReblogService.new.call(alice, original_status) }
