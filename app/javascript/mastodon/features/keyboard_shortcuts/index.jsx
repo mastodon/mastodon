@@ -185,7 +185,8 @@ class KeyboardShortcuts extends ImmutablePureComponent {
         </div>
 
         <Helmet>
-          <meta name='robots' content='noindex' />
+          <title>{intl.formatMessage(messages.heading)}</title>
+          <meta name='robots' content='all' />
         </Helmet>
       </Column>
     );
