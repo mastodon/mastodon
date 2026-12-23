@@ -257,9 +257,18 @@ RSpec.describe Mastodon::CLI::Media do
 
   describe '#remove_orphans' do
     let(:action) { :remove_orphans }
+    let(:storage_path_segments) { [] }
 
-    before do
-      FileUtils.mkdir_p Rails.public_path.join('system')
+    around do |example|
+      original_root_path = Rails.configuration.x.file_storage_root_path
+
+      Dir.mktmpdir do |directory|
+        Rails.configuration.x.file_storage_root_path = File.join(directory, *storage_path_segments)
+        FileUtils.mkdir_p File.join(Rails.configuration.x.file_storage_root_path, '.keep')
+        example.run
+      end
+    ensure
+      Rails.configuration.x.file_storage_root_path = original_root_path
     end
 
     context 'without any options' do
@@ -293,16 +302,92 @@ RSpec.describe Mastodon::CLI::Media do
 
     context 'when in filesystem mode' do
       before do
-        allow(File).to receive(:delete).and_return(true)
-        media_attachment.delete
+        FileUtils.mkdir_p File.dirname(stored_file_path)
+        FileUtils.cp media_attachment.file.path, stored_file_path
       end
 
       let(:media_attachment) { Fabricate(:media_attachment) }
+      let(:stored_file_path) { File.join(Rails.configuration.x.file_storage_root_path, Paperclip::Interpolations.interpolate(PATH, media_attachment.file, :original)) }
 
-      it 'removes the unlinked files' do
+      it 'preserves files belonging to existing records' do
         expect { subject }
-          .to output_results('Removed', 'orphans (approx')
-        expect(File).to have_received(:delete).with(media_attachment.file.path)
+          .to output_results('Removed 0 orphans')
+          .and not_change { File.exist?(stored_file_path) }.from(true)
+      end
+
+      context 'with an orphaned file' do
+        before { media_attachment.delete }
+
+        it 'removes the unlinked file' do
+          expect { subject }
+            .to output_results('Removed 1 orphan')
+            .and change { File.exist?(stored_file_path) }.from(true).to(false)
+        end
+
+        context 'when scanning a test worker root' do
+          let(:storage_path_segments) { %w(system test 2) }
+
+          it 'removes the worker orphan' do
+            expect { subject }
+              .to output_results('Removed 1 orphan')
+              .and change { File.exist?(stored_file_path) }.from(true).to(false)
+          end
+        end
+      end
+
+      context 'with a cached file' do
+        let(:media_attachment) { Fabricate(:media_attachment, remote_url: 'https://example.com/image.jpg', file_storage_schema_version: 1) }
+
+        it 'preserves files belonging to existing records' do
+          expect { subject }
+            .to output_results('Removed 0 orphans')
+            .and not_change { File.exist?(stored_file_path) }.from(true)
+        end
+      end
+
+      context 'with test worker storage' do
+        let(:test_file_path) { File.join(Rails.configuration.x.file_storage_root_path, 'test', '2', 'attachment.jpg') }
+
+        before do
+          FileUtils.mkdir_p File.dirname(test_file_path)
+          FileUtils.cp stored_file_path, test_file_path
+        end
+
+        shared_examples 'skips test worker storage' do
+          it 'does not inspect or remove test files' do
+            allow(cli).to receive(:orphaned_file?).and_call_original
+
+            expect { subject }
+              .to output_results('Removed 0 orphans')
+              .and not_change { File.exist?(test_file_path) }.from(true)
+
+            expect(cli).to_not have_received(:orphaned_file?).with(array_including('test'))
+          end
+        end
+
+        it_behaves_like 'skips test worker storage'
+
+        context 'with --prefix test' do
+          let(:options) { { prefix: 'test' } }
+
+          it_behaves_like 'skips test worker storage'
+        end
+
+        context 'with --prefix test/2' do
+          let(:options) { { prefix: 'test/2' } }
+
+          it_behaves_like 'skips test worker storage'
+        end
+      end
+
+      context 'with a legacy ID' do
+        let(:media_attachment) { Fabricate(:media_attachment, id: 123) }
+
+        it 'preserves files belonging to existing records' do
+          expect { subject }
+            .to output_results('Removed 0 orphans')
+            .and not_change { File.exist?(stored_file_path) }.from(true)
+        end
       end
     end
   end
