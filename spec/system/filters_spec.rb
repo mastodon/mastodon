@@ -48,7 +48,7 @@ RSpec.describe 'Filters' do
       end
 
       expect { click_on I18n.t('filters.new.save') }
-        .to change { user.account.custom_filters.count }.by(1)
+        .to change { user.account.reload.custom_filters.count }.by(1)
       expect(user.account.custom_filters.last.keywords.count).to eq(2)
       expect(page)
         .to have_text(filter_title)
