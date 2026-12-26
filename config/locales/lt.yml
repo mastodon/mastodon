@@ -257,9 +257,11 @@ lt:
         change_role_user_html: "%{name} pakeitė vaidmenį %{target}"
         create_account_warning_html: "%{name} išsiuntė įspėjimą %{target}"
         create_announcement_html: "%{name} sukūrė naują skelbimą %{target}"
+        create_canonical_email_block_html: "%{name} užblokavo el. laišką su šifru %{target}"
         create_custom_emoji_html: "%{name} įkėlė naują jaustuką %{target}"
         create_domain_allow_html: "%{name} leido federaciją su domenu %{target}"
         create_domain_block_html: "%{name} užblokavo domeną %{target}"
+        create_email_domain_block_html: "%{name} užblokavo el. pašto domeną %{target}"
         create_ip_block_html: "%{name} sukūrė taisyklę IP %{target}"
         create_relay_html: "%{name} sukūrė perdavimą %{target}"
         create_unavailable_domain_html: "%{name} sustabdė tiekimą į domeną %{target}"
@@ -267,9 +269,11 @@ lt:
         create_username_block_html: "%{name} pridėjo taisyklę naudotojo vardams, turintiems %{target}"
         demote_user_html: "%{name} pažemino naudotoją %{target}"
         destroy_announcement_html: "%{name} ištrynė skelbimą %{target}"
+        destroy_canonical_email_block_html: "%{name} atblokavo el. laišką su šifru %{target}"
         destroy_custom_emoji_html: "%{name} ištrynė jaustuką %{target}"
         destroy_domain_allow_html: "%{name} neleido federacijos su domenu %{target}"
         destroy_domain_block_html: "%{name} atblokavo domeną %{target}"
+        destroy_email_domain_block_html: "%{name} atblokavo el. pašto domeną %{target}"
         destroy_instance_html: "%{name} išvalė domeną %{target}"
         destroy_ip_block_html: "%{name} ištrynė taisyklę IP %{target}"
         destroy_relay_html: "%{name} ištrynė perdavimą %{target}"
@@ -471,6 +475,7 @@ lt:
     email_domain_blocks:
       add_new: Pridėti naują
       allow_registrations_with_approval: Leisti registracijas su patvirtinimu
+      created_msg: Sėkmingai užblokuotas el. pašto domenas
       delete: Ištrinti
       domain: Domenas
       new:
@@ -480,6 +485,7 @@ lt:
       reset: Išvalyti
       resolved_dns_records_hint_html: Domeno vardas nukreipia į šiuos MX domenus, kurie galiausiai yra atsakingi už el. laiškų priėmimą. Užblokuojant MX domeną, bus užblokuota registracija iš bet kurio el. pašto adreso, kuris naudoja tą patį MX domeną, net jei matomas domeno vardas yra kitoks. <strong>Būkite atsargūs, kad neužblokuotumėte pagrindinių el. pašto paslaugų teikėjų.</strong>
       search: Paieška
+      title: Užblokuoti elektroninio pašto domenai
     email_subscriptions:
       compliance_settings:
         privacy_policy:
@@ -666,6 +672,8 @@ lt:
         desc_html: Tai priklauso nuo hCaptcha išorinių skriptų, kurie gali kelti susirūpinimą dėl saugumo ir privatumo. Be to, <strong>dėl to registracijos procesas kai kuriems žmonėms (ypač neįgaliesiems) gali būti gerokai sunkiau prieinami</strong>. Dėl šių priežasčių apsvarstyk alternatyvias priemones, pavyzdžiui, patvirtinimu arba kvietimu grindžiamą registraciją.
       content_retention:
         danger_zone: Pavojinga zona
+      crawlers:
+        preamble: Nustatykite, kaip (tinkamai veikiantys) botai, pavyzdžiui, paieškos sistemų indeksuotojai, gali sąveikauti su jūsų „Mastodon“ serveriu. Piktavališki botai gali ignoruoti šiuos nustatymus, todėl juos būtina blokuoti tinklo lygmeniu.
       discovery:
         public_timelines: Viešieji laiko skalės
         trends: Tendencijos
@@ -1028,6 +1036,7 @@ lt:
       your_appeal_rejected: Tavo apeliacija buvo atmesta
   edit_profile:
     privacy_redesign_body: Dabar sprendimą, ar rodyti savo sekamus asmenis ir sekėjus, galima priimti tiesiogiai iš savo profilio.
+    redesign_body: Dabar profilio redagavimo funkciją galima pasiekti tiesiogiai iš profilio puslapio.
     redesign_button: Eiti ten
     redesign_title: Pasiekiama nauja profilio redagavimo funkcija
   email_subscription_mailer:
@@ -1117,8 +1126,18 @@ lt:
       merge_long: Išsaugoti esančius įrašus ir pridėti naujus
       overwrite: Perrašyti
       overwrite_long: Pakeisti senus įrašus naujais
+    overwrite_preambles:
+      muting_html:
+        few: Jūs ketinate <strong>pakeisti savo nutildytų paskyrų sąrašą</strong> įtraukdami iki <strong>%{count} paskyrų</strong> iš <strong>%{filename}</strong>.
+        many: Jūs ketinate <strong>pakeisti savo nutildytų paskyrų sąrašą</strong> įtraukdami iki <strong>%{count} paskyrų</strong> iš <strong>%{filename}</strong>.
+        one: Jūs ketinate <strong>pakeisti savo nutildytų paskyrų sąrašą</strong> įtraukdami iki <strong>%{count} paskyrų</strong> iš <strong>%{filename}</strong>.
+        other: Jūs ketinate <strong>pakeisti savo nutildytų paskyrų sąrašą</strong> įtraukdami iki <strong>%{count} paskyrų</strong> iš <strong>%{filename}</strong>.
     preface: Galite importuoti duomenis, kuriuos eksportavote iš kito serverio kaip sekamų arba blokuojamų žmonių sąrašą.
     success: Jūsų informacija sėkmingai įkelta ir bus apdorota kaip įmanoma greičiau
+    titles:
+      blocking: Užblokuotų paskyrų importavimas
+      domain_blocking: Užblokuotų domenų importavimas
+      muting: Importuojamos nutildytos paskyros
     types:
       blocking: Blokuojamų sąrašas
       domain_blocking: Domeno blokavimo sąrašas
@@ -1181,6 +1200,9 @@ lt:
       redirect: Jūsų dabartinės paskyros profilis bus atnaujintas, įtraukiant pranešimą apie nukreipimą, ir bus pašalintas iš paieškos rezultatų
   moderation:
     title: Moderacija
+  move_handler:
+    carry_blocks_over_text: Šis naudotojas persikėlė iš %{acct}, kurį buvote užblokavę.
+    carry_mutes_over_text: Šis vartotojas persikėlė iš %{acct}, kurį buvote užtildę.
   notification_mailer:
     favourite:
       body: 'Tavo įrašą pamėgo %{name}:'
@@ -1337,6 +1359,8 @@ lt:
     webauthn_authentication: Saugumo raktai
   severed_relationships:
     download: Atsisiųsti (%{count})
+    event_type:
+      user_domain_block: Jūs užblokavote %{target_name}
     lost_followers: Prarasti sekėjai
     preamble: Užblokavus domeną arba moderatoriams nusprendus suspenduoti nuotolinio serverio veiklą, gali prarasti sekimus ir sekėjus. Kai taip atsitiks, galėsi atsisiųsti nutrauktų ryšių sąrašus, kad juos patikrinti ir galbūt importuoti į kitą serverį.
     type: Įvykis
