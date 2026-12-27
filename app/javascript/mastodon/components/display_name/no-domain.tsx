@@ -17,20 +17,19 @@ export const DisplayNameWithoutDomain: FC<
       as='span'
       className={classNames('display-name', className)}
     >
-      <bdi>
-        {account ? (
+      {account ? (
+        <strong className='display-name__html'>
           <EmojiHTML
-            className='display-name__html'
             htmlString={account.display_name_html}
-            as='strong'
+            as='bdi'
             extraEmojis={account.emojis}
           />
-        ) : (
-          <strong className='display-name__html'>
-            <Skeleton width='10ch' />
-          </strong>
-        )}
-      </bdi>
+        </strong>
+      ) : (
+        <strong className='display-name__html'>
+          <Skeleton width='10ch' />
+        </strong>
+      )}
       {children}
     </AnimateEmojiProvider>
   );
