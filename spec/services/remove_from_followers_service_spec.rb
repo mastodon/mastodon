@@ -12,11 +12,23 @@ RSpec.describe RemoveFromFollowersService do
 
     before { Follow.create(account: sender, target_account: bob) }
 
-    it 'does not create follow relation' do
-      subject.call(bob, sender)
+    it 'does not create follow relation and unmerges from home' do
+      expect { subject.call(bob, sender) }
+        .to enqueue_sidekiq_job(UnmergeWorker).with(bob.id, sender.id, 'home')
 
       expect(bob)
         .to_not be_followed_by(sender)
+    end
+
+    context 'when the followee is in a list' do
+      let(:list) { Fabricate(:list, account: sender) }
+
+      before { list.accounts << bob }
+
+      it 'schedules removal of posts from this user from the list' do
+        expect { subject.call(bob, sender) }
+          .to enqueue_sidekiq_job(UnmergeWorker).with(bob.id, list.id, 'list')
+      end
     end
   end
 
