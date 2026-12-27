@@ -22,6 +22,7 @@ class DeleteAccountService < BaseService
     migrations
     mute_relationships
     muted_by_relationships
+    notification_requests
     notifications
     owned_lists
     passive_relationships
@@ -50,6 +51,7 @@ class DeleteAccountService < BaseService
     migrations
     mute_relationships
     muted_by_relationships
+    notification_requests
     notifications
     owned_lists
     scheduled_statuses

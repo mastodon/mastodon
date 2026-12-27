@@ -12,6 +12,7 @@ RSpec.describe DeleteAccountService do
     let!(:status_with_mention) { Fabricate(:status, account: account, mentions: [mention]) }
     let!(:media_attachment) { Fabricate(:media_attachment, account: account) }
     let!(:notification) { Fabricate(:notification, account: account) }
+    let!(:notification_request) { Fabricate(:notification_request, account: account) }
     let!(:favourite) { Fabricate(:favourite, account: account, status: Fabricate(:status, account: local_follower)) }
     let!(:poll) { Fabricate(:poll, account: account) }
     let!(:poll_vote) { Fabricate(:poll_vote, account: local_follower, poll: poll) }
@@ -48,6 +49,7 @@ RSpec.describe DeleteAccountService do
       expect { mention.reload }.to raise_error(ActiveRecord::RecordNotFound)
       expect { media_attachment.reload }.to raise_error(ActiveRecord::RecordNotFound)
       expect { notification.reload }.to raise_error(ActiveRecord::RecordNotFound)
+      expect { notification_request.reload }.to raise_error(ActiveRecord::RecordNotFound)
       expect { favourite.reload }.to raise_error(ActiveRecord::RecordNotFound)
       expect { active_relationship.reload }.to raise_error(ActiveRecord::RecordNotFound)
       expect { passive_relationship.reload }.to raise_error(ActiveRecord::RecordNotFound)
