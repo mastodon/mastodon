@@ -20,8 +20,8 @@
           .account__avatar
             = image_tag status.account.avatar.url(:original), alt: '', size: 46, class: 'avatar'
         .display-name
-          %bdi
-            %strong.display-name__html.emojify.p-name= display_name(status.account, custom_emojify: true)
+          %strong.display-name__html.emojify.p-name
+              %bdi= display_name(status.account, custom_emojify: true)
           %span.display-name__account
             = acct(status.account)
 
