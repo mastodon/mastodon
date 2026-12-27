@@ -1,4 +1,17 @@
 GIT
+  remote: https://github.com/briandunn/flatware.git
+  revision: e0802b8a815e1fc7d17dab9008259b47a5aba5eb
+  specs:
+    flatware (2.4.0)
+      benchmark
+      drb
+      logger
+      thor (< 2.0)
+    flatware-rspec (2.4.0)
+      flatware (= 2.4.0)
+      rspec (>= 3.8)
+
+GIT
   remote: https://github.com/mastodon/webpush.git
   revision: 9810fb5877495d4f999aac3d4e4cb15c14ca9bff
   ref: 9810fb5877495d4f999aac3d4e4cb15c14ca9bff
@@ -252,14 +265,6 @@ GEM
     ffi-compiler (1.4.3)
       ffi (>= 1.15.5)
       rake
-    flatware (2.4.0)
-      benchmark
-      drb
-      logger
-      thor (< 2.0)
-    flatware-rspec (2.4.0)
-      flatware (= 2.4.0)
-      rspec (>= 3.8)
     fog-core (2.7.0)
       builder
       excon (~> 1.10)
@@ -986,7 +991,7 @@ DEPENDENCIES
   faraday-httpclient
   fast_blank (~> 1.0)
   fastimage
-  flatware-rspec
+  flatware-rspec!
   fog-core (<= 2.7.0)
   fog-openstack (~> 1.0)
   haml-rails (~> 3.0)
@@ -1109,4 +1114,4 @@ RUBY VERSION
   ruby 4.1.0
 
 BUNDLED WITH
-  4.1.1
+  4.1.4
