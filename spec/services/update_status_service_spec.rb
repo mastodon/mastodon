@@ -91,6 +91,29 @@ RSpec.describe UpdateStatusService do
     end
   end
 
+  context 'when a media post with a content warning is edited to have no text' do
+    let!(:status) { Fabricate(:status, text: 'Foo', spoiler_text: 'Old CW') }
+    let!(:media_attachment) { Fabricate(:media_attachment, account: status.account) }
+
+    before do
+      status.media_attachments << media_attachment
+    end
+
+    it 'removes the old content warning when it is cleared' do
+      subject.call(status, status.account_id, text: '', spoiler_text: '', media_ids: [media_attachment.id.to_s])
+
+      expect(status.reload)
+        .to have_attributes(text: '', spoiler_text: '')
+    end
+
+    it 'moves a new content warning into the text without keeping the old one' do
+      subject.call(status, status.account_id, text: '', spoiler_text: 'New CW', media_ids: [media_attachment.id.to_s])
+
+      expect(status.reload)
+        .to have_attributes(text: 'New CW', spoiler_text: '')
+    end
+  end
+
   context 'when media attachments change' do
     let!(:status) { Fabricate(:status, text: 'Foo') }
     let!(:detached_media_attachment) { Fabricate(:media_attachment, account: status.account) }

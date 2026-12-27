@@ -113,7 +113,11 @@ class UpdateStatusService < BaseService
   def update_immediate_attributes!
     if @options.key?(:text)
       @status.text = @options[:text].presence || ''
-      @status.text = @options.delete(:spoiler_text) || '' if @status.text.blank? && @status.quote.blank?
+      if @status.text.blank? && @status.quote.blank?
+        # Like a new post, a CW without a body becomes the body, so the old CW must not stay
+        @status.spoiler_text = '' if @options.key?(:spoiler_text)
+        @status.text = @options.delete(:spoiler_text) || ''
+      end
     end
     @status.spoiler_text = @options[:spoiler_text] || '' if @options.key?(:spoiler_text)
     @status.sensitive    = @options[:sensitive] || @options[:spoiler_text].present? if @options.key?(:sensitive) || @options.key?(:spoiler_text)
