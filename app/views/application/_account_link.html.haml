@@ -17,6 +17,6 @@
             %span.account__avatar-badge
               = material_symbol account.user_pending? ? 'hourglass' : 'mail'
         %span.display-name
-          %bdi
-            %strong.display-name__html.emojify= display_name(account, custom_emojify: true)
+          %strong.display-name__html.emojify
+            %bdi= display_name(account, custom_emojify: true)
           %span.display-name__account @#{account.acct}
