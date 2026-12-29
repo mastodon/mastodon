@@ -19,17 +19,6 @@ type TypedRootState = {
 };
 
 declare module 'storybook/internal/csf' {
-  export interface InputType {
-    /**
-     * Connects an argument value deeply in the Redux state.
-     *
-     * Can either be a period separated string or an array.
-     */
-    reduxPath?:
-      | `${keyof TypedRootState}.${string}`
-      | [keyof TypedRootState, ...(string | number)[]];
-  }
-
   export interface Globals {
     locale: string;
     theme: 'light' | 'dark';
