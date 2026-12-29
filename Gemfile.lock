@@ -214,10 +214,10 @@ GEM
     discard (2.0.0)
       activerecord (>= 7.0, < 9.0)
     domain_name (0.7.20261117)
-    doorkeeper (5.9.10)
+    doorkeeper (6.0.0)
       railties (>= 5)
     dotenv (3.2.0)
-    drb (2.2.3)
+    drb (2.3.2)
     elastic-transport (8.6.0)
       faraday (< 3)
       multi_json
@@ -472,7 +472,7 @@ GEM
     net-smtp (0.5.2)
       net-protocol
     nio4r (2.7.5)
-    nokogiri (1.19.7)
+    nokogiri (1.20.0)
       mini_portile2 (~> 2.8.2)
       racc (~> 1.4)
     omniauth (2.4.3)
@@ -701,7 +701,7 @@ GEM
       zeitwerk (~> 2.6)
     rainbow (3.1.1)
     rake (13.4.2)
-    rbs (4.3.0)
+    rbs (4.4.1)
       logger
       prism (>= 1.6.0)
       tsort
@@ -714,7 +714,7 @@ GEM
       readline (~> 0.0)
     rdf-normalize (0.7.0)
       rdf (~> 3.3)
-    rdoc (8.1.0)
+    rdoc (8.2.0)
       erb
       prism (>= 1.6.0)
       rbs (>= 4.0.0)
@@ -907,7 +907,7 @@ GEM
     unicode-display_width (3.3.0)
       unicode-emoji (~> 4.3)
     unicode-emoji (4.3.0)
-    uri (1.1.3)
+    uri (1.1.4)
     useragent (0.16.11)
     uts58 (0.2.6)
       public_suffix (>= 6.0, < 8)
@@ -943,7 +943,7 @@ GEM
     xorcist (1.1.3)
     xpath (3.2.0)
       nokogiri (~> 1.8)
-    zeitwerk (2.8.3)
+    zeitwerk (2.8.4)
 
 PLATFORMS
   ruby
@@ -979,7 +979,7 @@ DEPENDENCIES
   devise-two-factor
   devise_pam_authenticatable2 (~> 9.2)
   discard (~> 2.0)
-  doorkeeper (~> 5.6)
+  doorkeeper (~> 6.0)
   dotenv
   fabrication
   faker (~> 3.2)
