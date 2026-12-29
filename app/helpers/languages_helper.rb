@@ -13,7 +13,7 @@ module LanguagesHelper
     as: ['Assamese', 'অসমীয়া'].freeze,
     av: ['Avaric', 'авар мацӀ'].freeze,
     ay: ['Aymara', 'aymar aru'].freeze,
-    az: ['Azerbaijani', 'azərbaycan dili'].freeze,
+    az: ['Azerbaijani', 'Azərbaycanca'].freeze,
     ba: ['Bashkir', 'башҡорт теле'].freeze,
     be: ['Belarusian', 'беларуская мова'].freeze,
     bg: ['Bulgarian', 'български език'].freeze,
