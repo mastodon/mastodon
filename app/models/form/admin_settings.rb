@@ -168,7 +168,7 @@ class Form::AdminSettings
       end
     end
 
-    Scheduler::RobotsTxtSyncScheduler.perform_async if instance_variable_defined?(:@override_robots)
+    Scheduler::RobotsTxtS3SyncScheduler.perform_async if instance_variable_defined?(:@override_robots)
 
     true
   end
