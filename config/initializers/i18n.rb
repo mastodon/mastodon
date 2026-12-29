@@ -6,6 +6,7 @@ Rails.application.configure do
     :an,
     :ar,
     :ast,
+    :az,
     :be,
     :bg,
     :bn,
