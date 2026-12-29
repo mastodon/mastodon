@@ -88,3 +88,7 @@
       every: '15 minutes'
       class: Scheduler::ServerChecksScheduler
       queue: scheduler
+    robots_txt_sync_scheduler:
+      cron: '<%= Random.rand(0..59) %> <%= Random.rand(3..5) %> * * *'
+      class: Scheduler::RobotsTxtSyncScheduler
+      queue: scheduler
