@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-class Scheduler::RobotsTxtSyncScheduler
+class Scheduler::RobotsTxtS3SyncScheduler
   include Sidekiq::Worker
 
   sidekiq_options retry: 0
