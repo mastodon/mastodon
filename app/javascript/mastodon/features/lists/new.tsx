@@ -55,7 +55,7 @@ const messages = defineMessages({
   exclusiveHint: {
     id: 'custom_feeds.exclusive_hint',
     defaultMessage:
-      'If someone is in this custom feed, hide them in your Home feed to avoid seeing their posts twice.',
+      'If someone is in this custom feed, hide them in your Home feed to avoid seeing their posts twice. This option does not apply to posts retrospectively.',
   },
 });
 
