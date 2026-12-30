@@ -167,10 +167,6 @@ class Form::AdminSettings
         setting.update(value: typecast_value(key, instance_variable_get(:"@#{key}")))
       end
     end
-
-    Scheduler::RobotsTxtSyncScheduler.perform_async if instance_variable_defined?(:@override_robots)
-
-    true
   end
 
   def persisted?
