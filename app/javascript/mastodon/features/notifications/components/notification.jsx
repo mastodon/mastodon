@@ -32,6 +32,7 @@ import { StatusBoostIcon, StatusLikeIcon, StatusQuoteIcon } from '@/mastodon/com
 
 const messages = defineMessages({
   like: { id: 'notification.like', defaultMessage: '{name} liked your post' },
+  favourite: { id: 'notification.favourite', defaultMessage: '{name} favourited your post' },
   follow: { id: 'notification.follow', defaultMessage: '{name} followed you' },
   ownPoll: { id: 'notification.own_poll', defaultMessage: 'Your poll has ended' },
   poll: { id: 'notification.poll', defaultMessage: 'A poll you voted in has ended' },
@@ -43,7 +44,7 @@ const messages = defineMessages({
   adminReport: { id: 'notification.admin.report', defaultMessage: '{name} reported {target}' },
   relationshipsSevered: { id: 'notification.relationships_severance_event', defaultMessage: 'Lost connections with {name}' },
   moderationWarning: { id: 'notification.moderation_warning', defaultMessage: 'You have received a moderation warning' },
-  quote: { id: 'notification.label.quote', defaultMessage: '{name} quoted your post'}
+  quote: { id: 'notification.quote', defaultMessage: '{name} quoted your post'}
 });
 
 const notificationForScreenReader = (intl, message, timestamp) => {
