@@ -27,6 +27,16 @@ end
 
 Vips.block_untrusted(true)
 
+# libvips flags the JXL loader and saver as untrusted, so they have to be
+# allowed again after block_untrusted.
+# https://github.com/libvips/libvips/discussions/5410
+%w(
+  VipsForeignLoadJxl
+  VipsForeignSaveJxl
+).each do |operation|
+  Vips.block(operation, false)
+end
+
 # In some places of the code, we rescue this exception, but we don't always
 # load libvips, so it may be an undefined constant:
 unless defined?(Vips)
