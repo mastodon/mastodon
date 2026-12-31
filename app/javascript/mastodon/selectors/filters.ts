@@ -60,7 +60,8 @@ export const selectStatusFilters = createAppSelector(
   (status, filters, currentAccountId, contextType) => {
     const results: FilterShape[] = [];
     let filterAction: 'warn' | 'hide' | null = null;
-    if (!status || !filters || status.account.acct === currentAccountId) {
+    const author = status?.reblog?.account ?? status?.account;
+    if (!status || !filters || author?.id === currentAccountId) {
       return { filters: results, filterAction };
     }
 
