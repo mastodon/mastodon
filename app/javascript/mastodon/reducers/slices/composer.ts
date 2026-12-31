@@ -189,7 +189,9 @@ export const minimizeComposerToggle = createAppThunk(
     dispatch(composerSlice.actions.minimizeComposerToggle());
 
     const displayState = getState().composer.displayState;
-    if (displayState !== 'showing') {
+    if (displayState === 'showing') {
+      dispatch(requestComposerFocus());
+    } else {
       dispatch(clearComposeSuggestions());
     }
   },
