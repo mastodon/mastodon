@@ -88,7 +88,7 @@ module Mastodon::CLI
       end
 
       custom_emojis_count = emoji_scope.count
-      emoji_scope.in_batches.destroy_all unless dry_run?
+      emoji_scope.find_in_batches { |emojis| AttachmentBatch.new(CustomEmoji, emojis).delete } unless dry_run?
 
       Instance.refresh unless dry_run?
 
