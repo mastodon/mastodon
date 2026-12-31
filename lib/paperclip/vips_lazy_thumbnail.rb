@@ -110,9 +110,11 @@ module Paperclip
     end
 
     def save_options
-      case @format
-      when 'jpg'
+      case @format.presence || @current_format.delete_prefix('.')
+      when 'jpg', 'jpeg'
         { Q: 90, interlace: true }
+      when 'webp'
+        { Q: 90 }
       else
         {}
       end
