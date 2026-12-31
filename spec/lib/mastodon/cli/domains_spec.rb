@@ -44,6 +44,21 @@ RSpec.describe Mastodon::CLI::Domains do
         expect { account.reload }.to raise_error(ActiveRecord::RecordNotFound)
       end
     end
+
+    context 'with custom emojis from the domain' do
+      let(:domain) { 'host.example' }
+      let!(:emoji) { Fabricate(:custom_emoji, domain: domain) }
+      let!(:other_emoji) { Fabricate(:custom_emoji, domain: 'other.example') }
+      let(:arguments) { [domain] }
+
+      it 'removes only the custom emojis from the domain' do
+        expect { subject }
+          .to output_results('Removed 1 custom emojis')
+
+        expect { emoji.reload }.to raise_error(ActiveRecord::RecordNotFound)
+        expect { other_emoji.reload }.to_not raise_error
+      end
+    end
   end
 
   describe '#crawl' do
