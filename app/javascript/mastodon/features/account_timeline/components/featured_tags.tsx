@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { FC, MouseEventHandler } from 'react';
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedNumber } from 'react-intl';
 
 import classNames from 'classnames';
 import { useParams } from 'react-router';
@@ -66,13 +66,7 @@ export const FeaturedTags: FC<{ accountId: string }> = ({ accountId }) => {
       {!showOverflow && hiddenCount > 0 && (
         <Tag
           onClick={handleOverflowClick}
-          name={
-            <FormattedMessage
-              id='featured_tags.more_items'
-              defaultMessage='+{count}'
-              values={{ count: hiddenCount }}
-            />
-          }
+          name={<FormattedNumber value={hiddenCount} signDisplay='always' />}
         />
       )}
     </div>

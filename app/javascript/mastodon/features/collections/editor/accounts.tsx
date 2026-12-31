@@ -427,7 +427,7 @@ export const CollectionAccounts: React.FC<{
                 message={
                   <FormattedMessage
                     id='collections.accounts.empty_description'
-                    defaultMessage='Add up to {count} accounts'
+                    defaultMessage='Add up to {count, plural, one {# account} other {# accounts}}'
                     values={{
                       count: MAX_COLLECTION_ACCOUNT_COUNT,
                     }}
