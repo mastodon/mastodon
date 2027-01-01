@@ -7,7 +7,7 @@ RSpec.describe AccountControllerConcern do
     include AccountControllerConcern # rubocop:disable RSpec/DescribedClass
 
     def success
-      render plain: @account.username # rubocop:disable RSpec/InstanceVariable
+      render plain: @account.username
     end
   end
 

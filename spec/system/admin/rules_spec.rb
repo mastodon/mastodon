@@ -115,7 +115,7 @@ RSpec.describe 'Admin Rules' do
         end
 
         expect { submit_form }
-          .to(change { rule.translations.count }.by(2))
+          .to(change { rule.reload.translations.count }.by(2))
       end
 
       def submit_form

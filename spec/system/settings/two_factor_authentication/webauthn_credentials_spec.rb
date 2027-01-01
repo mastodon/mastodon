@@ -28,7 +28,7 @@ RSpec.describe 'Settings TwoFactorAuthentication WebauthnCredentials', :js, :str
 
       fill_in 'nickname', with: credential_name
       expect { create_credential }
-        .to change(user.webauthn_credentials, :count).by(1)
+        .to change { user.reload.webauthn_credentials.count }.by(1)
         .and send_email(subject: I18n.t('devise.mailer.webauthn_enabled.subject'))
 
       expect(user.webauthn_credentials.pluck(:nickname))
