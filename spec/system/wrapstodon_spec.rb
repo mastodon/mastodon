@@ -7,6 +7,8 @@ RSpec.describe 'Wrapstodon' do
     let(:generated_annual_report) { AnnualReport.new(user.account, Time.current.year).generate }
     let(:user) { Fabricate :user }
 
+    before { travel_to Time.utc(2026, 12, 20) }
+
     context 'when signed in' do
       before { sign_in user }
 
