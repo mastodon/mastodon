@@ -51,8 +51,11 @@ be:
       types:
         delete: Выдаліць допісы
         disable: Замарозіць уліковы запіс
+        mark_as_sensitive: Пазначыць допісы як далікатныя
         none: Даслаць папярэджанне
+        sensitive: Пазначыць уліковы запіс як далікатны
         silence: Абмежаваць уліковы запіс
+        suspend: Прыпыніць уліковы запіс
     account_moderation_notes:
       create: Пакінуць нататку
       created_msg: Нататка мадэратара паспяхова створана!
@@ -210,7 +213,7 @@ be:
       unblock_email: Разблакіраваць адрас эл. пошты
       unblocked_email_msg: Электронная пошта %{username} паспяхова разблакіраваная
       unconfirmed_email: Непацверджаны адрас эл. пошты
-      undo_sensitized: Прыбраць прымусовую пазнаку далікатнасці
+      undo_sensitized: Прыбраць прымусовую метку далікатнасці
       undo_silenced: Адмяніць ліміт
       undo_suspension: Разблакіраваць карыстальніка
       unsilenced_msg: З уліковага запісу %{username} зняты абмежаванні
@@ -245,6 +248,7 @@ be:
         destroy_account: Выдаліць даныя ўліковага запісу
         destroy_announcement: Выдаліць аб'яву
         destroy_canonical_email_block: Выдаліць блакіроўку электроннай пошты
+        destroy_collection: Выдаліць калекцыю
         destroy_custom_emoji: Выдаліць адвольны эмодзі
         destroy_domain_allow: Выдаліць дамены дазвол
         destroy_domain_block: Выдаліць даменны блок
@@ -259,9 +263,11 @@ be:
         disable_2fa_user: Адключыць двухэтапнае спраўджанне
         disable_custom_emoji: Адключыць адвольныя эмодзі
         disable_relay: Выключыць рэтранслятар
+        disable_sign_in_token_user: Адключыць аўтэнтыфікацыю па маркёру эл. пошты
         disable_user: Адключыць карыстальніка
         enable_custom_emoji: Уключыць адвольныя эмодзі
         enable_relay: Уключыць рэтранслятар
+        enable_sign_in_token_user: Уключыць аўтэнтыфікацыю па маркёру эл. пошты
         enable_user: Уключыць карыстальніка
         memorialize_account: Запомніць уліковы запіс
         promote_user: Павысіць правы Карыстальніка
@@ -269,6 +275,7 @@ be:
         reject_appeal: Адхіліць абскарджанне
         reject_user: Адмовіць карыстальніку
         remove_avatar_user: Выдаліць аватар
+        remove_header_user: Выдаліць шапку
         reopen_report: Пераадкрыць скаргу
         resend_user: Даслаць пацвярджальны ліст зноў
         reset_password_user: Скінуць пароль
@@ -278,10 +285,11 @@ be:
         suspend_account: Прыпыніць уліковы запіс
         unassigned_report: Прыбраць прызначэнне скаргі
         unblock_email_account: Разблакіраваць электронны адрас
-        unsensitive_account: Прымусовая пазнака далікатнасці прыбраная
+        unsensitive_account: Прымусовая метка далікатнасці прыбраная
         unsilence_account: Уліковы запіс больш не абмежаваны
         unsuspend_account: Аднавіць працу ўліковага запісу
         update_announcement: Абнавіць аб’яву
+        update_collection: Абнавіць калекцыю
         update_custom_emoji: Абнавіць адвольныя эмодзі
         update_domain_block: Актуалізаваць блакіроўку дамена
         update_ip_block: Абнавіць IP правіла
@@ -330,9 +338,11 @@ be:
         disable_2fa_user_html: "%{name} амяніў абавязковую двухфактарную верыфікацыю для карыстальніка %{target}"
         disable_custom_emoji_html: "%{name} заблакіраваў эмодзі %{target}"
         disable_relay_html: "%{name} выключыў(-ла) рэтранслятар %{target}"
+        disable_sign_in_token_user_html: "%{name} адключыў(-ла) аўтэнтыфікацыю па маркёру эл. пошты для %{target}"
         disable_user_html: "%{name} адключыў уваход для карыстальніка %{target}"
         enable_custom_emoji_html: "%{name} уключыў эмодзі %{target}"
         enable_relay_html: "%{name} уключыў(-ла) рэтранслятар %{target}"
+        enable_sign_in_token_user_html: "%{name} уключыў(-ла) аўтэнтыфікацыю па маркёру эл. пошты для %{target}"
         enable_user_html: "%{name} уключыў уваход для карыстальніка %{target}"
         listable_tag_html: можа быць прапанавана
         memorialize_account_html: Карыстальнік %{name} пераключыў уліковы запіс %{target} у старонку памяці
@@ -344,6 +354,7 @@ be:
         reject_appeal_html: "%{name} адхіліў запыт на абскарджанне %{target}"
         reject_user_html: "%{name} адхіліў рэгістрацыю з %{target}"
         remove_avatar_user_html: "%{name} выдаліў аватар %{target}"
+        remove_header_user_html: "%{name} выдаліў(-ла) шапку %{target}"
         reopen_report_html: "%{name} зноў адкрыў скаргу %{target}"
         resend_user_html: "%{name} зноў адправіў ліст з пацвярджэннем для %{target}"
         reset_password_user_html: "%{name} скінул(а) пароль для %{target}"
@@ -354,7 +365,7 @@ be:
         trendable_tag_html: можа з’явіцца ў трэндах
         unassigned_report_html: "%{name} знял(а) прызначэнне скаргі %{target}"
         unblock_email_account_html: "%{name} разблакіраваў эл. пошту %{target}"
-        unsensitive_account_html: "%{name} зняў адзнаку далікатнае з медыя %{target}"
+        unsensitive_account_html: '%{name} зняў метку "далікатнае" з медыя %{target}'
         unsilence_account_html: "%{name} зняў ліміт з уліковага запісу %{target}"
         unsuspend_account_html: "%{name} аднавіў(-ла) працу ўліковага запісу %{target}"
         update_announcement_html: "%{name} абнавіў(-ла) аб’яву %{target}"
@@ -683,6 +694,7 @@ be:
           title: Зрабіць дэбаг зваротных выклікаў
       providers:
         active: Актыўны
+        add_new: Дадаць правайдара
         base_url: Базавы URL-адрас
         callback: Зваротны выклік
         capabilities: Функцыі
@@ -834,6 +846,11 @@ be:
       delete: Выдаліць
       destroyed_msg: Паспяхова выдаленае мадэратарская падпіска
       empty: На ніводны мадэратарскі спіс яшчэ няма падпіскі.
+      errors:
+        incompatible_format: Дакумент з дадзенага URL-адраса Mastodon не змог распазнаць.
+        incompatible_json: Дакумент JSON з дадзенага URL-адраса несумяшчальны з гэтай версіяй Mastodon.
+        invalid_json: Дакумент JSON з дадзенага URL-адраса пашкоджаны.
+        unable_to_fetch: Адбылася памылка падчас спробы атрымаць даныя з дадзенага URL-адраса.
       last_synced_at: Апошняя сінхранізацыя была
       list_action: Тып падпіскі
       list_actions:
@@ -858,6 +875,8 @@ be:
         apply_advisories: Аўтаматычна ўжывае парады
         apply_advisories_safely: Аўтаматычна ўжывае парады, якія не шкодзяць адносінам
         apply_retractions: Аўтаматычна ўжывае адкліканні
+      preflight:
+        continue: Працягнуць
       priority: Прыярытэт
       priority_hint: Мадэратарскія падпіскі ацэньваюцца ў парадку прыярытэту, падпіскі з ніжэйшым нумарам перапісваюць падпіскі з вышэйшым.
       retract_automatically: Аўтаматычна адклікаць парады
@@ -867,6 +886,10 @@ be:
         edit: Рэдагаваць падпіску
         empty: У гэтай падпісцы пакуль нама парад.
         title: 'Мадэратарская падпіска: %{name}'
+      subscription_type: Тып падпіскі
+      subscription_types:
+        csv_list: CSV
+        json: JSON
       tabs:
         logs: Журналы
         subscriptions: Падпіскі
@@ -905,6 +928,7 @@ be:
       title: Зносіны %{acct}
     relays:
       add_new: Дадаць новы рэтранслятар
+      bidirectional: Двухнапрамкава
       broadcast: Трансляцыя
       delete: Выдаліць
       description_html: "<strong>Федэрацыйны рэтранслятар</strong> - гэта прамежкавы сервер, які абменьваецца вялікімі аб’ёмамі публічных паведамленняў паміж серверамі, якія падпісваюцца і робяць публікацыі на ім. <strong>Гэта можа дапамагчы малым і сярэднім серверам выяўляць змесціва з федэсвету</strong>, бо ў іншым выпадку лакальным карыстальнікам трэба было б уручную сачыць за іншымі людзьмі на аддаленых серверах."
@@ -912,6 +936,8 @@ be:
       disabled: Адключана
       enable: Уключыць
       enabled: Уключана
+      opt_in: Згадзіцца
+      opt_out: Адмовіцца
       pending: Чаканне зацвярджэння рэтранслятара
       save_and_enable: Захаваць і ўключыць
       setup: Наладзіць злучэнне з рэтранслятарам
@@ -999,9 +1025,9 @@ be:
         action_preambles:
           delete_html: 'Вы збіраецеся <strong>выдаліць</strong> некаторыя з допісаў <strong>@%{acct}</strong>. Гэта будуць:'
           disable_html: 'Вы збіраецеся <strong>замарозіць</strong> уліковы запіс <strong>@%{acct}</strong>. Гэта:'
-          mark_as_sensitive_html: 'Вы збіраецеся <strong>пазначыць</strong> некаторыя з допісаў <strong>@%{acct}</strong> як <strong>уражальныя</strong>. Гэта будуць:'
+          mark_as_sensitive_html: 'Вы збіраецеся <strong>пазначыць</strong> некаторыя з допісаў <strong>@%{acct}</strong> як <strong>далікатныя</strong>. Гэта будуць:'
           none_html: 'Вы збіраецеся зрабіць <strong>папярэджанне</strong> уліковаму запісу <strong>@%{acct}</strong>. Гэта:'
-          sensitive_html: 'Вы збіраецеся <strong>пазначыць</strong> уліковы запіс <strong>@%{acct}</strong> як <strong>уражальны</strong>. Гэта:'
+          sensitive_html: 'Вы збіраецеся <strong>пазначыць</strong> уліковы запіс <strong>@%{acct}</strong> як <strong>далікатны</strong>. Гэта:'
           silence_html: 'Вы збіраецеся <strong>абмежаваць</strong> уліковы запіс <strong>@%{acct}</strong>. Гэта будзе:'
           suspend_html: 'Вы збіраецеся <strong>прыпыніць</strong> уліковы запіс <strong>@%{acct}</strong>. Гэта будзе:'
         actions:
@@ -1009,7 +1035,7 @@ be:
           disable_html: Прадухіліць карыстальніка ад выкарыстання ўліковага запісу, але не выдаляць і не хаваць яго змесціва
           mark_as_sensitive_html: Пазначыць медыя абразлівага допіса як далікатнае
           none_html: Даслаць карыстальніку папярэджанне, без ужывання іншых мер
-          sensitive_html: Прымусова пазначаць усе медыя гэтага карыстальніка як уражальныя
+          sensitive_html: Прымусова пазначаць усе медыя гэтага карыстальніка як далікатныя
           silence_html: Значна абмежаваць ахоп <strong>@%{acct}</strong>, зрабіўшы профіль і змесціва бачнымі толькі для людзей, якія ўжо падпісаныя, альбо шукае яго ўручную
           suspend_html: Прыпыніць <strong>@%{acct}</strong>, зрабіць профіль і змесціва недаступным і не даваць магчымасці ўзаемадзейнічаць з імі
         close_report: 'Пазначыць скаргу #%{id} як вырашаную'
@@ -1374,9 +1400,9 @@ be:
       actions:
         delete_statuses: "%{name} выдаліў запісы %{target}"
         disable: "%{name} замарозіў уліковы запіс %{target}"
-        mark_statuses_as_sensitive: "%{name} пазначыў запісы %{target} як уразлівыя"
+        mark_statuses_as_sensitive: "%{name} пазначыў запісы %{target} як далікатныя"
         none: "%{name} даслаў папярэджанне %{target}"
-        sensitive: "%{name} пазначыў уліковы запіс %{target} як уразлівы"
+        sensitive: "%{name} пазначыў уліковы запіс %{target} як далікатны"
         silence: "%{name} абмежаваў уліковы запіс %{target}"
         suspend: "%{name} прыпыніў(-ла) уліковы запіс %{target}"
       appeal_approved: Абскарджана
@@ -1552,7 +1578,7 @@ be:
         disable: Замарозка
         mark_as_sensitive: Пазначыць як уражальны
         none: Папярэджанне
-        sensitive: Адчув. змесціва
+        sensitive: Далікатн. змесціва
         silence: Абмежав.
         suspend: Прыпыніць
       edit_preset: Рэдагаваць гатовы адказ
@@ -2359,9 +2385,11 @@ be:
     privacy_hint_html: Кантралюйце, колькі інфармацыі вы хочаце раскрыць на карысць іншым. Людзі адкрываюць для сябе цікавыя профілі і класныя праграмы, праглядаючы допісы іншых людзей і даведваючыся, з якіх праграм яны пішуць, але, магчыма, вы аддаяце перавагу ўтрыманню гэтага ў таямніцы.
     reach: Дасяжнасць
     reach_hint_html: Кантралюйце, ці вы хочаце, каб пра вас даведваліся і на вас падпісваліся новыя людзі. Ці вы хочаце, каб вашы паведамленні з'яўляліся на старонцы "агляд"? Ці вы хочаце, каб іншыя людзі бачылі вас у сваіх рэкамендацыях? Ці вы хочаце аўтаматычна прымаць усіх новых падпісчыкаў або мець магчымасць дэталёва кантраляваць кожнага з іх?
+    relays_hint_html: Вы можаце дадаткова пагадзіцца, каб атрымаць ужо наладжаныя рэтранслятары, якія будуць распаўсюджваць вашыя публічныя допісы яшчэ шырэйшай аўдыторыі Федэсвету.
     search: Пошук
     search_hint_html: Кантралюйце тое, якім чынам вас можна знайсці. Ці хочаце вы, каб людзі знаходзілі вас па тым, што вы публічна апублікавалі? Або вы хочаце, каб людзі за межамі Mastodon знаходзілі ваш профіль пры пошуку ў інтэрнэце? Трэба памятаць, што поўнае выключэнне з усіх пошукавых сістэм не можа быць гарантаваным для публічнай інфармацыі.
     title: Прыватнасць і дасяжнасць
+    view_relays: Кіраваць вашымі рэтранслятарамі
   privacy_policy:
     title: Палітыка канфідэнцыйнасці
   reactions:
@@ -2392,6 +2420,11 @@ be:
     remove_selected_followers: Выдаліць выбраных падпісчыкаў
     remove_selected_follows: Адпісацца ад выбраных карыстальнікаў
     status: Стан уліковага запісу
+  relay_preferences:
+    explanation_html: Гэта рэтранслятары, з якімі можа звязацца %{domain}. <strong>Рэтранслятары Федэсвету могуць вам дапамагчы і распаўсюдзіць вашыя допісы шырэйшай аўдыторыі.</strong> Калі вы пагадзіцеся атрымаць рэтранслятар, з ім будуць абагуленыя вашыя <strong>публічныя</strong> допісы і ён зможа распаўсюдзіць іх далей. Іншыя віды допісаў ніколі не дасылаюцца ў рэтранслятар.
+    opt_in: Згадзіцца на абагульванне
+    relay: Рэтранслятар
+    title: Параметры рэтранслятара
   remote_follow:
     missing_resource: Не ўдалося знайсці патрэбны URL перанакіравання для вашага ўліковага запісу
   reports:
@@ -2529,6 +2562,7 @@ be:
     edited_at_html: Адрэдагавана %{date}
     errors:
       in_reply_not_found: Здаецца, допіс, на які вы спрабуеце адказаць, не існуе.
+      quoted_status_not_allowed: Допіс, які вы спрабуеце цытаваць, не дазваляе цытаванне.
       quoted_status_not_found: Выглядае, што допісу, які вы спрабуеце цытаваць, не існуе.
       quoted_user_not_mentioned: Немагчыма цытаваць незгаданага карыстальніка ў допісе прыватнага згадвання.
     over_character_limit: перавышаная колькасць сімвалаў у %{max}

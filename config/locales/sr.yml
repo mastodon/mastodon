@@ -306,6 +306,8 @@ sr:
       unpublish: Повуци објаву
       unpublished_msg: Објава саопштења је успешно повучена!
       updated_msg: Саопштење је успешно ажурирано!
+    collections:
+      accounts: Налози
     critical_update_pending: Критично ажурирање је на чекању
     custom_emojis:
       assign_category: Додели категорију
@@ -446,6 +448,11 @@ sr:
       resolved_dns_records_hint_html: Име домена се претвара у следеће MX домене, који су напослетку одговорни за прихватање е-поште. Блокирање MX домена ће блокирати регистрације са сваке адресе е-поште која користи тај MX домен, чак и у случају када се видљиво име домена разликује. <strong>Водите рачуна о томе да не блокирате главне добављаче е-поште.</strong>
       resolved_through_html: Преусмерено кроз %{domain}
       title: Блокирани домени е-поште
+    email_subscriptions:
+      accounts:
+        account: Налог
+      roles:
+        accounts: Налози
     export_domain_allows:
       new:
         title: Увези дозвољене домене
@@ -461,6 +468,9 @@ sr:
       new:
         title: Увези блокиране домене
       no_file: Ниједан фајл није одабран
+    fasp:
+      providers:
+        name: Име
     follow_recommendations:
       description_html: "<strong>Предлози за праћење помажу новим корисницима да брзо пронађу занимљив садржај</strong>. Када корисник није довољно комуницирао са другима да би се за њега формирали персонализовани предлози за праћење, ови налози ће бити препоручени уместо тога. Они се генеришу на дневној бази из скупа налога са највише недавних ангажовања и највише локалних пратилаца за један језик."
       language: За језик
@@ -567,6 +577,10 @@ sr:
         title: Креирај ново IP правило
       no_ip_block_selected: Ниједно IP правило није промењено јер ниједно није изабрано
       title: IP правила
+    moderation_subscriptions:
+      name: Име
+      preflight:
+        continue: Настави
     relationships:
       title: Односи корисника %{acct}
     relays:
@@ -665,7 +679,7 @@ sr:
       unknown_action_msg: 'Непозната радња: %{action}'
       unresolved: Нерешене
       updated_at: Ажурирана
-      view_profile: Погледај профил
+      view_profile: Прикажи профил
     roles:
       add_new: Додај улогу
       assigned_users:
@@ -766,6 +780,8 @@ sr:
         all: Свима
         disabled: Никоме
         users: Пријављеним локалним корисницима
+      external:
+        privacy: Приватност
       registrations:
         moderation_recommandation: Уверите се да имате адекватан и реактиван модераторски тим пре него што отворите регистрацију за све!
         preamble: Контролишите ко сме да направи налог на Вашем серверу.
@@ -832,6 +848,7 @@ sr:
       appeal_pending: Жалба у разматрању
       appeal_rejected: Жалба одбијена
     tags:
+      name: Име
       review: Прегледај статус
       updated_msg: Подешавања хеш ознака успешно ажурирана
     terms_of_service:
@@ -904,6 +921,8 @@ sr:
     warning_presets:
       add_new: Додај нови
       delete: Избриши
+      dropdown:
+        mark_as_sensitive: Означи као осетљиво
     webhooks:
       add_new: Додај крајњу тачку
       delete: Избриши
@@ -971,7 +990,10 @@ sr:
     hint_html: Ако желите да се преселите са другог налога на овај, овде можете направити псеудоним, који је неопходан пре него што можете наставити са пребацивањем пратилаца са старог налога на овај. Ова радња сама по себи је <strong>безопасна и реверзибилна</strong>. <strong>Пресељење налога се иницира са старог налога</strong>.
     remove: Одвежи псеудоним
   appearance:
+    advanced_settings: Напредна подешавања
     animations_and_accessibility: Анимације и приступачност
+    boosting_preferences: Подешавања појачавања
+    boosting_preferences_info_html: "<strong>Савет</strong>: Без обзира на подешавања, комбинација <kbd>Shift</kbd> + <kbd>клик</kbd> на иконицу %{icon} Појачај ће одмах појачати објаву."
     localization:
       body: Mastodon преводе добровољци.
       guide_link: https://crowdin.com/project/mastodon
@@ -981,7 +1003,7 @@ sr:
     salutation: Поштовани %{name},
     unsubscribe: Одјави се
     view: 'Погледај:'
-    view_profile: Погледај налог
+    view_profile: Прикажи профил
     view_status: Погледај статус
   applications:
     created: Апликација успешно направљена
@@ -1066,6 +1088,19 @@ sr:
     hint_html: "<strong>Савет:</strong> Нећемо Вас питати за лозинку поново у наредних сат времена."
     invalid_password: Неисправна лозинка
     prompt: Потврдите лозинку за наставак
+  color_scheme:
+    auto: Аутоматски
+    dark: Тамни
+    light: Светли
+  color_theme:
+    cyan: Цијан
+    indigo: Индиго
+    lime: Лимета
+    orange: Наранџаста
+    pink: Ружичаста
+  contrast:
+    auto: Ауто
+    high: Високи
   crypto:
     errors:
       invalid_key: није валидан Ed25519 или Curve25519 кључ
@@ -1130,6 +1165,10 @@ sr:
       your_appeal_approved: Ваша жалба је уважена
       your_appeal_pending: Приложили сте жалбу
       your_appeal_rejected: Ваша жалба је одбијена
+  emoji_styles:
+    auto: Аутоматски
+    native: Изворни
+    twemoji: Twemoji
   errors:
     '400': Захтев који сте поднели је био нелегитиман или у погрешном формату.
     '403': Немате дозвола да видите ову страну.
@@ -1388,15 +1427,16 @@ sr:
     poll:
       subject: Анкета корисника %{name} се завршила
     reblog:
-      body: "%{name} Вам је подржао/ла статус:"
+      body: 'Корисник %{name} је појачао вашу објаву:'
       subject: "%{name} је подржао/ла Ваш статус"
-      title: Нова подршка
+      title: Ново појачавање
     status:
       subject: "%{name} jе управо поставио/-ла објаву"
     update:
       subject: "%{name} је уредио/-ла објаву"
   notifications:
-    email_events_hint: 'Изаберите дешавања за која желите да примате обавештења:'
+    email_events: Догађаји за обавештења е-поштом
+    email_events_hint: 'Изаберите догађаје за која желите да примате обавештења:'
   number:
     human:
       decimal_units:
@@ -1547,6 +1587,7 @@ sr:
     import: Увоз
     import_and_export: Увоз и извоз
     migrate: Пребацивање налога
+    notifications: Обавештења е-поштом
     preferences: Поставке
     profile: Јавни профил
     relationships: Праћења и пратиоци
@@ -1581,7 +1622,7 @@ sr:
         few: "%{count} видео записа"
         one: "%{count} видео запис"
         other: "%{count} видео записа"
-    boosted_from_html: Подржано од %{acct_link}
+    boosted_from_html: Појачано са %{acct_link}
     content_warning: 'Упозорење на садржај: %{warning}'
     default_language: Исто као језик окружења
     disallowed_hashtags:
@@ -1596,7 +1637,10 @@ sr:
       direct: Објаве које су видљиве само поменутим корисницима не могу бити прикачене
       limit: Већ сте закачили максималан број објава
       ownership: Туђа објава се не може закачити
-      reblog: Подршка не може да се прикачи
+      reblog: Појачавање не може да се закачи
+    quote_policies:
+      nobody: Само ја
+      public: Свако
     title: "%{name}: „%{quote}”"
     visibilities:
       public: Јавно
@@ -1605,7 +1649,7 @@ sr:
     enabled_hint: Аутоматски брише ваше објаве када достигну одређени старосни праг, осим ако се не подударају са једним од изузетака у наставку
     exceptions: Изузеци
     ignore_favs: Игнориши омиљене
-    ignore_reblogs: Игнориши подржавања
+    ignore_reblogs: Игнориши појачавања
     interaction_exceptions: Изузеци засновани на интеракцијама
     keep_direct: Задржи директне поруке
     keep_direct_hint: Не брише ниједну од ваших директних порука
@@ -1631,8 +1675,8 @@ sr:
     min_age_label: Старосни праг
     min_favs: Задржи објаве означене као омиљене најмање
     min_favs_hint: Не брише ниједну вашу објаву која је добила најмање овај број омиљених. Оставите празно за брисање објава без обзира на њихов број омиљених
-    min_reblogs: Задржи објаве подржане барем
-    min_reblogs_hint: Не брише ниједну вашу објаву која је била подржана најмање оволико пута. Оставите празно за брисање објава без обзира на њихов број подржавања
+    min_reblogs: Задржи објаве појачаним најмање
+    min_reblogs_hint: Не брише ниједну вашу објаву која је била појачана најмање оволико пута. Оставите празно за брисање објава без обзира на њихов број појачавања
   stream_entries:
     sensitive_content: Осетљив садржај
   strikes:
@@ -1734,7 +1778,7 @@ sr:
       checklist_subtitle: 'Започнимо на овој новој друштвеној граници:'
       checklist_title: Кораци добродошлице
       edit_profile_action: Персонализујте
-      edit_profile_step: Повећајте своје интеракције тако што ћете имати свеобухватан профил.
+      edit_profile_step: Подстакните интеракције тако што ћете детаљно уредити свој профил.
       edit_profile_title: Персонализујте свој профил
       explanation: Ево неколико савета за почетак
       feature_action: Сазнајте више

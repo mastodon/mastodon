@@ -51,6 +51,17 @@ cy:
     account_actions:
       already_silenced: Mae'r cyfrif hwn eisoes wedi'i gyfyngu.
       already_suspended: Mae'r cyfrif hwn eisoes wedi'i atal.
+      notification_title: Hysbysiad a Neges Defnyddiwr
+      text_box_title: Canlyniadau'r weithred hon
+      title: Cyflawni gweithred cymedroli ar %{acct}
+      types:
+        delete: Dileu postiadau
+        disable: Rhewi cyfrif
+        mark_as_sensitive: Marcio postiadau fel rhai sensitif
+        none: Anfon rhybudd
+        sensitive: Marcio cyfrif fel sensitif
+        silence: Cyfyngu ar y cyfrif
+        suspend: Atal cyfrif
     account_moderation_notes:
       create: Gadael nodyn
       created_msg: Crëwyd nodyn cymedroli'n llwyddiannus!
@@ -245,6 +256,7 @@ cy:
         destroy_account: Dileu Data Cyfrif
         destroy_announcement: Dileu Cyhoeddiad
         destroy_canonical_email_block: Dileu Rhwystr E-bost
+        destroy_collection: Dileu Casgliad
         destroy_custom_emoji: Dileu Emoji Addasedig
         destroy_domain_allow: Dileu Caniatáu Parth
         destroy_domain_block: Dileu Gwaharddiad Parth
@@ -259,9 +271,11 @@ cy:
         disable_2fa_user: Diffodd 2FA
         disable_custom_emoji: Analluogi Emoji Addasedig
         disable_relay: Analluogi Cyfnewidiad
+        disable_sign_in_token_user: Analluogi Awdurdodi Tocyn E-bost
         disable_user: Analluogi Defnyddiwr
         enable_custom_emoji: Galluogi Emoji Addasedig
         enable_relay: Galluogi Cyfnewidiad
+        enable_sign_in_token_user: Galluogi Dilysu Tocyn E-bost
         enable_user: Galluogi Defnyddiwr
         memorialize_account: Cofadeilio Cyfrif
         promote_user: Dyrchafu Defnyddiwr
@@ -269,6 +283,7 @@ cy:
         reject_appeal: Gwrthod Apêl
         reject_user: Gwrthod Defnyddiwr
         remove_avatar_user: Tynnu Afatar
+        remove_header_user: Dileu Pennyn
         reopen_report: Ailagor Adroddiad
         resend_user: Ail-anfon E-bost Cadarnhad
         reset_password_user: Ailosod Cyfrinair
@@ -282,6 +297,7 @@ cy:
         unsilence_account: Dad-gyfyngu Cyfrif
         unsuspend_account: Tynnu Ataliad Cyfrif Dros Dro
         update_announcement: Diweddaru Cyhoeddiad
+        update_collection: Diweddaru Casgliad
         update_custom_emoji: Diweddaru Emoji Addasedig
         update_domain_block: Diweddaru'r Blocio Parth
         update_ip_block: Diweddaru rheol IP
@@ -330,9 +346,11 @@ cy:
         disable_2fa_user_html: Mae %{name} wedi analluogi gofyniad dau ffactor ar gyfer defnyddiwr %{target}
         disable_custom_emoji_html: Mae %{name} wedi analluogi emoji %{target}
         disable_relay_html: Analluogodd %{name} y cyfnewidiad %{target}
+        disable_sign_in_token_user_html: Mae %{name} wedi analluogi dilysiad tocyn e-bost %{target}
         disable_user_html: Mae %{name} wedi analluogi mewngofnodi defnyddiwr %{target}
         enable_custom_emoji_html: Mae %{name} wedi analluogi emoji %{target}
         enable_relay_html: Galluogodd %{name} y cyfnewidiad %{target}
+        enable_sign_in_token_user_html: Mae %{name} wedi galluogi dilysiad tocyn e-bost %{target}
         enable_user_html: Mae %{name} wedi galluogi mewngofnodi defnyddiwr %{target}
         listable_tag_html: mae modd ei awgrymu
         memorialize_account_html: Newidiodd %{name} gyfrif %{target} i dudalen memoriam
@@ -344,6 +362,7 @@ cy:
         reject_appeal_html: Mae %{name} wedi gwrthod apêl penderfyniad cymedroli %{target}
         reject_user_html: Mae %{name} wedi gwrthod cofrestriad gan %{target}
         remove_avatar_user_html: Mae %{name} wedi tynnu afatar %{target}
+        remove_header_user_html: Mae %{name} wedi tynnu pennyn %{target}
         reopen_report_html: Mae %{name} wedi ailagor adroddiad %{target}
         resend_user_html: Mae %{name} wedi ail anfon e-bost cadarnhau i%{target}
         reset_password_user_html: Mae %{name} wedi ailosod cyfrinair defnyddiwr %{target}
@@ -480,6 +499,13 @@ cy:
         other: "<strong>%{count}</strong> adroddiad yn aros"
         two: "<strong>%{count}</strong> adroddiad yn aros"
         zero: "<strong>%{count}</strong> o adroddiadau'n aros"
+      pending_server_checks_html:
+        few: Mae <strong>%{count} o</strong> broblemau yn disgwyl sylw gyda'r gweinydd. Ewch i'r <a href="%{url}">dudalen Iechyd Gweinydd</a> i weld mwy o fanylion.
+        many: Mae <strong>%{count} o</strong> broblemau yn disgwyl sylw gyda'r gweinydd. Ewch i'r <a href="%{url}">dudalen Iechyd Gweinydd</a> i weld mwy o fanylion.
+        one: Mae <strong>%{count}</strong> problem yn disgwyl sylw gyda'r gweinydd. Ewch i'r <a href="%{url}">dudalen Iechyd Gweinydd</a> i weld mwy o fanylion.
+        other: Mae <strong>%{count} o</strong> broblemau yn disgwyl sylw gyda'r gweinydd. Ewch i'r <a href="%{url}">dudalen Iechyd Gweinydd</a> i weld mwy o fanylion.
+        two: Mae <strong>%{count} o</strong> broblemau yn disgwyl sylw gyda'r gweinydd. Ewch i'r <a href="%{url}">dudalen Iechyd Gweinydd</a> i weld mwy o fanylion.
+        zero: Mae <strong>%{count} o</strong> broblemau yn disgwyl sylw gyda'r gweinydd. Ewch i'r <a href="%{url}">dudalen Iechyd Gweinydd</a> i weld mwy o fanylion.
       pending_tags_html:
         few: "<strong>%{count}</strong> hashnod yn aros"
         many: "<strong>%{count}</strong> hashnod yn aros"
@@ -695,16 +721,30 @@ cy:
           title: Adalwasau Dadfygio
       providers:
         active: Gweithredol
+        add_new: Ychwanegu darparwr
+        added: Ychwanegwyd y FASP newydd yn llwyddiannus. Gallwch ei alluogi nawr.
+        adding_failed: Dyw'r gweinydd ddim yn ymateb neu dyw e ddim yn FASP. Gwiriwch yr enw gwesteiwr.
+        already_exists: Doedd dim modd ychwanegu FASP gan ei fod eisoes yn bodoli.
+        back_to_list: Nôl i drosolwg FASP
         base_url: URL sylfaen
         callback: Adalwad
         capabilities: Galluoedd
         delete: Dileu
         edit: Golygu Darparwr
+        enable: Galluogi
+        enable_provider: Galluogi FASP
+        enabled: Galluogwyd FASP yn llwyddiannus.
+        enabling_failed: Methodd galluogi'r FASP. Efallai nad yw ar gael dros dro.
+        manual_registration_required: Roedd angen cofrestru â llaw ar FASP cyn y mae modd ei alluogi.
+        manual_registration_successful: Roedd cofrestru â llaw gyda FASP yn llwyddiannus. Mae modd ei alluogi nawr.
         name: Enw
         providers: Darparwyr
+        register: Cofrestru
         sign_in: Mewngofnodi
         status: Statws
         title: Fediverse Auxiliary Service Providers
+        unused_providers: FASPau heb eu defnyddio
+        used_providers: FASPau wedi'u galluogi
       title: FASP
     follow_recommendations:
       description_html: "<strong>Mae dilyn yr argymhellion yn helpu i ddefnyddwyr newydd ddod o hyd i gynnwys diddorol yn gyflym</strong>. Pan nad yw defnyddiwr wedi rhyngweithio digon ag eraill i ffurfio argymhellion dilyn personol, argymhellir y cyfrifon hyn yn lle hynny. Cânt eu hailgyfrifo'n ddyddiol o gymysgedd o gyfrifon gyda'r ymgysylltiadau diweddar uchaf a'r cyfrif dilynwyr lleol uchaf ar gyfer iaith benodol."
@@ -827,6 +867,7 @@ cy:
         '31556952': 1 flwyddyn
         '86400': 1 diwrnod
         '94670856': 3 blynedd
+      format_error: Defnyddiwch gyfeiriad IP llawn neu floc CIDR.
       new:
         title: Creu rheol IP newydd
       no_ip_block_selected: Heb newid unrhyw reolau IP gan na ddewiswyd yr un ohonyn nhw
@@ -852,6 +893,11 @@ cy:
       delete: Dileu
       destroyed_msg: Tanysgrifiad cymedroli wedi'i ddileu'n llwyddiannus
       empty: Does dim rhestr gymedroli wedi'i thanysgrifio iddi eto.
+      errors:
+        incompatible_format: Doedd dim modd i Mastodon adnabod y ddogfen yn yr URL sydd wedi'i ddarpau.
+        incompatible_json: Dw'r ddogfen JSON ddim yn yr URL a ddarparwyd yn gydnaws â'r fersiwn hon o Mastodon.
+        invalid_json: Mae'r ddogfen JSON yn yr URL a ddarparwyd wedi'i chamffurfio.
+        unable_to_fetch: Bu gwall wrth geisio nôl yr URL a ddarparwyd.
       last_synced_at: Cydweddiad diwethaf am
       list_action: Math o danysgrifiad
       list_actions:
@@ -876,6 +922,8 @@ cy:
         apply_advisories: Yn gosod cynghorion yn awtomatig
         apply_advisories_safely: Yn gosod cynghorion yn awtomatig nad yw'n torri perthnasoedd
         apply_retractions: Yn gosod tynnu'n ôl yn awtomatig
+      preflight:
+        continue: Parhau
       priority: Blaenoriaeth
       priority_hint: Caiff tanysgrifiadau cymedroli eu gwerthuso yn nhrefn blaenoriaeth, mae tanysgrifiadau â rhif is yn diystyru tanysgrifiadau ag un uwch.
       retract_automatically: Tynnu cynghorion yn ôl yn awtomatig
@@ -885,6 +933,11 @@ cy:
         edit: Golygu tanysgrifiad
         empty: Does gan y tanysgrifiad hwn ddim cynghorion eto.
         title: 'Tanysgrifiad cymedroli: %{name}'
+      subscription_type: Math o danysgrifiad
+      subscription_type_hint: Mae hyn yn diffinio pa fformat a phrotocol i'w ddefnyddio i nôl y tanysgrifiad hwn. Fel arfer ni ddylai hyn newid dros oes tanysgrifiad. Newidiwch dim ond os ydych chi'n gwybod beth rydych chi'n ei wneud.
+      subscription_types:
+        csv_list: CSV
+        json: JSON
       tabs:
         logs: Logiau
         subscriptions: Tanysgrifiadau
@@ -923,12 +976,16 @@ cy:
       title: Perthnasau %{acct}
     relays:
       add_new: Ychwanegau relái newydd
+      bidirectional: Dwyffordd
+      broadcast: Darlledu
       delete: Dileu
       description_html: Mae <strong>relái ffederasiwn</strong> yn weinydd cyfryngol sy'n cyfnewid llawer iawn o bostiadau cyhoeddus rhwng gweinyddwyr sy'n tanysgrifio ac yn cyhoeddi iddo. <strong>Gall helpu gweinyddwyr bach a chanolig i ddarganfod cynnwys o'r llif</strong>, a fyddai fel arall yn ei gwneud yn ofynnol i ddefnyddwyr lleol ddilyn pobl eraill ar weinyddion anghysbell â llaw.
       disable: Analluogi
       disabled: Analluogwyd
       enable: Galluogi
       enabled: Galluogwyd
+      opt_in: Optio i mewn
+      opt_out: Optio allan
       pending: Yn aros am gymeradwyaeth i'r relái
       save_and_enable: Cadw a galluogi
       setup: Yn gosod cysylltiad relái
@@ -958,6 +1015,7 @@ cy:
         silence_description_html: Dim ond i'r rhai sydd eisoes yn ei ddilyn neu sy'n edrych amdano â llaw y bydd y cyfrif yn weladwy, gan gyfyngu'n sylweddol ar ei gyrhaeddiad. Mae gwrthdroi hyn bob amser. Mae hyn yn cau pob adroddiad yn erbyn y cyfrif hwn.
         suspend_description_html: Bydd dim modd cael mynediad at y cyfrif a'i holl gynnwys ac yn y pen draw byddan nhw'n cael eu dileu, a bydd rhyngweithio ag ef yn amhosibl. Mae modd gwrthdroi hyn o fewn 30 diwrnod. Mae hyn yn cau pob adroddiad yn erbyn y cyfrif hwn.
         warn_description_html: Defnyddiwch hwn i anfon rhybudd at y defnyddiwr, heb gychwyn unrhyw gamau eraill.
+      actions_description_html: Penderfynwch pa gamau i'w cymryd i ddatrys yr adroddiad hwn. Os cymerwch gamau cosbi yn erbyn y cyfrif adroddwyd, byddwch yn gallu dewis beth fydd yn ymddangos yn yr hysbysiad e-bost sy'n cae ei anfon atyn nhw, ac eithrio pan fydd y categori <strong>Sbam</strong> yn cael ei ddewis.
       actions_description_remote_html: Penderfynwch pa gamau i'w cymryd i ddatrys yr adroddiad hwn. Bydd hyn ond yn effeithio ar sut <strong>mae'ch</strong> gweinydd yn cyfathrebu â'r cyfrif hwn o bell ac yn trin ei gynnwys.
       actions_no_posts: Nid oes gan yr adroddiad hwn unrhyw bostiadau cysylltiedig i'w dileu
       add_to_report: Ychwanegu rhagor i adroddiad
@@ -1010,14 +1068,24 @@ cy:
       statuses: "(%{count}) postiad"
       statuses_description_html: Bydd cynnwys tramgwyddus yn cael ei ddyfynnu wrth gyfathrebu â'r cyfrif a adroddwyd
       summary:
+        account_action_preamble_html:
+          one: O adroddiad <a href="%{report_path}">#%{report}</a> gyda %{count} postiad wedi'i ddewis
+          other: O adroddiad <a href="%{report_path}">#%{report}</a> gyda %{count} postiad wedi'u dewis
+          zero: O adroddiad <a href="%{report_path}">#%{report}</a> gyda dim postiad wedi'i ddewis
         action_preambles:
           delete_html: 'Rydych ar fin <strong>dileu</strong> rhai o <strong>bostiadau @%{acct}</strong>. Bydd hyn yn:'
+          disable_html: 'Rydych chi ar fin <strong>rhewi</strong> cyfrif <strong>@%{acct}</strong> . Bydd hyn yn:'
           mark_as_sensitive_html: 'Rydych ar fin <strong>marcio</strong> rhai o <strong>bostiadau @%{acct}</strong> fel rhai <strong>sensitif</strong>. Bydd hyn yn:'
+          none_html: 'Rydych chi ar fin <strong>rhybuddio</strong> <strong>@%{acct}</strong> . Bydd hyn yn:'
+          sensitive_html: 'Rydych chi ar fin <strong>marcio</strong> cyfrif <strong>@%{acct}</strong> fel <strong>un sensitif</strong> . Bydd hyn yn:'
           silence_html: 'Rydych ar fin <strong>cyfyngu ar</strong> gyfrif <strong>@%{acct}</strong>. Bydd hyn yn:'
           suspend_html: 'Rydych ar fin <strong>atal</strong> cyfrif <strong>@%{acct}</strong>. Bydd hyn yn:'
         actions:
           delete_html: Tynnu'r postiadau tramgwyddus
+          disable_html: Atal y defnyddiwr rhag defnyddio ei gyfrif, ond ni fydd yn dileu nac yn cuddio ei gynnwys
           mark_as_sensitive_html: Nodi fod cyfryngau'r postiadau tramgwyddus yn sensitif
+          none_html: Anfon rhybudd at y defnyddiwr, heb sbarduno unrhyw gamau gweithredu eraill
+          sensitive_html: Gorfodi holl atodiadau cyfryngau'r defnyddiwr hwn i gael eu nodi fel rhai sensitif
           silence_html: Cyfyngu'n sylweddol ar gyrhaeddiad <strong>@%{acct}</strong> trwy wneud ei ph/broffil a'i gynnwys ond yn weladwy i bobl sydd eisoes yn ei d/ddilyn neu edrych ar ei ph/broffil â llaw
           suspend_html: Atal <strong>@%{acct}</strong>, gan wneud ei ph/broffil a'i gynnwys yn anhygyrch ac yn amhosibl rhyngweithio ag ef
         close_report: 'Nodi adroddiad #%{id} fel wedi''i ddatrys'
@@ -1572,7 +1640,9 @@ cy:
       delete: Dileu
       dropdown:
         all_actions: Pob gweithred
+        delete: Dileu
         disable: Rhewi
+        mark_as_sensitive: Marcio fel sensitif
         none: Rhybudd
         sensitive: Sensitif
         silence: Cyfyngu
@@ -2435,9 +2505,11 @@ cy:
     privacy_hint_html: Rheolwch faint rydych chi am ei ddatgelu er budd eraill. Mae pobl yn darganfod proffiliau diddorol ac apiau difyr trwy bori trwy ddilynwyr pobl eraill a gweld o ba apiau maen nhw'n postio, ond efallai y byddai'n well gennych ei gadw'n gudd.
     reach: Ymestyn
     reach_hint_html: Rheolwch a ydych am gael eich darganfod a'ch dilyn gan bobl newydd. Ydych chi am i'ch postiadau ymddangos ar y sgrin Archwilio? Ydych chi am i bobl eraill eich gweld chi yn eu hargymhellion dilynol? Ydych chi am dderbyn pob dilynwr newydd yn awtomatig, neu gael rheolaeth gronynnog dros bob un?
+    relays_hint_html: Gallwch hefyd optio i mewn i gyfnewidfeydd cyfnewid wedi'u ffurfweddu ymlaen llaw sy'n dosbarthu eich postiadau cyhoeddus i gynulleidfa hyd yn oed yn ehangach ar draws y byd.
     search: Chwilio
     search_hint_html: Rheolwch sut rydych chi am gael eich darganfod. Ydych chi am i bobl ddod o hyd i chi yn ôl yr hyn rydych chi wedi'i bostio'n gyhoeddus amdano? Ydych chi eisiau i bobl y tu allan i Mastodon ddod o hyd i'ch proffil wrth chwilio'r we? Cofiwch nad oes modd gwarantu gwaharddiad llwyr o bob peiriant chwilio ynghylch gwybodaeth gyhoeddus.
     title: Preifatrwydd a chyrhaeddiad
+    view_relays: Rheoli eich trosglwyddiadau
   privacy_policy:
     title: Polisi preifatrwydd
   reactions:
@@ -2468,6 +2540,11 @@ cy:
     remove_selected_followers: Dileu'r dilynwyr a ddewiswyd
     remove_selected_follows: Dad-ddilyn y defnyddwyr a ddewiswyd
     status: Statws cyfrif
+  relay_preferences:
+    explanation_html: Dyma gyfnewidyddion y gall %{domain} gysylltu â nhw. <strong>Gall cyfnewidyddion y Ffedysawd helpu eich postiadau cyhoeddus i gyrraedd cynulleidfa ehangach.</strong> Os byddwch chi'n dewis ymuno â chyfnewidydd, bydd eich postiadau <strong>cyhoeddus</strong> yn cael eu rhannu gyda'r cyfnewidydd, a all eu rhannu ymhellach. Dyw mathau eraill o bostiadau ddim yn cael eu anfon at gyfnewidyddion.
+    opt_in: Dewis i rannu
+    relay: Cyfnewid
+    title: Dewisiadau cyfnewid
   remote_follow:
     missing_resource: Methu â dod o hyd i'r URL ailgyfeirio gofynnol ar gyfer eich cyfrif
   reports:
@@ -2617,6 +2694,7 @@ cy:
     edited_at_html: Wedi'i olygu %{date}
     errors:
       in_reply_not_found: Nid yw'n ymddangos bod y postiad rydych chi'n ceisio ei ateb yn bodoli.
+      quoted_status_not_allowed: Dyw'r postiad rydych chi'n ceisio'i ddyfynnu ddim yn caniatáu dyfynnu.
       quoted_status_not_found: Nid yw'n ymddangos bod y postiad rydych chi'n ceisio'i ddyfynnu yn bodoli.
       quoted_user_not_mentioned: Does dim modd dyfynnu defnyddiwr heb ei grybwyll mewn postiad Crybwyll Preifat.
     over_character_limit: wedi mynd y tu hwnt i'r terfyn nodau o %{max}
