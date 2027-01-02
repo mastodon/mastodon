@@ -77,6 +77,9 @@ az:
         access_denied: Resurs sahibi və ya avtorizasiya serveri istəyə rədd cavabı verdi.
         invalid_client: 'Bu səbəblərdən birinə görə istəkçi kimlik doğrulaması uğursuz oldu: naməlum istəkçi; istəkçi kimlik doğrulaması daxil edilməyib; kimlik doğrulama üsulu dəstəklənmir.'
         invalid_grant: Təqdim edilən səlahiyyət vermə icazəsi yararsızdır, müddəti bitib, ləğv edilib, səlahiyyət vermə sorğusunda istifadə olunan yönləndirmə URI-si ilə uyuşmur və ya başqa istəkçiyə verilib.
+        invalid_request:
+          request_not_authorized: Tələbə səlahiyyət verilməlidir. Tələbə səlahiyyət vermək üçün tələb olunan parametr əskik və ya keçərsizdir.
+        invalid_scope: Tələb olunan miqyas keçərsiz, bilinməyən və ya yanlışdır.
         invalid_token:
           expired: Erişim tokeninin vaxtı bitib
           revoked: Erişim tokeni ləğv edilib

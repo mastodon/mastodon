@@ -20,9 +20,10 @@ cy:
         text: Gallwch defnyddio cystrawen post, fel URLs, hashnodau a chrybwylliadau
         title: Dewisol. Nid yw'n weladwy i'r derbynnydd
       admin_account_action:
+        include_rule_violations: Bydd yr e-bost yn cynnwys pa dorri rheolau sydd wedi achosi'r camau cymedroli
         include_statuses: Bydd y defnyddiwr yn gweld pa bostiadau sydd wedi achosi'r weithred gymedroli neu'r rhybudd
         send_email_notification: Bydd y defnyddiwr yn derbyn esboniad o'r hyn a ddigwyddodd â'i gyfrif
-        text: Dewisol. Gallwch ddefnyddio cystrawen postio. Bydd yn ymddangos o dan yr ymateb llafar parod.
+        text: Dewisol. Gallwch ddefnyddio cystrawen postio. Bydd yn ymddangos o dan yr ymateb llafar parod
         type_html: Dewis beth i wneud gyda <strong>%{acct}</strong>
         types:
           disable: Yn atal y defnyddiwr rhag defnyddio ei gyfrif, ond peidio â dileu neu guddio ei gynnwys.
@@ -30,6 +31,8 @@ cy:
           sensitive: Gorfodi holl atodiadau cyfryngau'r defnyddiwr hwn i gael eu nodi fel rhai sensitif.
           silence: Atal y defnyddiwr rhag gallu postio gyda gwelededd cyhoeddus, cuddio ei bostiadau a'i hysbysiadau rhag pobl nad ydyn nhw'n eu dilyn. Yn cau pob adroddiad yn erbyn y cyfrif hwn.
           suspend: Atal unrhyw ryngweithio o neu i'r cyfrif hwn a dileu ei gynnwys. Dychwelyd o fewn 30 diwrnod. Yn cau pob adroddiad yn erbyn y cyfrif hwn.
+        warning_preset: Yn ddewisol. Gallwch dal ychwanegu testun cyfaddas i ddiwedd y rhagosodiad
+        warning_preset_explanation: Does gennych chi ddim ymatebion defnydd wedi'u cadw eto. Negeseuon y gallwch eu cadw a'u hailddefnyddio ar eich adroddiadau yw ymatebion defnydd.
       announcement:
         all_day: Pan gaiff ei wirio, dim ond dyddiadau'r ystod amser fydd yn cael eu harddangos
         ends_at: Dewisol. N fydd y cyhoeddiad yn cael ei gyhoeddi'n awtomatig ar yr adeg hon
@@ -75,6 +78,9 @@ cy:
       email_domain_block:
         domain: Gall hwn fod yr enw parth sy'n ymddangos yn y cyfeiriad e-bost neu'r cofnod MX y mae'n ei ddefnyddio. Byddant yn cael eu gwirio wrth gofrestru.
         with_dns_records: Gwneir ymgais i ddatrys cofnodion DNS y parth a roddwyd a bydd y canlyniadau hefyd yn cael eu rhwystro
+      fasp:
+        provider:
+          hostname: Rhowch enw gwesteiwr llawn y darparwr, e.e. `darparwr.example.com`
       featured_tag:
         name: 'Dyma rai o’r hashnodau a ddefnyddioch chi''n ddiweddar:'
       filters:
@@ -131,6 +137,13 @@ cy:
           sign_up_block: Ni fydd yn bosibl derbyn cofrestriadau newydd
           sign_up_requires_approval: Bydd angen eich cymeradwyaeth ar gyfer cofrestriadau newydd
         severity: Dewiswch beth fydd yn digwydd gyda cheisiadau o'r IP hwn
+      relay:
+        acct: Yn y fformat enw defnyddiwr@parth.
+        direction: Sut hoffech chi gymryd rhan yn y cyfnewidiad?
+        directions:
+          bidirectional: Darlledu i'r cyfnewidiad a derbyn cynnwys gan aelodau eraill y cyfnewidiad
+          broadcast: Darlledu dim ond i'r cyfnewidiad
+        requires_opt_in: Anfonwch gynnwys i'r gyfnewidiad dim ond ar gyfer defnyddwyr sy'n dewis ymuno'n benodol â'r gyfnewidiad hon
       rule:
         hint: Dewisol. Darparwch ragor o fanylion am y rheol
         text: Disgrifiwch reol neu ofyniad ar gyfer defnyddwyr ar y gweinydd hwn. Ceisiwch ei gadw'n fyr ac yn syml
@@ -202,6 +215,8 @@ cy:
         text: Testun ymateb
         title: Teitl
       admin_account_action:
+        canned_response_back_link: rheoli ymatebion defnydd
+        include_rule_violatins: Cynnwys torri rheolau a adroddwyd
         include_statuses: Cynhwyswch postiadau yr adroddwyd amdanynt yn yr e-bost
         send_email_notification: Hysbysu'r defnyddiwr trwy e-bost
         text: Ymateb cyfaddas
@@ -293,6 +308,9 @@ cy:
         whole_word: Gair cyfan
       email_domain_block:
         with_dns_records: Cynnwys cofnodion MX a chyfeiriadau IP y parth
+      fasp:
+        provider:
+          hostname: Gwesteiwr
       featured_tag:
         name: Hashnod
       filters:
@@ -379,6 +397,13 @@ cy:
           none: Byth rhoi gwybod am ddiweddariadau (nid argymhellir)
           patch: Rhoi gwybod am ddiweddariadau trwsio byg
         trending_tag: Mae pwnc llosg newydd angen adolygiad
+      relay:
+        acct: Dolen y cyfnewidiad
+        direction: Lefel cyfranogiad
+        directions:
+          bidirectional: Dwyffordd
+          broadcast: Darlledu yn unig
+        requires_opt_in: Gofyn am optio i mewn gan y defnyddiwr
       rule:
         hint: Gwybodaeth ychwanegol
         text: Rheol

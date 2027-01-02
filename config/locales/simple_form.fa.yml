@@ -75,6 +75,9 @@ fa:
       email_domain_block:
         domain: این می‌تواند نام دامنه‌ای باشد که در نشانی رایانامه یا رکورد MX استفاده می‌شود. پس از ثبت نام بررسی خواهند شد.
         with_dns_records: تلاشی برای resolve کردن رکوردهای ساناد دامنهٔ داده‌شده انجام شده و نتیجه نیز مسدود خواهد شد
+      fasp:
+        provider:
+          hostname: ورود نام کامل فراهم‌کننده مثل `provider.example.com`
       featured_tag:
         name: 'این‌ها برخی از برچسب‌هایی هستند که به تازگی استفاده کرده‌اید:'
       filters:
@@ -132,6 +135,7 @@ fa:
           sign_up_requires_approval: ثبت‌نام‌های جدید، نیازمند تأییدتان خواهند بود
         severity: بگزنید با درخواست‌ها از این آی‌پی چه شود
       relay:
+        acct: در قالب ‪username@domain‬.
         directions:
           broadcast: تنها پخش به رله
         requires_opt_in: فقط فرستادن محتوا به رله‌ه برای کاربرانی که به صورت خاص به این رله ابراز علاقه کرده‌اند
@@ -295,6 +299,9 @@ fa:
         whole_word: تطابق واژهٔ کامل
       email_domain_block:
         with_dns_records: شامل رکوردهای MX و‌IPهای دامنه
+      fasp:
+        provider:
+          hostname: نام میزبان
       featured_tag:
         name: برچسب
       filters:

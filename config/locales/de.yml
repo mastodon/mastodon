@@ -1139,7 +1139,7 @@ de:
             title: Elasticsearch ist fehlerfrei konfiguriert
           pending:
             lead:
-              analysis_index_mismatch_html: 'Die Einstellungen für die Indexanalyse von Elasticsearch sind veraltet. Bitte führe Folendes aus: <code>tootctl search deploy --only-mapping --only=%{mismatched_specifications_indexes_str}</code>'
+              analysis_index_mismatch_html: 'Die Einstellungen für die Indexanalyse von Elasticsearch sind veraltet. Bitte führe Folgendes aus: <code>tootctl search deploy --only-mapping --only=%{mismatched_specifications_indexes_str}</code>'
               cluster_health_red_html: Elasticsearch-Cluster ist fehlerhaft (roter Status) – Suchfunktionen sind nicht verfügbar
               cluster_health_yellow_html: Elasticsearch-Cluster ist fehlerhaft (gelber Status) – du solltest den Grund dafür untersuchen
               index_mismatch_html: 'Elasticsearch-Index-Mappings sind veraltet. Bitte führe Folgendes aus: <code>tootctl search deploy --only=%{mismatched_indexes_str}</code>'
@@ -1154,6 +1154,8 @@ de:
           unprocessed:
             title: Der Server hat die Elasticsearch-Konfiguration noch nicht geprüft
         media_privacy:
+          ok:
+            title: Schutz der Medien ist gewährleistet
           pending:
             lead:
               upload_check_privacy_error_html: Dein Webserver ist fehlerhaft konfiguriert
@@ -1179,7 +1181,7 @@ de:
           error:
             title: Fehler beim Überprüfen der Sidekiq-Konfiguration
           ok:
-            title: Sidekiq ist ohne Fehler konfiguriert
+            title: Sidekiq ist fehlerfrei konfiguriert
           pending:
             title: Bitte überprüfe deine Sidekiq-Konfiguration
           running:
@@ -2572,8 +2574,8 @@ de:
       title: Einspruch abgelehnt
     backup_ready:
       explanation: Du hast eine vollständige Datensicherung deines Mastodon-Kontos angefordert.
-      extra: Sie ist jetzt zum Herunterladen bereit!
-      subject: Dein persönliches Archiv kann heruntergeladen werden
+      extra: Die Datensicherung ist jetzt zum Herunterladen bereit!
+      subject: Das Archiv deines Mastodon-Profils kann jetzt heruntergeladen werden
       title: Archiv-Download
     failed_2fa:
       details: 'Details zum Anmeldeversuch:'
